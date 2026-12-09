@@ -1245,5 +1245,135 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 </script>
+<style>
+  @keyframes cinePan { 0%,100% { transform: scale(1.04) translateX(-3%); } 50% { transform: scale(1.12) translateX(3%); } }
+  .cine-thumb, .sub-thumb-box {
+    width: 100%; height: 68px; border-radius: 8px; margin-bottom: 8px;
+    position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(255,255,255,0.14);
+  }
+  .cine-thumb-art, .sub-thumb-art { position: absolute; inset: 0; animation: cinePan 6s ease-in-out infinite; }
+  .cine-thumb-badge {
+    position: relative; z-index: 2; font-size: 10px; font-weight: 800; letter-spacing: 0.06em;
+    padding: 3px 8px; border-radius: 4px; background: rgba(0,0,0,0.62); color: #f8fafc; text-transform: uppercase;
+  }
+  .btn-visual-sub {
+    margin-top: 8px; width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid #38bdf8;
+    background: rgba(56,189,248,0.12); color: #38bdf8; font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-visual-sub:hover { background: #38bdf8; color: #0f172a; }
+  .sub-drawer {
+    display: none; grid-column: 1 / -1; background: #0f172a; border: 1px solid #334155;
+    border-radius: 14px; padding: 16px; margin-top: 8px;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px;
+  }
+  .sub-drawer.open { display: grid; }
+  .sub-item {
+    background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 8px;
+    cursor: pointer; transition: transform 0.15s, border-color 0.15s; text-align: left;
+  }
+  .sub-item:hover { transform: translateY(-2px); border-color: #38bdf8; }
+  .sub-item-title { font-size: 12px; font-weight: 700; color: #f8fafc; line-height: 1.25; }
+  .sub-item-code { font-size: 10px; color: #94a3b8; font-family: monospace; margin-top: 2px; }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Miniaturas animadas en las 98 tarjetas de cine
+  Array.from(document.querySelectorAll(".card")).filter(c => c.textContent.includes("Lemo-Opuscar")).forEach((card, i) => {
+    if (card.querySelector(".cine-thumb")) return;
+    const txt = card.textContent.toLowerCase();
+    let bg = "linear-gradient(135deg, #1e293b 0%, #334155 100%)", label = "CINEMA LOOK";
+    let svg = `<circle cx="110" cy="34" r="22" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>`;
+    if (txt.includes("silent") || txt.includes("orthochromatic") || txt.includes("black-and-white") || txt.includes("monochrome")) {
+      bg = "repeating-linear-gradient(90deg, #09090b 0px, #18181b 12px, #3f3f46 24px)"; label = "B&W NOIR";
+      svg = `<polygon points="0,68 90,8 180,68" fill="rgba(255,255,255,0.22)"/>`;
+    } else if (txt.includes("art deco") || txt.includes("gold")) {
+      bg = "linear-gradient(135deg, #1c1917 0%, #78350f 50%, #d97706 100%)"; label = "ART DÉCO GOLD";
+      svg = `<polygon points="110,6 150,34 110,62 70,34" fill="none" stroke="#fde68a" stroke-width="2"/>`;
+    } else if (txt.includes("woodcut") || txt.includes("linocut") || txt.includes("engraving") || txt.includes("halftone")) {
+      bg = "radial-gradient(circle, #e2e8f0 1.5px, #0f172a 2px)"; label = "PRINT / WOODCUT";
+      svg = `<rect x="45" y="14" width="130" height="40" fill="none" stroke="#f8fafc" stroke-width="2.5" stroke-dasharray="8 4"/>`;
+    } else if (txt.includes("technicolor") || txt.includes("impasto") || txt.includes("colour")) {
+      bg = "linear-gradient(120deg, #dc2626 0%, #eab308 50%, #0284c7 100%)"; label = "TECHNICOLOR";
+      svg = `<circle cx="85" cy="34" r="20" fill="rgba(254,240,138,0.45)"/><circle cx="135" cy="34" r="20" fill="rgba(56,189,248,0.45)"/>`;
+    } else if (txt.includes("gothic") || txt.includes("stained-glass")) {
+      bg = "linear-gradient(135deg, #311042 0%, #be185d 50%, #1d4ed8 100%)"; label = "STAINED GLASS";
+      svg = `<path d="M80,64 L80,26 Q110,4 140,26 L140,64 Z" fill="none" stroke="#f472b6" stroke-width="2"/>`;
+    } else if (txt.includes("albumen") || txt.includes("sepia") || txt.includes("1880s") || txt.includes("1890s")) {
+      bg = "linear-gradient(135deg, #451a03 0%, #92400e 55%, #d6d3d1 100%)"; label = "VINTAGE SEPIA";
+      svg = `<ellipse cx="110" cy="34" rx="50" ry="22" fill="none" stroke="#fef3c7" stroke-width="2"/>`;
+    }
+    const thumb = document.createElement("div");
+    thumb.className = "cine-thumb";
+    thumb.innerHTML = `<div class="cine-thumb-art" style="background:${bg};background-size:16px 16px;"><svg width="100%" height="100%" viewBox="0 0 220 68" preserveAspectRatio="none">${svg}</svg></div><span class="cine-thumb-badge">${label}</span>`;
+    card.insertBefore(thumb, card.firstChild);
+  });
+
+  // 2. Galeria visual desplegable para todos los <select> de sub-estilos en tarjetas
+  document.querySelectorAll(".card select").forEach((sel, idx) => {
+    const card = sel.closest(".card");
+    const grid = card ? card.parentElement : null;
+    if (!card || !grid || card.querySelector(".btn-visual-sub")) return;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn-visual-sub";
+    btn.textContent = `👁️ Ver miniaturas visuales (${sel.options.length})`;
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      drawer.classList.toggle("open");
+      btn.textContent = drawer.classList.contains("open")
+        ? "▲ Ocultar miniaturas visuales"
+        : `👁️ Ver miniaturas visuales (${sel.options.length})`;
+    });
+    sel.parentElement.appendChild(btn);
+
+    const drawer = document.createElement("div");
+    drawer.className = "sub-drawer";
+    const palettes = [
+      ["#f5efe6", "#b91c1c", "#1c1917"],
+      ["#0f172a", "#38bdf8", "#f8fafc"],
+      ["#fef3c7", "#d97706", "#451a03"],
+      ["#18181b", "#ff1e7a", "#f4f4f5"],
+      ["#1e293b", "#10b981", "#ecfdf5"]
+    ];
+
+    Array.from(sel.options).forEach((opt, oi) => {
+      const [bgC, accC, txtC] = palettes[oi % palettes.length];
+      const item = document.createElement("div");
+      item.className = "sub-item";
+      const cleanLabel = opt.textContent.replace(/^✓\s*/, "");
+      const parts = cleanLabel.split("·");
+      const code = parts.length > 1 ? parts[0].trim() : `#${oi + 1}`;
+      const title = parts.length > 1 ? parts[1].trim() : cleanLabel;
+
+      item.innerHTML = `
+        <div class="sub-thumb-box" style="background:${bgC};height:56px;margin-bottom:6px;">
+          <div class="sub-thumb-art">
+            <svg width="100%" height="100%" viewBox="0 0 180 56">
+              <rect x="14" y="10" width="64" height="36" rx="4" fill="${accC}" opacity="0.85"/>
+              <line x1="90" y1="18" x2="164" y2="18" stroke="${txtC}" stroke-width="3" stroke-linecap="round"/>
+              <line x1="90" y1="28" x2="148" y2="28" stroke="${txtC}" stroke-width="2" opacity="0.7"/>
+              <circle cx="154" cy="40" r="6" fill="${accC}"/>
+            </svg>
+          </div>
+        </div>
+        <div class="sub-item-title">${title}</div>
+        <div class="sub-item-code">${code}</div>
+      `;
+      item.addEventListener("click", (e) => {
+        e.stopPropagation();
+        sel.value = opt.value;
+        sel.dispatchEvent(new Event("change"));
+        card.click();
+      });
+      drawer.appendChild(item);
+    });
+
+    card.insertAdjacentElement("afterend", drawer);
+  });
+});
+</script>
 </body>
 </html><script async src="/.netlify/scripts/hud?variant=owner-private" data-nf-variant="owner-private" data-netlify-site-id="951d7a93-d9e8-4285-96f5-d0db6f47b1c0" data-app-host="app.netlify.com"></script>
