@@ -1063,5 +1063,28 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+</script><style>
+  /* Compacta ligeramente el cuadro de prompt para que los botones inferiores siempre sean visibles */
+  textarea:not(#user-copy-input) { max-height: 125px !important; }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const copyEl = document.getElementById("user-copy-input");
+  const syncCopyToPrompt = () => {
+    const ta = document.querySelector("textarea:not(#user-copy-input)");
+    if (!ta || !copyEl) return;
+    const basePrompt = ta.value.split("\n\nGUION EXACTO")[0].trim();
+    const copyVal = copyEl.value.trim();
+    ta.value = copyVal
+      ? basePrompt + "\n\nGUION EXACTO (no inventar ni alterar palabras):\n\"" + copyVal + "\""
+      : basePrompt;
+  };
+  if (copyEl) {
+    copyEl.addEventListener("input", syncCopyToPrompt);
+  }
+  document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("click", () => setTimeout(syncCopyToPrompt, 50));
+  });
+});
 </script></body>
 </html><script async src="/.netlify/scripts/hud?variant=owner-private" data-nf-variant="owner-private" data-netlify-site-id="951d7a93-d9e8-4285-96f5-d0db6f47b1c0" data-app-host="app.netlify.com"></script>
