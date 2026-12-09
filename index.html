@@ -1062,30 +1062,65 @@ document.addEventListener("DOMContentLoaded", () => {
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const copyEl = document.getElementById("user-copy-input");
+  const subsSel = document.getElementById("opt-subs-mode");
   if (!copyEl) return;
-  const modalContainer = copyEl.closest("div").parentElement;
-  const getPromptTa = () => modalContainer ? modalContainer.querySelector("textarea:not(#user-copy-input)") : null;
 
-  const syncCopyLive = () => {
-    const ta = getPromptTa();
-    if (!ta) return;
-    const basePrompt = ta.value.split("
-
-GUION EXACTO")[0].trim();
-    const copyVal = copyEl.value.trim();
-    ta.value = copyVal
-      ? basePrompt + "
-
-GUION EXACTO (no inventar ni alterar palabras):
-\"" + copyVal + "\""
-      : basePrompt;
-    ta.scrollTop = ta.scrollHeight;
+  // Encuentra el textarea del prompt justo despues de "Vista previa del Prompt generado:"
+  const findModalPrompt = () => {
+    const allTas = Array.from(document.querySelectorAll("textarea"));
+    const idx = allTas.indexOf(copyEl);
+    return (idx !== -1 && allTas[idx + 1]) ? allTas[idx + 1] : null;
   };
 
-  copyEl.addEventListener("input", syncCopyLive);
-  copyEl.addEventListener("keyup", syncCopyLive);
-  document.querySelectorAll(".card").forEach(card => {
-    card.addEventListener("click", () => setTimeout(syncCopyLive, 60));
+  const applyAllLive = () => {
+    const ta = findModalPrompt();
+    if (!ta) return;
+    let val = ta.value;
+
+    // 1. Limpiar bloques previos de Subtitulos Kelsie o Guion Exacto para re-inyectar limpio
+    val = val.split("
+
+SUBTÍTULOS KELSIE:")[0].split("
+
+GUION EXACTO")[0].trim();
+
+    // 2. Aplicar modo de subtitulos si esta seleccionado
+    if (subsSel) {
+      val = val.replace(/, SIN subtítulos inferiores/g, "").replace(/, CON subtítulos tradicionales inferiores/g, "");
+      if (subsSel.value === "none") {
+        val = val.replace("en formato .mp4", ", SIN subtítulos inferiores en formato .mp4");
+      } else if (subsSel.value === "normal") {
+        val = val.replace("en formato .mp4", ", CON subtítulos tradicionales inferiores en formato .mp4");
+      } else if (subsSel.value === "kelsie") {
+        val += "
+
+SUBTÍTULOS KELSIE: Aplica también ~/.claude/skills/subtitulos-virales-kelsie/SKILL.md (tipografía gigante con Carmine Raysford/Milker/Rubik/Provicali, 4 colores semánticos, solapamiento orgánico y SFX reales de /Volumes/Generadores/Generadores/Sonidos/).";
+      }
+    }
+
+    // 3. Inyectar el Guion / Copy exacto en vivo letra por letra
+    const copyVal = copyEl.value.trim();
+    if (copyVal) {
+      val += "
+
+GUION EXACTO (no inventar ni alterar palabras):
+\"" + copyVal + "\"";
+    }
+
+    ta.value = val;
+  };
+
+  ["input", "keyup", "change", "paste"].forEach(evt => copyEl.addEventListener(evt, applyAllLive));
+  if (subsSel) subsSel.addEventListener("change", applyAllLive);
+
+  // Re-aplicar cada vez que se abra una tarjeta o cambie orientacion/audio/alfa
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".card") || e.target.closest("button")) {
+      setTimeout(applyAllLive, 50);
+    }
+  });
+  document.addEventListener("change", (e) => {
+    if (e.target !== copyEl) setTimeout(applyAllLive, 50);
   });
 });
 </script></body>
