@@ -916,7 +916,7 @@
       </select>
       <input type="text" id="opt-kelsie-custom-font" placeholder="Ej: Bebas Neue + Beautiful Dreams Brush" style="display:none;background:#0f172a;color:#f8fafc;border:1px solid #ff1e7a;border-radius:6px;padding:4px 8px;font-size:12px;width:210px;">
     </div>
-    <div id="kelsie-font-cards" style="display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;">
+    <div id="kelsie-font-cards" style="display:none;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:8px;">
       <div class="font-preview-card" data-combo="Carmine Raysford + Milker" style="cursor:pointer;background:#f4f4ee;color:#dc2626;border:2px solid #ff1e7a;border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s;">
         <div style="font-family:Georgia,serif;font-style:italic;font-size:15px;line-height:0.85;letter-spacing:0.02em;">Amazing</div>
         <div style="font-family:Impact,sans-serif;font-weight:900;font-size:22px;line-height:0.88;letter-spacing:-0.03em;">GRACE</div>
@@ -932,7 +932,63 @@
         <div style="font-family:Impact,sans-serif;font-weight:900;font-size:21px;line-height:0.9;letter-spacing:0.01em;">TECH 27</div>
         <div style="font-size:9px;font-weight:800;color:#cbd5e1;margin-top:5px;letter-spacing:0.04em;">RUBIK + PROVICALI</div>
       </div>
+      <div id="btn-new-combo-card" class="font-preview-card" style="cursor:pointer;background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);color:#fff;border:2px dashed rgba(255,255,255,0.5);border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s,background 0.2s;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:90px;">
+        <span style="font-size:20px;line-height:1;">➕</span>
+        <span style="font-weight:900;font-size:12px;letter-spacing:0.02em;margin-top:4px;">Nueva<br>Combinación</span>
+      </div>
     </div>
+
+    <!-- Modal/Panel Nueva Combinación de Fuentes -->
+    <div id="font-combo-modal" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:10000;background:#18181b;border:2px solid #ff1e7a;border-radius:16px;padding:0;max-width:95vw;width:520px;max-height:90vh;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.6);font-family:inherit;">
+      <div style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-weight:900;font-size:15px;color:#fff;">➕ Nueva Combinación de Fuentes</span>
+        <button id="close-font-modal" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer;padding:0 6px;line-height:1;">✕</button>
+      </div>
+      <div style="padding:18px;overflow-y:auto;max-height:calc(90vh - 60px);">
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px;">
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Fuente 1 (Principal / Display)</label>
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Fuente 2 (Secundaria / Impacto)</label>
+        </div>
+        <div id="font-selectors-container" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px;">
+          <select class="font-selector" data-slot="1" style="background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:8px 10px;font-size:13px;cursor:pointer;width:100%;"></select>
+          <select class="font-selector" data-slot="2" style="background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:8px 10px;font-size:13px;cursor:pointer;width:100%;"></select>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px;">
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Fuente 3 (Opcional / Apoyo)</label>
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Fuente 4 (Opcional / Detalle)</label>
+        </div>
+        <div id="font-selectors-container-extra" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px;">
+          <select class="font-selector" data-slot="3" style="background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:8px 10px;font-size:13px;cursor:pointer;width:100%;"></select>
+          <select class="font-selector" data-slot="4" style="background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:8px 10px;font-size:13px;cursor:pointer;width:100%;"></select>
+        </div>
+
+        <div style="margin-bottom:14px;padding:12px;background:#0f172a;border:1px solid #334155;border-radius:8px;">
+          <label style="display:block;font-size:12px;color:#a855f7;font-weight:700;margin-bottom:6px;">✍️ O escribe nombres personalizados (separados por +)</label>
+          <input type="text" id="custom-fonts-input" placeholder="Ej: Bebas Neue + Beautiful Dreams Brush + Inter" style="width:100%;background:#18181b;color:#f8fafc;border:1px solid #ff1e7a;border-radius:6px;padding:8px 10px;font-size:13px;box-sizing:border-box;">
+        </div>
+
+        <div style="margin-bottom:16px;">
+          <label style="display:block;font-size:12px;color:#a855f7;font-weight:700;margin-bottom:6px;">👁️ Vista Previa en Vivo (estilo tarjetas Kelsie)</label>
+          <div id="live-font-preview" style="background:#18181b;border:2px solid #334155;border-radius:10px;padding:16px 12px;min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:all 0.15s;">
+            <div id="preview-line1" style="font-family:Georgia,serif;font-style:italic;font-size:22px;line-height:0.9;letter-spacing:0.02em;color:#ff1e7a;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Amazing</div>
+            <div id="preview-line2" style="font-family:Impact,sans-serif;font-weight:900;font-size:28px;line-height:0.9;letter-spacing:-0.03em;color:#fff;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">GRACE</div>
+            <div id="preview-label" style="font-size:10px;font-weight:800;color:#94a3b8;margin-top:6px;letter-spacing:0.04em;">CARMINE + MILKER</div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:16px;">
+          <label style="display:block;font-size:12px;color:#a855f7;font-weight:700;margin-bottom:6px;">💾 Nombre para guardar esta combinación</label>
+          <input type="text" id="combo-name-input" placeholder="Ej: Mi Combo Épico" style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:8px 10px;font-size:13px;box-sizing:border-box;">
+        </div>
+
+        <div style="display:flex;gap:10px;justify-content:flex-end;">
+          <button id="cancel-font-combo" style="background:#334155;color:#f8fafc;border:none;border-radius:8px;padding:10px 18px;font-weight:700;font-size:13px;cursor:pointer;">Cancelar</button>
+          <button id="save-font-combo" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-weight:900;font-size:13px;cursor:pointer;">💾 Guardar Combinación</button>
+        </div>
+      </div>
+    </div>
+    <div id="font-modal-overlay" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:9999;"></div>
+
     <label style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#1e293b;padding:6px 12px;border-radius:8px;border:1px solid #475569">
       <input type="checkbox" id="opt-alpha" style="accent-color:#10b981;width:16px;height:16px;cursor:pointer">
       <span style="font-size:13px;color:#f8fafc;font-weight:600">🏁 Fondo Transparente (Canal Alfa .mov)</span>
@@ -1183,6 +1239,340 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("change", (e) => {
     if (e.target !== copyEl) setTimeout(() => { toggleFontUi(); updateModalPromptLive(); }, 60);
   });
+});
+</script>
+
+<!-- JavaScript para Modal de Nueva Combinación de Fuentes -->
+<script>
+// Lista de fuentes disponibles (del catálogo + Fuentes bonitas + sistema)
+const FONT_CATALOG = [
+  // Fuentes del catálogo Kelsie existentes
+  "Carmine Raysford", "Milker", "Tempting", "Inter", "Rubik", "Provicali",
+  // Fuentes del sistema / web-safe
+  "Impact", "Georgia", "Brush Script MT", "system-ui", "Arial", "Helvetica",
+  "Times New Roman", "Courier New", "Verdana", "Trebuchet MS", "Comic Sans MS",
+  "Bebas Neue", "Beautiful Dreams Brush", "Montserrat", "Oswald", "Roboto",
+  "Open Sans", "Lato", "Poppins", "Nunito", "Merriweather", "Playfair Display",
+  "Anton", "Changa One", "Fjalla One", "Archivo", "Cormorant Garamond",
+  "IBM Plex Mono", "Space Mono", "JetBrains Mono", "Fira Code",
+  "Shadow Light", "Balboa", "ID Grotesk", "Times", "Archivo ABRIL",
+  "Athelas", "Moara", "SANS UBER", "Arial Bold", "Tempting", "Provicali"
+];
+
+// Cargar combinaciones guardadas de localStorage
+function loadSavedCombos() {
+  try {
+    const saved = localStorage.getItem("kelsie-custom-font-combos");
+    return saved ? JSON.parse(saved) : [];
+  } catch { return []; }
+}
+
+function saveCombosToStorage(combos) {
+  localStorage.setItem("kelsie-custom-font-combos", JSON.stringify(combos));
+}
+
+// Poblar los selects de fuentes
+function populateFontSelects() {
+  const selects = document.querySelectorAll(".font-selector");
+  const uniqueFonts = [...new Set(FONT_CATALOG)].sort();
+
+  selects.forEach(select => {
+    const currentVal = select.value;
+    select.innerHTML = '<option value="">— Seleccionar —</option>' +
+      uniqueFonts.map(f => `<option value="${f}">${f}</option>`).join("") +
+      '<option value="__custom__">✍️ Personalizada...</option>';
+    if (currentVal) select.value = currentVal;
+  });
+}
+
+// Actualizar vista previa en vivo
+function updateLivePreview() {
+  const selects = document.querySelectorAll(".font-selector");
+  const customInput = document.getElementById("custom-fonts-input").value.trim();
+  const preview1 = document.getElementById("preview-line1");
+  const preview2 = document.getElementById("preview-line2");
+  const previewLabel = document.getElementById("preview-label");
+  const previewBox = document.getElementById("live-font-preview");
+
+  let fonts = [];
+  let labels = [];
+
+  if (customInput) {
+    fonts = customInput.split("+").map(f => f.trim()).filter(f => f);
+    labels = [...fonts];
+  } else {
+    selects.forEach(s => {
+      const v = s.value;
+      if (v && v !== "__custom__") {
+        fonts.push(v);
+        labels.push(v);
+      }
+    });
+  }
+
+  if (fonts.length === 0) {
+    fonts = ["Georgia", "Impact"];
+    labels = ["Georgia", "Impact"];
+  }
+
+  // Estilos por defecto para la primera línea (script/cursiva) y segunda (bold/impact)
+  const styleMap = {
+    "Brush Script MT": { family: "'Brush Script MT',cursive", style: "italic", weight: "400", size: "22px", color: "#fff" },
+    "Beautiful Dreams Brush": { family: "'Brush Script MT',cursive", style: "italic", weight: "400", size: "22px", color: "#fff" },
+    "Carmine Raysford": { family: "Georgia,serif", style: "italic", weight: "400", size: "22px", color: "#ff1e7a" },
+    "Georgia": { family: "Georgia,serif", style: "italic", weight: "400", size: "22px", color: "#ff1e7a" },
+    "Times New Roman": { family: "'Times New Roman',serif", style: "italic", weight: "400", size: "22px", color: "#ff1e7a" },
+    "Playfair Display": { family: "'Playfair Display',serif", style: "italic", weight: "600", size: "22px", color: "#ff1e7a" },
+    "Merriweather": { family: "'Merriweather',serif", style: "italic", weight: "500", size: "22px", color: "#00e676" },
+    "Impact": { family: "Impact,sans-serif", style: "normal", weight: "900", size: "28px", color: "#fff" },
+    "Anton": { family: "'Anton',sans-serif", style: "normal", weight: "900", size: "28px", color: "#ffe600" },
+    "Bebas Neue": { family: "'Bebas Neue',sans-serif", style: "normal", weight: "900", size: "28px", color: "#00d4ff" },
+    "Oswald": { family: "'Oswald',sans-serif", style: "normal", weight: "700", size: "28px", color: "#00d4ff" },
+    "Montserrat": { family: "'Montserrat',sans-serif", style: "normal", weight: "900", size: "28px", color: "#fff" },
+    "Roboto": { family: "'Roboto',sans-serif", style: "normal", weight: "900", size: "28px", color: "#00e676" },
+    "system-ui": { family: "system-ui,sans-serif", style: "normal", weight: "800", size: "22px", color: "#00e676" },
+    "Arial": { family: "Arial,sans-serif", style: "normal", weight: "900", size: "28px", color: "#ffe600" },
+    "Helvetica": { family: "Helvetica,sans-serif", style: "normal", weight: "900", size: "28px", color: "#00d4ff" },
+    "Archivo": { family: "'Archivo',sans-serif", style: "normal", weight: "900", size: "22px", color: "#ff1e7a" },
+    "Cormorant Garamond": { family: "'Cormorant Garamond',serif", style: "italic", weight: "600", size: "22px", color: "#ff1e7a" },
+  };
+
+  // Primera línea - estilo script/serif
+  const style1 = styleMap[fonts[0]] || { family: fonts[0], style: "italic", weight: "400", size: "22px", color: "#ff1e7a" };
+  preview1.style.fontFamily = style1.family;
+  preview1.style.fontStyle = style1.style;
+  preview1.style.fontWeight = style1.weight;
+  preview1.style.fontSize = style1.size;
+  preview1.style.color = style1.color;
+  preview1.textContent = fonts[0].replace(/^(Carmine|Beautiful|Bebas|Brush|Playfair|Merriweather|Cormorant)/i, "Amazing").replace(/.*/, "Amazing") || "Amazing";
+
+  // Segunda línea - estilo bold/impact
+  const style2 = styleMap[fonts[1] || fonts[0]] || { family: fonts[1] || fonts[0], style: "normal", weight: "900", size: "28px", color: "#fff" };
+  preview2.style.fontFamily = style2.family;
+  preview2.style.fontStyle = style2.style;
+  preview2.style.fontWeight = style2.weight;
+  preview2.style.fontSize = style2.size;
+  preview2.style.color = style2.color;
+  preview2.textContent = (fonts[1] || fonts[0]).replace(/.*/, "GRACE") || "GRACE";
+
+  // Etiqueta
+  previewLabel.textContent = labels.join(" + ").toUpperCase();
+
+  // Fondo adaptativo según la segunda fuente
+  if (fonts[1]) {
+    const bgMap = {
+      "Impact": "#18181b", "Anton": "#18181b", "Bebas Neue": "#0f172a",
+      "Oswald": "#0f172a", "Montserrat": "#f4f4ee", "Roboto": "#0f172a",
+      "system-ui": "#0f172a", "Arial": "#18181b", "Helvetica": "#0f172a"
+    };
+    previewBox.style.background = bgMap[fonts[1]] || "#18181b";
+    previewBox.style.borderColor = fonts[1] === "Impact" || fonts[1] === "Anton" ? "#334155" : "#ff1e7a";
+  }
+}
+
+// Abrir modal
+function openFontComboModal() {
+  document.getElementById("font-combo-modal").style.display = "block";
+  document.getElementById("font-modal-overlay").style.display = "block";
+  populateFontSelects();
+  updateLivePreview();
+
+  // Limpiar inputs
+  document.getElementById("custom-fonts-input").value = "";
+  document.getElementById("combo-name-input").value = "";
+
+  // Event listeners para selects
+  document.querySelectorAll(".font-selector").forEach(sel => {
+    sel.onchange = () => {
+      if (sel.value === "__custom__") {
+        sel.value = "";
+        document.getElementById("custom-fonts-input").focus();
+      }
+      updateLivePreview();
+    };
+  });
+  document.getElementById("custom-fonts-input").oninput = updateLivePreview;
+}
+
+// Cerrar modal
+function closeFontComboModal() {
+  document.getElementById("font-combo-modal").style.display = "none";
+  document.getElementById("font-modal-overlay").style.display = "none";
+}
+
+// Guardar combinación
+function saveFontCombo() {
+  const name = document.getElementById("combo-name-input").value.trim();
+  const customInput = document.getElementById("custom-fonts-input").value.trim();
+  const selects = document.querySelectorAll(".font-selector");
+
+  if (!name) {
+    alert("Por pon un nombre a la combinación");
+    return;
+  }
+
+  let fonts = [];
+  if (customInput) {
+    fonts = customInput.split("+").map(f => f.trim()).filter(f => f);
+  } else {
+    selects.forEach(s => {
+      const v = s.value;
+      if (v && v !== "__custom__") fonts.push(v);
+    });
+  }
+
+  if (fonts.length < 2) {
+    alert("Selecciona al menos 2 fuentes");
+    return;
+  }
+
+  const combo = {
+    name,
+    fonts,
+    timestamp: Date.now()
+  };
+
+  const saved = loadSavedCombos();
+  saved.push(combo);
+  saveCombosToStorage(saved);
+
+  // Añadir tarjeta visual al grid
+  addFontComboCard(combo);
+
+  // Seleccionar en el dropdown principal
+  const fontSel = document.getElementById("opt-kelsie-fonts");
+  const comboValue = fonts.join(" + ");
+  const newOption = document.createElement("option");
+  newOption.value = comboValue;
+  newOption.textContent = `💾 ${name}: ${comboValue}`;
+  fontSel.appendChild(newOption);
+  fontSel.value = comboValue;
+
+  closeFontComboModal();
+  updateModalPromptLive();
+
+  // Mostrar las tarjetas si está en modo Kelsie
+  const subsSel = document.getElementById("opt-subs-mode");
+  if (subsSel && subsSel.value === "kelsie") {
+    document.getElementById("kelsie-font-cards").style.display = "grid";
+    document.getElementById("kelsie-font-wrap").style.display = "flex";
+  }
+}
+
+// Crear tarjeta visual para combinación guardada
+function addFontComboCard(combo) {
+  const container = document.getElementById("kelsie-font-cards");
+  const card = document.createElement("div");
+  card.className = "font-preview-card";
+  card.dataset.combo = combo.fonts.join(" + ");
+  card.style.cssText = "cursor:pointer;background:#0f172a;color:#00d4ff;border:2px solid #334155;border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s;position:relative;";
+
+  const font1 = combo.fonts[0] || "System";
+  const font2 = combo.fonts[1] || "Impact";
+
+  // Estilos visuales basados en las fuentes
+  const style1 = {
+    "Brush Script MT": { family: "'Brush Script MT',cursive", style: "italic", weight: "400", size: "15px", color: "#fff" },
+    "Beautiful Dreams Brush": { family: "'Brush Script MT',cursive", style: "italic", weight: "400", size: "15px", color: "#fff" },
+    "Carmine Raysford": { family: "Georgia,serif", style: "italic", weight: "400", size: "15px", color: "#ff1e7a" },
+    "Georgia": { family: "Georgia,serif", style: "italic", weight: "400", size: "15px", color: "#ff1e7a" },
+    "Playfair Display": { family: "'Playfair Display',serif", style: "italic", weight: "600", size: "13px", color: "#ff1e7a" },
+    "Merriweather": { family: "'Merriweather',serif", style: "italic", weight: "500", size: "13px", color: "#00e676" },
+    "Impact": { family: "Impact,sans-serif", style: "normal", weight: "900", size: "19px", color: "#ffe600" },
+    "Anton": { family: "'Anton',sans-serif", style: "normal", weight: "900", size: "19px", color: "#ffe600" },
+    "Bebas Neue": { family: "'Bebas Neue',sans-serif", style: "normal", weight: "900", size: "19px", color: "#00d4ff" },
+    "Oswald": { family: "'Oswald',sans-serif", style: "normal", weight: "700", size: "19px", color: "#00d4ff" },
+    "Montserrat": { family: "'Montserrat',sans-serif", style: "normal", weight: "900", size: "19px", color: "#fff" },
+    "Roboto": { family: "'Roboto',sans-serif", style: "normal", weight: "900", size: "19px", color: "#00e676" },
+    "system-ui": { family: "system-ui,sans-serif", style: "normal", weight: "800", size: "13px", color: "#00e676" },
+    "Arial": { family: "Arial,sans-serif", style: "normal", weight: "900", size: "19px", color: "#ffe600" },
+    "Helvetica": { family: "Helvetica,sans-serif", style: "normal", weight: "900", size: "19px", color: "#00d4ff" },
+    "Archivo": { family: "'Archivo',sans-serif", style: "normal", weight: "900", size: "13px", color: "#ff1e7a" },
+  };
+
+  const s1 = style1[font1] || { family: font1, style: "italic", weight: "400", size: "15px", color: "#ff1e7a" };
+  const s2 = style1[font2] || { family: font2, style: "normal", weight: "900", size: "21px", color: "#fff" };
+
+  card.innerHTML = `
+    <div style="font-family:${s1.family};font-style:${s1.style};font-weight:${s1.weight};font-size:${s1.size};line-height:0.85;letter-spacing:0.02em;color:${s1.color};">${font1.length > 12 ? font1.substring(0,12)+"…" : font1}</div>
+    <div style="font-family:${s2.family};font-style:${s2.style};font-weight:${s2.weight};font-size:${s2.size};line-height:0.88;letter-spacing:-0.03em;color:${s2.color};margin-top:2px;">${font2.length > 12 ? font2.substring(0,12)+"…" : font2}</div>
+    <div style="font-size:8px;font-weight:800;color:#94a3b8;margin-top:4px;letter-spacing:0.04em;">${combo.name.toUpperCase()}</div>
+    <button class="delete-combo-btn" data-name="${combo.name}" style="position:absolute;top:4px;right:4px;width:18px;height:18px;border-radius:50%;background:#ff1e7a;border:none;color:#fff;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;opacity:0;transition:opacity 0.2s;">✕</button>
+  `;
+
+  // Hover para mostrar botón eliminar
+  card.onmouseenter = () => card.querySelector(".delete-combo-btn").style.opacity = "1";
+  card.onmouseleave = () => card.querySelector(".delete-combo-btn").style.opacity = "0";
+
+  // Click para seleccionar
+  card.addEventListener("click", (e) => {
+    if (e.target.classList.contains("delete-combo-btn")) return;
+    const comboVal = card.getAttribute("data-combo");
+    const fontSel = document.getElementById("opt-kelsie-fonts");
+    if (fontSel) {
+      fontSel.value = comboVal;
+      container.querySelectorAll(".font-preview-card").forEach(el => el.style.borderColor = "#334155");
+      card.style.borderColor = "#ff1e7a";
+      updateModalPromptLive();
+    }
+  });
+
+  // Eliminar
+  card.querySelector(".delete-combo-btn").addEventListener("click", (e) => {
+    e.stopPropagation();
+    const name = e.target.dataset.name;
+    if (confirm(`Eliminar combinación "${name}"?`)) {
+      let saved = loadSavedCombos();
+      saved = saved.filter(c => c.name !== name);
+      saveCombosToStorage(saved);
+      card.remove();
+
+      // Eliminar del select
+      const fontSel = document.getElementById("opt-kelsie-fonts");
+      if (fontSel) {
+        Array.from(fontSel.options).forEach((opt, i) => {
+          if (opt.textContent.includes(name)) fontSel.remove(i);
+        });
+      }
+    }
+  });
+
+  // Insertar antes del botón "Nueva Combinación"
+  const newBtn = document.getElementById("btn-new-combo-card");
+  container.insertBefore(card, newBtn);
+}
+
+// Cargar combinaciones guardadas al inicio
+function loadSavedCombosOnInit() {
+  const saved = loadSavedCombos();
+  saved.forEach(combo => addFontComboCard(combo));
+}
+
+// Inicializar eventos del modal
+document.addEventListener("DOMContentLoaded", () => {
+  // Abrir modal al click en "+ Nueva Combinación"
+  const newBtn = document.getElementById("btn-new-combo-card");
+  if (newBtn) {
+    newBtn.addEventListener("click", openFontComboModal);
+    newBtn.addEventListener("mouseenter", () => newBtn.style.transform = "scale(1.05)");
+    newBtn.addEventListener("mouseleave", () => newBtn.style.transform = "scale(1)");
+  }
+
+  // Cerrar modal
+  document.getElementById("close-font-modal")?.addEventListener("click", closeFontComboModal);
+  document.getElementById("cancel-font-combo")?.addEventListener("click", closeFontComboModal);
+  document.getElementById("font-modal-overlay")?.addEventListener("click", closeFontComboModal);
+
+  // Guardar
+  document.getElementById("save-font-combo")?.addEventListener("click", saveFontCombo);
+
+  // Enter en inputs
+  document.getElementById("combo-name-input")?.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") saveFontCombo();
+  });
+
+  // Cargar combos guardados
+  loadSavedCombosOnInit();
 });
 </script>
 <script>
