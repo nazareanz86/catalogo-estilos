@@ -1177,5 +1177,73 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 </script>
+<style>
+  @keyframes cinePan { 0%,100% { transform: scale(1.04) translateX(-3%); } 50% { transform: scale(1.12) translateX(3%); } }
+  @keyframes cineFlicker { 0%,100% { opacity: 0.92; } 50% { opacity: 1; } 72% { opacity: 0.84; } }
+  .cine-thumb {
+    width: 100%; height: 74px; border-radius: 8px; margin-bottom: 10px;
+    position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .cine-thumb-art {
+    position: absolute; inset: 0; animation: cinePan 7s ease-in-out infinite, cineFlicker 4s infinite;
+  }
+  .cine-thumb-badge {
+    position: relative; z-index: 2; font-size: 10px; font-weight: 800; letter-spacing: 0.08em;
+    padding: 3px 8px; border-radius: 4px; background: rgba(0,0,0,0.55); color: #f8fafc;
+    backdrop-filter: blur(4px); text-transform: uppercase;
+  }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const cineCards = Array.from(document.querySelectorAll(".card")).filter(c => c.textContent.includes("Lemo-Opuscar"));
+  cineCards.forEach((card, i) => {
+    if (card.querySelector(".cine-thumb")) return;
+    const txt = card.textContent.toLowerCase();
+    let bg = "linear-gradient(135deg, #1e293b 0%, #334155 50%, #0f172a 100%)";
+    let label = "CINEMA LOOK";
+    let svgShape = `<circle cx="50%" cy="50%" r="24" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>`;
+
+    if (txt.includes("silent") || txt.includes("orthochromatic") || txt.includes("black-and-white") || txt.includes("monochrome")) {
+      bg = "repeating-linear-gradient(90deg, #09090b 0px, #18181b 12px, #3f3f46 24px)";
+      label = "B&W SILENT / NOIR";
+      svgShape = `<polygon points="0,74 90,10 180,74" fill="rgba(255,255,255,0.22)"/><circle cx="135" cy="24" r="10" fill="#fff"/>`;
+    } else if (txt.includes("art deco") || txt.includes("gold") || txt.includes("silver")) {
+      bg = "linear-gradient(135deg, #1c1917 0%, #78350f 50%, #d97706 100%)";
+      label = "ART DÉCO GOLD";
+      svgShape = `<polygon points="110,8 150,37 110,66 70,37" fill="none" stroke="#fde68a" stroke-width="2.5"/><line x1="0" y1="37" x2="220" y2="37" stroke="rgba(253,230,138,0.4)"/>`;
+    } else if (txt.includes("woodcut") || txt.includes("linocut") || txt.includes("engraving") || txt.includes("halftone")) {
+      bg = "radial-gradient(circle, #e2e8f0 1.5px, #0f172a 2px)";
+      label = "PRINT / WOODCUT";
+      svgShape = `<rect x="45" y="16" width="130" height="42" fill="none" stroke="#f8fafc" stroke-width="3" stroke-dasharray="8 4"/>`;
+    } else if (txt.includes("technicolor") || txt.includes("impasto") || txt.includes("vibrant") || txt.includes("colour")) {
+      bg = "linear-gradient(120deg, #dc2626 0%, #eab308 50%, #0284c7 100%)";
+      label = "TECHNICOLOR";
+      svgShape = `<circle cx="85" cy="37" r="22" fill="rgba(254,240,138,0.45)"/><circle cx="135" cy="37" r="22" fill="rgba(56,189,248,0.45)"/>`;
+    } else if (txt.includes("gothic") || txt.includes("stained-glass") || txt.includes("baroque")) {
+      bg = "linear-gradient(135deg, #311042 0%, #be185d 50%, #1d4ed8 100%)";
+      label = "STAINED GLASS";
+      svgShape = `<path d="M80,70 L80,28 Q110,4 140,28 L140,70 Z" fill="none" stroke="#f472b6" stroke-width="2.5"/>`;
+    } else if (txt.includes("albumen") || txt.includes("sepia") || txt.includes("1880s") || txt.includes("1890s") || txt.includes("vintage")) {
+      bg = "linear-gradient(135deg, #451a03 0%, #92400e 55%, #d6d3d1 100%)";
+      label = "VINTAGE SEPIA";
+      svgShape = `<ellipse cx="110" cy="37" rx="52" ry="24" fill="none" stroke="#fef3c7" stroke-width="2"/>`;
+    } else if (txt.includes("neon") || txt.includes("cyber") || txt.includes("sci-fi") || txt.includes("futur")) {
+      bg = "linear-gradient(135deg, #090d16 0%, #0e7490 50%, #db2777 100%)";
+      label = "SCI-FI / NEON";
+      svgShape = `<line x1="20" y1="54" x2="200" y2="20" stroke="#22d3ee" stroke-width="2.5"/><circle cx="110" cy="37" r="14" fill="none" stroke="#f472b6" stroke-width="2"/>`;
+    } else {
+      const hues =;
+      const h = hues[i % hues.length];
+      bg = `linear-gradient(135deg, hsl(${h}, 45%, 16%) 0%, hsl(${(h+40)%360}, 55%, 32%) 100%)`;
+    }
+
+    const thumb = document.createElement("div");
+    thumb.className = "cine-thumb";
+    thumb.innerHTML = `<div class="cine-thumb-art" style="background:${bg};background-size:18px 18px;"><svg width="100%" height="100%" viewBox="0 0 220 74" preserveAspectRatio="none">${svgShape}</svg></div><span class="cine-thumb-badge">${label}</span>`;
+    card.insertBefore(thumb, card.firstChild);
+  });
+});
+</script>
 </body>
 </html><script async src="/.netlify/scripts/hud?variant=owner-private" data-nf-variant="owner-private" data-netlify-site-id="951d7a93-d9e8-4285-96f5-d0db6f47b1c0" data-app-host="app.netlify.com"></script>
