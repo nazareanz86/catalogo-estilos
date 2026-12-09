@@ -1048,42 +1048,37 @@ document.addEventListener("DOMContentLoaded", () => {
   /* Asegura scroll cómodo dentro de cualquier modal */
   #modal, .modal, [id*="modal"] > div { max-height: 90vh !important; overflow-y: auto !important; }
 </style>
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  const copyEl = document.getElementById("user-copy-input");
-  document.querySelectorAll(".card").forEach(card => {
-    card.addEventListener("click", () => {
-      setTimeout(() => {
-        const ta = document.querySelector("textarea:not(#user-copy-input)");
-        const copyVal = copyEl ? copyEl.value.trim() : "";
-        if (ta && copyVal && !ta.value.includes("GUION EXACTO:")) {
-          ta.value = ta.value.trim() + "\n\nGUION EXACTO (no inventar ni alterar palabras):\n\"" + copyVal + "\"";
-        }
-      }, 40);
-    });
-  });
-});
-</script><style>
-  /* Compacta ligeramente el cuadro de prompt para que los botones inferiores siempre sean visibles */
-  textarea:not(#user-copy-input) { max-height: 125px !important; }
+<style>
+  #user-copy-input { min-height: 54px !important; max-height: 90px !important; }
+  #modal-prompt-box, .modal textarea:not(#user-copy-input) { max-height: 115px !important; }
 </style>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const copyEl = document.getElementById("user-copy-input");
-  const syncCopyToPrompt = () => {
-    const ta = document.querySelector("textarea:not(#user-copy-input)");
-    if (!ta || !copyEl) return;
-    const basePrompt = ta.value.split("\n\nGUION EXACTO")[0].trim();
+  if (!copyEl) return;
+  const modalContainer = copyEl.closest("div").parentElement;
+  const getPromptTa = () => modalContainer ? modalContainer.querySelector("textarea:not(#user-copy-input)") : null;
+
+  const syncCopyLive = () => {
+    const ta = getPromptTa();
+    if (!ta) return;
+    const basePrompt = ta.value.split("
+
+GUION EXACTO")[0].trim();
     const copyVal = copyEl.value.trim();
     ta.value = copyVal
-      ? basePrompt + "\n\nGUION EXACTO (no inventar ni alterar palabras):\n\"" + copyVal + "\""
+      ? basePrompt + "
+
+GUION EXACTO (no inventar ni alterar palabras):
+\"" + copyVal + "\""
       : basePrompt;
+    ta.scrollTop = ta.scrollHeight;
   };
-  if (copyEl) {
-    copyEl.addEventListener("input", syncCopyToPrompt);
-  }
+
+  copyEl.addEventListener("input", syncCopyLive);
+  copyEl.addEventListener("keyup", syncCopyLive);
   document.querySelectorAll(".card").forEach(card => {
-    card.addEventListener("click", () => setTimeout(syncCopyToPrompt, 50));
+    card.addEventListener("click", () => setTimeout(syncCopyLive, 60));
   });
 });
 </script></body>
