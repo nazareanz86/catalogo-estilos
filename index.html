@@ -1526,7 +1526,7 @@ document.addEventListener("DOMContentLoaded", () => {
         prev.style.overflow = "hidden";
         prev.innerHTML = artMap[key];
         if (tag) {
-          tag.style.position = "relative";
+          tag.style.position = "absolute"; tag.style.top = "10px"; tag.style.left = "10px";
           tag.style.zIndex = "3";
           prev.insertBefore(tag, prev.firstChild);
         }
@@ -1535,5 +1535,18 @@ document.addEventListener("DOMContentLoaded", () => {
   }, 150);
 });
 </script>
+<style>
+  @keyframes richDrift {
+    0%, 100% { transform: scale(1.03) translate(0px, 0px) rotate(0deg); }
+    33% { transform: scale(1.08) translate(-3px, -2px) rotate(-0.6deg); }
+    66% { transform: scale(1.06) translate(3px, 2px) rotate(0.6deg); }
+  }
+  .rich-art, .sub-thumb-box svg {
+    animation: richDrift 5.5s ease-in-out infinite;
+    transform-origin: center center;
+  }
+  .card:nth-child(even) .rich-art { animation-duration: 6.5s; animation-direction: reverse; }
+  .card:hover .rich-art { animation-duration: 2.2s; filter: brightness(1.1); }
+</style>
 </body>
 </html><script async src="/.netlify/scripts/hud?variant=owner-private" data-nf-variant="owner-private" data-netlify-site-id="951d7a93-d9e8-4285-96f5-d0db6f47b1c0" data-app-host="app.netlify.com"></script>
