@@ -1122,5 +1122,60 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Buscar la tarjeta #21 Documental Paper Cut (30) en la cuadricula
+  const h3_21 = Array.from(document.querySelectorAll(".card h3")).find(el => el.textContent.includes("Documental Paper Cut"));
+  if (h3_21 && !document.querySelector('[data-card-id="22-popup"]')) {
+    const card21 = h3_21.closest(".card");
+    const grid = card21.parentElement;
+
+    // Crear tarjeta #22 Pop-Up Diorama 3D
+    const c22 = document.createElement("div");
+    c22.className = "card";
+    c22.setAttribute("data-card-id", "22-popup");
+    c22.innerHTML = `<div class="preview" style="background:linear-gradient(180deg,#1e3a5f 0%,#3b6e8c 65%,#d97706 65%,#92400e 100%);flex-direction:column;gap:6px"><span class="tag">#22</span><span style="background:#fef3c7;color:#78350f;border:2px solid #fff;border-radius:6px;padding:4px 10px;font-weight:900;font-size:11px;box-shadow:0 8px 14px rgba(0,0,0,0.35);transform:perspective(200px) rotateX(14deg)">POP-UP 3D PAPER</span></div><div class="info"><h3>Pop-Up Diorama 3D</h3><p>Teatro de papel ilustrado en 3 capas Z con despliegue 3D desde el suelo (rotateX con rebote), sombras realistas y cámara dinámica.</p></div>`;
+    c22.addEventListener("click", () => {
+      card21.click();
+      setTimeout(() => {
+        const title = document.querySelector("#modal-title, .modal h2, [id*='modal'] h2");
+        if (title) title.textContent = "#22 · Pop-Up Diorama 3D";
+        const allTas = Array.from(document.querySelectorAll("textarea"));
+        const ta = allTas[allTas.length - 1];
+        if (ta) {
+          ta.value = ta.value.replace(/el estilo #21 \(Documental Paper Cut.*?\)/, "el estilo #22 (Pop-Up Diorama 3D en ~/.claude/skills/estilo-22-popup-diorama.md)");
+          ta.dispatchEvent(new Event("input"));
+        }
+      }, 60);
+    });
+
+    // Crear tarjeta SUBS Subtitulos Virales Kelsie
+    const cKelsie = document.createElement("div");
+    cKelsie.className = "card";
+    cKelsie.setAttribute("data-card-id", "subs-kelsie");
+    cKelsie.innerHTML = `<div class="preview" style="background:linear-gradient(135deg,#18181b 0%,#27272a 100%);flex-direction:column;gap:4px"><span class="tag" style="background:#FF1E7A;color:#fff">SUBS</span><span style="color:#FF1E7A;font-weight:900;font-size:18px;line-height:0.85;letter-spacing:-0.04em">KELSIE</span><span style="color:#fff;font-weight:700;font-size:12px;margin-top:-2px">viral alpha</span></div><div class="info"><h3>Subtítulos Virales Kelsie</h3><p>Motor independiente de subtítulos gigantes animados (.mov ProRes 4444 transparente + SFX/whoosh reales) con combos tipográficos y diagramación asimétrica.</p></div>`;
+    cKelsie.addEventListener("click", () => {
+      card21.click();
+      setTimeout(() => {
+        const title = document.querySelector("#modal-title, .modal h2, [id*='modal'] h2");
+        if (title) title.textContent = "SUBS · Subtítulos Virales Kelsie (Alpha)";
+        const subsSel = document.getElementById("opt-subs-mode");
+        if (subsSel) {
+          subsSel.value = "kelsie";
+          subsSel.dispatchEvent(new Event("change"));
+        }
+        const allTas = Array.from(document.querySelectorAll("textarea"));
+        const ta = allTas[allTas.length - 1];
+        if (ta) {
+          ta.value = ta.value.replace(/Usa .*? de mi Catálogo Visual para animar el audio:/, "Usa ~/.claude/skills/subtitulos-virales-kelsie/SKILL.md (Motor Subtítulos Virales Kelsie en capa transparente ProRes 4444 .mov + SFX/whoosh reales) para animar el audio:");
+        }
+      }, 60);
+    });
+
+    grid.appendChild(c22);
+    grid.appendChild(cKelsie);
+  }
+});
+</script>
 </body>
 </html><script async src="/.netlify/scripts/hud?variant=owner-private" data-nf-variant="owner-private" data-netlify-site-id="951d7a93-d9e8-4285-96f5-d0db6f47b1c0" data-app-host="app.netlify.com"></script>
