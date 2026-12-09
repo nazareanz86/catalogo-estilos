@@ -923,58 +923,7 @@
 
 
 <!-- Colecciones Adicionales -->
-<div class="card" style="border:1px solid #38bdf8;background:linear-gradient(145deg,#0f172a,#1e293b);padding:16px;border-radius:14px;">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-    <span style="background:#0284c7;color:#fff;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:bold;" style="display:inline-block">#23 · 19 Conceptos</span>
-    <span style="font-size:11px;color:#94a3b8;">bang-motion</span>
-  </div>
-  <h3 style="margin:4px 0;color:#f8fafc;font-size:16px;">⚡ Bang Motion Graphics</h3>
-  <p style="color:#94a3b8;font-size:12px;margin-bottom:10px;">Openers de canal, promos de producto, tipografía cinética, recorridos SaaS y contadores vivos.</p>
-  <select id="sel_bang" style="width:100%;padding:7px;border-radius:8px;background:#0f172a;color:#f8fafc;border:1px solid #334155;margin-bottom:10px;font-size:12px;">
-    <option value="opener dinámico de canal con tipografía cinética">Opener Dinámico de Canal</option>
-    <option value="promo de producto con cámara 3D y brillo">Promo de Producto 3D</option>
-    <option value="recorrido de interfaz SaaS con zoom suave">Recorrido de Interfaz SaaS</option>
-    <option value="contadores vivos e infografía de impacto">Contadores Vivos e Infografía</option>
-    <option value="tercios inferiores (lower thirds) modernos">Tercios Inferiores Modernos</option>
-  </select>
-  <button onclick="navigator.clipboard.writeText('Usa /ponytail y /bang-motion para crear una escena de ' + document.getElementById('sel_bang').value + '. Copia ~/.claude/plantilla_hyperframes/my-video a /tmp/hf_bang, verifica PNG previo y sincroniza SFX.')" style="width:100%;padding:8px;border-radius:8px;background:#0284c7;color:#fff;border:none;font-weight:bold;cursor:pointer;font-size:12px;">📋 Copiar Prompt Bang Motion</button>
-</div>
 
-<div class="card" style="border:1px solid #f59e0b;background:linear-gradient(145deg,#0f172a,#1e293b);padding:16px;border-radius:14px;">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-    <span style="background:#d97706;color:#fff;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:bold;">#24 · 83 Estilos</span>
-    <span style="font-size:11px;color:#94a3b8;">claude-drawing-skill</span>
-  </div>
-  <h3 style="margin:4px 0;color:#f8fafc;font-size:16px;">🎨 Claude Drawing Studio</h3>
-  <p style="color:#94a3b8;font-size:12px;margin-bottom:10px;">Ilustraciones pintadas trazo a trazo en código procedural sin depender de modelos externos.</p>
-  <select id="sel_draw" style="width:100%;padding:7px;border-radius:8px;background:#0f172a;color:#f8fafc;border:1px solid #334155;margin-bottom:10px;font-size:12px;">
-    <option value="acuarela translúcida pintada paso a paso">Acuarela Translúcida Paso a Paso</option>
-    <option value="tinta china sumi-e sobre papel de arroz">Tinta China Sumi-e</option>
-    <option value="grabado artesanal en madera (woodcut)">Grabado en Madera (Woodcut)</option>
-    <option value="vitral luminoso con bordes emplomados">Vitral Luminoso</option>
-    <option value="boceto arquitectónico de libreta a mano">Boceto de Libreta a Mano</option>
-  </select>
-  <button onclick="navigator.clipboard.writeText('Usa /ponytail y /claude-drawing-skill en estilo ' + document.getElementById('sel_draw').value + '. Copia ~/.claude/plantilla_hyperframes/my-video a /tmp/hf_draw, verifica PNG previo y sincroniza SFX.')" style="width:100%;padding:8px;border-radius:8px;background:#d97706;color:#fff;border:none;font-weight:bold;cursor:pointer;font-size:12px;">📋 Copiar Prompt Drawing</button>
-</div>
-
-<div class="card" style="border:1px solid #a855f7;background:linear-gradient(145deg,#0f172a,#1e293b);padding:16px;border-radius:14px;">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-    <span style="background:#7e22ce;color:#fff;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:bold;">#24 · 35 Estilos</span>
-    <span style="font-size:11px;color:#94a3b8;">huashu-art-motion</span>
-  </div>
-  <h3 style="margin:4px 0;color:#f8fafc;font-size:16px;">🖼️ Huashu Art Motion</h3>
-  <p style="color:#94a3b8;font-size:12px;margin-bottom:10px;">Pintura artística animada y gramáticas explicativas con auditoría automática de bordes.</p>
-  <select id="sel_huashu" style="width:100%;padding:7px;border-radius:8px;background:#0f172a;color:#f8fafc;border:1px solid #334155;margin-bottom:10px;font-size:12px;">
-    <option value="óleo expresionista estilo Van Gogh en movimiento">Óleo Estilo Van Gogh</option>
-    <option value="impresionismo luminoso estilo Monet">Impresionismo Estilo Monet</option>
-    <option value="diseño geométrico Bauhaus animado">Diseño Geométrico Bauhaus</option>
-    <option value="explicación visual limpia estilo Kurzgesagt">Explicación Visual Estilo Kurzgesagt</option>
-    <option value="pizarra blanca educativa (whiteboard)">Pizarra Blanca Educativa</option>
-  </select>
-  <button onclick="navigator.clipboard.writeText('Usa /ponytail y /huashu-art-motion en estilo ' + document.getElementById('sel_huashu').value + '. Copia ~/.claude/plantilla_hyperframes/my-video a /tmp/hf_huashu, verifica PNG previo y sincroniza SFX.')" style="width:100%;padding:8px;border-radius:8px;background:#7e22ce;color:#fff;border:none;font-weight:bold;cursor:pointer;font-size:12px;">📋 Copiar Prompt Art Motion</button>
-</div>
-
-</div>
 
 <script>
 let currentStyleNum = "#18";
