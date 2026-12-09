@@ -1065,26 +1065,35 @@ document.addEventListener("DOMContentLoaded", () => {
   const subsSel = document.getElementById("opt-subs-mode");
   if (!copyEl) return;
 
-  // Encuentra el textarea del prompt justo despues de "Vista previa del Prompt generado:"
-  const findModalPrompt = () => {
+  const getModalPrompt = () => {
     const allTas = Array.from(document.querySelectorAll("textarea"));
     const idx = allTas.indexOf(copyEl);
     return (idx !== -1 && allTas[idx + 1]) ? allTas[idx + 1] : null;
   };
 
-  const applyAllLive = () => {
-    const ta = findModalPrompt();
+  const updateModalPromptLive = () => {
+    const ta = getModalPrompt();
     if (!ta) return;
-    let val = ta.value;
 
-    // 1. Limpiar bloques previos de Subtitulos Kelsie o Guion Exacto para re-inyectar limpio
-    val = val.split("
+    // 1. Limpiar bloques previos de GUION EXACTO y SUBTITULOS KELSIE
+    let val = ta.value
+      .replace(/GUION EXACTO \(no inventar ni alterar palabras\):\n"[\s\S]*?"\n\n/g, "")
+      .replace(/\n\nGUION EXACTO \(no inventar ni alterar palabras\):\n"[\s\S]*?"/g, "")
+      .split("\n\nSUBTÍTULOS KELSIE:")[0]
+      .trim();
 
-SUBTÍTULOS KELSIE:")[0].split("
+    // 2. Insertar el Guion / Copy exacto justo encima de REGLAS OBLIGATORIAS
+    const copyVal = copyEl.value.trim();
+    if (copyVal) {
+      const guionBlock = 'GUION EXACTO (no inventar ni alterar palabras):\n"' + copyVal + '"\n\n';
+      if (val.includes("REGLAS OBLIGATORIAS")) {
+        val = val.replace("REGLAS OBLIGATORIAS", guionBlock + "REGLAS OBLIGATORIAS");
+      } else {
+        val = guionBlock + val;
+      }
+    }
 
-GUION EXACTO")[0].trim();
-
-    // 2. Aplicar modo de subtitulos si esta seleccionado
+    // 3. Aplicar modo de subtitulos seleccionado
     if (subsSel) {
       val = val.replace(/, SIN subtítulos inferiores/g, "").replace(/, CON subtítulos tradicionales inferiores/g, "");
       if (subsSel.value === "none") {
@@ -1092,36 +1101,26 @@ GUION EXACTO")[0].trim();
       } else if (subsSel.value === "normal") {
         val = val.replace("en formato .mp4", ", CON subtítulos tradicionales inferiores en formato .mp4");
       } else if (subsSel.value === "kelsie") {
-        val += "
-
-SUBTÍTULOS KELSIE: Aplica también ~/.claude/skills/subtitulos-virales-kelsie/SKILL.md (tipografía gigante con Carmine Raysford/Milker/Rubik/Provicali, 4 colores semánticos, solapamiento orgánico y SFX reales de /Volumes/Generadores/Generadores/Sonidos/).";
+        val += "\n\nSUBTÍTULOS KELSIE: Aplica también ~/.claude/skills/subtitulos-virales-kelsie/SKILL.md (tipografía gigante con Carmine Raysford/Milker/Rubik/Provicali, 4 colores semánticos, solapamiento orgánico y SFX/whoosh reales de /Volumes/Generadores/Generadores/Sonidos/).";
       }
     }
 
-    // 3. Inyectar el Guion / Copy exacto en vivo letra por letra
-    const copyVal = copyEl.value.trim();
-    if (copyVal) {
-      val += "
-
-GUION EXACTO (no inventar ni alterar palabras):
-\"" + copyVal + "\"";
-    }
-
     ta.value = val;
+    if (copyVal) ta.scrollTop = 35;
   };
 
-  ["input", "keyup", "change", "paste"].forEach(evt => copyEl.addEventListener(evt, applyAllLive));
-  if (subsSel) subsSel.addEventListener("change", applyAllLive);
+  ["input", "keyup", "change", "paste"].forEach(evt => copyEl.addEventListener(evt, updateModalPromptLive));
+  if (subsSel) subsSel.addEventListener("change", updateModalPromptLive);
 
-  // Re-aplicar cada vez que se abra una tarjeta o cambie orientacion/audio/alfa
   document.addEventListener("click", (e) => {
     if (e.target.closest(".card") || e.target.closest("button")) {
-      setTimeout(applyAllLive, 50);
+      setTimeout(updateModalPromptLive, 60);
     }
   });
   document.addEventListener("change", (e) => {
-    if (e.target !== copyEl) setTimeout(applyAllLive, 50);
+    if (e.target !== copyEl) setTimeout(updateModalPromptLive, 60);
   });
 });
-</script></body>
+</script>
+</body>
 </html><script async src="/.netlify/scripts/hud?variant=owner-private" data-nf-variant="owner-private" data-netlify-site-id="951d7a93-d9e8-4285-96f5-d0db6f47b1c0" data-app-host="app.netlify.com"></script>
