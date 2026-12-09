@@ -53,27 +53,8 @@
         </div>
       </div>
 <div id="render-opts" style="margin-top:16px">
-  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#0f172a;border:1px solid #334155;padding:12px 16px;border-radius:12px;margin-bottom:14px">
-    <div style="display:flex;align-items:center;gap:8px">
-      <span style="font-size:12px;color:#94a3b8;font-weight:600">📐 ORIENTACIÓN:</span>
-      <select id="opt-orient" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer">
-        <option value="vertical">📱 Vertical 9:16 (1080x1920)</option>
-        <option value="horizontal">🖥️ Horizontal 16:9 (1920x1080)</option>
-      </select>
-    </div>
-    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#1e293b;padding:6px 12px;border-radius:8px;border:1px solid #475569">
-      <input type="checkbox" id="opt-subs" style="accent-color:#38bdf8;width:16px;height:16px;cursor:pointer">
-      <span style="font-size:13px;color:#f8fafc;font-weight:600">💬 Incluir Subtítulos</span>
-    </label>
-    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#1e293b;padding:6px 12px;border-radius:8px;border:1px solid #475569">
-      <input type="checkbox" id="opt-alpha" style="accent-color:#10b981;width:16px;height:16px;cursor:pointer">
-      <span style="font-size:13px;color:#f8fafc;font-weight:600">🏁 Fondo Transparente (Canal Alfa .mov)</span>
-    </label>
-  </div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-    <button id="btn-copy-chat" type="button" style="background:#2563eb;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">📋 Copiar para Chat / Code</button>
-    <button id="btn-copy-term" type="button" style="background:#10b981;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">⚡ Copiar Comando Terminal</button>
-  </div>
+  
+  
 </div>
 
       <div>
@@ -908,7 +889,24 @@
       <h3 id="m-title">Estilo seleccionado</h3>
       <button class="close-btn" onclick="document.getElementById('prompt-modal').classList.remove('open')">✕</button>
     </div>
-    <p style="font-size:12px;color:#94a3b8;margin-bottom:10px">Opcional: pega la ruta de tu audio para que se inserte automáticamente en el prompt:</p>
+    <p style="font-size:12px;color:#94a3b8;margin-bottom:10px"><div style="margin-bottom:10px;"><div style="font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:6px;">📐 Paso 2 · Formato y Opciones:</div><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#0f172a;border:1px solid #334155;padding:12px 16px;border-radius:12px;margin-bottom:14px">
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="font-size:12px;color:#94a3b8;font-weight:600">📐 ORIENTACIÓN:</span>
+      <select id="opt-orient" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer">
+        <option value="vertical">📱 Vertical 9:16 (1080x1920)</option>
+        <option value="horizontal">🖥️ Horizontal 16:9 (1920x1080)</option>
+      </select>
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#1e293b;padding:6px 12px;border-radius:8px;border:1px solid #475569">
+      <input type="checkbox" id="opt-subs" style="accent-color:#38bdf8;width:16px;height:16px;cursor:pointer">
+      <span style="font-size:13px;color:#f8fafc;font-weight:600">💬 Incluir Subtítulos</span>
+    </label>
+    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#1e293b;padding:6px 12px;border-radius:8px;border:1px solid #475569">
+      <input type="checkbox" id="opt-alpha" style="accent-color:#10b981;width:16px;height:16px;cursor:pointer">
+      <span style="font-size:13px;color:#f8fafc;font-weight:600">🏁 Fondo Transparente (Canal Alfa .mov)</span>
+    </label>
+  </div></div>
+Opcional: pega la ruta de tu audio para que se inserte automáticamente en el prompt:</p>
     <div style="display:flex;gap:8px;margin-bottom:12px">
       <input id="m-audio" class="audio-input" style="margin-bottom:0;flex:1" type="text" placeholder="Nombre del audio (o elige con el botón →)" oninput="updatePromptText()">
       <input id="m-file" type="file" accept="audio/*" style="display:none" onchange="if(this.files[0]){document.getElementById('m-audio').value=this.files[0].name;updatePromptText();}">
@@ -919,6 +917,10 @@
   <textarea id="user-copy-input" rows="2" placeholder="Pega aquí el texto exacto de tu guion para evitar errores de transcripción..." style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:8px;font-size:13px;font-family:inherit;resize:vertical;"></textarea>
 </div>
     <textarea id="m-text" class="prompt-area" readonly></textarea>
+<div style="margin-top:12px;"><div style="font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:6px;">🚀 Paso 4 · Copiar Prompt Listo:</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <button id="btn-copy-chat" type="button" style="background:#2563eb;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">📋 Copiar para Chat / Code</button>
+    <button id="btn-copy-term" type="button" style="background:#10b981;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">⚡ Copiar Comando Terminal</button>
+  </div></div>
     
 
 
