@@ -897,16 +897,20 @@
         <option value="horizontal">🖥️ Horizontal 16:9 (1920x1080)</option>
       </select>
     </div>
-    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#1e293b;padding:6px 12px;border-radius:8px;border:1px solid #475569">
-      <input type="checkbox" id="opt-subs" style="accent-color:#38bdf8;width:16px;height:16px;cursor:pointer">
-      <span style="font-size:13px;color:#f8fafc;font-weight:600">💬 Incluir Subtítulos</span>
-    </label>
+    <div style="display:flex;align-items:center;gap:6px;background:#1e293b;padding:4px 10px;border-radius:8px;border:1px solid #475569">
+      <span style="font-size:12px;color:#38bdf8;font-weight:700">💬 SUBTÍTULOS:</span>
+      <select id="opt-subs-mode" style="background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:4px 8px;font-size:12.5px;cursor:pointer">
+        <option value="none">Sin subtítulos</option>
+        <option value="normal">Subtítulos tradicionales</option>
+        <option value="kelsie">Virales Kelsie (Diseño + SFX)</option>
+      </select>
+    </div>
     <label style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#1e293b;padding:6px 12px;border-radius:8px;border:1px solid #475569">
       <input type="checkbox" id="opt-alpha" style="accent-color:#10b981;width:16px;height:16px;cursor:pointer">
       <span style="font-size:13px;color:#f8fafc;font-weight:600">🏁 Fondo Transparente (Canal Alfa .mov)</span>
     </label>
   </div></div>
-Opcional: pega la ruta de tu audio para que se inserte automáticamente en el prompt:</p>
+<div style="font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:4px;">🎙️ Paso 3 · Audio y Guion / Copy exacto:</div>Opcional: pega la ruta de tu audio para que se inserte automáticamente en el prompt:</p>
     <div style="display:flex;gap:8px;margin-bottom:12px">
       <input id="m-audio" class="audio-input" style="margin-bottom:0;flex:1" type="text" placeholder="Nombre del audio (o elige con el botón →)" oninput="updatePromptText()">
       <input id="m-file" type="file" accept="audio/*" style="display:none" onchange="if(this.files[0]){document.getElementById('m-audio').value=this.files[0].name;updatePromptText();}">
@@ -916,6 +920,7 @@ Opcional: pega la ruta de tu audio para que se inserte automáticamente en el pr
   <label for="user-copy-input" style="display:block;font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:4px;">✍️ Guion / Copy exacto (se añade automáticamente al prompt):</label>
   <textarea id="user-copy-input" rows="2" placeholder="Pega aquí el texto exacto de tu guion para evitar errores de transcripción..." style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:8px;font-size:13px;font-family:inherit;resize:vertical;"></textarea>
 </div>
+<div style="font-size:12px;font-weight:700;color:#94a3b8;margin:12px 0 6px 0;">📝 Vista previa del Prompt generado:</div>
     <textarea id="m-text" class="prompt-area" readonly></textarea>
 <div style="margin-top:12px;"><div style="font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:6px;">🚀 Paso 4 · Copiar Prompt Listo:</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
     <button id="btn-copy-chat" type="button" style="background:#2563eb;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">📋 Copiar para Chat / Code</button>
