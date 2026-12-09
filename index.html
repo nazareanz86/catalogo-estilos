@@ -905,6 +905,17 @@
         <option value="kelsie">Virales Kelsie (Diseño + SFX)</option>
       </select>
     </div>
+    <div id="kelsie-font-wrap" style="display:none;align-items:center;gap:6px;background:#1e293b;padding:4px 10px;border-radius:8px;border:1px solid #ff1e7a">
+      <span style="font-size:12px;color:#ff1e7a;font-weight:700">🔤 FUENTES:</span>
+      <select id="opt-kelsie-fonts" style="background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:4px 8px;font-size:12.5px;cursor:pointer">
+        <option value="auto">Auto (Rotar los 3 Combos)</option>
+        <option value="Carmine Raysford + Milker">Combo 1: Carmine Raysford + Milker</option>
+        <option value="Tempting + Inter">Combo 2: Tempting + Inter</option>
+        <option value="Rubik + Provicali">Combo 3: Rubik + Provicali</option>
+        <option value="custom">✍️ Escribir otras fuentes...</option>
+      </select>
+      <input type="text" id="opt-kelsie-custom-font" placeholder="Ej: Bebas Neue + Beautiful Dreams Brush" style="display:none;background:#0f172a;color:#f8fafc;border:1px solid #ff1e7a;border-radius:6px;padding:4px 8px;font-size:12px;width:210px;">
+    </div>
     <label style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#1e293b;padding:6px 12px;border-radius:8px;border:1px solid #475569">
       <input type="checkbox" id="opt-alpha" style="accent-color:#10b981;width:16px;height:16px;cursor:pointer">
       <span style="font-size:13px;color:#f8fafc;font-weight:600">🏁 Fondo Transparente (Canal Alfa .mov)</span>
@@ -1111,14 +1122,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
   ["input", "keyup", "change", "paste"].forEach(evt => copyEl.addEventListener(evt, updateModalPromptLive));
   if (subsSel) subsSel.addEventListener("change", updateModalPromptLive);
+  const fontWrap = document.getElementById("kelsie-font-wrap");
+  const fontSel = document.getElementById("opt-kelsie-fonts");
+  const fontCustom = document.getElementById("opt-kelsie-custom-font");
+
+  const toggleFontUi = () => {
+    if (!subsSel || !fontWrap) return;
+    fontWrap.style.display = (subsSel.value === "kelsie") ? "flex" : "none";
+    if (fontSel && fontCustom) {
+      fontCustom.style.display = (fontSel.value === "custom") ? "inline-block" : "none";
+    }
+  };
+
+  if (fontSel) fontSel.addEventListener("change", () => { toggleFontUi(); updateModalPromptLive(); });
+  if (fontCustom) ["input", "keyup"].forEach(ev => fontCustom.addEventListener(ev, updateModalPromptLive));
+  if (subsSel) subsSel.addEventListener("change", toggleFontUi);
 
   document.addEventListener("click", (e) => {
     if (e.target.closest(".card") || e.target.closest("button")) {
-      setTimeout(updateModalPromptLive, 60);
+      setTimeout(() => { toggleFontUi(); updateModalPromptLive(); }, 60);
     }
   });
   document.addEventListener("change", (e) => {
-    if (e.target !== copyEl) setTimeout(updateModalPromptLive, 60);
+    if (e.target !== copyEl) setTimeout(() => { toggleFontUi(); updateModalPromptLive(); }, 60);
   });
 });
 </script>
