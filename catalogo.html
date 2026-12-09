@@ -1,6 +1,8 @@
 <!DOCTYPE h
-<div class="card" onclick="const prompt='Usa ~/.claude/skills/estilo-22-popup-diorama.md (Estilo #22 Pop-Up Diorama 3D). Crea una escena tipo libro pop-up desplegable en 3 capas 3D (fondo, plano medio y primer plano) con despliegue rotateX desde la base, rebote físico y sombras entre planos sobre: '; const ta=document.querySelector('textarea'); if(ta){ta.value=prompt;}"><div class="preview" style="background:linear-gradient(180deg,#1e3a5f 0%,#3b6e8c 65%,#d97706 65%,#92400e 100%);flex-direction:column;gap:6px"><span class="tag">#22</span><span style="background:#fef3c7;color:#78350f;border:2px solid #fff;border-radius:6px;padding:4px 10px;font-weight:900;font-size:11px;box-shadow:0 8px 14px rgba(0,0,0,0.35);transform:perspective(200px) rotateX(14deg)">POP-UP 3D PAPER</span></div><div class="info"><h3>Pop-Up Diorama 3D</h3><p>Teatro de papel ilustrado en 3 capas Z con despliegue 3D desde el suelo (rotateX con rebote), sombras realistas y cámara dinámica.</p></div></div>
-<div class="card" onclick="const prompt='Usa ~/.claude/skills/subtitulos-virales-kelsie/SKILL.md (Motor Subtítulos Virales Kelsie). Genera capa transparente ProRes 4444 (.mov con canal alfa) + pista SFX sincronizada de /Volumes/Generadores/Generadores/Sonidos/, con diagramación editorial asimétrica, interlineado apretado superpuesto, aparición palabra por palabra sincronizada a la voz y los 4 colores semánticos sobre mi audio: '; const ta=document.querySelector('textarea:not(#user-copy-input)'); if(ta){ta.value=prompt;}"><div class="preview" style="background:linear-gradient(135deg,#18181b 0%,#27272a 100%);flex-direction:column;gap:4px"><span class="tag" style="background:#FF1E7A;color:#fff">SUBS</span><span style="color:#FF1E7A;font-weight:900;font-size:16px;line-height:0.85;letter-spacing:-0.04em">KELSIE</span><span style="color:#fff;font-weight:700;font-size:11px;margin-top:-4px">viral alpha</span></div><div class="info"><h3>Subtítulos Virales Kelsie</h3><p>Motor independiente de subtítulos gigantes animados (.mov ProRes 4444 transparente + SFX reales) con combos tipográficos y diagramación asimétrica.</p></div></div>tml>
+<div class="card" onclick="const prompt='Usa ~/.claude/skills/estilo-22-popup-diorama.md (Estilo #22 Pop-Up Diorama 3D). Crea una escena tipo libro pop-up desplegable en 3 capas 3D (fondo, plano medio y primer plano) con despliegue rotateX desde la base, rebote físico y sombras entre planos sobre: '; const ta=document.querySelector('textarea:not(#user-copy-input)'); if(ta){ta.value=prompt;}"><div class="preview" style="background:linear-gradient(180deg,#1e3a5f 0%,#3b6e8c 65%,#d97706 65%,#92400e 100%);flex-direction:column;gap:6px"><span class="tag">#22</span><span style="background:#fef3c7;color:#78350f;border:2px solid #fff;border-radius:6px;padding:4px 10px;font-weight:900;font-size:11px;box-shadow:0 8px 14px rgba(0,0,0,0.35);transform:perspective(200px) rotateX(14deg)">POP-UP 3D PAPER</span></div><div class="info"><h3>Pop-Up Diorama 3D</h3><p>Teatro de papel ilustrado en 3 capas Z con despliegue 3D desde el suelo (rotateX con rebote), sombras realistas y cámara dinámica.</p></div></div>
+<div class="card" onclick="const prompt='Usa ~/.claude/skills/subtitulos-virales-kelsie/SKILL.md (Motor Subtítulos Virales Kelsie). Genera capa transparente ProRes 4444 (.mov con canal alfa) + pista SFX sincronizada de /Volumes/Generadores/Generadores/Sonidos/, con diagramación editorial asimétrica, interlineado apretado superpuesto, aparición palabra por palabra sincronizada a la voz y los 4 colores semánticos sobre mi audio: '; const ta=document.querySelector('textarea:not(#user-copy-input)'); if(ta){ta.value=prompt;}"><div class="preview" style="background:linear-gradient(135deg,#18181b 0%,#27272a 100%);flex-direction:column;gap:4px"><span class="tag" style="background:#FF1E7A;color:#fff">SUBS</span><span style="color:#FF1E7A;font-weight:900;font-size:16px;line-height:0.85;letter-spacing:-0.04em">KELSIE</span><span style="color:#fff;font-weight:700;font-size:11px;margin-top:-4px">viral alpha</span></div><div class="info"><h3>Subtítulos Virales Kelsie</h3><p>Motor independiente de subtítulos gigantes animados (.mov ProRes 4444 transparente + SFX reales) con combos tipográficos y diagramación asimétrica.</p></div></div>
+
+
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -93,29 +95,7 @@
 </section>
 
 <h2>Estilos Artísticos en Código (Animation-Styles)</h2>
-<div id="copy-box-wrap" style="max-width:960px;margin:18px auto 8px auto;padding:14px 18px;background:#1e293b;border:1px solid #334155;border-radius:12px;">
-  <label for="user-copy-input" style="display:block;font-weight:700;font-size:14px;color:#38bdf8;margin-bottom:6px;">✍️ Pega aquí tu Guion / Copy exacto (se incluirá automáticamente al elegir cualquier estilo):</label>
-  <textarea id="user-copy-input" rows="3" placeholder="Ej: El murciélago voló hacia la casa mientras todos dormían..." style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:10px;font-size:14px;font-family:inherit;resize:vertical;"></textarea>
-</div>
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  const copyEl = document.getElementById("user-copy-input");
-  document.querySelectorAll(".card").forEach(card => {
-    const origClick = card.getAttribute("onclick");
-    if (origClick) {
-      card.removeAttribute("onclick");
-      card.addEventListener("click", () => {
-        eval(origClick);
-        const ta = document.querySelector("textarea:not(#user-copy-input)");
-        const copyVal = copyEl ? copyEl.value.trim() : "";
-        if (ta && copyVal) {
-          ta.value = ta.value.trim() + "\n\nGUION EXACTO (no inventar ni alterar palabras):\n\"" + copyVal + "\"";
-        }
-      });
-    }
-  });
-});
-</script>
+
 <div class="grid">
   <div class="card"><div class="preview" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd,#fde68a)"><span class="tag">#1</span><div style="width:70px;height:70px;border-radius:50%;background:rgba(56,189,248,.45);filter:blur(4px)"></div></div><div class="info"><h3>Watercolor</h3><p>Acuarela translúcida con pigmentos húmedos y ondas suaves.</p></div></div>
   <div class="card"><div class="preview" style="background:#1c1917;background-image:radial-gradient(#d97706 2px,transparent 2px);background-size:14px 14px"><span class="tag">#2</span></div><div class="info"><h3>Roman Mosaic</h3><p>Teselas de piedra con variaciones cálidas y destellos de luz.</p></div></div>
@@ -1117,4 +1097,4 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 
 </body>
-</html><script async src="/.netlify/scripts/hud?variant=owner-private" data-nf-variant="owner-private" data-netlify-site-id="951d7a93-d9e8-4285-96f5-d0db6f47b1c0" data-app-host="app.netlify.com"></script>
+</h<script async src="/.netlify/scripts/hud?variant=owner-private" data-nf-variant="owner-private" data-netlify-site-id="951d7a93-d9e8-4285-96f5-d0db6f47b1c0" data-app-host="app.netlify.com"></script>
