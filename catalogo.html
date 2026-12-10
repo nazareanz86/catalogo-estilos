@@ -1111,11 +1111,17 @@ function updatePromptText() {
 }
 
 
+function limpiarPromptZsh(texto) {
+  return texto.replace(/!/g, "").replace(/'/g, "").replace(/\n/g, " ").trim();
+}
+
+function comandoTerminal(texto) {
+  return `claude --dangerously-skip-permissions '${limpiarPromptZsh(texto)}'`;
+}
+
 function copyTerminalCmd() {
   const promptText = document.getElementById("m-text").value;
-  const limpio = promptText.replace(/!/g, "").replace(/'/g, "").replace(/\n/g, " ").trim();
-  const cmd = `claude --dangerously-skip-permissions '${limpio}'`;
-  navigator.clipboard.writeText(cmd);
+  navigator.clipboard.writeText(comandoTerminal(promptText));
   const btn = document.getElementById("m-copy-term");
   btn.textContent = "✅ ¡Comando Copiado! Pégalo en Terminal";
   setTimeout(() => { btn.textContent = "⚡ Copiar Comando Terminal"; }, 2400);
@@ -1124,7 +1130,7 @@ function copyTerminalCmd() {
 function copyReadyPrompt() {
   const ta = document.getElementById("m-text");
   ta.select();
-  navigator.clipboard.writeText(ta.value);
+  navigator.clipboard.writeText(comandoTerminal(ta.value));
   const btn = document.getElementById("m-copy");
   btn.textContent = "✅ ¡Prompt Copiado! Pégalo directo en Claude Code";
   btn.classList.add("copied");
