@@ -1024,6 +1024,9 @@ let currentStyleName = "Founderz";
 
 function buildOptimalPrompt(num, name, audioPath) {
   const ruta = audioPath.trim() || "/Users/nazmini/Downloads/RUTA_DE_TU_AUDIO.mp3";
+  if (num === "#0") {
+    return `Usa ~/.claude/skills/subtitulos-virales-kelsie/SKILL.md (Motor Subtítulos Virales Kelsie en capa transparente ProRes 4444 .mov + SFX/whoosh reales) para animar el audio:\n"${ruta}"\n\nREGLAS OBLIGATORIAS (ahorro de tokens y cero errores):\n1. Transcribe primero con whisper-cli para sincronizar subtítulos virales palabra por palabra.\n2. Aplica tipografía gigante con Carmine Raysford/Milker/Rubik/Provicali, 4 colores semánticos, solapamiento orgánico y SFX/whoosh reales de /Volumes/Generadores/Generadores/Sonidos/SFX/ (< 1.5s).\n3. Renderiza en 1 sola capa transparente .mov (ProRes 4444 con canal alfa) + 1 pista .wav sincronizada y guarda en ~/Downloads/Subtitulos_Kelsie_PRO.mov.`;
+  }
   if (num === "#16" || num === "#17") {
     return `Usa /editorial-lex y /ponytail para crear un video vertical 1080x1920 (30 fps) estilo ${num} (${name}) con el audio:\n"${ruta}"\n\nREGLAS OBLIGATORIAS (ahorro de tokens y cero errores):\n1. Transcribe primero con whisper-cli (-m /tmp/ggml-base.bin -l es -ml 1 -osrt) para sincronizar subtítulos virales palabra por palabra con píldora naranja #F97316, SIN comas ni puntos.\n2. Diseña tarjetas UI nuevas adaptadas al tema real del audio (no recicles escenas pasadas) con salto elástico y opacidad 100% desde el fotograma 0.\n3. Da +1.5s de margen a data-duration y #clock, renderiza con HyperFrames puro (sin Playwright) y guarda en ~/Downloads/Video_${num.replace('#','')}_PRO.mp4.`;
   }
@@ -1071,17 +1074,20 @@ document.querySelectorAll(".card").forEach(card => {
     currentStyleName = card.querySelector("h3")?.textContent.trim() || "Founderz";
     document.getElementById("m-title").textContent = `${currentStyleNum} · ${currentStyleName}`;
 
-    // Arquitectura modular: mostrar controles de subtítulos/guion SOLO en Estilo #00 (Kelsie)
+    // Arquitectura modular: mostrar controles de subtítulos/fuentes SOLO en Estilo #00 (Kelsie)
     const isKelsie = currentStyleNum === "#0";
     const subsWrap = document.getElementById("subs-mode-wrap");
     const audioCopyWrap = document.getElementById("audio-copy-wrap");
     const fontWrap = document.getElementById("kelsie-font-wrap");
     const fontCardsBox = document.getElementById("kelsie-font-cards");
 
+    // Paso 3 (Audio + Guion) y Paso 4 (Vista previa + botones) SIEMPRE visibles para todos los estilos
+    if (audioCopyWrap) audioCopyWrap.style.display = "block";
+
+    // Controles de subtítulos y fuentes SOLO en Estilo #00 (Kelsie)
     if (subsWrap) subsWrap.style.display = isKelsie ? "flex" : "none";
-    if (audioCopyWrap) audioCopyWrap.style.display = isKelsie ? "block" : "none";
-    if (fontWrap) fontWrap.style.display = "none";
-    if (fontCardsBox) fontCardsBox.style.display = "none";
+    if (fontWrap) fontWrap.style.display = isKelsie ? "flex" : "none";
+    if (fontCardsBox) fontCardsBox.style.display = isKelsie ? "grid" : "none";
 
     updatePromptText();
     document.getElementById("prompt-modal").classList.add("open");
@@ -1222,7 +1228,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const toggleFontUi = () => {
     if (!subsSel || !fontWrap) return;
-    const isK = (subsSel.value === "kelsie");
+    const isK = (currentStyleNum === "#0" && subsSel.value === "kelsie");
     fontWrap.style.display = isK ? "flex" : "none";
     if (fontCardsBox) fontCardsBox.style.display = isK ? "grid" : "none";
     if (fontSel && fontCustom) {
@@ -1626,21 +1632,20 @@ document.addEventListener("DOMContentLoaded", () => {
     cKelsie.setAttribute("data-card-id", "subs-kelsie");
     cKelsie.innerHTML = `<div class="preview" style="background:linear-gradient(135deg,#18181b 0%,#27272a 100%);flex-direction:column;gap:4px"><span class="tag" style="background:#FF1E7A;color:#fff">#0</span><span style="color:#FF1E7A;font-weight:900;font-size:18px;line-height:0.85;letter-spacing:-0.04em">KELSIE</span><span style="color:#fff;font-weight:700;font-size:12px;margin-top:-2px">viral alpha</span></div><div class="info"><h3>Subtítulos Virales Kelsie</h3><p>Motor independiente de subtítulos gigantes animados (.mov ProRes 4444 transparente + SFX/whoosh reales) con combos tipográficos y diagramación asimétrica.</p></div>`;
     cKelsie.addEventListener("click", () => {
-      card21.click();
-      setTimeout(() => {
-        const title = document.querySelector("#modal-title, .modal h2, [id*='modal'] h2");
-        if (title) title.textContent = "SUBS · Subtítulos Virales Kelsie (Alpha)";
-        const subsSel = document.getElementById("opt-subs-mode");
-        if (subsSel) {
-          subsSel.value = "kelsie";
-          subsSel.dispatchEvent(new Event("change"));
-        }
-        const allTas = Array.from(document.querySelectorAll("textarea"));
-        const ta = allTas[allTas.length - 1];
-        if (ta) {
-          ta.value = ta.value.replace(/Usa .*? de mi Catálogo Visual para animar el audio:/, "Usa ~/.claude/skills/subtitulos-virales-kelsie/SKILL.md (Motor Subtítulos Virales Kelsie en capa transparente ProRes 4444 .mov + SFX/whoosh reales) para animar el audio:");
-        }
-      }, 60);
+      currentStyleNum = "#0";
+      currentStyleName = "Subtítulos Virales Kelsie";
+      document.getElementById("m-title").textContent = "#0 · Subtítulos Virales Kelsie";
+      const subsSel = document.getElementById("opt-subs-mode");
+      if (subsSel) {
+        subsSel.value = "kelsie";
+        subsSel.dispatchEvent(new Event("change"));
+      }
+      const allTas = Array.from(document.querySelectorAll("textarea"));
+      const ta = allTas[allTas.length - 1];
+      if (ta) {
+        ta.value = ta.value.replace(/Usa .*? de mi Catálogo Visual para animar el audio:/, "Usa ~/.claude/skills/subtitulos-virales-kelsie/SKILL.md (Motor Subtítulos Virales Kelsie en capa transparente ProRes 4444 .mov + SFX/whoosh reales) para animar el audio:");
+      }
+      document.getElementById("prompt-modal").classList.add("open");
     });
 
     grid.appendChild(c22);
