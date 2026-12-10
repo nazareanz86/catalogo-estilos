@@ -933,6 +933,54 @@
       </select>
       <input type="text" id="opt-kelsie-custom-font" placeholder="Ej: Bebas Neue + Beautiful Dreams Brush" style="display:none;background:#0f172a;color:#f8fafc;border:1px solid #ff1e7a;border-radius:6px;padding:4px 8px;font-size:12px;width:210px;">
     </div>
+
+    <div id="kelsie-anim-wrap" style="display:none;align-items:center;gap:6px;background:#1e293b;padding:4px 10px;border-radius:8px;border:1px solid #60a5fa;margin-top:8px;">
+      <span style="font-size:12px;color:#60a5fa;font-weight:700">🎬 ANIMACIÓN DE TEXTO:</span>
+      <select id="opt-kelsie-anim" style="background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:4px 8px;font-size:12.5px;cursor:pointer">
+        <option value="Auto (Variado viral)">Auto (Variado viral)</option>
+        <option value="Typewriter">Typewriter</option>
+        <option value="Fade Up">Fade Up</option>
+        <option value="Blur In">Blur In</option>
+        <option value="Tracking Expand">Tracking Expand</option>
+        <option value="Marker Highlight">Marker Highlight</option>
+        <option value="Word Stagger">Word Stagger</option>
+        <option value="Number Count-up">Number Count-up</option>
+        <option value="Scramble Decode">Scramble Decode</option>
+        <option value="RGB Glitch">RGB Glitch</option>
+        <option value="Letter Flip">Letter Flip</option>
+        <option value="Sine Wave">Sine Wave</option>
+        <option value="Split Reveal">Split Reveal</option>
+        <option value="3D Extrude">3D Extrude</option>
+        <option value="Liquid Fill">Liquid Fill</option>
+        <option value="Decode Marker">Decode Marker</option>
+        <option value="Blur Bounce">Blur Bounce</option>
+        <option value="Zoom Shake">Zoom Shake</option>
+        <option value="Strike Rotate">Strike Rotate</option>
+        <option value="Rise Squiggle">Rise Squiggle</option>
+        <option value="Outline Extrude">Outline Extrude</option>
+        <option value="Pop In">Pop In</option>
+        <option value="Mask Slide">Mask Slide</option>
+        <option value="Spin In">Spin In</option>
+        <option value="Color Sweep">Color Sweep</option>
+        <option value="Box Reveal">Box Reveal</option>
+        <option value="Slot Machine">Slot Machine</option>
+        <option value="Shadow Pop">Shadow Pop</option>
+        <option value="Neon Flicker">Neon Flicker</option>
+        <option value="Stretch">Stretch</option>
+        <option value="Circle Text">Circle Text</option>
+        <option value="Stroke Draw">Stroke Draw</option>
+        <option value="Skew Slide">Skew Slide</option>
+        <option value="Spotlight">Spotlight</option>
+        <option value="Kinetic Stack">Kinetic Stack</option>
+        <option value="Letter Shuffle">Letter Shuffle</option>
+        <option value="Pixel Reveal">Pixel Reveal</option>
+        <option value="Jelly">Jelly</option>
+        <option value="Echo Trail">Echo Trail</option>
+        <option value="Word Cycle">Word Cycle</option>
+        <option value="Explode In">Explode In</option>
+      </select>
+    </div>
+
     <div id="kelsie-font-cards" style="display:none;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:8px;">
       <div class="font-preview-card" data-combo="Carmine Raysford + Milker" style="cursor:pointer;background:#f4f4ee;color:#dc2626;border:2px solid #ff1e7a;border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s;">
         <div style="font-family:Georgia,serif;font-style:italic;font-size:15px;line-height:0.85;letter-spacing:0.02em;">Amazing</div>
@@ -1038,11 +1086,12 @@
 <script>
 let currentStyleNum = "#18";
 let currentStyleName = "Founderz";
+let selectedAnimation = "Auto (Variado viral)";
 
 function buildOptimalPrompt(num, name, audioPath) {
   const ruta = audioPath.trim() || "/Users/nazmini/Downloads/RUTA_DE_TU_AUDIO.mp3";
   if (num === "#0") {
-    return `Usa ~/.claude/skills/subtitulos-virales-kelsie/SKILL.md (Motor Subtítulos Virales Kelsie en capa transparente ProRes 4444 .mov + SFX/whoosh reales) para animar el audio:\n"${ruta}"\n\nREGLAS OBLIGATORIAS (ahorro de tokens y cero errores):\n1. Transcribe primero con whisper-cli para sincronizar subtítulos virales palabra por palabra.\n2. Aplica tipografía gigante con Carmine Raysford/Milker/Rubik/Provicali, 4 colores semánticos, solapamiento orgánico y SFX/whoosh reales de /Volumes/Generadores/Generadores/Sonidos/SFX/ (< 1.5s).\n3. Renderiza en 1 sola capa transparente .mov (ProRes 4444 con canal alfa) + 1 pista .wav sincronizada y guarda en ~/Downloads/Subtitulos_Kelsie_PRO.mov.`;
+    return `Usa ~/.claude/skills/subtitulos-virales-kelsie/SKILL.md (Motor Subtítulos Virales Kelsie en capa transparente ProRes 4444 .mov + SFX/whoosh reales) para animar el audio:\n"${ruta}"\n\nANIMACIÓN DE TEXTO: ${selectedAnimation}\n\nREGLAS OBLIGATORIAS (ahorro de tokens y cero errores):\n1. Transcribe primero con whisper-cli para sincronizar subtítulos virales palabra por palabra.\n2. Aplica tipografía gigante con Carmine Raysford/Milker/Rubik/Provicali, 4 colores semánticos, solapamiento orgánico y SFX/whoosh reales de /Volumes/Generadores/Generadores/Sonidos/SFX/ (< 1.5s).\n3. Renderiza en 1 sola capa transparente .mov (ProRes 4444 con canal alfa) + 1 pista .wav sincronizada y guarda en ~/Downloads/Subtitulos_Kelsie_PRO.mov.`;
   }
   if (num === "#16" || num === "#17") {
     return `Usa /editorial-lex y /ponytail para crear un video vertical 1080x1920 (30 fps) estilo ${num} (${name}) con el audio:\n"${ruta}"\n\nREGLAS OBLIGATORIAS (ahorro de tokens y cero errores):\n1. Transcribe primero con whisper-cli (-m /tmp/ggml-base.bin -l es -ml 1 -osrt) para sincronizar subtítulos virales palabra por palabra con píldora naranja #F97316, SIN comas ni puntos.\n2. Diseña tarjetas UI nuevas adaptadas al tema real del audio (no recicles escenas pasadas) con salto elástico y opacidad 100% desde el fotograma 0.\n3. Da +1.5s de margen a data-duration y #clock, renderiza con HyperFrames puro (sin Playwright) y guarda en ~/Downloads/Video_${num.replace('#','')}_PRO.mp4.`;
@@ -1285,15 +1334,27 @@ document.addEventListener("DOMContentLoaded", () => {
   const fontSel = document.getElementById("opt-kelsie-fonts");
   const fontCustom = document.getElementById("opt-kelsie-custom-font");
 
+  const animWrap = document.getElementById("kelsie-anim-wrap");
+  const animSel = document.getElementById("opt-kelsie-anim");
+
   const toggleFontUi = () => {
     if (!subsSel || !fontWrap) return;
     const isK = (currentStyleNum === "#0" && subsSel.value === "kelsie");
     fontWrap.style.display = isK ? "flex" : "none";
+    if (animWrap) animWrap.style.display = isK ? "flex" : "none";
     if (fontCardsBox) fontCardsBox.style.display = isK ? "grid" : "none";
     if (fontSel && fontCustom) {
       fontCustom.style.display = (fontSel.value === "custom") ? "inline-block" : "none";
     }
   };
+
+  if (animSel) {
+    animSel.addEventListener("change", (e) => {
+      selectedAnimation = e.target.value;
+      updatePromptText();
+      updateModalPromptLive();
+    });
+  }
 
   if (fontSel) fontSel.addEventListener("change", () => { toggleFontUi(); updateModalPromptLive(); });
   if (fontCustom) ["input", "keyup"].forEach(ev => fontCustom.addEventListener(ev, updateModalPromptLive));
