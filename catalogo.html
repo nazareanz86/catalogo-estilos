@@ -1171,14 +1171,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const guion = document.getElementById("ref-guion")?.value.trim() || "";
     const orient = document.getElementById("ref-orient")?.value || "vertical";
     const isAlpha = document.getElementById("ref-alpha")?.checked;
-    const audioPart = aName ? ` y mezcla el audio ~/Downloads/${aName}` : "";
+    const vidLocate = vName
+      ? `Localiza el video de referencia con: mdfind -name "${vName}" | head -n 1 (busca primero en ~/Downloads, ~/Desktop, ~/Documents y /Volumes)`
+      : 'Localiza el video de referencia con: mdfind -name "VIDEO_REFERENCIA.mp4" | head -n 1';
+    const audioPart = aName
+      ? ` y mezcla el audio localizado con: mdfind -name "${aName}" | head -n 1 (busca primero en ~/Downloads, ~/Desktop, ~/Documents y /Volumes)`
+      : "";
     const guionPart = guion ? ` Inserta este guion/copy exacto (no inventes texto): "${guion}"` : "";
     const subsPart = guion ? ", con subtítulos virales sincronizados al guion" : ", SIN subtítulos hablados";
     const res = orient === "horizontal" ? "horizontal 16:9 (1920x1080)" : "vertical 9:16 (1080x1920)";
     const alphaTxt = isAlpha
       ? " con FONDO TRANSPARENTE (canal alfa real: .mov ProRes 4444 yuva444p10le para DaVinci Resolve)"
       : " en formato .mp4 estándar";
-    const prompt = `Usa /ponytail y /reanimate. Clona el video de referencia ~/Downloads/${vName || "VIDEO_REFERENCIA.mp4"}, copia su estética y animaciones clave a 25fps${audioPart}${guionPart}${subsPart}, renderízalo con HyperFrames puro (#clock + requestAnimationFrame) ${res}${alphaTxt}, guárdalo como un nuevo estilo reutilizable en mi catálogo de GitHub Pages y guarda el archivo final en ~/Downloads/.`;
+    const prompt = `Usa /ponytail y /reanimate. ${vidLocate}, copia su estética y animaciones clave a 25fps${audioPart}${guionPart}${subsPart}, renderízalo con HyperFrames puro (#clock + requestAnimationFrame) ${res}${alphaTxt}, guárdalo como un nuevo estilo reutilizable en mi catálogo de GitHub Pages y guarda el archivo final en ~/Downloads/.`;
     return isTerminal ? `claude --dangerously-skip-permissions "${prompt}"` : prompt;
   }
 
