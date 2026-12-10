@@ -73,7 +73,8 @@
 
 <h2>Estilos Artísticos en Código (Animation-Styles)</h2>
 <div class="grid">
-  <div class="card"><div class="preview" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd,#fde68a)"><span class="tag">#1</span><div style="width:70px;height:70px;border-radius:50%;background:rgba(56,189,248,.45);filter:blur(4px)"></div></div><div class="info"><h3>Watercolor</h3><p>Acuarela translúcida con pigmentos húmedos y ondas suaves.</p></div></div>
+  <div class="card" data-card-id="subs-kelsie" onclick="const s=document.getElementById('opt-subs-mode'); if(s){s.value='kelsie'; s.dispatchEvent(new Event('change'));}"><div class="preview" style="background:linear-gradient(135deg,#18181b 0%,#27272a 100%);flex-direction:column;gap:4px"><span class="tag" style="background:#FF1E7A;color:#fff">#0</span><span style="color:#FF1E7A;font-weight:900;font-size:18px;line-height:0.85;letter-spacing:-0.04em">KELSIE</span><span style="color:#fff;font-weight:700;font-size:12px;margin-top:-2px">viral alpha</span></div><div class="info"><h3>Subtítulos Virales Kelsie</h3><p>Motor independiente de subtítulos gigantes animados (.mov ProRes 4444 transparente + SFX/whoosh reales) con combos tipográficos y diagramación asimétrica.</p></div></div>
+<div class="card"><div class="preview" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd,#fde68a)"><span class="tag">#1</span><div style="width:70px;height:70px;border-radius:50%;background:rgba(56,189,248,.45);filter:blur(4px)"></div></div><div class="info"><h3>Watercolor</h3><p>Acuarela translúcida con pigmentos húmedos y ondas suaves.</p></div></div>
   <div class="card"><div class="preview" style="background:#1c1917;background-image:radial-gradient(#d97706 2px,transparent 2px);background-size:14px 14px"><span class="tag">#2</span></div><div class="info"><h3>Roman Mosaic</h3><p>Teselas de piedra con variaciones cálidas y destellos de luz.</p></div></div>
   <div class="card"><div class="preview" style="background:linear-gradient(180deg,#f5f5f4,#d6d3d1)"><span class="tag">#3</span><div style="width:24px;height:24px;border-radius:50%;background:#ef4444;margin-bottom:24px"></div></div><div class="info"><h3>Sumi-e Ink</h3><p>Tinta negra sobre papel de arroz, montañas en aguada y sol rojo.</p></div></div>
   <div class="card"><div class="preview" style="background:linear-gradient(135deg,#1e3a8a,#f59e0b,#ef4444)"><span class="tag">#4</span></div><div class="info"><h3>Impasto Oil</h3><p>Pinceladas gruesas de óleo con relieve y movimiento expresivo.</p></div></div>
@@ -1121,10 +1122,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function buildPrompt(isTerminal) {
-    const vName = fileInputs[0]?.files?.[0]?.name || "VIDEO_REFERENCIA.mp4";
+    const vFile = fileInputs[0]?.files?.[0];
+    const vName = vFile ? vFile.name : null;
     const aName = fileInputs[1]?.files?.[0]?.name || "";
     const audioPart = aName ? ` y combínalo con mi audio ~/Downloads/${aName}` : "";
-    const prompt = `Usa /ponytail y /reanimate. Analiza el video de referencia ~/Downloads/${vName}, clona su estilo visual y animaciones clave a 25fps${audioPart}, renderízalo ${getRenderSpecs()}, guárdalo como un nuevo estilo reutilizable en mi catálogo de Netlify y guarda el archivo final en ~/Downloads/.`;
+    const refPart = vName
+      ? `Analiza el video de referencia ~/Downloads/${vName}, clona su estilo visual y animaciones clave a 25fps`
+      : `Crea la animación desde cero usando la definición y estética propias del estilo ${currentStyleNum} (${currentStyleName}) de mi catálogo de GitHub Pages como referencia visual, sin clonar ningún video externo`;
+    const prompt = `Usa /ponytail y /reanimate. ${refPart}${audioPart}, renderízalo ${getRenderSpecs()}, guárdalo como un nuevo estilo reutilizable en mi catálogo de GitHub Pages y guarda el archivo final en ~/Downloads/.`;
     return isTerminal ? `claude --dangerously-skip-permissions "${prompt}"` : prompt;
   }
 
@@ -1626,30 +1631,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }, 60);
     });
 
-    // Crear tarjeta SUBS Subtitulos Virales Kelsie
-    const cKelsie = document.createElement("div");
-    cKelsie.className = "card";
-    cKelsie.setAttribute("data-card-id", "subs-kelsie");
-    cKelsie.innerHTML = `<div class="preview" style="background:linear-gradient(135deg,#18181b 0%,#27272a 100%);flex-direction:column;gap:4px"><span class="tag" style="background:#FF1E7A;color:#fff">#0</span><span style="color:#FF1E7A;font-weight:900;font-size:18px;line-height:0.85;letter-spacing:-0.04em">KELSIE</span><span style="color:#fff;font-weight:700;font-size:12px;margin-top:-2px">viral alpha</span></div><div class="info"><h3>Subtítulos Virales Kelsie</h3><p>Motor independiente de subtítulos gigantes animados (.mov ProRes 4444 transparente + SFX/whoosh reales) con combos tipográficos y diagramación asimétrica.</p></div>`;
-    cKelsie.addEventListener("click", () => {
-      currentStyleNum = "#0";
-      currentStyleName = "Subtítulos Virales Kelsie";
-      document.getElementById("m-title").textContent = "#0 · Subtítulos Virales Kelsie";
-      const subsSel = document.getElementById("opt-subs-mode");
-      if (subsSel) {
-        subsSel.value = "kelsie";
-        subsSel.dispatchEvent(new Event("change"));
-      }
-      const allTas = Array.from(document.querySelectorAll("textarea"));
-      const ta = allTas[allTas.length - 1];
-      if (ta) {
-        ta.value = ta.value.replace(/Usa .*? de mi Catálogo Visual para animar el audio:/, "Usa ~/.claude/skills/subtitulos-virales-kelsie/SKILL.md (Motor Subtítulos Virales Kelsie en capa transparente ProRes 4444 .mov + SFX/whoosh reales) para animar el audio:");
-      }
-      document.getElementById("prompt-modal").classList.add("open");
-    });
-
     grid.appendChild(c22);
-    grid.prepend(cKelsie);
   }
 });
 </script>
