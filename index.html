@@ -1150,14 +1150,14 @@ async function copyWithFallback(text, btn, successMsg, originalMsg) {
   }, 2400);
 }
 
-function copyTerminalCmd() {
+async function copyTerminalCmd() {
   const promptText = document.getElementById("m-text").value;
   const cmd = comandoTerminal(promptText);
   const btn = document.getElementById("m-copy-term");
   await copyWithFallback(cmd, btn, "✅ ¡Comando Copiado! Pégalo en Terminal", "⚡ Copiar Comando Terminal");
 }
 
-function copyReadyPrompt() {
+async function copyReadyPrompt() {
   const ta = document.getElementById("m-text");
   const cmd = comandoTerminal(ta.value);
   const btn = document.getElementById("m-copy");
@@ -1840,7 +1840,7 @@ document.addEventListener("DOMContentLoaded", () => {
       label = "SCI-FI / NEON";
       svgShape = `<line x1="20" y1="54" x2="200" y2="20" stroke="#22d3ee" stroke-width="2.5"/><circle cx="110" cy="37" r="14" fill="none" stroke="#f472b6" stroke-width="2"/>`;
     } else {
-      const hues =;
+      const hues = [210, 260, 310, 10, 60, 120, 180, 240, 290, 340];
       const h = hues[i % hues.length];
       bg = `linear-gradient(135deg, hsl(${h}, 45%, 16%) 0%, hsl(${(h+40)%360}, 55%, 32%) 100%)`;
     }
