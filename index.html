@@ -52,9 +52,25 @@
           <span id="ref-video-name" style="display:flex;align-items:center;height:48px;padding:0 14px;background:#090d16;border:1px solid #1f2937;border-radius:10px;color:#64748b;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Ningún archivo seleccionado</span>
         </div>
       </div>
-<div id="render-opts" style="margin-top:16px">
-  
-  
+<div id="render-opts" style="margin-top:16px;padding:14px;background:#090d16;border:1px solid #374151;border-radius:12px">
+  <label style="display:block;font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">✍️ Guion / Copy nuevo</label>
+  <textarea id="ref-guion" rows="2" placeholder="Pega aquí el guion/copy nuevo para aplicar al video replicado..." style="width:100%;background:#020617;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:8px;font-size:13px;font-family:inherit;resize:vertical;margin-bottom:12px"></textarea>
+  <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap">
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#f8fafc;cursor:pointer">
+      <select id="ref-orient" style="background:#020617;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer">
+        <option value="vertical">Vertical 9:16 (1080x1920)</option>
+        <option value="horizontal">Horizontal 16:9 (1920x1080)</option>
+      </select>
+    </label>
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#f8fafc;cursor:pointer">
+      <input type="checkbox" id="ref-alpha" style="accent-color:#10b981;width:16px;height:16px;cursor:pointer">
+      Fondo Transparente (.mov)
+    </label>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <button id="btn-ref-copy-chat" type="button" style="background:#2563eb;color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer">📋 Copiar para Chat / Code</button>
+    <button id="btn-ref-copy-term" type="button" style="background:#10b981;color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer">⚡ Copiar Comando Terminal</button>
+  </div>
 </div>
 
       <div>
@@ -1146,6 +1162,39 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("btn-copy-chat")?.addEventListener("click", function() { copyText(this, false); });
   document.getElementById("btn-copy-term")?.addEventListener("click", function() { copyText(this, true); });
+
+  function buildRefPrompt(isTerminal) {
+    const vFile = document.getElementById("ref-video-input")?.files?.[0];
+    const vName = vFile ? vFile.name : null;
+    const aFile = document.getElementById("ref-audio-input")?.files?.[0];
+    const aName = aFile ? aFile.name : "";
+    const guion = document.getElementById("ref-guion")?.value.trim() || "";
+    const orient = document.getElementById("ref-orient")?.value || "vertical";
+    const isAlpha = document.getElementById("ref-alpha")?.checked;
+    const audioPart = aName ? ` y mezcla el audio ~/Downloads/${aName}` : "";
+    const guionPart = guion ? ` Inserta este guion/copy exacto (no inventes texto): "${guion}"` : "";
+    const subsPart = guion ? ", con subtítulos virales sincronizados al guion" : ", SIN subtítulos hablados";
+    const res = orient === "horizontal" ? "horizontal 16:9 (1920x1080)" : "vertical 9:16 (1080x1920)";
+    const alphaTxt = isAlpha
+      ? " con FONDO TRANSPARENTE (canal alfa real: .mov ProRes 4444 yuva444p10le para DaVinci Resolve)"
+      : " en formato .mp4 estándar";
+    const prompt = `Usa /ponytail y /reanimate. Clona el video de referencia ~/Downloads/${vName || "VIDEO_REFERENCIA.mp4"}, copia su estética y animaciones clave a 25fps${audioPart}${guionPart}${subsPart}, renderízalo con HyperFrames puro (#clock + requestAnimationFrame) ${res}${alphaTxt}, guárdalo como un nuevo estilo reutilizable en mi catálogo de GitHub Pages y guarda el archivo final en ~/Downloads/.`;
+    return isTerminal ? `claude --dangerously-skip-permissions "${prompt}"` : prompt;
+  }
+
+  async function copyRefText(btn, isTerm) {
+    const text = buildRefPrompt(isTerm);
+    try { await navigator.clipboard.writeText(text); } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+    }
+    const orig = btn.innerHTML;
+    btn.innerHTML = "✅ ¡Copiado con tus ajustes!";
+    setTimeout(() => btn.innerHTML = orig, 2000);
+  }
+
+  document.getElementById("btn-ref-copy-chat")?.addEventListener("click", function() { copyRefText(this, false); });
+  document.getElementById("btn-ref-copy-term")?.addEventListener("click", function() { copyRefText(this, true); });
 
   document.addEventListener("click", (e) => {
     if (e.target.closest(".card")) {
