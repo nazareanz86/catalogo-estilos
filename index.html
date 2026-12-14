@@ -1560,16 +1560,7 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 </script>
 
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    const pm = document.getElementById("prompt-modal");
-    if (pm && pm.classList.contains("open")) pm.classList.remove("open");
-    const fcm = document.getElementById("font-combo-modal");
-    if (fcm) fcm.style.display = "none";
-    const fo = document.getElementById("font-modal-overlay");
-    if (fo) fo.style.display = "none";
-  }
-});
+
 <div id="prompt-modal" onclick="if(e.target===this){this.classList.remove('open')}">
   <div class="modal-box" onclick="event.stopPropagation()">
     <div class="modal-head">
@@ -1800,6 +1791,17 @@ document.addEventListener("DOMContentLoaded", () => {
       updateLivePreview();
     });
   });
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    const pm = document.getElementById("prompt-modal");
+    if (pm && pm.classList.contains("open")) pm.classList.remove("open");
+    const fcm = document.getElementById("font-combo-modal");
+    if (fcm) fcm.style.display = "none";
+    const fo = document.getElementById("font-modal-overlay");
+    if (fo) fo.style.display = "none";
+  }
 });
 </script>
 
