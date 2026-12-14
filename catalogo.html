@@ -92,35 +92,8 @@
     </div>
     <button id="btn-abrir-modal-sub" type="button" style="background:#2563eb;color:#fff;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;">+ Añadir estilo de subtítulos</button>
   </div>
-  <div class="grid" id="grid-subtitulos" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;">
-    <div class="card" onclick="const prompt='Usa /ponytail y /subtitulos-virales-kelsie. Genera subtítulos virales Kelsie (Estilo #0) con animación palabra por palabra a 60fps, modo Color Viral o Blanco y Negro, fuentes Relationship of Mélodrame + sans gruesas, logos multicolor reales, sin comas ni puntos, solo ¿? ¡!.'; document.getElementById('user-copy-input')?.value='';">
-      <div class="preview" style="background:url('img/subtitulos-kelsie.jpg') center/cover no-repeat;position:relative">
-        <span class="tag">#0</span>
-        <div style="position:absolute;inset:0;background:rgba(0,0,0,0.3)"></div>
-        <div style="position:absolute;bottom:10px;left:10px;right:10px;color:#fff;font-size:11px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,0.8)">Kelsie · Subtítulos Virales</div>
-      </div>
-      <div class="info"><h3>Subtítulos Virales Kelsie</h3><p>Palabra por palabra a 60fps, paleta semántica, Relationship of Mélodrame + sans gruesas, logos multicolor, exporta .mov ProRes 4444 transparente + .wav SFX.</p></div>
-    </div>
-    <div class="card" onclick="const prompt='Usa /ponytail y /subtitulos-virales-kelsie. Genera subtítulos virales dinámicos (Estilo #01) con tarjetas editoriales, animaciones de entrada variadas, zona segura Meta, sin comas ni puntos.'; document.getElementById('user-copy-input')?.value='';">
-      <div class="preview" style="background:linear-gradient(135deg,#1e1b4b,#0f172a);display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:16px">
-        <span class="tag">#01</span>
-        <span style="background:#38bdf8;color:#0f172a;font-weight:900;font-size:10px;padding:4px 10px;border-radius:6px">DINÁMICO</span>
-        <span style="background:#22c55e;color:#fff;font-weight:900;font-size:10px;padding:4px 10px;border-radius:6px">TARJETAS</span>
-      </div>
-      <div class="info"><h3>Subtítulos Virales Dinámicos</h3><p>Tarjetas editoriales con animaciones variadas, fondo translúcido, zona segura Meta 1080×1920, listo para DaVinci Resolve.</p></div>
-    </div>
-    <div class="card" onclick="const prompt='Usa ~/.claude/skills/subtitulos-bigdeal-estate-davinci/scripts/subtitulos_bigdeal_estate_davinci.py. Genera subtítulos BigDeal Estate (Estilo #02) en DaVinci Resolve: duplica timeline, usa plantilla BigDeal Subtitulos de Principal→Master, crea BD_Texto_Grande y BD_Texto_Pequeno en Poppins Bold blanco con sombra, sin comas/puntos, alineaciones aleatorias centradas.'; document.getElementById('user-copy-input')?.value='';">
-      <div class="preview" style="background:url('img/bigdeal-estate-editorial.jpg') center/cover no-repeat;position:relative">
-        <span class="tag">#02</span>
-        <div style="position:absolute;inset:0;background:rgba(0,0,0,0.45)"></div>
-        <div style="position:absolute;bottom:10px;left:10px;right:10px;color:#fff;font-size:11px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,0.8)">Imanol &amp; Olatz · BigDeal Estate</div>
-      </div>
-      <div class="info"><h3>BigDeal Estate · Editorial Jerárquico</h3><p>Plantilla Text+ en DaVinci: texto grande + texto pequeño, Poppins Bold, zona segura Meta, castellano de España, 30fps MP4 H.264.</p></div>
-    </div>
-  </div>
-
     <!-- Modal/Panel Nueva Combinación de Fuentes -->
-    <div id="font-combo-modal" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:10000;background:#18181b;border:2px solid #ff1e7a;border-radius:16px;padding:0;max-width:95vw;width:520px;max-height:90vh;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.6);font-family:inherit;">
+    <div id="font-combo-modal" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:9999 !important;background:#18181b;border:2px solid #ff1e7a;border-radius:16px;padding:0;max-width:95vw;width:520px;max-height:90vh;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.6);font-family:inherit;">
       <div style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;">
         <span style="font-weight:900;font-size:15px;color:#fff;">➕ Nueva Combinación de Fuentes</span>
         <button id="close-font-modal" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer;padding:0 6px;line-height:1;">✕</button>
@@ -168,7 +141,35 @@
         </div>
       </div>
     </div>
-    <div id="font-modal-overlay" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:9999;"></div>
+    <div id="font-modal-overlay" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:9999 !important;"></div>
+
+  <div class="grid" id="grid-subtitulos" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;">
+    <div class="card" onclick="const prompt='Usa /ponytail y /subtitulos-virales-kelsie. Genera subtítulos virales Kelsie (Estilo #0) con animación palabra por palabra a 60fps, modo Color Viral o Blanco y Negro, fuentes Relationship of Mélodrame + sans gruesas, logos multicolor reales, sin comas ni puntos, solo ¿? ¡!.'; document.getElementById('user-copy-input')?.value='';">
+      <div class="preview" style="background:url('img/subtitulos-kelsie.jpg') center/cover no-repeat;position:relative">
+        <span class="tag">#0</span>
+        <div style="position:absolute;inset:0;background:rgba(0,0,0,0.3)"></div>
+        <div style="position:absolute;bottom:10px;left:10px;right:10px;color:#fff;font-size:11px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,0.8)">Kelsie · Subtítulos Virales</div>
+      </div>
+      <div class="info"><h3>Subtítulos Virales Kelsie</h3><p>Palabra por palabra a 60fps, paleta semántica, Relationship of Mélodrame + sans gruesas, logos multicolor, exporta .mov ProRes 4444 transparente + .wav SFX.</p></div>
+    </div>
+    <div class="card" onclick="const prompt='Usa /ponytail y /subtitulos-virales-kelsie. Genera subtítulos virales dinámicos (Estilo #01) con tarjetas editoriales, animaciones de entrada variadas, zona segura Meta, sin comas ni puntos.'; document.getElementById('user-copy-input')?.value='';">
+      <div class="preview" style="background:linear-gradient(135deg,#1e1b4b,#0f172a);display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:16px">
+        <span class="tag">#01</span>
+        <span style="background:#38bdf8;color:#0f172a;font-weight:900;font-size:10px;padding:4px 10px;border-radius:6px">DINÁMICO</span>
+        <span style="background:#22c55e;color:#fff;font-weight:900;font-size:10px;padding:4px 10px;border-radius:6px">TARJETAS</span>
+      </div>
+      <div class="info"><h3>Subtítulos Virales Dinámicos</h3><p>Tarjetas editoriales con animaciones variadas, fondo translúcido, zona segura Meta 1080×1920, listo para DaVinci Resolve.</p></div>
+    </div>
+    <div class="card" onclick="const prompt='Usa ~/.claude/skills/subtitulos-bigdeal-estate-davinci/scripts/subtitulos_bigdeal_estate_davinci.py. Genera subtítulos BigDeal Estate (Estilo #02) en DaVinci Resolve: duplica timeline, usa plantilla BigDeal Subtitulos de Principal→Master, crea BD_Texto_Grande y BD_Texto_Pequeno en Poppins Bold blanco con sombra, sin comas/puntos, alineaciones aleatorias centradas.'; document.getElementById('user-copy-input')?.value='';">
+      <div class="preview" style="background:url('img/bigdeal-estate-editorial.jpg') center/cover no-repeat;position:relative">
+        <span class="tag">#02</span>
+        <div style="position:absolute;inset:0;background:rgba(0,0,0,0.45)"></div>
+        <div style="position:absolute;bottom:10px;left:10px;right:10px;color:#fff;font-size:11px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,0.8)">Imanol &amp; Olatz · BigDeal Estate</div>
+      </div>
+      <div class="info"><h3>BigDeal Estate · Editorial Jerárquico</h3><p>Plantilla Text+ en DaVinci: texto grande + texto pequeño, Poppins Bold, zona segura Meta, castellano de España, 30fps MP4 H.264.</p></div>
+    </div>
+  </div>
+
 
 <script>
 // Lista de fuentes disponibles (del catálogo + Fuentes bonitas + sistema)
@@ -1302,7 +1303,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <style>
   .card{cursor:pointer}
-  #prompt-modal{display:none;position:fixed;inset:0;background:rgba(9,13,22,.82);backdrop-filter:blur(6px);z-index:9999;align-items:center;justify-content:center;padding:24px}
+  #prompt-modal{display:none;position:fixed;inset:0;background:rgba(9,13,22,.82);backdrop-filter:blur(6px);z-index:9999 !important;align-items:center;justify-content:center;padding:24px}
   #prompt-modal.open{display:flex}
   .modal-box{background:#111827;border:1px solid #374151;border-radius:18px;max-width:680px;width:100%;padding:28px;box-shadow:0 25px 60px rgba(0,0,0,.6);color:#f8fafc}
   .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
@@ -1314,8 +1315,8 @@ document.addEventListener("DOMContentLoaded", () => {
   .copy-btn.copied{background:#16a34a}
 </style>
 
-<div id="prompt-modal">
-  <div class="modal-box">
+<div id="prompt-modal" onclick="if(e.target===this){this.classList.remove('open')}">
+  <div class="modal-box" onclick="event.stopPropagation()">
     <div class="modal-head">
       <h3 id="m-title">Estilo seleccionado</h3>
       <button class="close-btn" onclick="document.getElementById('prompt-modal').classList.remove('open')">✕</button>
@@ -1334,6 +1335,22 @@ document.addEventListener("DOMContentLoaded", () => {
         <option value="normal">Subtítulos tradicionales</option>
         <option value="kelsie">Virales Kelsie (Diseño + SFX)</option>
       </select>
+    </div>
+    <label style="display:flex;align-items:center;gap:6px;cursor:pointer;background:#1e293b;padding:6px 10px;border-radius:8px;border:1px solid #475569;margin-top:8px;">
+      <input type="checkbox" id="opt-subs-anim" style="accent-color:#ff1e7a;width:16px;height:16px;cursor:pointer">
+      <span style="font-size:12px;color:#f8fafc;font-weight:600">💬 Incluir subtítulos animados</span>
+    </label>
+    <div id="subs-artistic-wrap" style="display:none;margin-top:10px;background:#0f172a;border:1px solid #334155;border-radius:10px;padding:14px;">
+      <div style="font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:8px;">🎨 Estilo de Subtítulos:</div>
+      <select id="opt-subs-artistic-style" style="width:100%;background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer;margin-bottom:10px;">
+        <option value="#0">#0 Kelsie · Subtítulos Virales</option>
+        <option value="#01">#01 Subtítulos Virales Dinámicos</option>
+        <option value="#02">#02 BigDeal Estate · Editorial Jerárquico</option>
+      </select>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" id="btn-open-font-combo-from-artistic" style="background:#ff1e7a;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-weight:800;font-size:12px;cursor:pointer;flex:1;">✨ Combinar / personalizar fuentes</button>
+        <span style="font-size:11px;color:#94a3b8;font-style:italic;">abre el combinador de fuentes</span>
+      </div>
     </div>
     <div id="kelsie-anim-wrap" style="display:none;align-items:center;gap:6px;background:#1e293b;padding:4px 10px;border-radius:8px;border:1px solid #60a5fa;margin-top:8px;">
       <span style="font-size:12px;color:#60a5fa;font-weight:700">🎬 ANIMACIÓN DE TEXTO:</span>
@@ -1441,7 +1458,6 @@ document.addEventListener("DOMContentLoaded", () => {
     <div style="display:flex;gap:8px;margin-bottom:12px">
       <input id="m-audio" class="audio-input" style="margin-bottom:0;flex:1" type="text" placeholder="Nombre del audio (o elige con el botón →)" oninput="updatePromptText()">
       <input id="m-file" type="file" accept="audio/*" style="display:none" onchange="if(this.files[0]){document.getElementById('m-audio').value=this.files[0].name;updatePromptText();}">
-      <button type="button" onclick="document.getElementById('m-file').click()" style="background:#2563eb;color:#fff;border:none;border-radius:10px;padding:0 16px;font-weight:800;font-size:12.5px;cursor:pointer;white-space:nowrap">📂 Elegir Audio</button>
     </div>
 <div style="margin-top:10px;">
   <label for="user-copy-input" style="display:block;font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:4px;">✍️ Guion / Copy exacto (se añade automáticamente al prompt):</label>
@@ -1506,7 +1522,17 @@ function buildOptimalPrompt(num, name, audioPath) {
     return `Usa /ponytail para crear un video profesional estilo #19 (Blueprint Editorial - pdoom) con el audio:\n"${ruta}"\n\nREGLAS OBLIGATORIAS (ahorro de tokens y cero errores):\n1. Transcribe primero con whisper-cli (-m /tmp/ggml-base.bin -l es -osrt) para sincronizar subtítulos y eventos exactos.\n2. Estética pdoom-video: fondo papel hueso #F5F2EB con cuadrícula técnica sutil, tinta negra #141413 y acento naranja señal #FF5500, grano fílmico leve, destellos geométricos y tipografías Cormorant Garamond, Archivo e IBM Plex Mono.\n3. Mezcla automática de SFX sutiles (whooshes y clics) sincronizados, colocados 7 dB por debajo de la voz y normalizados a -14 LUFS con FFmpeg.\n4. Da +1.5s de margen a data-duration y #clock. Renderiza con HyperFrames puro (usando plantilla maestra #clock y requestAnimationFrame), limpia la carpeta temporal /tmp/hf_trabajo/, genera preview_6_cuadros.png y guarda el video resultante en ~/Downloads/Blueprint_pdoom_PRO.mp4.`;
   }
   const esSub = esEstiloSubtitulo(num);
-  return `Usa /ponytail y el estilo ${num} (${name}) de mi Catálogo Visual para animar el audio:\n"${ruta}"\n\nREGLAS OBLIGATORIAS (ahorro de tokens y cero errores):\n1. Transcribe primero con whisper-cli para sincronizar cada escena con la voz real.\n${esSub ? "" : "2. Genera ÚNICAMENTE gráficos en movimiento y escenas visuales limpias SIN subtítulos hablados (no incluyas texto de transcripción ni subtítulos en pantalla).\n"}${esSub ? "2. " : "3. "}Construye la animación en HTML + SVG/Canvas determinista controlado exclusivamente por <div id="clock"> y requestAnimationFrame (sin @keyframes en elementos visuales ni Playwright).\n${esSub ? "3. " : "4. "}Da +1.5s de margen a data-duration respecto al audio y renderiza con ~/Documents/HyperFrames_Proyectos/node_modules/.bin/hyperframes render.`;
+  const subsAnim = document.getElementById("opt-subs-anim")?.checked || false;
+  const subsStyle = document.getElementById("opt-subs-artistic-style")?.value || "";
+  const subsInstr = subsAnim && subsStyle
+    ? `\n2. Aplica subtítulos animados estilo ${subsStyle} (${document.getElementById("opt-subs-artistic-style")?.selectedOptions?.[0]?.text || subsStyle}) sincronizados con el audio, siguiendo las reglas de ese estilo de subtítulos.`
+    : "";
+  const noSubsRule = (!esSub && !subsAnim)
+    ? "2. Genera ÚNICAMENTE gráficos en movimiento y escenas visuales limpias SIN subtítulos hablados (no incluyas texto de transcripción ni subtítulos en pantalla).\n"
+    : "";
+  const nextNum = (!esSub && !subsAnim) ? "3. " : "2. ";
+  const nextNum2 = (!esSub && !subsAnim) ? "3. " : "3. ";
+  return `Usa /ponytail y el estilo ${num} (${name}) de mi Catálogo Visual para animar el audio:\n"${ruta}"\n\nREGLAS OBLIGATORIAS (ahorro de tokens y cero errores):\n1. Transcribe primero con whisper-cli para sincronizar cada escena con la voz real.${noSubsRule}${subsInstr}${nextNum}Construye la animación en HTML + SVG/Canvas determinista controlado exclusivamente por <div id="clock"> y requestAnimationFrame (sin @keyframes en elementos visuales ni Playwright).\n${nextNum2}Da +1.5s de margen a data-duration respecto al audio y renderiza con ~/Documents/HyperFrames_Proyectos/node_modules/.bin/hyperframes render.`;
 }
 
 function updatePromptText() {
