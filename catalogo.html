@@ -18,6 +18,15 @@
   .info{padding:16px}
   .info h3{font-size:15px;font-weight:700;margin-bottom:6px;color:#f1f5f9}
   .info p{font-size:12px;line-height:1.45;color:#94a3b8}
+
+  #prompt-modal.open{display:flex}
+  .modal-box{background:#0f172a;border:1px solid #334155;border-radius:16px;max-width:900px;width:90%;max-height:85vh;overflow:auto;box-shadow:0 25px 80px rgba(0,0,0,0.6)}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #334155}
+  .modal-head h3{font-size:16px;font-weight:800;color:#f8fafc}
+  .close-btn{background:none;border:none;color:#94a3b8;font-size:22px;cursor:pointer;padding:0 8px}
+  .close-btn:hover{color:#fff}
+  #modal-body{padding:20px}
+
 </style>
 </head>
 <body>
@@ -29,71 +38,8 @@
 <!-- ESCANER DE VIDEO DE REFERENCIA - Sección destacada en la parte superior -->
 <!-- GRID SUPERIOR 2 COLUMNAS: Escáner (izq) + Combinador (der) -->
 <div id="top-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch;margin-bottom:42px;">
-  <div id="top-grid-left"><section id="scanner-ref" style="background:linear-gradient(135deg,#0B1220,#111827);border:1px solid #374151;border-radius:18px;padding:28px;margin-bottom:42px;position:relative;overflow:hidden">
-  <div style="position:absolute;top:0;right:0;width:220px;height:220px;background:radial-gradient(circle at top right,rgba(56,189,248,.15),transparent 70%);pointer-events:none"></div>
-  <div style="position:relative;z-index:1">
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
-      <span style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#38bdf8,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:22px">🎬</span>
-      <div>
-        <h2 style="font-size:20px;font-weight:800;color:#60a5fa;margin:0;text-transform:none;letter-spacing:0">Escaner de Video de Referencia</h2>
-        <p style="font-size:13px;color:#94a3b8;margin:4px 0 0">Analiza segundo a segundo cualquier video y genera estructura para HyperFrames</p>
-      </div>
-    </div>
-
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:20px">
-      <div>
-        <label style="display:block;font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">🎞️ Elegir Video de Referencia</label>
-        <div style="display:flex;gap:8px">
-          <input id="ref-video-input" type="file" accept="video/*" style="flex:1;background:#090d16;border:1px solid #374151;border-radius:10px;padding:12px 14px;color:#f8fafc;font-size:13px;cursor:pointer">
-          <span id="ref-video-name" style="display:flex;align-items:center;height:48px;padding:0 14px;background:#090d16;border:1px solid #1f2937;border-radius:10px;color:#64748b;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Ningún archivo seleccionado</span>
-        </div>
-      </div>
-  <div id="render-opts" style="margin-top:16px">
-    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#0f172a;border:1px solid #334155;padding:12px 16px;border-radius:12px;margin-bottom:14px">
-      <div style="display:flex;align-items:center;gap:8px">
-        <span style="font-size:12px;color:#94a3b8;font-weight:600">📐 ORIENTACIÓN:</span>
-        <select id="opt-orient" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer">
-          <option value="vertical">📱 Vertical 9:16 (1080x1920)</option>
-          <option value="horizontal">🖥️ Horizontal 16:9 (1920x1080)</option>
-        </select>
-      </div>
-      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#1e293b;padding:6px 12px;border-radius:8px;border:1px solid #475569">
-        <input type="checkbox" id="opt-subs" style="accent-color:#38bdf8;width:16px;height:16px;cursor:pointer">
-        <span style="font-size:13px;color:#f8fafc;font-weight:600">💬 Incluir Subtítulos</span>
-      </label>
-      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#1e293b;padding:6px 12px;border-radius:8px;border:1px solid #475569">
-        <input type="checkbox" id="opt-alpha" style="accent-color:#10b981;width:16px;height:16px;cursor:pointer">
-        <span style="font-size:13px;color:#f8fafc;font-weight:600">🏁 Fondo Transparente (Canal Alfa .mov)</span>
-    
-      </div>
-    </div>
-      </label>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-      <button id="btn-copy-chat" type="button" style="background:#2563eb;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">📋 Copiar para Chat / Code</button>
-      <button id="btn-copy-term" type="button" style="background:#10b981;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">⚡ Copiar Comando Terminal</button>
-    </div>
-  </div>
-
-      <div>
-        <label style="display:block;font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">🎵 Elegir Mi Audio (opcional)</label>
-        <div style="display:flex;gap:8px">
-          <input id="ref-audio-input" type="file" accept="audio/*" style="flex:1;background:#090d16;border:1px solid #374151;border-radius:10px;padding:12px 14px;color:#f8fafc;font-size:13px;cursor:pointer">
-          <span id="ref-audio-name" style="display:flex;align-items:center;height:48px;padding:0 14px;background:#090d16;border:1px solid #1f2937;border-radius:10px;color:#64748b;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Ningún archivo seleccionado</span>
-        </div>
-      </div>
-    </div>
-
-
-
-    </div>
-  </section></div>
-  <div id="top-grid-right"><div id="font-combo-panel" style="margin:18px 0;border:1px solid #334155;border-radius:14px;padding:18px;background:#0f172a;box-shadow:0 10px 30px rgba(0,0,0,0.45);">
-      <div style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);padding:12px 16px;border-radius:10px 10px 0 0;margin:-18px -18px 14px -18px;display:flex;align-items:center;justify-content:space-between;">
-        <span style="font-weight:800;font-size:14px;color:#fff;">🔤 Combinador de Fuentes y Subtítulos</span>
-        <span style="font-size:11px;color:#ffe6e6;opacity:.9;">Vista previa en vivo + guardado en localStorage</span>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px;">
+  <div id="top-grid-left"></div>
+  <div id="top-grid-right"><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px;">
         <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Fuente 1 (Principal / Display)</label>
         <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Fuente 2 (Secundaria / Impacto)</label>
       </div>
@@ -163,6 +109,78 @@
         <button id="save-font-combo" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-weight:900;font-size:13px;cursor:pointer;">💾 Guardar Combinación</button>
       </div>
     </div></div>
+</div>
+
+<!-- GRID SUPERIOR 2 COLUMNAS: ESCANER (IZQ) + COMBINADOR (DER) -->
+<div id="top-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch;margin-bottom:42px;max-width:1280px;margin-left:auto;margin-right:auto;">
+  <div id="scanner-col" style="min-width:0;">
+    <section id="scanner-ref" style="background:linear-gradient(135deg,#0B1220,#111827);border:1px solid #374151;border-radius:18px;padding:28px;margin-bottom:42px;position:relative;overflow:hidden">
+  <div style="position:absolute;top:0;right:0;width:220px;height:220px;background:radial-gradient(circle at top right,rgba(56,189,248,.15),transparent 70%);pointer-events:none"></div>
+  <div style="position:relative;z-index:1">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+      <span style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#38bdf8,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:22px">🎬</span>
+      <div>
+        <h2 style="font-size:20px;font-weight:800;color:#60a5fa;margin:0;text-transform:none;letter-spacing:0">Escaner de Video de Referencia</h2>
+        <p style="font-size:13px;color:#94a3b8;margin:4px 0 0">Analiza segundo a segundo cualquier video y genera estructura para HyperFrames</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:20px">
+      <div>
+        <label style="display:block;font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">🎞️ Elegir Video de Referencia</label>
+        <div style="display:flex;gap:8px">
+          <input id="ref-video-input" type="file" accept="video/*" style="flex:1;background:#090d16;border:1px solid #374151;border-radius:10px;padding:12px 14px;color:#f8fafc;font-size:13px;cursor:pointer">
+          <span id="ref-video-name" style="display:flex;align-items:center;height:48px;padding:0 14px;background:#090d16;border:1px solid #1f2937;border-radius:10px;color:#64748b;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Ningún archivo seleccionado</span>
+        </div>
+      </div>
+  <div id="render-opts" style="margin-top:16px">
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#0f172a;border:1px solid #334155;padding:12px 16px;border-radius:12px;margin-bottom:14px">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:12px;color:#94a3b8;font-weight:600">📐 ORIENTACIÓN:</span>
+        <select id="opt-orient" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer">
+          <option value="vertical">📱 Vertical 9:16 (1080x1920)</option>
+          <option value="horizontal">🖥️ Horizontal 16:9 (1920x1080)</option>
+        </select>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#1e293b;padding:6px 12px;border-radius:8px;border:1px solid #475569">
+        <input type="checkbox" id="opt-subs" style="accent-color:#38bdf8;width:16px;height:16px;cursor:pointer">
+        <span style="font-size:13px;color:#f8fafc;font-weight:600">💬 Incluir Subtítulos</span>
+      </label>
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#1e293b;padding:6px 12px;border-radius:8px;border:1px solid #475569">
+        <input type="checkbox" id="opt-alpha" style="accent-color:#10b981;width:16px;height:16px;cursor:pointer">
+        <span style="font-size:13px;color:#f8fafc;font-weight:600">🏁 Fondo Transparente (Canal Alfa .mov)</span>
+    
+      </div>
+    </div>
+      </label>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <button id="btn-copy-chat" type="button" style="background:#2563eb;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">📋 Copiar para Chat / Code</button>
+      <button id="btn-copy-term" type="button" style="background:#10b981;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">⚡ Copiar Comando Terminal</button>
+    </div>
+  </div>
+
+      <div>
+        <label style="display:block;font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">🎵 Elegir Mi Audio (opcional)</label>
+        <div style="display:flex;gap:8px">
+          <input id="ref-audio-input" type="file" accept="audio/*" style="flex:1;background:#090d16;border:1px solid #374151;border-radius:10px;padding:12px 14px;color:#f8fafc;font-size:13px;cursor:pointer">
+          <span id="ref-audio-name" style="display:flex;align-items:center;height:48px;padding:0 14px;background:#090d16;border:1px solid #1f2937;border-radius:10px;color:#64748b;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Ningún archivo seleccionado</span>
+        </div>
+      </div>
+    </div>
+
+
+
+    </div>
+  </section>
+  </div>
+  <div id="combo-col" style="min-width:0;display:flex;flex-direction:column;">
+    <div id="font-combo-panel" style="margin:18px 0;border:1px solid #334155;border-radius:14px;padding:18px;background:#0f172a;box-shadow:0 10px 30px rgba(0,0,0,0.45);">
+      <div style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);padding:12px 16px;border-radius:10px 10px 0 0;margin:-18px -18px 14px -18px;display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-weight:800;font-size:14px;color:#fff;">🔤 Combinador de Fuentes y Subtítulos</span>
+        <span style="font-size:11px;color:#ffe6e6;opacity:.9;">Vista previa en vivo + guardado en localStorage</span>
+      </div>
+  </div>
 </div>
 
 <section id="sec-subtitulos" style="max-width:1280px;margin:28px auto 36px;padding:22px;border-radius:16px;background:linear-gradient(180deg,#0f172a 0%,#0b1120 100%);border:1px solid #1e293b;">
@@ -559,7 +577,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </section>
 
 <h2>Estilos Artísticos (Animation-Styles)</h2>
-<div class="grid" id="grid-artisticos" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;">
+<div class="grid" id="grid-artisticos" style="display:grid !important;grid-template-columns:repeat(auto-fill,minmax(220px,1fr)) !important;gap:16px !important;">
     <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';}"><div class="preview" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd,#fde68a)"><span class="tag">#1</span><div style="width:70px;height:70px;border-radius:50%;background:rgba(56,189,248,.45);filter:blur(4px)"></div></div><div class="info"><h3>Watercolor</h3><p>Acuarela translúcida con pigmentos húmedos y ondas suaves.</p></div></div></div>
   <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';}"><div class="preview" style="background:#1c1917;background-image:radial-gradient(#d97706 2px,transparent 2px);background-size:14px 14px"><span class="tag">#2</span></div><div class="info"><h3>Roman Mosaic</h3><p>Teselas de piedra con variaciones cálidas y destellos de luz.</p></div></div>
   <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';}"><div class="preview" style="background:linear-gradient(180deg,#f5f5f4,#d6d3d1)"><span class="tag">#3</span><div style="width:24px;height:24px;border-radius:50%;background:#ef4444;margin-bottom:24px"></div></div><div class="info"><h3>Sumi-e Ink</h3><p>Tinta negra sobre papel de arroz, montañas en aguada y sol rojo.</p></div></div>
@@ -572,7 +590,7 @@ document.addEventListener("DOMContentLoaded", () => {
   <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';}"><div class="preview" style="background:linear-gradient(180deg,#38bdf8,#bae6fd 65%,#4ade80 65%)"><span class="tag">#10</span></div><div class="info"><h3>Ghibli Style</h3><p>Cielos luminosos, nubes esponjosas y praderas verde vibrante.</p></div></div>
 </div>
 
-<div class="grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;">
+<div class="grid" style="display:grid !important;grid-template-columns:repeat(auto-fill,minmax(220px,1fr)) !important;gap:16px !important;">
   <div class="card" onclick="document.getElementById('m-title').textContent='#11 · Collage Explainer'; updateModalPrompt();"><div class="preview" style="background:#1e1b4b"><span class="tag">#11</span><span style="background:#facc15;color:#0f172a;font-weight:900;font-size:12px;padding:6px 12px;transform:rotate(-3deg)">COLLAGE</span></div><div class="info"><h3>Collage Explainer</h3><p>Recortes editoriales, papel rasgado y composición dinámica.</p></div></div>
   <div class="card"><div class="preview" style="background:#052e16"><span class="tag">#12</span><svg width="110" height="50"><polyline fill="none" stroke="#22c55e" stroke-width="4" points="5,42 35,30 65,35 102,8"/></svg></div><div class="info"><h3>Finance Explainer</h3><p>Gráficos de crecimiento, métricas y visualización de datos.</p></div></div>
   <div class="card"><div class="preview" style="background:#172554"><span class="tag">#13</span><div style="width:54px;height:54px;border-radius:50%;border:2px solid #60a5fa"></div></div><div class="info"><h3>Animated Science</h3><p>Diagramas científicos ilustrados, átomos y educación visual.</p></div></div>
@@ -1383,6 +1401,15 @@ document.addEventListener("DOMContentLoaded", () => {
   .prompt-area{width:100%;height:230px;background:#090d16;border:1px solid #1f2937;border-radius:12px;padding:14px;color:#e2e8f0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.5;resize:none;margin-bottom:14px}
   .copy-btn{width:100%;background:#2563eb;hover:#1d4ed8;color:#fff;font-weight:800;font-size:14px;padding:13px;border:none;border-radius:12px;cursor:pointer;transition:background .2s}
   .copy-btn.copied{background:#16a34a}
+
+  #prompt-modal.open{display:flex}
+  .modal-box{background:#0f172a;border:1px solid #334155;border-radius:16px;max-width:900px;width:90%;max-height:85vh;overflow:auto;box-shadow:0 25px 80px rgba(0,0,0,0.6)}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #334155}
+  .modal-head h3{font-size:16px;font-weight:800;color:#f8fafc}
+  .close-btn{background:none;border:none;color:#94a3b8;font-size:22px;cursor:pointer;padding:0 8px}
+  .close-btn:hover{color:#fff}
+  #modal-body{padding:20px}
+
 </style>
 
 <div style="margin-top:10px;">
@@ -1657,8 +1684,6 @@ document.addEventListener("DOMContentLoaded", () => {
   <div class="modal-box" onclick="event.stopPropagation()">
     <div class="modal-head">
       <h3 id="m-title">Estilo seleccionado</h3>
-      <!-- Hidden textarea for subtitle styles to clear (referenced by #0/#01/#02 cards) -->
-      <textarea id="user-copy-input" style="display:none;"></textarea>
       <button class="close-btn" onclick="const pm=document.getElementById('prompt-modal');pm.style.setProperty('display','none','important');pm.classList.remove('open')">✕</button>
     </div>
     <p style="font-size:12px;color:#94a3b8;margin-bottom:10px"><div style="margin-bottom:10px;"><div style="font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:6px;">📐 Paso 2 · Formato y Opciones:</div><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#0f172a;border:1px solid #334155;padding:12px 16px;border-radius:12px;margin-bottom:14px">
@@ -1672,6 +1697,7 @@ document.addEventListener("DOMContentLoaded", () => {
     <div id="subs-mode-wrap" style="display:flex;align-items:center;gap:6px;background:#1e293b;padding:4px 10px;border-radius:8px;border:1px solid #475569">
       <span style="font-size:12px;color:#38bdf8;font-weight:700">💬 SUBTÍTULOS:</span>
       <select id="opt-subs-mode" style="background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:4px 8px;font-size:12.5px;cursor:pointer">
+        <option value="none">Sin subtítulos (solo animación)</option>
         <option value="normal">Subtítulos tradicionales</option>
         <option value="kelsie">#0 Virales Kelsie (Diseño + SFX)</option>
         <option value="dinamicos">#01 Subtítulos Virales Dinámicos</option>
@@ -1949,7 +1975,12 @@ function updatePrompt() {
       mText.value = "";
     }
 
-    if (title.includes("#0 · Kelsie") || title.includes("#0 Virales Kelsie")) {
+    const subsMode = document.getElementById("opt-subs-mode")?.value || "normal";
+
+    if (subsMode === "none") {
+      // Sin subtítulos: inyectar mensaje de que no hay subtítulos hablados
+      prompt = `SIN subtítulos hablados ni texto de locución en pantalla.`;
+    } else if (title.includes("#0 · Kelsie") || title.includes("#0 Virales Kelsie")) {
       prompt = `Usa /ponytail y /subtitulos-virales-kelsie. Genera subtítulos virales Kelsie (Estilo #0) con animación palabra por palabra a 60fps, modo Color Viral o Blanco y Negro, fuentes Relationship of Mélodrame + sans gruesas, logos multicolor reales, sin comas ni puntos, solo ¿? ¡!.`;
       if (orient === "vertical") prompt += ` Renderízalo vertical 9:16 (1080x1920) 30fps.`;
       else prompt += ` Renderízalo horizontal 16:9 (1920x1080) 30fps.`;
