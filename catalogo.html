@@ -63,12 +63,6 @@
         <input type="checkbox" id="opt-alpha" style="accent-color:#10b981;width:16px;height:16px;cursor:pointer">
         <span style="font-size:13px;color:#f8fafc;font-weight:600">🏁 Fondo Transparente (Canal Alfa .mov)</span>
     <div style="margin-top:14px;border-top:1px solid #374151;padding-top:14px;">
-      <div style="font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:4px;">🎙️ Paso 3 · Audio y Guion / Copy exacto:</div>
-      <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center;">
-        <input id="m-audio" class="audio-input" type="text" placeholder="Ruta del audio (opcional)" oninput="updatePromptText()">
-        <input id="m-file" type="file" accept="audio/*" style="display:none" onchange="if(this.files[0]){document.getElementById('m-audio').value=this.files[0].name;updatePromptText();}">
-        <label style="background:#374151;color:#f8fafc;border:none;border-radius:8px;padding:6px 12px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap">📂 Archivo</label>
-      </div>
       <div style="margin-top:10px;">
         <label for="user-copy-input" style="display:block;font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:4px;">✍️ Guion / Copy exacto (se añade automáticamente al prompt):</label>
         <textarea id="user-copy-input" rows="2" placeholder="Pega aquí el texto exacto de tu guion..." style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:8px;font-size:13px;font-family:inherit;resize:vertical;"></textarea>
@@ -150,13 +144,42 @@
         </div>
       </div>
 
+      <div style="margin-top:10px;">
+        <div style="font-size:12px;font-weight:700;color:#a855f7;margin-bottom:8px;">🎯 Plantillas predefinidas</div>
+        <div id="kelsie-font-cards" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;margin-top:8px;">
+          <div class="font-preview-card" data-combo="Relationship of Mélodrame + Milker" style="cursor:pointer;background:#f4f4ee;color:#dc2626;border:2px solid #ff1e7a;border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s;">
+            <div style="font-family:'Relationship of Mélodrame',Georgia,serif;font-style:italic;font-size:15px;line-height:0.85;letter-spacing:0.02em;">Amazing</div>
+            <div style="font-family:'Milker',Impact,sans-serif;font-weight:900;font-size:22px;line-height:0.88;letter-spacing:-0.03em;">GRACE</div>
+            <div style="font-size:9px;font-weight:800;color:#18181b;margin-top:5px;letter-spacing:0.04em;">MÉLODRAME + MILKER</div>
+          </div>
+          <div class="font-preview-card" data-combo="Relationship of Mélodrame + Rubik" style="cursor:pointer;background:#18181b;color:#ffe600;border:2px solid #334155;border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s;">
+            <div style="font-family:'Relationship of Mélodrame',Georgia,serif;font-style:italic;font-size:19px;line-height:0.8;color:#ffffff;">Viral</div>
+            <div style="font-family:'Rubik',system-ui,sans-serif;font-weight:900;font-size:21px;line-height:0.9;letter-spacing:-0.04em;">IMPACT</div>
+            <div style="font-size:9px;font-weight:800;color:#94a3b8;margin-top:5px;letter-spacing:0.04em;">MÉLODRAME + RUBIK</div>
+          </div>
+          <div class="font-preview-card" data-combo="Relationship of Mélodrame + Provicali" style="cursor:pointer;background:#0f172a;color:#00d4ff;border:2px solid #334155;border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s;">
+            <div style="font-family:'Relationship of Mélodrame',Georgia,serif;font-style:italic;font-size:13px;line-height:0.9;color:#00e676;">FUTURO</div>
+            <div style="font-family:'Provicali',Impact,sans-serif;font-weight:900;font-size:21px;line-height:0.9;letter-spacing:0.01em;">TECH 27</div>
+            <div style="font-size:9px;font-weight:800;color:#cbd5e1;margin-top:5px;letter-spacing:0.04em;">MÉLODRAME + PROVICALI</div>
+          </div>
+          <div class="font-preview-card" data-combo="Relationship of Mélodrame + Montserrat" style="cursor:pointer;background:#fef3c7;color:#92400e;border:2px solid #f59e0b;border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s;">
+            <div style="font-family:'Relationship of Mélodrame',Georgia,serif;font-style:italic;font-size:16px;line-height:0.85;letter-spacing:0.02em;color:#78350f;">Editorial</div>
+            <div style="font-family:'Montserrat',system-ui,sans-serif;font-weight:900;font-size:22px;line-height:0.88;letter-spacing:-0.03em;">GLOW</div>
+            <div style="font-size:9px;font-weight:800;color:#92400e;margin-top:5px;letter-spacing:0.04em;">MÉLODRAME + MONTSERRAT</div>
+          </div>
+          <div id="btn-new-combo-card" class="font-preview-card" style="cursor:pointer;background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);color:#fff;border:2px dashed rgba(255,255,255,0.5);border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s,background 0.2s;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:90px;">
+            <span style="font-size:20px;line-height:1;">➕</span>
+            <span style="font-weight:900;font-size:12px;letter-spacing:0.02em;margin-top:4px;">Nueva<br>Combinación</span>
+          </div>
+        </div>
+      </div>
+
       <div style="margin-bottom:14px;">
         <label style="display:block;font-size:12px;color:#a855f7;font-weight:700;margin-bottom:6px;">💾 Nombre para guardar esta combinación</label>
         <input type="text" id="combo-name-input" placeholder="Ej: Mi Combo Épico" style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:8px 10px;font-size:13px;box-sizing:border-box;">
       </div>
 
       <div style="display:flex;gap:10px;justify-content:flex-end;">
-        <button id="cancel-font-combo" style="background:#334155;color:#f8fafc;border:none;border-radius:8px;padding:10px 18px;font-weight:700;font-size:13px;cursor:pointer;">Cancelar</button>
         <button id="save-font-combo" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-weight:900;font-size:13px;cursor:pointer;">💾 Guardar Combinación</button>
       </div>
     </div>
@@ -1334,16 +1357,6 @@ document.addEventListener("DOMContentLoaded", () => {
 </style>
 
 <div style="margin-top:10px;">
-  <label for="user-copy-input" style="display:block;font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:4px;">✍️ Guion / Copy exacto (se añade automáticamente al prompt):</label>
-  <textarea id="user-copy-input" rows="2"  style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:8px;font-size:13px;font-family:inherit;resize:vertical;"></textarea>
-</div>
-<div style="font-size:12px;font-weight:700;color:#94a3b8;margin:12px 0 6px 0;">📝 Vista previa del Prompt generado:</div>
-    <textarea id="m-text" class="prompt-area" readonly></textarea>
-<div style="margin-top:12px;"><div style="font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:6px;">🚀 Paso 4 · Copiar Prompt Listo:</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-    <button id="btn-copy-chat" type="button" style="background:#2563eb;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">📋 Copiar para Chat / Code</button>
-    <button id="btn-copy-term" type="button" style="background:#10b981;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">⚡ Copiar Comando Terminal</button>
-  </div></div>
-  </div>
     
 
 
@@ -1703,5 +1716,100 @@ document.addEventListener("keydown", (e) => {
       <span style="font-size:13px;color:#f8fafc;font-weight:600">🏁 Fondo Transparente (Canal Alfa .mov)</span>
     </label>
   </div></div>
+
+<script>
+const FONT_CATALOG = [
+  "Relationship of Mélodrame", "Milker", "Rubik", "Provicali", "Montserrat", "Inter",
+  "Impact", "Georgia", "Brush Script MT", "system-ui", "Arial", "Helvetica",
+  "Times New Roman", "Courier New", "Verdana", "Trebuchet MS", "Comic Sans MS",
+  "Bebas Neue", "Oswald", "Roboto", "Open Sans", "Lato", "Poppins", "Nunito",
+  "Merriweather", "Playfair Display", "Anton", "Changa One", "Fjalla One", "Archivo",
+  "Cormorant Garamond", "IBM Plex Mono", "Space Mono", "JetBrains Mono", "Fira Code",
+  "Shadow Light", "Balboa", "ID Grotesk", "Times", "Archivo ABRIL", "Athelas", "Moara",
+  "SANS UBER", "Arial Bold"
+];
+
+function loadSavedCombos() {
+  try { return JSON.parse(localStorage.getItem("kelsie-custom-font-combos") || "[]"); } catch { return []; }
+}
+function saveCombosToStorage(combos) { localStorage.setItem("kelsie-custom-font-combos", JSON.stringify(combos)); }
+function populateFontSelects() {
+  const selects = document.querySelectorAll(".font-selector");
+  const uniqueFonts = [...new Set(FONT_CATALOG)].sort();
+  selects.forEach(select => {
+    const currentVal = select.value;
+    select.innerHTML = '<option value="">— Seleccionar —</option>' +
+      uniqueFonts.map(f => `<option value="${f}">${f}</option>`).join("") +
+      '<option value="__custom__">✍️ Personalizada...</option>';
+    if (currentVal) select.value = currentVal;
+  });
+}
+function updateLivePreview() {
+  const selects = document.querySelectorAll(".font-selector");
+  const vals = Array.from(selects).map(s => s.value);
+  const custom = document.getElementById("custom-fonts-input")?.value.trim();
+  const line1 = document.getElementById("preview-line1");
+  const line2 = document.getElementById("preview-line2");
+  const label = document.getElementById("preview-label");
+  if (custom) {
+    const parts = custom.split(/\s*\+\s*/).filter(Boolean);
+    if (line1) line1.style.fontFamily = (parts[0] || "Georgia") + ", serif";
+    if (line2) line2.style.fontFamily = (parts[1] || parts[0] || "Impact") + ", sans-serif";
+    if (label) label.textContent = parts.join(" + ");
+  } else if (vals[0] || vals[1]) {
+    if (line1) line1.style.fontFamily = (vals[0] || "Georgia") + ", serif";
+    if (line2) line2.style.fontFamily = (vals[1] || "Impact") + ", sans-serif";
+    if (label) label.textContent = (vals[0] || "—") + " + " + (vals[1] || "—");
+  }
+}
+function saveFontCombo() {
+  const selects = document.querySelectorAll(".font-selector");
+  const vals = Array.from(selects).map(s => s.value).filter(Boolean);
+  const name = document.getElementById("combo-name-input")?.value.trim() || "Combo sin nombre";
+  const custom = document.getElementById("custom-fonts-input")?.value.trim();
+  const combo = { name, fonts: custom ? custom.split(/\s*\+\s*/).filter(Boolean) : vals };
+  const saved = loadSavedCombos();
+  saved.push(combo);
+  saveCombosToStorage(saved);
+  renderSavedCombos();
+  document.getElementById("combo-name-input").value = "";
+}
+function renderSavedCombos() {
+  const container = document.getElementById("saved-combos-grid");
+  if (!container) return;
+  container.innerHTML = "";
+  loadSavedCombos().forEach((c, i) => {
+    const card = document.createElement("div");
+    card.className = "font-preview-card";
+    card.style.cssText = "cursor:pointer;background:#1e293b;color:#f8fafc;border:2px solid #334155;border-radius:8px;padding:10px 6px;text-align:center;";
+    card.innerHTML = `<div style="font-size:11px;font-weight:800;color:#fff;margin-bottom:4px;">${c.name}</div><div style="font-size:9px;color:#94a3b8;">${c.fonts.join(" + ")}</div>`;
+    card.onclick = () => {
+      const selects = document.querySelectorAll(".font-selector");
+      c.fonts.forEach((f, idx) => { if (selects[idx]) selects[idx].value = f; });
+      updateLivePreview();
+    };
+    container.appendChild(card);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  populateFontSelects();
+  renderSavedCombos();
+  document.querySelectorAll(".font-selector").forEach(s => s.addEventListener("change", updateLivePreview));
+  document.getElementById("custom-fonts-input")?.addEventListener("input", updateLivePreview);
+  document.getElementById("save-font-combo")?.addEventListener("click", saveFontCombo);
+  document.querySelectorAll(".font-preview-card[data-combo]").forEach(card => {
+    card.addEventListener("click", () => {
+      const combo = card.getAttribute("data-combo");
+      const parts = combo.split(" + ");
+      const selects = document.querySelectorAll(".font-selector");
+      if (selects[0]) selects[0].value = parts[0];
+      if (selects[1]) selects[1].value = parts[1];
+      updateLivePreview();
+    });
+  });
+});
+</script>
+
 </body>
 </html><script async src="/.netlify/scripts/hud?variant=owner-private" data-nf-variant="owner-private" data-netlify-site-id="951d7a93-d9e8-4285-96f5-d0db6f47b1c0" data-app-host="app.netlify.com"></script>
