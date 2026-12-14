@@ -27,7 +27,9 @@
 </header>
 
 <!-- ESCANER DE VIDEO DE REFERENCIA - Sección destacada en la parte superior -->
-<section id="scanner-ref" style="background:linear-gradient(135deg,#0B1220,#111827);border:1px solid #374151;border-radius:18px;padding:28px;margin-bottom:42px;position:relative;overflow:hidden">
+<!-- GRID SUPERIOR 2 COLUMNAS: Escáner (izq) + Combinador (der) -->
+<div id="top-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch;margin-bottom:42px;">
+  <div id="top-grid-left"><section id="scanner-ref" style="background:linear-gradient(135deg,#0B1220,#111827);border:1px solid #374151;border-radius:18px;padding:28px;margin-bottom:42px;position:relative;overflow:hidden">
   <div style="position:absolute;top:0;right:0;width:220px;height:220px;background:radial-gradient(circle at top right,rgba(56,189,248,.15),transparent 70%);pointer-events:none"></div>
   <div style="position:relative;z-index:1">
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
@@ -62,19 +64,7 @@
       <label style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#1e293b;padding:6px 12px;border-radius:8px;border:1px solid #475569">
         <input type="checkbox" id="opt-alpha" style="accent-color:#10b981;width:16px;height:16px;cursor:pointer">
         <span style="font-size:13px;color:#f8fafc;font-weight:600">🏁 Fondo Transparente (Canal Alfa .mov)</span>
-    <div style="margin-top:14px;border-top:1px solid #374151;padding-top:14px;">
-      <div style="margin-top:10px;">
-        <label for="user-copy-input" style="display:block;font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:4px;">✍️ Guion / Copy exacto (se añade automáticamente al prompt):</label>
-        <textarea id="user-copy-input" rows="2" placeholder="Pega aquí el texto exacto de tu guion..." style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:8px;font-size:13px;font-family:inherit;resize:vertical;"></textarea>
-      </div>
-      <div style="font-size:12px;font-weight:700;color:#94a3b8;margin:14px 0 6px 0;">📝 Vista previa del Prompt generado:</div>
-      <textarea id="m-text" class="prompt-area" readonly></textarea>
-      <div style="margin-top:12px;">
-        <div style="font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:6px;">🚀 Paso 4 · Copiar Prompt Listo:</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-          <button id="btn-copy-chat" type="button" style="background:#2563eb;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">📋 Copiar para Chat / Code</button>
-          <button id="btn-copy-term" type="button" style="background:#10b981;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">⚡ Copiar Comando Terminal</button>
-        </div>
+    
       </div>
     </div>
       </label>
@@ -97,18 +87,8 @@
 
 
     </div>
-  </section>
-        
-<section id="sec-subtitulos" style="max-width:1280px;margin:28px auto 36px;padding:22px;border-radius:16px;background:linear-gradient(180deg,#0f172a 0%,#0b1120 100%);border:1px solid #1e293b;">
-  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
-    <div>
-      <h2 style="margin:0;color:#f8fafc;font-size:15px;letter-spacing:1px;">SUBTÍTULOS PARA VÍDEO (DAVINCI RESOLVE)</h2>
-      <p style="margin:4px 0 0;font-size:12px;color:#94a3b8;">Estilos tipográficos y skills automáticas listas para aplicar en tu línea de tiempo.</p>
-    </div>
-    <button id="btn-abrir-modal-sub" type="button" style="background:#2563eb;color:#fff;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;">+ Añadir estilo de subtítulos</button>
-  </div>
-
-    <div id="font-combo-panel" style="margin:18px 0;border:1px solid #334155;border-radius:14px;padding:18px;background:#0f172a;box-shadow:0 10px 30px rgba(0,0,0,0.45);">
+  </section></div>
+  <div id="top-grid-right"><div id="font-combo-panel" style="margin:18px 0;border:1px solid #334155;border-radius:14px;padding:18px;background:#0f172a;box-shadow:0 10px 30px rgba(0,0,0,0.45);">
       <div style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);padding:12px 16px;border-radius:10px 10px 0 0;margin:-18px -18px 14px -18px;display:flex;align-items:center;justify-content:space-between;">
         <span style="font-weight:800;font-size:14px;color:#fff;">🔤 Combinador de Fuentes y Subtítulos</span>
         <span style="font-size:11px;color:#ffe6e6;opacity:.9;">Vista previa en vivo + guardado en localStorage</span>
@@ -182,7 +162,19 @@
       <div style="display:flex;gap:10px;justify-content:flex-end;">
         <button id="save-font-combo" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-weight:900;font-size:13px;cursor:pointer;">💾 Guardar Combinación</button>
       </div>
+    </div></div>
+</div>
+
+<section id="sec-subtitulos" style="max-width:1280px;margin:28px auto 36px;padding:22px;border-radius:16px;background:linear-gradient(180deg,#0f172a 0%,#0b1120 100%);border:1px solid #1e293b;">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
+    <div>
+      <h2 style="margin:0;color:#f8fafc;font-size:15px;letter-spacing:1px;">SUBTÍTULOS PARA VÍDEO (DAVINCI RESOLVE)</h2>
+      <p style="margin:4px 0 0;font-size:12px;color:#94a3b8;">Estilos tipográficos y skills automáticas listas para aplicar en tu línea de tiempo.</p>
     </div>
+    <button id="btn-abrir-modal-sub" type="button" style="background:#2563eb;color:#fff;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;">+ Añadir estilo de subtítulos</button>
+  </div>
+
+    
 
   <div class="grid" id="grid-subtitulos" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;">
     <div class="card" onclick="const prompt='Usa /ponytail y /subtitulos-virales-kelsie. Genera subtítulos virales Kelsie (Estilo #0) con animación palabra por palabra a 60fps, modo Color Viral o Blanco y Negro, fuentes Relationship of Mélodrame + sans gruesas, logos multicolor reales, sin comas ni puntos, solo ¿? ¡!.'; document.getElementById('user-copy-input')?.value='';">
@@ -1812,4 +1804,4 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 
 </body>
-</html><script async src="/.netlify/scripts/hud?variant=owner-private" data-nf-variant="owner-private" data-netlify-site-id="951d7a93-d9e8-4285-96f5-d0db6f47b1c0" data-app-host="app.netlify.com"></script>
+</html>
