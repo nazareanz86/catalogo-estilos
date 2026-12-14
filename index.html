@@ -176,8 +176,8 @@
 
     
 
-  <div class="grid" id="grid-subtitulos" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;">
-    <div class="card" onclick="const prompt='Usa /ponytail y /subtitulos-virales-kelsie. Genera subtítulos virales Kelsie (Estilo #0) con animación palabra por palabra a 60fps, modo Color Viral o Blanco y Negro, fuentes Relationship of Mélodrame + sans gruesas, logos multicolor reales, sin comas ni puntos, solo ¿? ¡!.'; document.getElementById('user-copy-input')?.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';};; document.getElementById('m-title').textContent='#0 · Kelsie · Subtítulos Virales';">
+  <div class="grid" id="grid-subtitulos" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;">
+    <div class="card" onclick="const mText=document.getElementById('m-text'); if(mText){mText.dataset.userTyped='false';} document.getElementById('user-copy-input')?.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';}; document.getElementById('m-title').textContent='#0 · Kelsie · Subtítulos Virales'; updatePrompt();">
       <div class="preview" style="background:url('img/subtitulos-kelsie.jpg') center/cover no-repeat;position:relative">
         <span class="tag">#0</span>
         <div style="position:absolute;inset:0;background:rgba(0,0,0,0.3)"></div>
@@ -185,7 +185,7 @@
       </div>
       <div class="info"><h3>Subtítulos Virales Kelsie</h3><p>Palabra por palabra a 60fps, paleta semántica, Relationship of Mélodrame + sans gruesas, logos multicolor, exporta .mov ProRes 4444 transparente + .wav SFX.</p></div>
     </div>
-    <div class="card" onclick="const prompt='Usa /ponytail y /subtitulos-virales-kelsie. Genera subtítulos virales dinámicos (Estilo #01) con tarjetas editoriales, animaciones de entrada variadas, zona segura Meta, sin comas ni puntos.'; document.getElementById('user-copy-input')?.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';};; document.getElementById('m-title').textContent='#0 · Kelsie · Subtítulos Virales';; document.getElementById('m-title').textContent='#01 · Subtítulos Virales Dinámicos';">
+    <div class="card" onclick="const mText=document.getElementById('m-text'); if(mText){mText.dataset.userTyped='false';} document.getElementById('user-copy-input')?.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';}; document.getElementById('m-title').textContent='#01 · Subtítulos Virales Dinámicos'; updatePrompt();">
       <div class="preview" style="background:linear-gradient(135deg,#1e1b4b,#0f172a);display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:16px">
         <span class="tag">#01</span>
         <span style="background:#38bdf8;color:#0f172a;font-weight:900;font-size:10px;padding:4px 10px;border-radius:6px">DINÁMICO</span>
@@ -193,7 +193,7 @@
       </div>
       <div class="info"><h3>Subtítulos Virales Dinámicos</h3><p>Tarjetas editoriales con animaciones variadas, fondo translúcido, zona segura Meta 1080×1920, listo para DaVinci Resolve.</p></div>
     </div>
-    <div class="card" onclick="const prompt='Usa ~/.claude/skills/subtitulos-bigdeal-estate-davinci/scripts/subtitulos_bigdeal_estate_davinci.py. Genera subtítulos BigDeal Estate (Estilo #02) en DaVinci Resolve: duplica timeline, usa plantilla BigDeal Subtitulos de Principal→Master, crea BD_Texto_Grande y BD_Texto_Pequeno en Poppins Bold blanco con sombra, sin comas/puntos, alineaciones aleatorias centradas.'; document.getElementById('user-copy-input')?.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';};; document.getElementById('m-title').textContent='#0 · Kelsie · Subtítulos Virales';; document.getElementById('m-title').textContent='#02 · BigDeal Estate · Editorial Jerárquico';">
+    <div class="card" onclick="const mText=document.getElementById('m-text'); if(mText){mText.dataset.userTyped='false';} document.getElementById('user-copy-input')?.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';}; document.getElementById('m-title').textContent='#02 · BigDeal Estate · Editorial Jerárquico'; updatePrompt();">
       <div class="preview" style="background:url('img/bigdeal-estate-editorial.jpg') center/cover no-repeat;position:relative">
         <span class="tag">#02</span>
         <div style="position:absolute;inset:0;background:rgba(0,0,0,0.45)"></div>
@@ -1625,13 +1625,12 @@ document.addEventListener("DOMContentLoaded", () => {
       <span style="font-size:12px;color:#38bdf8;font-weight:700">💬 SUBTÍTULOS:</span>
       <select id="opt-subs-mode" style="background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:4px 8px;font-size:12.5px;cursor:pointer">
         <option value="normal">Subtítulos tradicionales</option>
-        <option value="kelsie">Virales Kelsie (Diseño + SFX)</option>
+        <option value="kelsie">#0 Virales Kelsie (Diseño + SFX)</option>
+        <option value="dinamicos">#01 Subtítulos Virales Dinámicos</option>
+        <option value="bigdeal">#02 BigDeal Estate · Editorial Jerárquico</option>
       </select>
     </div>
-    <label style="display:flex;align-items:center;gap:6px;cursor:pointer;background:#1e293b;padding:6px 10px;border-radius:8px;border:1px solid #475569;margin-top:8px;">
-      <input type="checkbox" id="opt-subs-anim" style="accent-color:#ff1e7a;width:16px;height:16px;cursor:pointer">
-      <span style="font-size:12px;color:#f8fafc;font-weight:600">💬 Incluir subtítulos animados</span>
-    </label>
+
     <div id="subs-artistic-wrap" style="display:none;margin-top:10px;background:#0f172a;border:1px solid #334155;border-radius:10px;padding:14px;">
       <div style="font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:8px;">🎨 Estilo de Subtítulos:</div>
       <select id="opt-subs-artistic-style" style="width:100%;background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer;margin-bottom:10px;">
@@ -1875,7 +1874,6 @@ function updatePrompt() {
   const title = document.getElementById("m-title")?.textContent || "Estilo";
   const orient = document.getElementById("opt-orient")?.value || "vertical";
   const subsMode = document.getElementById("opt-subs-mode")?.value || "normal";
-  const subsAnim = document.getElementById("opt-subs-anim")?.checked || false;
   const subsArtistic = document.getElementById("opt-subs-artistic-style")?.value || "";
   const kelsieAnim = document.getElementById("opt-kelsie-anim")?.value || "";
   const kelsieColor = document.getElementById("opt-kelsie-color")?.value || "";
@@ -1884,24 +1882,67 @@ function updatePrompt() {
   const alpha = document.getElementById("opt-alpha")?.checked || false;
   const guion = document.getElementById("m-text")?.value || "";
 
-  let prompt = `Usa /ponytail para generar "${title}" en `;
-  prompt += orient === "vertical" ? "vertical 9:16 (1080x1920)" : "horizontal 16:9 (1920x1080)";
-  if (alpha) prompt += " con canal alfa (ProRes 4444)";
+  // Detectar si es un estilo de subtítulos (#0, #01, #02)
+  const isSubtitleStyle = title.includes("#0") || title.includes("#01") || title.includes("#02");
 
-  if (subsMode !== "normal") {
-    prompt += `. Subtítulos: ${subsMode}`;
-    if (subsAnim && subsArtistic) {
-      prompt += ` (${subsArtistic})`;
-    }
+  // Mostrar/ocultar fila SUBTÍTULOS según el tipo de estilo
+  const subsModeWrap = document.getElementById("subs-mode-wrap");
+  if (subsModeWrap) {
+    subsModeWrap.style.display = isSubtitleStyle ? "none" : "flex";
   }
 
-  if (kelsieAnim) prompt += `. Animación: ${kelsieAnim}`;
-  if (kelsieColor) prompt += `. Color: ${kelsieColor}`;
-  if (kelsieFonts && kelsieFonts !== "auto") prompt += `. Fuentes: ${kelsieFonts}`;
-  if (customFont) prompt += `. Fuentes personalizadas: ${customFont}`;
+  let prompt = "";
 
-  if (guion.trim()) {
-    prompt += `. Guion: "${guion.trim()}"`;
+  if (isSubtitleStyle) {
+    // Estilos de subtítulos (#0, #01, #02): inyectar prompt técnico DaVinci Resolve completo
+    // Dejar guion vacío (el usuario lo escribirá si quiere)
+    const mText = document.getElementById("m-text");
+    if (mText && !mText.dataset.userTyped) {
+      mText.value = "";
+    }
+
+    if (title.includes("#0 · Kelsie") || title.includes("#0 Virales Kelsie")) {
+      prompt = `Usa /ponytail y /subtitulos-virales-kelsie. Genera subtítulos virales Kelsie (Estilo #0) con animación palabra por palabra a 60fps, modo Color Viral o Blanco y Negro, fuentes Relationship of Mélodrame + sans gruesas, logos multicolor reales, sin comas ni puntos, solo ¿? ¡!.`;
+      if (orient === "vertical") prompt += ` Renderízalo vertical 9:16 (1080x1920) 30fps.`;
+      else prompt += ` Renderízalo horizontal 16:9 (1920x1080) 30fps.`;
+      if (alpha) prompt += ` Con canal alfa (ProRes 4444).`;
+    } else if (title.includes("#01") || title.includes("#01 Subtítulos Virales Dinámicos")) {
+      prompt = `Usa /ponytail y /subtitulos-virales-kelsie. Genera subtítulos virales dinámicos (Estilo #01) con tarjetas editoriales, animaciones de entrada variadas, zona segura Meta, sin comas ni puntos.`;
+      if (orient === "vertical") prompt += ` Renderízalo vertical 9:16 (1080x1920) 30fps.`;
+      else prompt += ` Renderízalo horizontal 16:9 (1920x1080) 30fps.`;
+      if (alpha) prompt += ` Con canal alfa (ProRes 4444).`;
+    } else if (title.includes("#02") || title.includes("#02 BigDeal Estate")) {
+      prompt = `Usa ~/.claude/skills/subtitulos-bigdeal-estate-davinci/scripts/subtitulos_bigdeal_estate_davinci.py. Genera subtítulos BigDeal Estate (Estilo #02) en DaVinci Resolve: duplica timeline, usa plantilla BigDeal Subtitulos de Principal→Master, crea BD_Texto_Grande y BD_Texto_Pequeno en Poppins Bold blanco con sombra, sin comas/puntos, alineaciones aleatorias centradas.`;
+      if (orient === "vertical") prompt += ` Renderízalo vertical 9:16 (1080x1920) 30fps.`;
+      else prompt += ` Renderízalo horizontal 16:9 (1920x1080) 30fps.`;
+      if (alpha) prompt += ` Con canal alfa (ProRes 4444).`;
+    }
+  } else {
+    // Estilos artísticos (#1-#98): prompt normal con subtítulos seleccionados
+    prompt = `Usa /ponytail para generar "${title}" en `;
+    prompt += orient === "vertical" ? "vertical 9:16 (1080x1920)" : "horizontal 16:9 (1920x1080)";
+    if (alpha) prompt += " con canal alfa (ProRes 4444)";
+
+    if (subsMode !== "normal") {
+      const subsLabels = {
+        "kelsie": "#0 Virales Kelsie (Diseño + SFX)",
+        "dinamicos": "#01 Subtítulos Virales Dinámicos",
+        "bigdeal": "#02 BigDeal Estate · Editorial Jerárquico"
+      };
+      prompt += `. Subtítulos: ${subsLabels[subsMode] || subsMode}`;
+      if (subsArtistic) {
+        prompt += ` (${subsArtistic})`;
+      }
+    }
+
+    if (kelsieAnim) prompt += `. Animación: ${kelsieAnim}`;
+    if (kelsieColor) prompt += `. Color: ${kelsieColor}`;
+    if (kelsieFonts && kelsieFonts !== "auto") prompt += `. Fuentes: ${kelsieFonts}`;
+    if (customFont) prompt += `. Fuentes personalizadas: ${customFont}`;
+
+    if (guion.trim()) {
+      prompt += `. Guion: "${guion.trim()}"`;
+    }
   }
 
   document.getElementById("prompt-preview").textContent = prompt;
@@ -1943,7 +1984,10 @@ document.getElementById("opt-kelsie-color")?.addEventListener("change", updatePr
 document.getElementById("opt-kelsie-fonts")?.addEventListener("change", updatePrompt);
 document.getElementById("opt-kelsie-custom-font")?.addEventListener("input", updatePrompt);
 document.getElementById("opt-alpha")?.addEventListener("change", updatePrompt);
-document.getElementById("m-text")?.addEventListener("input", updatePrompt);
+document.getElementById("m-text")?.addEventListener("input", (e) => {
+  e.target.dataset.userTyped = "true";
+  updatePrompt();
+});
 
 </script>
 
