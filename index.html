@@ -559,7 +559,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </section>
 
 <h2>Estilos Artísticos (Animation-Styles)</h2>
-<div class="grid" id="grid-artisticos">
+<div class="grid" id="grid-artisticos" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;">
     <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';}"><div class="preview" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd,#fde68a)"><span class="tag">#1</span><div style="width:70px;height:70px;border-radius:50%;background:rgba(56,189,248,.45);filter:blur(4px)"></div></div><div class="info"><h3>Watercolor</h3><p>Acuarela translúcida con pigmentos húmedos y ondas suaves.</p></div></div></div>
   <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';}"><div class="preview" style="background:#1c1917;background-image:radial-gradient(#d97706 2px,transparent 2px);background-size:14px 14px"><span class="tag">#2</span></div><div class="info"><h3>Roman Mosaic</h3><p>Teselas de piedra con variaciones cálidas y destellos de luz.</p></div></div>
   <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';}"><div class="preview" style="background:linear-gradient(180deg,#f5f5f4,#d6d3d1)"><span class="tag">#3</span><div style="width:24px;height:24px;border-radius:50%;background:#ef4444;margin-bottom:24px"></div></div><div class="info"><h3>Sumi-e Ink</h3><p>Tinta negra sobre papel de arroz, montañas en aguada y sol rojo.</p></div></div>
@@ -1583,13 +1583,13 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 
 
-<div id="prompt-modal" onclick="if(event.target===this){this.classList.remove('open')}">
+<div id="prompt-modal" onclick="if(event.target===this){this.style.setProperty('display','none','important');this.classList.remove('open')}">
   <div class="modal-box" onclick="event.stopPropagation()">
     <div class="modal-head">
       <h3 id="m-title">Estilo seleccionado</h3>
       <!-- Hidden textarea for subtitle styles to clear (referenced by #0/#01/#02 cards) -->
       <textarea id="user-copy-input" style="display:none;"></textarea>
-      <button class="close-btn" onclick="document.getElementById('prompt-modal').classList.remove('open')">✕</button>
+      <button class="close-btn" onclick="const pm=document.getElementById('prompt-modal');pm.style.setProperty('display','none','important');pm.classList.remove('open')">✕</button>
     </div>
     <p style="font-size:12px;color:#94a3b8;margin-bottom:10px"><div style="margin-bottom:10px;"><div style="font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:6px;">📐 Paso 2 · Formato y Opciones:</div><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#0f172a;border:1px solid #334155;padding:12px 16px;border-radius:12px;margin-bottom:14px">
     <div style="display:flex;align-items:center;gap:8px">
@@ -1816,10 +1816,11 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
+
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     const pm = document.getElementById("prompt-modal");
-    if (pm && pm.classList.contains("open")) pm.classList.remove("open");
+    if (pm && pm.classList.contains("open")) { pm.style.setProperty("display","none","important"); pm.classList.remove("open"); }
     // font-combo-panel is inline, no modal to close
     closeFontComboModal();
   }
