@@ -1707,8 +1707,8 @@ document.addEventListener("DOMContentLoaded", () => {
   </div></div>
 
 <script>
-const FONT_CATALOG = [
-  "Relationship of Mélodrame", "Milker", "Rubik", "Provicali", "Montserrat", "Inter",
+  // FONT_CATALOG already declared in block 1
+"Relationship of Mélodrame", "Milker", "Rubik", "Provicali", "Montserrat", "Inter",
   "Impact", "Georgia", "Brush Script MT", "system-ui", "Arial", "Helvetica",
   "Times New Roman", "Courier New", "Verdana", "Trebuchet MS", "Comic Sans MS",
   "Bebas Neue", "Oswald", "Roboto", "Open Sans", "Lato", "Poppins", "Nunito",
@@ -1716,7 +1716,6 @@ const FONT_CATALOG = [
   "Cormorant Garamond", "IBM Plex Mono", "Space Mono", "JetBrains Mono", "Fira Code",
   "Shadow Light", "Balboa", "ID Grotesk", "Times", "Archivo ABRIL", "Athelas", "Moara",
   "SANS UBER", "Arial Bold"
-];
 
 function loadSavedCombos() {
   try { return JSON.parse(localStorage.getItem("kelsie-custom-font-combos") || "[]"); } catch { return []; }
