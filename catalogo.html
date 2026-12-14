@@ -38,7 +38,7 @@
 <!-- ESCANER DE VIDEO DE REFERENCIA - Sección destacada en la parte superior -->
 
 <!-- GRID SUPERIOR 2 COLUMNAS: ESCANER (IZQ) + COMBINADOR (DER) -->
-<div class="top-tools-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch;margin-bottom:24px;">/* Collapses to 1fr on screens < 900px */@media (max-width: 899px) { grid-template-columns: 1fr; }
+<div class="top-tools-grid" style="display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 20px !important; align-items: start !important; margin-bottom:24px;">/* Collapses to 1fr on screens < 900px */@media (max-width: 899px) { grid-template-columns: 1fr; }
   <div id="scanner-col" style="min-width:0;">
     <section id="scanner-ref" style="background:linear-gradient(135deg,#0B1220,#111827);border:1px solid #374151;border-radius:18px;padding:28px;margin-bottom:42px;position:relative;overflow:hidden">
   <div style="position:absolute;top:0;right:0;width:220px;height:220px;background:radial-gradient(circle at top right,rgba(56,189,248,.15),transparent 70%);pointer-events:none"></div>
@@ -80,12 +80,6 @@
     </div>
       </label>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-      <button id="btn-copy-chat" type="button" style="background:#2563eb;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">📋 Copiar para Chat / Code</button>
-      <button id="btn-copy-term" type="button" style="background:#10b981;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">⚡ Copiar Comando Terminal</button>
-    </div>
-  </div>
-
       <div>
         <label style="display:block;font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">🎵 Elegir Mi Audio (opcional)</label>
         <div style="display:flex;gap:8px">
@@ -93,6 +87,12 @@
           <span id="ref-audio-name" style="display:flex;align-items:center;height:48px;padding:0 14px;background:#090d16;border:1px solid #1f2937;border-radius:10px;color:#64748b;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Ningún archivo seleccionado</span>
         </div>
       </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <button id="btn-copy-chat" type="button" style="background:#2563eb;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">📋 Copiar para Chat / Code</button>
+      <button id="btn-copy-term" type="button" style="background:#10b981;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">⚡ Copiar Comando Terminal</button>
+    </div>
+  </div>
+
     </div>
 
 
@@ -101,7 +101,7 @@
   </section>
   </div>
   <div id="combo-col" style="min-width:0;display:flex;flex-direction:column;">
-    <div id="font-combo-panel" style="margin:18px 0;border:1px solid #334155;border-radius:14px;padding:18px;background:#0f172a;box-shadow:0 10px 30px rgba(0,0,0,0.45);">
+    <div id="font-combo-panel" style="display: block !important; height: auto !important; overflow: visible !important; margin:18px 0;border:1px solid #334155;border-radius:14px;padding:18px;background:#0f172a;box-shadow:0 10px 30px rgba(0,0,0,0.45);">
       <div style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);padding:12px 16px;border-radius:10px 10px 0 0;margin:-18px -18px 14px -18px;display:flex;align-items:center;justify-content:space-between;">
         <span style="font-weight:800;font-size:14px;color:#fff;">🔤 Combinador de Fuentes y Subtítulos</span>
         <span style="font-size:11px;color:#ffe6e6;opacity:.9;">Vista previa en vivo + guardado en localStorage</span>
@@ -503,7 +503,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </section>
 
 <h2>Estilos Artísticos (Animation-Styles)</h2>
-<div class="grid" id="grid-artisticos" style="display:grid !important;grid-template-columns:repeat(auto-fill,minmax(220px,1fr)) !important;gap:16px !important;">
+<div class="grid" id="grid-artisticos" style="display:grid !important;grid-template-columns:repeat(auto-fill,minmax(220px,1fr)) !important;width:100% !important;gap:16px !important;">
     <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';} document.getElementById('m-title').textContent='#3 · Sumi-e Ink'; updatePrompt();"><div class="preview" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd,#fde68a)"><span class="tag">#1</span><div style="width:70px;height:70px;border-radius:50%;background:rgba(56,189,248,.45);filter:blur(4px)"></div></div><div class="info"><h3>Watercolor</h3><p>Acuarela translúcida con pigmentos húmedos y ondas suaves.</p></div></div></div>
   <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';} document.getElementById('m-title').textContent='#4 · Impasto Oil'; updatePrompt();"><div class="preview" style="background:#1c1917;background-image:radial-gradient(#d97706 2px,transparent 2px);background-size:14px 14px"><span class="tag">#2</span></div><div class="info"><h3>Roman Mosaic</h3><p>Teselas de piedra con variaciones cálidas y destellos de luz.</p></div></div>
   <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';} document.getElementById('m-title').textContent='#2 · Roman Mosaic'; updatePrompt();"><div class="preview" style="background:linear-gradient(180deg,#f5f5f4,#d6d3d1)"><span class="tag">#3</span><div style="width:24px;height:24px;border-radius:50%;background:#ef4444;margin-bottom:24px"></div></div><div class="info"><h3>Sumi-e Ink</h3><p>Tinta negra sobre papel de arroz, montañas en aguada y sol rojo.</p></div></div>
@@ -516,7 +516,7 @@ document.addEventListener("DOMContentLoaded", () => {
   <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';} document.getElementById('m-title').textContent='#9 · Golden Hour'; updatePrompt();"><div class="preview" style="background:linear-gradient(180deg,#38bdf8,#bae6fd 65%,#4ade80 65%)"><span class="tag">#10</span></div><div class="info"><h3>Ghibli Style</h3><p>Cielos luminosos, nubes esponjosas y praderas verde vibrante.</p></div></div>
 </div>
 
-<div class="grid" style="display:grid !important;grid-template-columns:repeat(auto-fill,minmax(220px,1fr)) !important;gap:16px !important;">
+<div class="grid" style="display:grid !important;grid-template-columns:repeat(auto-fill,minmax(220px,1fr)) !important;width:100% !important;gap:16px !important;">
   <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';} document.getElementById('m-title').textContent='#10 · Ghibli Style'; updatePrompt();"><div class="preview" style="background:#1e1b4b"><span class="tag">#11</span><span style="background:#facc15;color:#0f172a;font-weight:900;font-size:12px;padding:6px 12px;transform:rotate(-3deg)">COLLAGE</span></div><div class="info"><h3>Collage Explainer</h3><p>Recortes editoriales, papel rasgado y composición dinámica.</p></div></div>
   <div class="card"><div class="preview" style="background:#052e16"><span class="tag">#12</span><svg width="110" height="50"><polyline fill="none" stroke="#22c55e" stroke-width="4" points="5,42 35,30 65,35 102,8"/></svg></div><div class="info"><h3>Finance Explainer</h3><p>Gráficos de crecimiento, métricas y visualización de datos.</p></div></div>
   <div class="card"><div class="preview" style="background:#172554"><span class="tag">#13</span><div style="width:54px;height:54px;border-radius:50%;border:2px solid #60a5fa"></div></div><div class="info"><h3>Animated Science</h3><p>Diagramas científicos ilustrados, átomos y educación visual.</p></div></div>
