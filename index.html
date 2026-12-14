@@ -1512,10 +1512,7 @@ function buildOptimalPrompt(num, name, audioPath) {
 function updatePromptText() {
   const audioVal = document.getElementById("m-audio").value;
   const guion = document.getElementById("user-copy-input")?.value?.trim() || "";
-  const guionPart = guion ? "
-
-GUION DEL USUARIO:
-" + guion : "";
+  const guionPart = guion ? "\n\nGUION DEL USUARIO:\n" + guion : "";
   document.getElementById("m-text").value = buildOptimalPrompt(currentStyleNum, currentStyleName, audioVal) + guionPart;
 }
 
@@ -1550,14 +1547,14 @@ async function copyWithFallback(text, btn, successMsg, originalMsg) {
 async function copyTerminalCmd() {
   const promptText = document.getElementById("m-text").value;
   const cmd = comandoTerminal(promptText);
-  const btn = document.getElementById("m-copy-term");
+  const btn = document.getElementById("btn-copy-term");
   await copyWithFallback(cmd, btn, "✅ ¡Comando Copiado! Pégalo en Terminal", "⚡ Copiar Comando Terminal");
 }
 
 async function copyReadyPrompt() {
   const ta = document.getElementById("m-text");
   const cmd = comandoTerminal(ta.value);
-  const btn = document.getElementById("m-copy");
+  const btn = document.getElementById("btn-copy-chat");
   await copyWithFallback(cmd, btn, "✅ ¡Prompt Copiado! Pégalo directo en Claude Code", "📋 Copiar Prompt Optimizado para Claude Code");
 }
 
@@ -2040,9 +2037,11 @@ document.addEventListener("DOMContentLoaded", () => {
               <circle cx="154" cy="40" r="6" fill="${accC}"/>
             </svg>
           </div>
-        </div>
-    <div class="card"><div class="preview" style="height:175px;background:radial-gradient(circle at center,#1e293b,#090d16);flex-direction:column;gap:4px;"><span class="tag">#01</span><span style="font-family:Poppins,sans-serif;font-weight:900;font-size:24px;color:#fff;">PALABRA</span><span style="font-family:Poppins,sans-serif;font-weight:900;font-size:26px;color:#facc15;">VIRAL</span></div><div class="info"><h3>Subtítulos Virales Dinámicos</h3><p>Texto palabra por palabra con resaltado en amarillo/blanco y golpe visual para máxima retención.</p></div></div>
-    <div class="card" style="border-color:#3b82f6;"><div class="preview" style="height:175px;background:#090d16;"><span class="tag" style="background:rgba(37,99,235,0.92);">#02 · SKILL ACTIVA</span><img src="img/bigdeal-estate-editorial.jpg" alt="BigDeal Estate Editorial" style="width:100%;height:100%;object-fit:cover;object-position:center 35%;"></div><div class="info"><h3>BigDeal Estate · Editorial Jerárquico</h3><p>Palabra clave o cifra grande + complemento de 2–4 palabras en Poppins Bold con sombra, alineaciones aleatorias centradas y sin comas ni puntos (<code>subtitulos-bigdeal-estate-davinci</code>).</p></div></div>
+        </div>`
+    });
+  });
+});
+</script>
   </div>
 </section>
 
@@ -2118,7 +2117,7 @@ document.addEventListener("DOMContentLoaded", () => {
   <div class="card"><div class="preview" style="background:#172554"><span class="tag">#13</span><div style="width:54px;height:54px;border-radius:50%;border:2px solid #60a5fa"></div></div><div class="info"><h3>Animated Science</h3><p>Diagramas científicos ilustrados, átomos y educación visual.</p></div></div>
   <div class="card"><div class="preview" style="background:#090d16"><span class="tag">#14</span><div style="width:52px;height:52px;border:2px solid #38bdf8"></div></div><div class="info"><h3>3D Brand Explainer</h3><p>Presentación de marca o producto en perspectiva 3D limpia.</p></div></div>
   <div class="card"><div class="preview" style="background:#09090b"><span class="tag">#15</span><span style="border:1px solid #ef4444;color:#ef4444;font-size:11px;font-weight:800;padding:5px 10px">EVIDENCE #15</span></div><div class="info"><h3>3D True Crime</h3><p>Estética documental oscura y reconstrucción atmosférica.</p></div></div>
-  <div class="card" onclick="if(event.target.tagName==='SELECT')return; const mode=document.getElementById('sel-ed-mode').value; const prompt=mode==='dark'?'Usa /ponytail y /editorial-lex en MODO OSCURO (Editorial UI Dark: fondo carbón #0B0F19, cuadrícula luminosa y tarjetas oscuras de alto contraste).':'Usa /ponytail y /editorial-lex en MODO BLANCO (Editorial UI Lex: cuadrícula infinita móvil sobre fondo claro, tarjetas macOS con salto elástico).'; const ta=document.querySelector('textarea'); if(ta){ta.value=prompt;}">
+  <div class="card" onclick="if(event.target.tagName==='SELECT')return; const mode=document.getElementById('sel-ed-mode-b').value; const prompt=mode==='dark'?'Usa /ponytail y /editorial-lex en MODO OSCURO (Editorial UI Dark: fondo carbón #0B0F19, cuadrícula luminosa y tarjetas oscuras de alto contraste).':'Usa /ponytail y /editorial-lex en MODO BLANCO (Editorial UI Lex: cuadrícula infinita móvil sobre fondo claro, tarjetas macOS con salto elástico).'; const ta=document.querySelector('textarea'); if(ta){ta.value=prompt;}">
   <div class="preview" style="background:#0f172a;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:6px;min-height:110px">
     <span class="tag">#16</span>
     <div style="background:#f8fafc;color:#0f172a;padding:5px 8px;border-radius:6px;font-weight:800;font-size:9px">☀️ DÍA</div>
@@ -2127,7 +2126,7 @@ document.addEventListener("DOMContentLoaded", () => {
   <div class="info">
     <h3>Editorial UI (Lex · Día/Noche)</h3>
     <p>Cuadrícula infinita móvil, tarjetas macOS con salto elástico y ruptura sacudida en modo claro u oscuro.</p>
-    <select id="sel-ed-mode" onclick="event.stopPropagation()" style="margin-top:8px;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:5px 6px;font-size:11px;width:100%">
+    <select id="sel-ed-mode-b" onclick="event.stopPropagation()" style="margin-top:8px;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:5px 6px;font-size:11px;width:100%">
       <option value="light">☀️ Modo Blanco (Editorial UI Lex)</option>
       <option value="dark">🌙 Modo Oscuro (Editorial UI Dark)</option>
     </select>
@@ -2135,7 +2134,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
   <div class="card"><div class="preview" style="background:#FFFFFF;flex-direction:column;gap:6px"><span class="tag">#18</span><span style="background:#EEEDFA;border:2px solid #584EC8;border-radius:8px;padding:4px 10px;color:#1D1B2E;font-weight:900;font-size:10px">UI REAL + CURSOR</span><span style="background:#A3D9C5;color:#1D1B2E;font-weight:900;font-size:9px;padding:2px 8px;border-radius:5px">CABLES & NODOS</span></div><div class="info"><h3>Founderz</h3><p>Horizontal 1920×1080 sobre fondo blanco, tarjetas con píldora violeta cabalgada, logos oficiales multicolores y cables punteados en flujo.</p></div></div>
   <div class="card"><div class="preview" style="background:#F5F2EB;background-image:linear-gradient(rgba(20,20,19,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(20,20,19,.12) 1px,transparent 1px);background-size:16px 16px;flex-direction:column;gap:6px"><span class="tag">#19</span><span style="background:#141413;border:1px solid #FF5500;border-radius:6px;padding:4px 10px;color:#F5F2EB;font-weight:900;font-size:10px">BLUEPRINT</span><span style="background:#FF5500;color:#fff;font-weight:900;font-size:9px;padding:2px 8px;border-radius:5px">PDOOM EDITORIAL</span></div><div class="info"><h3>Blueprint Editorial (pdoom)</h3><p>Fondo papel hueso #F5F2EB con cuadrícula técnica, tinta negra #141413, acento naranja señal #FF5500, grano fílmico y tipografías Cormorant y Archivo.</p></div></div>
-<div class="card" onclick="if(event.target.tagName==='SELECT')return; const sc=document.getElementById('sel-papel-scene').value; const prompt='Usa /ponytail y /papel-documental. Crea una animación en estilo #21 Documental Paper Cut (stop-motion 15fps, papel rasgado, grabados vintage, sellos y SFX)'+(sc==='COMPLETO'?' encadenando varias escenas sincronizadas con mi audio':' usando la escena '+sc)+'.'; const ta=document.querySelector('textarea'); if(ta){ta.value=prompt;}">
+<div class="card" onclick="if(event.target.tagName==='SELECT')return; const sc=document.getElementById('sel-papel-scene-b').value; const prompt='Usa /ponytail y /papel-documental. Crea una animación en estilo #21 Documental Paper Cut (stop-motion 15fps, papel rasgado, grabados vintage, sellos y SFX)'+(sc==='COMPLETO'?' encadenando varias escenas sincronizadas con mi audio':' usando la escena '+sc)+'.'; const ta=document.querySelector('textarea'); if(ta){ta.value=prompt;}">
   <div class="preview" style="background:#1c1917;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:110px">
     <span class="tag">#21</span>
     <div style="background:#f5f0e1;color:#1c1917;padding:8px 14px;font-family:serif;font-weight:900;font-size:12px;transform:rotate(-2deg);box-shadow:0 4px 10px rgba(0,0,0,0.4);border-bottom:2px dashed #a8a29e">
@@ -2145,7 +2144,7 @@ document.addEventListener("DOMContentLoaded", () => {
   <div class="info">
     <h3>Documental Paper Cut (30)</h3>
     <p>Papel rasgado, grabados vintage, sellos rojos e hilo rojo en stop-motion 15fps estilo Vox/Fern.</p>
-    <select id="sel-papel-scene" onclick="event.stopPropagation()" style="margin-top:8px;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:5px 6px;font-size:11px;width:100%"><option value="COMPLETO">🎬 Video completo (combina escenas)</option><option value="/dossier">/dossier · Expediente y censura</option><option value="/tableau-liege">/tableau-liege · Tablero e hilo rojo</option><option value="/chronologie">/chronologie · Línea temporal</option><option value="/coupures">/coupures · Recortes de prensa</option><option value="/loupe">/loupe · Lupa ampliando texto</option><option value="/pieces-a-conviction">/pieces-a-conviction · Pruebas</option><option value="/date-geante">/date-geante · Año gigante</option><option value="/monument">/monument · Trazado técnico</option><option value="/carte-ancienne">/carte-ancienne · Mapa antiguo</option><option value="/invention">/invention · Patente y flechas</option><option value="/portrait-citation">/portrait-citation · Busto collage</option><option value="/frise">/frise · Friso cronológico</option><option value="/barres-papier">/barres-papier · Barras rasgadas</option><option value="/pieuvre">/pieuvre · Pulpo y 4 sectores</option><option value="/piles-de-pieces">/piles-de-pieces · Pilas de monedas</option><option value="/camembert">/camembert · Gráfico circular</option><option value="/balance">/balance · Balanza comparativa</option><option value="/ticket">/ticket · Ticket sumando</option><option value="/systeme-solaire">/systeme-solaire · Sistema solar</option><option value="/anatomie">/anatomie · Lámina anatómica</option><option value="/microscope">/microscope · Microscopio</option><option value="/circuit-papier">/circuit-papier · Circuito técnico</option><option value="/radar-onde">/radar-onde · Radar con alertas</option><option value="/adn-helice">/adn-helice · Doble hélice</option><option value="/reseau-toile">/reseau-toile · Red de contagio</option><option value="/thermometre-risque">/thermometre-risque · Termómetro</option><option value="/machine-a-ecrire">/machine-a-ecrire · Máquina escribir</option><option value="/coffre-secret">/coffre-secret · Caja fuerte</option><option value="/comparatif-duel">/comparatif-duel · Duelo dividido</option><option value="/verdict-final">/verdict-final · Carpetazo final</option></select>
+    <select id="sel-papel-scene-b" onclick="event.stopPropagation()" style="margin-top:8px;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:5px 6px;font-size:11px;width:100%"><option value="COMPLETO">🎬 Video completo (combina escenas)</option><option value="/dossier">/dossier · Expediente y censura</option><option value="/tableau-liege">/tableau-liege · Tablero e hilo rojo</option><option value="/chronologie">/chronologie · Línea temporal</option><option value="/coupures">/coupures · Recortes de prensa</option><option value="/loupe">/loupe · Lupa ampliando texto</option><option value="/pieces-a-conviction">/pieces-a-conviction · Pruebas</option><option value="/date-geante">/date-geante · Año gigante</option><option value="/monument">/monument · Trazado técnico</option><option value="/carte-ancienne">/carte-ancienne · Mapa antiguo</option><option value="/invention">/invention · Patente y flechas</option><option value="/portrait-citation">/portrait-citation · Busto collage</option><option value="/frise">/frise · Friso cronológico</option><option value="/barres-papier">/barres-papier · Barras rasgadas</option><option value="/pieuvre">/pieuvre · Pulpo y 4 sectores</option><option value="/piles-de-pieces">/piles-de-pieces · Pilas de monedas</option><option value="/camembert">/camembert · Gráfico circular</option><option value="/balance">/balance · Balanza comparativa</option><option value="/ticket">/ticket · Ticket sumando</option><option value="/systeme-solaire">/systeme-solaire · Sistema solar</option><option value="/anatomie">/anatomie · Lámina anatómica</option><option value="/microscope">/microscope · Microscopio</option><option value="/circuit-papier">/circuit-papier · Circuito técnico</option><option value="/radar-onde">/radar-onde · Radar con alertas</option><option value="/adn-helice">/adn-helice · Doble hélice</option><option value="/reseau-toile">/reseau-toile · Red de contagio</option><option value="/thermometre-risque">/thermometre-risque · Termómetro</option><option value="/machine-a-ecrire">/machine-a-ecrire · Máquina escribir</option><option value="/coffre-secret">/coffre-secret · Caja fuerte</option><option value="/comparatif-duel">/comparatif-duel · Duelo dividido</option><option value="/verdict-final">/verdict-final · Carpetazo final</option></select>
   </div>
 </div>
 </div>
@@ -2894,35 +2893,6 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 </script>
 
-<style>
-  .card{cursor:pointer}
-  #prompt-modal{display:none;position:fixed;inset:0;background:rgba(9,13,22,.82);backdrop-filter:blur(6px);z-index:9999;align-items:center;justify-content:center;padding:24px}
-  #prompt-modal.open{display:flex}
-  .modal-box{background:#111827;border:1px solid #374151;border-radius:18px;max-width:680px;width:100%;padding:28px;box-shadow:0 25px 60px rgba(0,0,0,.6);color:#f8fafc}
-  .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-  .modal-head h3{font-size:20px;font-weight:800;color:#60a5fa}
-  .close-btn{background:none;border:none;color:#94a3b8;font-size:24px;cursor:pointer}
-  .audio-input{width:100%;background:#090d16;border:1px solid #374151;border-radius:10px;padding:10px 14px;color:#f8fafc;font-size:13px;margin-bottom:12px}
-  .prompt-area{width:100%;height:230px;background:#090d16;border:1px solid #1f2937;border-radius:12px;padding:14px;color:#e2e8f0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.5;resize:none;margin-bottom:14px}
-  .copy-btn{width:100%;background:#2563eb;hover:#1d4ed8;color:#fff;font-weight:800;font-size:14px;padding:13px;border:none;border-radius:12px;cursor:pointer;transition:background .2s}
-  .copy-btn.copied{background:#16a34a}
-</style>
-
-<div id="prompt-modal">
-  <div class="modal-box">
-    <div class="modal-head">
-      <h3 id="m-title">Estilo seleccionado</h3>
-      <button class="close-btn" onclick="document.getElementById('prompt-modal').classList.remove('open')">✕</button>
-    </div>
-    <p style="font-size:12px;color:#94a3b8;margin-bottom:10px">Opcional: pega la ruta de tu audio para que se inserte automáticamente en el prompt:</p>
-    <div style="display:flex;gap:8px;margin-bottom:12px">
-      <input id="m-audio" class="audio-input" style="margin-bottom:0;flex:1" type="text" placeholder="Nombre del audio (o elige con el botón →)" oninput="updatePromptText()">
-      <input id="m-file" type="file" accept="audio/*" style="display:none" onchange="if(this.files[0]){document.getElementById('m-audio').value=this.files[0].name;updatePromptText();}">
-      <button type="button" onclick="document.getElementById('m-file').click()" style="background:#2563eb;color:#fff;border:none;border-radius:10px;padding:0 16px;font-weight:800;font-size:12.5px;cursor:pointer;white-space:nowrap">📂 Elegir Audio</button>
-    </div>
-    <textarea id="m-text" class="prompt-area" readonly></textarea>
-    
-
 
 <!-- Colecciones Adicionales -->
 <div class="card" style="border:1px solid #38bdf8;background:linear-gradient(145deg,#0f172a,#1e293b);padding:16px;border-radius:14px;">
@@ -3012,10 +2982,7 @@ function buildOptimalPrompt(num, name, audioPath) {
 function updatePromptText() {
   const audioVal = document.getElementById("m-audio").value;
   const guion = document.getElementById("user-copy-input")?.value?.trim() || "";
-  const guionPart = guion ? "
-
-GUION DEL USUARIO:
-" + guion : "";
+  const guionPart = guion ? "\n\nGUION DEL USUARIO:\n" + guion : "";
   document.getElementById("m-text").value = buildOptimalPrompt(currentStyleNum, currentStyleName, audioVal) + guionPart;
 }
 
@@ -3025,7 +2992,7 @@ function copyTerminalCmd() {
   const escaped = promptText.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, " ");
   const cmd = `claude --dangerously-skip-permissions "${escaped}"`;
   navigator.clipboard.writeText(cmd);
-  const btn = document.getElementById("m-copy-term");
+  const btn = document.getElementById("btn-copy-term");
   btn.textContent = "✅ ¡Comando Copiado! Pégalo en Terminal";
   setTimeout(() => { btn.textContent = "⚡ Copiar Comando Terminal"; }, 2400);
 }
@@ -3034,7 +3001,7 @@ function copyReadyPrompt() {
   const ta = document.getElementById("m-text");
   ta.select();
   navigator.clipboard.writeText(ta.value);
-  const btn = document.getElementById("m-copy");
+  const btn = document.getElementById("btn-copy-chat");
   btn.textContent = "✅ ¡Prompt Copiado! Pégalo directo en Claude Code";
   btn.classList.add("copied");
   setTimeout(() => {
