@@ -127,22 +127,22 @@
       <div style="margin-top:10px;">
         <div style="font-size:12px;font-weight:700;color:#a855f7;margin-bottom:8px;">🎯 Plantillas predefinidas</div>
         <div id="kelsie-font-cards" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;margin-top:8px;">
-          <div class="font-preview-card" data-combo="Relationship of Mélodrame + Milker" style="cursor:pointer;background:#f4f4ee;color:#dc2626;border:2px solid #ff1e7a;border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s;">
+          <div class="font-preview-card" data-combo="Relationship of Mélodrame + Milker" style="cursor:pointer;background:#f4f4ee;color:#dc2626;border:2px solid #ff1e7a;border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s;" onclick="setTemplateFont('Relationship of Mélodrame', 'Milker');">
             <div style="font-family:'Relationship of Mélodrame',Georgia,serif;font-style:italic;font-size:15px;line-height:0.85;letter-spacing:0.02em;">Amazing</div>
             <div style="font-family:'Milker',Impact,sans-serif;font-weight:900;font-size:22px;line-height:0.88;letter-spacing:-0.03em;">GRACE</div>
             <div style="font-size:9px;font-weight:800;color:#18181b;margin-top:5px;letter-spacing:0.04em;">MÉLODRAME + MILKER</div>
           </div>
-          <div class="font-preview-card" data-combo="Relationship of Mélodrame + Rubik" style="cursor:pointer;background:#18181b;color:#ffe600;border:2px solid #334155;border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s;">
+          <div class="font-preview-card" data-combo="Relationship of Mélodrame + Rubik" style="cursor:pointer;background:#18181b;color:#ffe600;border:2px solid #334155;border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s;" onclick="setTemplateFont('Relationship of Mélodrame', 'Rubik');">
             <div style="font-family:'Relationship of Mélodrame',Georgia,serif;font-style:italic;font-size:19px;line-height:0.8;color:#ffffff;">Viral</div>
             <div style="font-family:'Rubik',system-ui,sans-serif;font-weight:900;font-size:21px;line-height:0.9;letter-spacing:-0.04em;">IMPACT</div>
             <div style="font-size:9px;font-weight:800;color:#94a3b8;margin-top:5px;letter-spacing:0.04em;">MÉLODRAME + RUBIK</div>
           </div>
-          <div class="font-preview-card" data-combo="Relationship of Mélodrame + Provicali" style="cursor:pointer;background:#0f172a;color:#00d4ff;border:2px solid #334155;border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s;">
+          <div class="font-preview-card" data-combo="Relationship of Mélodrame + Provicali" style="cursor:pointer;background:#0f172a;color:#00d4ff;border:2px solid #334155;border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s;" onclick="setTemplateFont('Relationship of Mélodrame', 'Provicali');">
             <div style="font-family:'Relationship of Mélodrame',Georgia,serif;font-style:italic;font-size:13px;line-height:0.9;color:#00e676;">FUTURO</div>
             <div style="font-family:'Provicali',Impact,sans-serif;font-weight:900;font-size:21px;line-height:0.9;letter-spacing:0.01em;">TECH 27</div>
             <div style="font-size:9px;font-weight:800;color:#cbd5e1;margin-top:5px;letter-spacing:0.04em;">MÉLODRAME + PROVICALI</div>
           </div>
-          <div class="font-preview-card" data-combo="Relationship of Mélodrame + Montserrat" style="cursor:pointer;background:#fef3c7;color:#92400e;border:2px solid #f59e0b;border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s;">
+          <div class="font-preview-card" data-combo="Relationship of Mélodrame + Montserrat" style="cursor:pointer;background:#fef3c7;color:#92400e;border:2px solid #f59e0b;border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s;" onclick="setTemplateFont('Relationship of Mélodrame', 'Montserrat');">
             <div style="font-family:'Relationship of Mélodrame',Georgia,serif;font-style:italic;font-size:16px;line-height:0.85;letter-spacing:0.02em;color:#78350f;">Editorial</div>
             <div style="font-family:'Montserrat',system-ui,sans-serif;font-weight:900;font-size:22px;line-height:0.88;letter-spacing:-0.03em;">GLOW</div>
             <div style="font-size:9px;font-weight:800;color:#92400e;margin-top:5px;letter-spacing:0.04em;">MÉLODRAME + MONTSERRAT</div>
@@ -363,6 +363,24 @@ function closeFontComboModal() {
   // No modal to close - font-combo-panel is inline
   const panel = document.getElementById("font-combo-panel");
   if (panel) panel.style.boxShadow = "0 10px 30px rgba(0,0,0,0.45)";
+}
+
+// Cargar plantilla de combinación de fuentes (llena los 4 selects y actualiza vista previa)
+function setTemplateFont(primaryFont, secondaryFont) {
+  const selects = document.querySelectorAll(".font-selector");
+  const font1Select = selects[0];
+  const font2Select = selects[1];
+
+  // Cargar la fuente principal en el selector 1
+  font1Select.value = primaryFont;
+  font1Select.dispatchEvent(new Event('change'));
+
+  // Cargar la fuente secundaria en el selector 2
+  font2Select.value = secondaryFont;
+  font2Select.dispatchEvent(new Event('change'));
+
+  // Actualizar la vista previa
+  updateLivePreview();
 }
 
 // Guardar combinación
