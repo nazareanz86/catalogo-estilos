@@ -62,6 +62,27 @@
       <label style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#1e293b;padding:6px 12px;border-radius:8px;border:1px solid #475569">
         <input type="checkbox" id="opt-alpha" style="accent-color:#10b981;width:16px;height:16px;cursor:pointer">
         <span style="font-size:13px;color:#f8fafc;font-weight:600">🏁 Fondo Transparente (Canal Alfa .mov)</span>
+    <div style="margin-top:14px;border-top:1px solid #374151;padding-top:14px;">
+      <div style="font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:4px;">🎙️ Paso 3 · Audio y Guion / Copy exacto:</div>
+      <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center;">
+        <input id="m-audio" class="audio-input" type="text" placeholder="Ruta del audio (opcional)" oninput="updatePromptText()">
+        <input id="m-file" type="file" accept="audio/*" style="display:none" onchange="if(this.files[0]){document.getElementById('m-audio').value=this.files[0].name;updatePromptText();}">
+        <label style="background:#374151;color:#f8fafc;border:none;border-radius:8px;padding:6px 12px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap">📂 Archivo</label>
+      </div>
+      <div style="margin-top:10px;">
+        <label for="user-copy-input" style="display:block;font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:4px;">✍️ Guion / Copy exacto (se añade automáticamente al prompt):</label>
+        <textarea id="user-copy-input" rows="2" placeholder="Pega aquí el texto exacto de tu guion..." style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:8px;font-size:13px;font-family:inherit;resize:vertical;"></textarea>
+      </div>
+      <div style="font-size:12px;font-weight:700;color:#94a3b8;margin:14px 0 6px 0;">📝 Vista previa del Prompt generado:</div>
+      <textarea id="m-text" class="prompt-area" readonly></textarea>
+      <div style="margin-top:12px;">
+        <div style="font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:6px;">🚀 Paso 4 · Copiar Prompt Listo:</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <button id="btn-copy-chat" type="button" style="background:#2563eb;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">📋 Copiar para Chat / Code</button>
+          <button id="btn-copy-term" type="button" style="background:#10b981;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">⚡ Copiar Comando Terminal</button>
+        </div>
+      </div>
+    </div>
       </label>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
@@ -90,58 +111,55 @@
       <h2 style="margin:0;color:#f8fafc;font-size:15px;letter-spacing:1px;">SUBTÍTULOS PARA VÍDEO (DAVINCI RESOLVE)</h2>
       <p style="margin:4px 0 0;font-size:12px;color:#94a3b8;">Estilos tipográficos y skills automáticas listas para aplicar en tu línea de tiempo.</p>
     </div>
-    <button id="btn-abrir-modal-sub" type="button" style="background:#2563eb;color:#fff;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;">+ Añadir estilo de subtítulos</button><button id="btn-combinar-font-sub" style="background:#ff1e7a;color:#fff;border:none;border-radius:8px;padding:10px 16px;font-weight:800;font-size:13px;cursor:pointer;margin-left:8px;box-shadow:0 4px 12px rgba(255,30,122,0.35);" onclick="document.getElementById('font-combo-modal').style.display='block';document.getElementById('font-modal-overlay').style.display='block';">🔤 Combinar fuentes y subtítulos</button>
+    <button id="btn-abrir-modal-sub" type="button" style="background:#2563eb;color:#fff;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;">+ Añadir estilo de subtítulos</button>
   </div>
-    <!-- Modal/Panel Nueva Combinación de Fuentes -->
-    <div id="font-combo-modal" style="display:none;position: fixed !important;z-index: 100000 !important;background:#18181b;border:2px solid #ff1e7a;border-radius:16px;padding:0;max-width:95vw;width:520px;max-height:90vh;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.6);font-family:inherit; inset: 0 !important;">
-      <div style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;">
-        <span style="font-weight:900;font-size:15px;color:#fff;">➕ Nueva Combinación de Fuentes</span>
-        <button id="close-font-modal" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer;padding:0 6px;line-height:1;">✕</button>
+
+    <div id="font-combo-panel" style="margin:18px 0;border:1px solid #334155;border-radius:14px;padding:18px;background:#0f172a;box-shadow:0 10px 30px rgba(0,0,0,0.45);">
+      <div style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);padding:12px 16px;border-radius:10px 10px 0 0;margin:-18px -18px 14px -18px;display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-weight:800;font-size:14px;color:#fff;">🔤 Combinador de Fuentes y Subtítulos</span>
+        <span style="font-size:11px;color:#ffe6e6;opacity:.9;">Vista previa en vivo + guardado en localStorage</span>
       </div>
-      <div style="padding:18px;overflow-y:auto;max-height:calc(90vh - 60px);">
-        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px;">
-          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Fuente 1 (Principal / Display)</label>
-          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Fuente 2 (Secundaria / Impacto)</label>
-        </div>
-        <div id="font-selectors-container" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px;">
-          <select class="font-selector" data-slot="1" style="background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:8px 10px;font-size:13px;cursor:pointer;width:100%;"></select>
-          <select class="font-selector" data-slot="2" style="background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:8px 10px;font-size:13px;cursor:pointer;width:100%;"></select>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px;">
-          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Fuente 3 (Opcional / Apoyo)</label>
-          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Fuente 4 (Opcional / Detalle)</label>
-        </div>
-        <div id="font-selectors-container-extra" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px;">
-          <select class="font-selector" data-slot="3" style="background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:8px 10px;font-size:13px;cursor:pointer;width:100%;"></select>
-          <select class="font-selector" data-slot="4" style="background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:8px 10px;font-size:13px;cursor:pointer;width:100%;"></select>
-        </div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px;">
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Fuente 1 (Principal / Display)</label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Fuente 2 (Secundaria / Impacto)</label>
+      </div>
+      <div id="font-selectors-container" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px;">
+        <select class="font-selector" data-slot="1" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 10px;font-size:13px;cursor:pointer;width:100%;"></select>
+        <select class="font-selector" data-slot="2" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 10px;font-size:13px;cursor:pointer;width:100%;"></select>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px;">
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Fuente 3 (Opcional / Apoyo)</label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Fuente 4 (Opcional / Detalle)</label>
+      </div>
+      <div id="font-selectors-container-extra" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px;">
+        <select class="font-selector" data-slot="3" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 10px;font-size:13px;cursor:pointer;width:100%;"></select>
+        <select class="font-selector" data-slot="4" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 10px;font-size:13px;cursor:pointer;width:100%;"></select>
+      </div>
 
-        <div style="margin-bottom:14px;padding:12px;background:#0f172a;border:1px solid #334155;border-radius:8px;">
-          <label style="display:block;font-size:12px;color:#a855f7;font-weight:700;margin-bottom:6px;">✍️ O escribe nombres personalizados (separados por +)</label>
-          <input type="text" id="custom-fonts-input" placeholder="Ej: Bebas Neue + Beautiful Dreams Brush + Inter" style="width:100%;background:#18181b;color:#f8fafc;border:1px solid #ff1e7a;border-radius:6px;padding:8px 10px;font-size:13px;box-sizing:border-box;">
-        </div>
+      <div style="margin-bottom:12px;padding:12px;background:#1e293b;border:1px solid #475569;border-radius:8px;">
+        <label style="display:block;font-size:12px;color:#a855f7;font-weight:700;margin-bottom:6px;">✍️ O escribe nombres personalizados (separados por +)</label>
+        <input type="text" id="custom-fonts-input" placeholder="Ej: Bebas Neue + Beautiful Dreams Brush + Inter" style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid #ff1e7a;border-radius:6px;padding:8px 10px;font-size:13px;box-sizing:border-box;">
+      </div>
 
-        <div style="margin-bottom:16px;">
-          <label style="display:block;font-size:12px;color:#a855f7;font-weight:700;margin-bottom:6px;">👁️ Vista Previa en Vivo (estilo tarjetas Kelsie)</label>
-          <div id="live-font-preview" style="background:#18181b;border:2px solid #334155;border-radius:10px;padding:16px 12px;min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:all 0.15s;">
-            <div id="preview-line1" style="font-family:Georgia,serif;font-style:italic;font-size:22px;line-height:0.9;letter-spacing:0.02em;color:#ff1e7a;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Amazing</div>
-            <div id="preview-line2" style="font-family:Impact,sans-serif;font-weight:900;font-size:28px;line-height:0.9;letter-spacing:-0.03em;color:#fff;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">GRACE</div>
-            <div id="preview-label" style="font-size:10px;font-weight:800;color:#94a3b8;margin-top:6px;letter-spacing:0.04em;">CARMINE + MILKER</div>
-          </div>
+      <div style="margin-bottom:14px;">
+        <label style="display:block;font-size:12px;color:#a855f7;font-weight:700;margin-bottom:6px;">👁️ Vista Previa en Vivo (estilo tarjetas Kelsie)</label>
+        <div id="live-font-preview" style="background:#0f172a;border:2px solid #334155;border-radius:10px;padding:16px 12px;min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:all 0.15s;">
+          <div id="preview-line1" style="font-family:Georgia,serif;font-style:italic;font-size:22px;line-height:0.9;letter-spacing:0.02em;color:#ff1e7a;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Amazing</div>
+          <div id="preview-line2" style="font-family:Impact,sans-serif;font-weight:900;font-size:28px;line-height:0.9;letter-spacing:-0.03em;color:#fff;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">GRACE</div>
+          <div id="preview-label" style="font-size:10px;font-weight:800;color:#94a3b8;margin-top:6px;letter-spacing:0.04em;">CARMINE + MILKER</div>
         </div>
+      </div>
 
-        <div style="margin-bottom:16px;">
-          <label style="display:block;font-size:12px;color:#a855f7;font-weight:700;margin-bottom:6px;">💾 Nombre para guardar esta combinación</label>
-          <input type="text" id="combo-name-input" placeholder="Ej: Mi Combo Épico" style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:8px 10px;font-size:13px;box-sizing:border-box;">
-        </div>
+      <div style="margin-bottom:14px;">
+        <label style="display:block;font-size:12px;color:#a855f7;font-weight:700;margin-bottom:6px;">💾 Nombre para guardar esta combinación</label>
+        <input type="text" id="combo-name-input" placeholder="Ej: Mi Combo Épico" style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:8px 10px;font-size:13px;box-sizing:border-box;">
+      </div>
 
-        <div style="display:flex;gap:10px;justify-content:flex-end;">
-          <button id="cancel-font-combo" style="background:#334155;color:#f8fafc;border:none;border-radius:8px;padding:10px 18px;font-weight:700;font-size:13px;cursor:pointer;">Cancelar</button>
-          <button id="save-font-combo" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-weight:900;font-size:13px;cursor:pointer;">💾 Guardar Combinación</button>
-        </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button id="cancel-font-combo" style="background:#334155;color:#f8fafc;border:none;border-radius:8px;padding:10px 18px;font-weight:700;font-size:13px;cursor:pointer;">Cancelar</button>
+        <button id="save-font-combo" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-weight:900;font-size:13px;cursor:pointer;">💾 Guardar Combinación</button>
       </div>
     </div>
-    <div id="font-modal-overlay" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:9999 !important;"></div>
 
   <div class="grid" id="grid-subtitulos" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;">
     <div class="card" onclick="const prompt='Usa /ponytail y /subtitulos-virales-kelsie. Genera subtítulos virales Kelsie (Estilo #0) con animación palabra por palabra a 60fps, modo Color Viral o Blanco y Negro, fuentes Relationship of Mélodrame + sans gruesas, logos multicolor reales, sin comas ni puntos, solo ¿? ¡!.'; document.getElementById('user-copy-input')?.value='';">
@@ -1315,12 +1333,6 @@ document.addEventListener("DOMContentLoaded", () => {
   .copy-btn.copied{background:#16a34a}
 </style>
 
-  <div id="audio-copy-wrap">
-    <div style="font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:4px;">🎙️ Paso 3 · Audio y Guion / Copy exacto:</div>Opcional: pega la ruta de tu audio para que se inserte automáticamente en el prompt:</p>
-    <div style="display:flex;gap:8px;margin-bottom:12px">
-      <input id="m-audio" class="audio-input" style="margin-bottom:0;flex:1" type="text" placeholder="Nombre del audio (o elige con el botón →)" oninput="updatePromptText()">
-      <input id="m-file" type="file" accept="audio/*" style="display:none" onchange="if(this.files[0]){document.getElementById('m-audio').value=this.files[0].name;updatePromptText();}">
-    </div>
 <div style="margin-top:10px;">
   <label for="user-copy-input" style="display:block;font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:4px;">✍️ Guion / Copy exacto (se añade automáticamente al prompt):</label>
   <textarea id="user-copy-input" rows="2"  style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:8px;font-size:13px;font-family:inherit;resize:vertical;"></textarea>
