@@ -2980,14 +2980,6 @@ function buildOptimalPrompt(num, name, audioPath) {
   return `Usa /ponytail y el estilo ${num} (${name}) de mi Catálogo Visual para animar el audio:\n"${ruta}"\n\nREGLAS OBLIGATORIAS (ahorro de tokens y cero errores):\n1. Transcribe primero con whisper-cli para sincronizar cada escena con la voz real.\n2. Construye la animación en HTML + SVG/Canvas determinista controlado exclusivamente por <div id="clock"> y requestAnimationFrame (sin @keyframes en elementos visuales ni Playwright).\n3. Da +1.5s de margen a data-duration respecto al audio y renderiza con ~/Documents/HyperFrames_Proyectos/node_modules/.bin/hyperframes render.`;
 }
 
-function updatePromptText() {
-  const audioVal = document.getElementById("m-audio").value;
-  const guion = document.getElementById("user-copy-input")?.value?.trim() || "";
-  const guionPart = guion ? "\n\nGUION DEL USUARIO:\n" + guion : "";
-  document.getElementById("m-text").value = buildOptimalPrompt(currentStyleNum, currentStyleName, audioVal) + guionPart;
-}
-
-
 function copyTerminalCmd() {
   const promptText = document.getElementById("m-text").value;
   const escaped = promptText.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, " ");
@@ -3011,16 +3003,6 @@ function copyReadyPrompt() {
   }, 2400);
 }
 
-document.querySelectorAll(".card").forEach(card => {
-  card.addEventListener("click", () => {
-    currentStyleNum = card.querySelector(".tag")?.textContent.trim() || "#18";
-    currentStyleName = card.querySelector("h3")?.textContent.trim() || "Founderz";
-    document.getElementById("m-title").textContent = `${currentStyleNum} · ${currentStyleName}`;
-    if(["#0","#01","#02"].includes(currentStyleNum)){document.getElementById("user-copy-input").value="";}
-    updatePromptText();
-    document.getElementById("prompt-modal").classList.add("open");
-  });
-});
 </script>
 
 
