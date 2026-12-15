@@ -18,6 +18,21 @@
   .info{padding:16px}
   .info h3{font-size:15px;font-weight:700;margin-bottom:6px;color:#f1f5f9}
   .info p{font-size:12px;line-height:1.45;color:#94a3b8}
+
+  /* Forced compact grid layout for artistic and explanatory styles */
+  #grid-artisticos, #grid-explicativos {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important;
+    gap: 16px !important;
+    width: 100% !important;
+  }
+  #grid-artisticos > *, #grid-explicativos > * {
+    width: auto !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    grid-column: auto !important;
+    margin: 0 !important;
+  }
 </style>
 </head>
 <body>
@@ -213,18 +228,17 @@
 <script>
 // Lista de fuentes disponibles (del catálogo + Fuentes bonitas + sistema)
 const FONT_CATALOG = [
-  // Fuentes del catálogo Kelsie existentes (actualizadas v9+)
   "Relationship of Mélodrame", "Milker", "Rubik", "Provicali", "Montserrat", "Inter",
-  // Fuentes del sistema / web-safe
   "Impact", "Georgia", "Brush Script MT", "system-ui", "Arial", "Helvetica",
   "Times New Roman", "Courier New", "Verdana", "Trebuchet MS", "Comic Sans MS",
-  "Bebas Neue", "Montserrat", "Oswald", "Roboto",
-  "Open Sans", "Lato", "Poppins", "Nunito", "Merriweather", "Playfair Display",
-  "Anton", "Changa One", "Fjalla One", "Archivo", "Cormorant Garamond",
-  "IBM Plex Mono", "Space Mono", "JetBrains Mono", "Fira Code",
-  "Shadow Light", "Balboa", "ID Grotesk", "Times", "Archivo ABRIL",
-  "Athelas", "Moara", "SANS UBER", "Arial Bold", "Provicali"
+  "Bebas Neue", "Oswald", "Roboto", "Open Sans", "Lato", "Poppins", "Nunito",
+  "Merriweather", "Playfair Display", "Anton", "Changa One", "Fjalla One", "Archivo",
+  "Cormorant Garamond", "IBM Plex Mono", "Space Mono", "JetBrains Mono", "Fira Code",
+  "Shadow Light", "Balboa", "ID Grotesk", "Times", "Archivo ABRIL", "Athelas", "Moara",
+  "SANS UBER", "Arial Bold"
 ];
+
+const DEFAULT_COMBOS = []; // Empty - only 4 predefined templates shown
 
 // Cargar combinaciones guardadas de localStorage
 function loadSavedCombos() {
@@ -1685,7 +1699,7 @@ document.addEventListener("DOMContentLoaded", () => {
     <div id="subs-mode-wrap" style="display:flex;align-items:center;gap:6px;background:#1e293b;padding:4px 10px;border-radius:8px;border:1px solid #475569">
       <span style="font-size:12px;color:#38bdf8;font-weight:700">💬 SUBTÍTULOS:</span>
       <select id="opt-subs-mode" style="background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:6px;padding:4px 8px;font-size:12.5px;cursor:pointer">
-        <option value="none" data-inject="SIN subtítulos hablados ni texto de locución en pantalla.">Sin subtítulos (solo animación)</option>
+        <option value="none">Sin subtítulos (solo animación)</option>
         <option value="normal" data-inject="">Subtítulos tradicionales</option>
         <option value="kelsie" data-skill="~/.claude/skills/subtitulos-virales-kelsie/SKILL.md">#0 Virales Kelsie (Diseño + SFX)</option>
         <option value="dinamicos">#01 Subtítulos Virales Dinámicos</option>
@@ -1803,15 +1817,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <script>
   // FONT_CATALOG already declared in block 1
-"Relationship of Mélodrame", "Milker", "Rubik", "Provicali", "Montserrat", "Inter",
-  "Impact", "Georgia", "Brush Script MT", "system-ui", "Arial", "Helvetica",
-  "Times New Roman", "Courier New", "Verdana", "Trebuchet MS", "Comic Sans MS",
-  "Bebas Neue", "Oswald", "Roboto", "Open Sans", "Lato", "Poppins", "Nunito",
-  "Merriweather", "Playfair Display", "Anton", "Changa One", "Fjalla One", "Archivo",
-  "Cormorant Garamond", "IBM Plex Mono", "Space Mono", "JetBrains Mono", "Fira Code",
-  "Shadow Light", "Balboa", "ID Grotesk", "Times", "Archivo ABRIL", "Athelas", "Moara",
-  "SANS UBER", "Arial Bold"
-
+  const defaultComboNames = [];
 function loadSavedCombos() {
   try { return JSON.parse(localStorage.getItem("kelsie-custom-font-combos") || "[]"); } catch { return []; }
 }
@@ -1935,6 +1941,11 @@ function populateLocalStorageCombos() {
   });
 }
 
+// Alias: las tarjetas de subtítulos llaman a updateModalPrompt()
+function updateModalPrompt() {
+  return updatePrompt();
+}
+
 function updatePrompt() {
   const title = document.getElementById("m-title")?.textContent || "Estilo";
   const orient = document.getElementById("opt-orient")?.value || "vertical";
@@ -1947,8 +1958,8 @@ function updatePrompt() {
   const alpha = document.getElementById("opt-alpha")?.checked || false;
   const guion = document.getElementById("m-text")?.value || "";
 
-  // Detectar si es un estilo de subtítulos (#0, #01, #02)
-  const isSubtitleStyle = title.includes("#0") || title.includes("#01") || title.includes("#02");
+  // Detectar si es un estilo de subtítulos (#0, #01, #02) — evitar falsos positivos en #10, #20
+  const isSubtitleStyle = title.startsWith("#0 ") || title.startsWith("#01") || title.startsWith("#02");
 
   // Mostrar/ocultar fila SUBTÍTULOS según el tipo de estilo
   const subsModeWrap = document.getElementById("subs-mode-wrap");
@@ -1965,8 +1976,11 @@ function updatePrompt() {
     if (mText && !mText.dataset.userTyped) {
       mText.value = "";
     }
+    // Asegurar guion vacío para estilos de subtítulos
+    const userCopy = document.getElementById("user-copy-input");
+    if (userCopy) userCopy.value = "";
 
-    if (title.includes("#0 · Kelsie") || title.includes("#0 Virales Kelsie")) {
+    if (title.startsWith("#0 · Kelsie") || title.startsWith("#0 Virales Kelsie")) {
       prompt = `Usa /ponytail y /subtitulos-virales-kelsie. Genera subtítulos virales Kelsie (Estilo #0) con animación palabra por palabra a 60fps, modo Color Viral o Blanco y Negro, fuentes Relationship of Mélodrame + sans gruesas, logos multicolor reales, sin comas ni puntos, solo ¿? ¡!.`;
       if (orient === "vertical") prompt += ` Renderízalo vertical 9:16 (1080x1920) 30fps.`;
       else prompt += ` Renderízalo horizontal 16:9 (1920x1080) 30fps.`;
