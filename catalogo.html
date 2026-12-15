@@ -196,6 +196,247 @@
 }
 </style>
 
+
+
+<style id="equal-top-cards">
+#top-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 20px !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  max-width: 1440px !important;
+  margin: 0 auto 36px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+#top-grid-left, #top-grid-right {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#top-grid-left > section,
+#top-grid-right > div:first-child,
+#top-grid-right > section:first-child {
+  flex: 1 1 auto !important;
+  height: 100% !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  box-sizing: border-box !important;
+}
+#top-grid-left h2, #top-grid-right h2 {
+  margin-top: 0 !important;
+}
+</style>
+
+
+<style id="plantillas-hover-active">
+.preset-card, [onclick*="applyPreset"], [onclick*="selectPreset"], [onclick*="cargarPlantilla"], [onclick*="nuevaCombinacion"] {
+  cursor: pointer !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, filter 0.16s ease !important;
+  border: 2px solid transparent !important;
+}
+.preset-card:hover, [onclick*="applyPreset"]:hover, [onclick*="selectPreset"]:hover, [onclick*="cargarPlantilla"]:hover, [onclick*="nuevaCombinacion"]:hover {
+  transform: translateY(-4px) scale(1.03) !important;
+  border-color: rgba(251, 191, 36, 0.85) !important;
+  box-shadow: 0 10px 24px rgba(251, 191, 36, 0.28), 0 0 14px rgba(255, 255, 255, 0.18) !important;
+  filter: brightness(1.08) !important;
+}
+.preset-selected {
+  transform: translateY(-3px) scale(1.02) !important;
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35), 0 12px 26px rgba(56, 189, 248, 0.35) !important;
+}
+</style>
+
+
+<style id="favoritos-system-css">
+.card { position: relative !important; }
+.fav-star-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 25;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(9, 13, 22, 0.72);
+  color: #94a3b8;
+  font-size: 15px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.fav-star-btn:hover {
+  transform: scale(1.15);
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.7);
+  background: rgba(15, 23, 42, 0.92);
+}
+.fav-star-btn.is-fav {
+  color: #fbbf24;
+  border-color: #fbbf24;
+  background: rgba(120, 53, 15, 0.85);
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.45);
+}
+#sec-favoritos {
+  width: 100%;
+  margin: 0 auto 34px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(120, 53, 15, 0.22) 0%, rgba(15, 23, 42, 0.75) 100%);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  box-sizing: border-box;
+}
+#grid-favoritos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+  margin-top: 16px;
+}
+</style>
+
+
+<style id="full-bleed-width">
+body {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+  box-sizing: border-box !important;
+}
+#top-grid, #sec-favoritos, #sec-subtitulos, #sec-cine-full {
+  grid-column: 1 / -1 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+</style>
+
+
+<style id="rich-text-toolbar-css">
+.rt-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin: 8px 0 10px;
+}
+.rt-btn {
+  background: rgba(30, 41, 59, 0.9);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.rt-btn:hover {
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+.rt-btn.active {
+  background: #0284c7;
+  border-color: #38bdf8;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+}
+.rt-slider-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #cbd5e1;
+  background: rgba(30, 41, 59, 0.55);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.rt-slider-group input[type="range"] {
+  width: 78px;
+  accent-color: #38bdf8;
+  cursor: pointer;
+}
+</style>
+
+
+<style id="visual-font-picker-css">
+.vfp-wrap {
+  position: relative;
+  width: 100%;
+}
+.vfp-trigger {
+  width: 100%;
+  background: rgba(15, 23, 42, 0.9);
+  color: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease;
+}
+.vfp-trigger:hover {
+  border-color: #38bdf8;
+}
+.vfp-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 240px;
+  overflow-y: auto;
+  background: #0f172a;
+  border: 1px solid #38bdf8;
+  border-radius: 10px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+  z-index: 9999;
+  padding: 4px;
+  scrollbar-width: thin;
+}
+.vfp-menu.open {
+  display: block;
+}
+.vfp-item {
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: #e2e8f0;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.12s ease;
+}
+.vfp-item:hover {
+  background: rgba(56, 189, 248, 0.2);
+  color: #ffffff;
+}
+.vfp-item small {
+  font-family: system-ui, sans-serif !important;
+  font-size: 10px;
+  color: #94a3b8;
+}
+</style>
+
 </head>
 <body>
 <header>
@@ -205,8 +446,9 @@
 
 <!-- ESCANER DE VIDEO DE REFERENCIA - Sección destacada en la parte superior -->
 <!-- GRID SUPERIOR 2 COLUMNAS: Escáner (izq) + Combinador (der) -->
-<div id="top-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch;margin-bottom:42px;">
-  <div id="top-grid-left"><section id="scanner-ref" style="background:linear-gradient(135deg,#0B1220,#111827);border:1px solid #374151;border-radius:18px;padding:28px;margin-bottom:42px;position:relative;overflow:hidden">
+<div id="top-grid" style="max-width:1280px;margin:0 auto 42px;grid-template-columns:1fr 1fr !important;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch;margin-bottom:42px;">
+  <div id="top-grid-left" style="min-width:0;">
+<section id="scanner-ref" style="background:linear-gradient(135deg,#0B1220,#111827);border:1px solid #374151;border-radius:18px;padding:28px;margin-bottom:42px;position:relative;overflow:hidden">
   <div style="position:absolute;top:0;right:0;width:220px;height:220px;background:radial-gradient(circle at top right,rgba(56,189,248,.15),transparent 70%);pointer-events:none"></div>
   <div style="position:relative;z-index:1">
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
@@ -242,9 +484,9 @@
         <input type="checkbox" id="opt-alpha" style="accent-color:#10b981;width:16px;height:16px;cursor:pointer">
         <span style="font-size:13px;color:#f8fafc;font-weight:600">🏁 Fondo Transparente (Canal Alfa .mov)</span>
     
-      </div>
-    </div>
       </label>
+    </div>
+      </div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
       <button id="btn-copy-chat" type="button" style="background:#2563eb;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">📋 Copiar para Chat / Code</button>
@@ -259,13 +501,15 @@
           <span id="ref-audio-name" style="display:flex;align-items:center;height:48px;padding:0 14px;background:#090d16;border:1px solid #1f2937;border-radius:10px;color:#64748b;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Ningún archivo seleccionado</span>
         </div>
       </div>
-    </div>
+    
 
 
 
-    </div>
-  </section></div>
-  <div id="top-grid-right"><div id="font-combo-panel" style="margin:18px 0;border:1px solid #334155;border-radius:14px;padding:18px;background:#0f172a;box-shadow:0 10px 30px rgba(0,0,0,0.45);">
+    
+  </section>
+</div>
+<div id="top-grid-right" style="min-width:0;">
+<div id="font-combo-panel" style="margin:18px 0;border:1px solid #334155;border-radius:14px;padding:18px;background:#0f172a;box-shadow:0 10px 30px rgba(0,0,0,0.45);">
       <div style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);padding:12px 16px;border-radius:10px 10px 0 0;margin:-18px -18px 14px -18px;display:flex;align-items:center;justify-content:space-between;">
         <span style="font-weight:800;font-size:14px;color:#fff;">🔤 Combinador de Fuentes y Subtítulos</span>
         <span style="font-size:11px;color:#ffe6e6;opacity:.9;">Vista previa en vivo + guardado en localStorage</span>
@@ -279,9 +523,9 @@
         <select class="font-selector" data-slot="2" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 10px;font-size:13px;cursor:pointer;width:100%;"></select>
       </div>
       <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px;">
-        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Peso Fuente 1</label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Tamaño Fuente (px)</label>
         <input type="number" id="font1-weight-input" min="100" max="900" value="400" style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:6px;padding:6px 10px;font-size:13px;text-align:center;">
-        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Peso Fuente 2</label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Interlineado</label>
         <input type="number" id="font2-weight-input" min="100" max="900" value="400" style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:6px;padding:6px 10px;font-size:13px;text-align:center;">
       </div>
       <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px;">
@@ -346,6 +590,7 @@
         <button id="save-font-combo" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-weight:900;font-size:13px;cursor:pointer;">💾 Guardar Combinación</button>
       </div>
     </div></div>
+</div>
 </div>
 
 <section id="sec-subtitulos" style="max-width:1280px;margin:28px auto 36px;padding:22px;border-radius:16px;background:linear-gradient(180deg,#0f172a 0%,#0b1120 100%);border:1px solid #1e293b;">
@@ -1709,109 +1954,1150 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
 
 <script id="modal-maestro-completo">
 (function() {
-  window._modalState = window._modalState || { nombre: "", desc: "", soloSubtitulo: false };
+  window._modalState = { nombre: "", desc: "", soloSubtitulo: false };
 
-  function getEls() {
+  function getModalDom() {
     const modal = document.getElementById("prompt-modal");
     if (!modal) return {};
-    const selects = Array.from(modal.querySelectorAll("select"));
-    const subSelect = selects.find(s => Array.from(s.options).some(o => o.text.includes("BigDeal") || o.text.includes("Kelsie") || o.text.includes("Sin subt")));
-    const oriSelect = selects.find(s => s !== subSelect);
-    const subRow = subSelect ? (subSelect.closest("div") || subSelect.parentElement) : null;
-    const chkAlpha = modal.querySelector('input[type="checkbox"]');
-    const textareas = Array.from(modal.querySelectorAll("textarea"));
-    const guionBox = textareas[0] || null;
-    const promptBox = textareas[1] || textareas[0] || null;
-    return { modal, oriSelect, subSelect, subRow, chkAlpha, guionBox, promptBox };
+    const titleEl = document.getElementById("m-title");
+    const oriEl = document.getElementById("opt-orient");
+    const subsWrap = document.getElementById("subs-mode-wrap");
+    const subsEl = document.getElementById("opt-subs-mode");
+    const alphaEl = document.getElementById("opt-alpha");
+
+    const visibleTextareas = Array.from(modal.querySelectorAll("textarea")).filter(
+      t => t.id !== "user-copy-input" && t.style.display !== "none"
+    );
+    const guionBox = visibleTextareas[0] || null;
+    const promptBox = visibleTextareas[1] || null;
+    return { modal, titleEl, oriEl, subsWrap, subsEl, alphaEl, guionBox, promptBox };
   }
 
-  function textoSkillSub(identificador, orientacion) {
-    const id = (identificador || "").trim();
-    if (id.startsWith("#02") || id.includes("BigDeal")) {
-      return `Usa la skill \`~/.claude/skills/subtitulos-bigdeal-estate-davinci/scripts/subtitulos_bigdeal_estate_davinci.py\` para generar los subtítulos estilo #02 BigDeal Estate · Editorial Jerárquico en DaVinci Resolve (${orientacion}), respetando su propia tipografía, jerarquía y animación nativa de la skill.`;
+  function buildSkillText(subVal, orientTxt) {
+    const v = (subVal || "").trim();
+    if (v === "bigdeal" || v.startsWith("#02") || v.includes("BigDeal")) {
+      let extraKo = "";
+      const koBtn = document.querySelector('.rt-btn[data-fmt="knockout"]');
+      const koSlider = document.getElementById("rt-kow-slider");
+      if (koBtn && koBtn.classList.contains("active")) {
+        const px = koSlider ? koSlider.value : "10";
+        extraKo = ` Además, SOLO en las líneas donde una palabra destacada se solape verticalmente sobre otra (interlineado compacto), aplica el efecto Trazo Invisible / Knockout transparente de ${px}px (recorte limpio dejando ver el video de fondo sin bordes sólidos).`;
+      }
+      return `Usa la skill ~/.claude/skills/subtitulos-bigdeal-estate-davinci/scripts/subtitulos_bigdeal_estate_davinci.py para generar los subtítulos estilo #02 BigDeal Estate · Editorial Jerárquico en DaVinci Resolve (${orientTxt}), respetando su propia tipografía, jerarquía y animación nativa de la skill.${extraKo}`;
     }
-    if (id.startsWith("#01") || id.includes("Virales Dinámicos")) {
-      return `Usa la skill de subtítulos #01 Virales Dinámicos en \`~/.claude/skills/\` para generar los subtítulos en DaVinci Resolve (${orientacion}) con sus propias tarjetas, resaltados y animación nativa de la skill.`;
+    if (v === "dinamicos" || v.startsWith("#01") || v.includes("Virales Dinámicos")) {
+      return `Usa la skill de subtítulos #01 Virales Dinámicos en ~/.claude/skills/ para generar los subtítulos en DaVinci Resolve (${orientTxt}) con sus propias tarjetas, resaltados y animación nativa de la skill.`;
     }
-    if (id.startsWith("#0") || id.includes("Kelsie")) {
-      return `Usa la skill de subtítulos #0 Kelsie Style en \`~/.claude/skills/\` para generar los subtítulos en DaVinci Resolve (${orientacion}) con su propia paleta semántica, palabras resaltadas, ProRes 4444 transparente y SFX \`.wav\` nativos de la skill.`;
+    if (v === "kelsie" || v.startsWith("#0") || v.includes("Kelsie")) {
+      return `Usa la skill de subtítulos #0 Virales Kelsie en ~/.claude/skills/subtitulos-virales-kelsie/SKILL.md para generar los subtítulos en DaVinci Resolve (${orientTxt}) con su propia paleta semántica, palabras resaltadas, ProRes 4444 transparente y SFX .wav nativos de la skill.`;
     }
-    return "";
+    if (v === "normal") {
+      return `Incluye subtítulos tradicionales limpios y legibles sincronizados con el audio (${orientTxt}).`;
+    }
+    return "Sin subtítulos hablados ni texto de locución en pantalla (solo animación visual).";
   }
 
   window.actualizarPromptMaestro = function() {
-    const { oriSelect, subSelect, chkAlpha, guionBox, promptBox } = getEls();
+    const { oriEl, subsEl, alphaEl, guionBox, promptBox } = getModalDom();
     if (!promptBox) return;
 
-    const orientacion = oriSelect && oriSelect.selectedOptions[0] ? oriSelect.selectedOptions[0].textContent.trim() : "Vertical 9:16 (1080x1920)";
-    const esAlpha = chkAlpha ? chkAlpha.checked : false;
-    const guion = (guionBox && guionBox !== promptBox) ? guionBox.value.trim() : "";
+    const orientTxt = oriEl && oriEl.selectedOptions[0] ? oriEl.selectedOptions[0].textContent.trim() : "Vertical 9:16 (1080x1920)";
+    const esAlpha = alphaEl ? alphaEl.checked : false;
+    const guionTxt = guionBox ? guionBox.value.trim() : "";
 
     if (window._modalState.soloSubtitulo) {
-      const baseSub = textoSkillSub(window._modalState.nombre, orientacion);
-      const lineas = [
+      const skillLine = buildSkillText(window._modalState.nombre, orientTxt);
+      promptBox.value = [
         `Usa /ponytail y /effort low (FreeLLMAPI).`,
-        baseSub,
-        guion ? `
-GUION / VOZ EN OFF EXACTO:
-"${guion}"` : ""
-      ].filter(Boolean);
-      promptBox.value = lineas.join("
-");
+        skillLine,
+        guionTxt ? `\nGUION / VOZ EN OFF EXACTO:\n"${guionTxt}"` : ""
+      ].filter(Boolean).join("\n");
       return;
     }
 
-    const subVal = subSelect ? subSelect.value : "";
-    const subTxt = subSelect && subSelect.selectedOptions[0] ? subSelect.selectedOptions[0].textContent.trim() : subVal;
-    const skillSub = textoSkillSub(subTxt || subVal, orientacion);
+    const subVal = subsEl ? subsEl.value : "none";
+    const skillLine = buildSkillText(subVal, orientTxt);
 
-    const lineas = [
-      `Usa /ponytail y /effort low (FreeLLMAPI) para animar "${window._modalState.nombre}" en ${orientacion}.`,
-      window._modalState.desc ? `• ESTÉTICA VISUAL: ${window._modalState.desc}` : "",
-      skillSub ? `• SUBTÍTULOS (CON SU PROPIO ESTILO DE SKILL): ${skillSub}` : "• SUBTÍTULOS: Sin subtítulos (solo animación).",
-      esAlpha ? "• CANAL ALFA TRANSPARENTE: Renderiza con fondo transparente (`davinci-alpha` / ProRes 4444 `.mov`)." : "• SALIDA: MP4 H.264 listo para DaVinci Resolve Studio 21.",
-      guion ? `
-• GUION / VOZ EN OFF EXACTO:
-"${guion}"` : "",
+    promptBox.value = [
+      `Usa /ponytail y /effort low (FreeLLMAPI) para animar el estilo "${window._modalState.nombre}" en formato ${orientTxt}.`,
+      window._modalState.desc ? `• INDICACIONES VISUALES DEL ESTILO: ${window._modalState.desc}` : "",
+      `• SUBTÍTULOS: ${skillLine}`,
+      esAlpha
+        ? `• CANAL ALFA TRANSPARENTE: Renderiza con fondo transparente (davinci-alpha / ProRes 4444 .mov) listo para superponer en DaVinci Resolve.`
+        : `• FORMATO DE SALIDA: MP4 H.264 de alta calidad listo para DaVinci Resolve Studio 21.`,
+      (function() {
+        const cfg = window.getCombinadorConfig ? window.getCombinadorConfig() : null;
+        if (!cfg) return "";
+        const nombreComb = cfg.presetName ? `Plantilla "${cfg.presetName}"` : "Combinación personalizada";
+        const listaFuentes = cfg.fuentes.length ? cfg.fuentes.join(" + ") : "Fuentes de la plantilla";
+        const fmtTxt = cfg.formatos.length ? ` | Estilo: ${cfg.formatos.join(", ")}` : "";
+        const koTxt = (cfg.knockout && cfg.leading < 0.95)
+          ? ` | Trazo Invisible (Knockout): ${cfg.koWidth}px transparente (máscara SVG/Fusion) aplicado SOLO en las líneas que se solapen`
+          : "";
+        return `• TIPOGRAFÍA (COMBINADOR DE FUENTES): Usa ${nombreComb} (${listaFuentes}), Texto 1: ${cfg.size1}px / Texto 2: ${cfg.size2}px, Interlineado ${cfg.leading.toFixed(2)}${fmtTxt}${koTxt}.`;
+      })(),
+      guionTxt ? `\n• GUION / COPY EXACTO (VOZ EN OFF):\n"${guionTxt}"` : "",
       "",
       "5 REGLAS DE ORO PARA ANIMAR (OBLIGATORIAS):",
-      "1. Margen de seguridad: añade siempre `+1.5s` extra en `data-duration` para no cortar el cierre.",
-      "2. Sincronización exacta: usa `whisper-cli` y ejecuta FFmpeg SIN `-shortest`.",
-      "3. Carpeta oficial: guarda el `index.html` dentro de `~/Documents/HyperFrames_Proyectos/`.",
-      "4. Flujo eficiente: ejecuta con `--dangerously-skip-permissions` sin saturar contexto.",
-      "5. Verificación final: comprueba duración exacta de audio y video antes de entregar."
-    ].filter(Boolean);
-
-    promptBox.value = lineas.join("
-");
+      "1. Margen de seguridad: añade siempre +1.5s extra en data-duration para que ninguna animación se corte antes de tiempo.",
+      "2. Sincronización de audio: usa whisper-cli y ejecuta FFmpeg SIN -shortest.",
+      "3. Ubicación oficial: guarda el proyecto index.html dentro de ~/Documents/HyperFrames_Proyectos/.",
+      "4. Ahorro de tokens y permisos: ejecuta con --dangerously-skip-permissions y edita por bloques sin saturar contexto.",
+      "5. Verificación final: comprueba duración exacta de video y audio antes de entregar."
+    ].filter(Boolean).join("\n");
   };
 
   window.abrirModalEstilo = function(nombre, desc, soloSubtitulo) {
-    window._modalState = { nombre: nombre || "", desc: desc || "", soloSubtitulo: !!soloSubtitulo };
-    const { modal, subSelect, subRow } = getEls();
+    window._modalState = {
+      nombre: nombre || "Estilo seleccionado",
+      desc: desc || "",
+      soloSubtitulo: !!soloSubtitulo
+    };
+    const { modal, titleEl, subsWrap, subsEl } = getModalDom();
     if (!modal) return;
-    const h2 = modal.querySelector("h2, .modal-title, [id*='title']");
-    if (h2) h2.textContent = window._modalState.nombre;
-    if (subRow) subRow.style.display = soloSubtitulo ? "none" : "";
-    if (!soloSubtitulo && subSelect) subSelect.style.display = "";
-    modal.style.display = "flex";
-    modal.classList.add("active", "open");
-    setTimeout(window.actualizarPromptMaestro, 0);
+
+    if (titleEl) titleEl.textContent = window._modalState.nombre;
+    if (subsWrap) subsWrap.style.display = soloSubtitulo ? "none" : "flex";
+    if (!soloSubtitulo && subsEl) subsEl.style.display = "";
+
+    modal.style.setProperty("display", "flex", "important");
+    modal.classList.add("open", "active");
+    window.actualizarPromptMaestro();
   };
 
-  // Interceptar TODOS los eventos dentro de #prompt-modal en fase de captura para que el script viejo no lo sobrescriba
-  const modalEl = document.getElementById("prompt-modal");
-  if (modalEl) {
-    ["input", "change", "keyup"].forEach(evtName => {
-      modalEl.addEventListener(evtName, function(e) {
-        if (e.target && e.target.tagName === "TEXTAREA" && e.target === getEls().promptBox) return;
-        e.stopImmediatePropagation();
-        window.actualizarPromptMaestro();
+  window.updatePrompt = window.actualizarPromptMaestro;
+
+  document.addEventListener("click", function(e) {
+    if (e.target.closest(".fav-star-btn")) return;
+    const card = e.target.closest(".card");
+    if (!card) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+
+    const h3 = card.querySelector("h3");
+    const p = card.querySelector("p");
+    const tag = card.querySelector(".badge, .tag");
+    const titulo = h3 ? h3.textContent.trim() : "Estilo";
+    const desc = p ? p.textContent.trim() : "";
+    const tagTxt = tag ? tag.textContent.trim() : "";
+    const fullTitle = (tagTxt && !titulo.startsWith(tagTxt)) ? `${tagTxt} · ${titulo}` : titulo;
+    const esSub = !!card.closest("#sec-subtitulos") || /^#0(?:1|2)?\b/.test(fullTitle);
+
+    window.abrirModalEstilo(fullTitle, desc, esSub);
+  }, true);
+
+  document.addEventListener("change", function(e) {
+    if (e.target && e.target.closest("#prompt-modal")) {
+      e.stopImmediatePropagation();
+      window.actualizarPromptMaestro();
+    }
+  }, true);
+
+  document.addEventListener("input", function(e) {
+    if (e.target && e.target.closest("#prompt-modal")) {
+      const { promptBox } = getModalDom();
+      if (e.target === promptBox) return;
+      e.stopImmediatePropagation();
+      window.actualizarPromptMaestro();
+    }
+  }, true);
+})();
+</script>
+
+
+
+
+
+
+
+
+<script id="live-font-preview-fix">
+(function() {
+  const loadedFonts = new Set();
+  function ensureGoogleFont(fontName) {
+    const clean = (fontName || "").replace(/['"]/g, "").trim();
+    if (!clean || clean.startsWith("-") || clean.toLowerCase().includes("seleccionar") || loadedFonts.has(clean)) return;
+    loadedFonts.add(clean);
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "https://googleapis.com" + encodeURIComponent(clean).replace(/%20/g, "+") + ":wght@100;200;300;400;500;600;700;800;900&display=swap";
+    document.head.appendChild(link);
+  }
+
+  function getPreviewBox(rightCol) {
+    const previewLabel = Array.from(rightCol.querySelectorAll("*")).find(el => el.children.length === 0 && el.textContent.includes("Vista Previa en Vivo"));
+    return previewLabel ? previewLabel.nextElementSibling : null;
+  }
+
+  function syncCardVisualToPreview(card) {
+    const rightCol = document.getElementById("top-grid-right");
+    const previewBox = getPreviewBox(rightCol);
+    if (!previewBox || !card) return;
+    if (card.textContent.includes("Nueva")) return;
+
+    const cs = window.getComputedStyle(card);
+    previewBox.style.setProperty("background", cs.background || cs.backgroundColor, "important");
+    previewBox.style.setProperty("background-color", cs.backgroundColor, "important");
+    previewBox.style.setProperty("border-color", cs.borderColor || "#38bdf8", "important");
+    previewBox.style.setProperty("box-shadow", cs.boxShadow, "important");
+
+    const srcLines = Array.from(card.querySelectorAll("div, span, p")).filter(el => el.children.length === 0 && el.textContent.trim().length > 0);
+    const dstLines = Array.from(previewBox.querySelectorAll("div, span, p")).filter(el => el.children.length === 0 && el.textContent.trim().length > 0);
+
+    for (let i = 0; i < Math.min(srcLines.length, dstLines.length); i++) {
+      const scs = window.getComputedStyle(srcLines[i]);
+      dstLines[i].textContent = srcLines[i].textContent;
+      dstLines[i].style.setProperty("font-family", scs.fontFamily, "important");
+      dstLines[i].style.setProperty("font-weight", scs.fontWeight, "important");
+      dstLines[i].style.setProperty("font-style", scs.fontStyle, "important");
+      dstLines[i].style.setProperty("color", scs.color, "important");
+      dstLines[i].style.setProperty("text-shadow", scs.textShadow, "important");
+    }
+  }
+
+  function updateFromDropdowns() {
+    const rightCol = document.getElementById("top-grid-right");
+    if (!rightCol) return;
+    const selects = Array.from(rightCol.querySelectorAll("select"));
+    const inputs = Array.from(rightCol.querySelectorAll("input"));
+    const numInputs = inputs.filter(i => i.type === "number");
+    const customInput = inputs.find(i => i.type === "text" && (i.placeholder || "").includes("+"));
+
+    const getVal = (sel) => {
+      if (!sel) return "";
+      const txt = sel.selectedOptions && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent.trim() : sel.value;
+      if (!txt || txt.startsWith("—") || txt.toLowerCase().includes("seleccionar")) return "";
+      return txt.replace(/\s*\(.*?\)\s*/g, "").trim();
+    };
+
+    let f1 = getVal(selects[0]);
+    let f2 = getVal(selects[1]);
+    let f3 = getVal(selects[2]);
+    let f4 = getVal(selects[3]);
+
+    if (customInput && customInput.value.trim()) {
+      const parts = customInput.value.split("+").map(s => s.trim()).filter(Boolean);
+      if (parts[0]) f1 = parts[0];
+      if (parts[1]) f2 = parts[1];
+      if (parts[2]) f3 = parts[2];
+      if (parts[3]) f4 = parts[3];
+    }
+
+    const w1 = numInputs[0] && numInputs[0].value ? numInputs[0].value : "400";
+    const w2 = numInputs[1] && numInputs[1].value ? numInputs[1].value : "900";
+    [f1, f2, f3, f4].forEach(ensureGoogleFont);
+
+    const previewBox = getPreviewBox(rightCol);
+    if (!previewBox) return;
+    const lines = Array.from(previewBox.querySelectorAll("div, span, p")).filter(el => el.children.length === 0 && el.textContent.trim().length > 0);
+    if (lines[0] && f1) {
+      lines[0].style.setProperty("font-family", `'${f1}', serif`, "important");
+      lines[0].style.setProperty("font-weight", w1, "important");
+    }
+    if (lines[1] && (f2 || f1)) {
+      lines[1].style.setProperty("font-family", `'${f2 || f1}', sans-serif`, "important");
+      lines[1].style.setProperty("font-weight", w2, "important");
+    }
+    if (lines[2]) {
+      const usados = [f1, f2, f3, f4].filter(Boolean);
+      if (usados.length) lines[2].textContent = usados.join(" + ");
+    }
+  }
+
+  function init() {
+    const rightCol = document.getElementById("top-grid-right");
+    if (!rightCol) return;
+    const labels = Array.from(rightCol.querySelectorAll("*")).filter(el => el.children.length === 0 && el.textContent.trim().includes("Plantillas predefinidas"));
+    if (labels.length && labels[0].nextElementSibling) {
+      const grid = labels[0].nextElementSibling;
+      grid.style.maxHeight = "188px";
+      grid.addEventListener("click", (e) => {
+        const card = Array.from(grid.children).find(c => c.contains(e.target));
+        if (card) setTimeout(() => syncCardVisualToPreview(card), 30);
       }, true);
+    }
+
+    rightCol.addEventListener("change", () => setTimeout(updateFromDropdowns, 30));
+    rightCol.addEventListener("input", () => setTimeout(updateFromDropdowns, 10));
+    rightCol.querySelectorAll('input[type="number"]').forEach((numEl, idx) => {
+      ["input", "change", "keyup", "click"].forEach(ev => {
+        numEl.addEventListener(ev, () => {
+          const previewBox = getPreviewBox(rightCol);
+          if (!previewBox) return;
+          const lines = Array.from(previewBox.querySelectorAll("div, span, p")).filter(el => el.children.length === 0 && el.textContent.trim().length > 0);
+          const w = Math.max(100, Math.min(900, parseInt(numEl.value || (idx === 0 ? "400" : "900"), 10) || 400));
+          if (lines[idx]) {
+            lines[idx].style.setProperty("font-weight", String(w), "important");
+            // Refuerzo visual inmediato para fuentes que no tienen todos los ejes (100-900)
+            if (w >= 750) {
+              const stroke = ((w - 700) / 200 * 0.9).toFixed(2);
+              lines[idx].style.setProperty("-webkit-text-stroke", `${stroke}px currentColor`, "important");
+              lines[idx].style.setProperty("opacity", "1", "important");
+            } else if (w <= 300) {
+              lines[idx].style.setProperty("-webkit-text-stroke", "0px transparent", "important");
+              lines[idx].style.setProperty("opacity", (0.68 + (w / 1000)).toFixed(2), "important");
+            } else {
+              lines[idx].style.setProperty("-webkit-text-stroke", "0px transparent", "important");
+              lines[idx].style.setProperty("opacity", "1", "important");
+            }
+          }
+        });
+      });
     });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => setTimeout(init, 200));
+  } else {
+    setTimeout(init, 200);
   }
 })();
 </script>
 
+
+
+
+
+
+<script id="favoritos-system-js">
+(function() {
+  const STYLE_FAVS_KEY = "catalogo_estilos_favoritos_v1";
+  const FONT_FAVS_KEY = "catalogo_fuentes_favoritas_v1";
+
+  function getList(k) {
+    try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch (e) { return []; }
+  }
+  function saveList(k, arr) {
+    localStorage.setItem(k, JSON.stringify(arr));
+  }
+
+  function getCardKey(card) {
+    const h3 = card.querySelector("h3");
+    const tag = card.querySelector(".badge, .tag");
+    return ((tag ? tag.textContent.trim() : "") + "::" + (h3 ? h3.textContent.trim() : "")).trim();
+  }
+
+  function getPresetKey(card) {
+    return Array.from(card.querySelectorAll("div, span, p"))
+      .filter(el => el.children.length === 0 && !el.classList.contains("fav-star-btn") && el.textContent.trim())
+      .map(el => el.textContent.trim())
+      .join(" | ");
+  }
+
+  // A) Favoritos de combinaciones de fuentes -> dentro de su propio espacio arriba
+  function setupFontPresets() {
+    const rightCol = document.getElementById("top-grid-right");
+    if (!rightCol) return;
+    const labels = Array.from(rightCol.querySelectorAll("*")).filter(el => el.children.length === 0 && el.textContent.trim().includes("Plantillas predefinidas"));
+    if (!labels.length || !labels[0].nextElementSibling) return;
+    const grid = labels[0].nextElementSibling;
+    grid.style.maxHeight = "188px";
+    grid.style.overflowY = "auto";
+    grid.style.padding = "6px 6px 8px 4px";
+
+    const fontFavs = getList(FONT_FAVS_KEY);
+    const cards = Array.from(grid.children);
+
+    cards.forEach(card => {
+      if (card.textContent.includes("Nueva")) {
+        card.style.order = "2";
+        return;
+      }
+      card.style.position = "relative";
+      card.style.cursor = "pointer";
+      card.style.transition = "transform 0.15s ease, box-shadow 0.15s ease, outline 0.15s ease";
+
+      const fKey = getPresetKey(card);
+      // Si es una combinación personalizada nueva, asignarle automáticamente una paleta visual única
+      const builtins = ["Amazing GRACE", "Viral IMPACT", "FUTURO TECH 27", "Editorial GLOW"];
+      if (!builtins.some(b => fKey.includes(b))) {
+        // Añadir botón de eliminar (×) solo a las combinaciones nuevas creadas por ti
+        if (!card.querySelector(".del-preset-btn")) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "del-preset-btn";
+          delBtn.textContent = "×";
+          delBtn.title = "Eliminar esta combinación";
+          delBtn.style.cssText = "position:absolute;top:5px;left:5px;width:20px;height:20px;border-radius:50%;border:1px solid rgba(248,113,113,0.45);background:rgba(127,29,29,0.82);color:#fecaca;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:22;";
+          delBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            // Borrar de localStorage en cualquier clave donde se guarden combinaciones personalizadas
+            for (let i = 0; i < localStorage.length; i++) {
+              const k = localStorage.key(i);
+              if (!k || k === "catalogo_estilos_favoritos_v1") continue;
+              try {
+                const raw = localStorage.getItem(k);
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed)) {
+                  const filtered = parsed.filter(item => {
+                    const txt = typeof item === "string" ? item : JSON.stringify(item);
+                    return !fKey.split(" | ").some(part => part.length > 2 && txt.includes(part));
+                  });
+                  if (filtered.length !== parsed.length) {
+                    localStorage.setItem(k, JSON.stringify(filtered));
+                  }
+                }
+              } catch (_) {}
+            }
+            card.remove();
+          });
+          card.appendChild(delBtn);
+        }
+      }
+      if (!builtins.some(b => fKey.includes(b)) && !card.dataset.paletteApplied) {
+        card.dataset.paletteApplied = "1";
+        const paletas = [
+          { bg: "linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%)", c1: "#e0e7ff", c2: "#38bdf8", bdr: "rgba(99,102,241,0.55)" },
+          { bg: "linear-gradient(135deg, #064e3b 0%, #059669 100%)", c1: "#ecfdf5", c2: "#fde047", bdr: "rgba(16,185,129,0.55)" },
+          { bg: "linear-gradient(135deg, #4c0519 0%, #be123c 100%)", c1: "#ffe4e6", c2: "#fda4af", bdr: "rgba(244,63,94,0.55)" },
+          { bg: "linear-gradient(135deg, #451a03 0%, #d97706 100%)", c1: "#fef3c7", c2: "#ffffff", bdr: "rgba(245,158,11,0.6)" },
+          { bg: "linear-gradient(135deg, #0f172a 0%, #0284c7 100%)", c1: "#f0f9ff", c2: "#7dd3fc", bdr: "rgba(14,165,233,0.55)" },
+          { bg: "linear-gradient(135deg, #2e1065 0%, #7e22ce 100%)", c1: "#f3e8ff", c2: "#f472b6", bdr: "rgba(168,85,247,0.55)" }
+        ];
+        let hash = 0;
+        for (let i = 0; i < fKey.length; i++) hash = ((hash << 5) - hash) + fKey.charCodeAt(i);
+        const pal = paletas[Math.abs(hash) % paletas.length];
+        card.style.setProperty("background", pal.bg, "important");
+        card.style.setProperty("border", "1px solid " + pal.bdr, "important");
+        const lines = Array.from(card.querySelectorAll("div, span, p")).filter(el => el.children.length === 0 && !el.classList.contains("fav-star-btn") && el.textContent.trim());
+        if (lines[0]) lines[0].style.setProperty("color", pal.c1, "important");
+        if (lines[1]) lines[1].style.setProperty("color", pal.c2, "important");
+        if (lines[2]) lines[2].style.setProperty("color", "rgba(255,255,255,0.75)", "important");
+      }
+      const isFav = fontFavs.includes(fKey);
+      card.style.order = isFav ? "0" : "1";
+
+      let btn = card.querySelector(".fav-star-btn");
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "fav-star-btn";
+        btn.style.cssText = "position:absolute;top:5px;right:5px;width:22px;height:22px;font-size:12px;z-index:20;";
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          const cur = getList(FONT_FAVS_KEY);
+          const next = cur.includes(fKey) ? cur.filter(x => x !== fKey) : [...cur, fKey];
+          saveList(FONT_FAVS_KEY, next);
+          setupFontPresets();
+        });
+        card.appendChild(btn);
+      }
+      btn.classList.toggle("is-fav", isFav);
+      btn.textContent = isFav ? "★" : "☆";
+      btn.title = isFav ? "Quitar combinación favorita" : "Fijar combinación favorita aquí arriba";
+
+      if (!card.dataset.hoverBound) {
+        card.dataset.hoverBound = "1";
+        card.addEventListener("mouseenter", () => {
+          if (!card.classList.contains("preset-selected")) {
+            card.style.transform = "translateY(-3px) scale(1.02)";
+            card.style.boxShadow = "0 8px 18px rgba(251, 191, 36, 0.32)";
+          }
+        });
+        card.addEventListener("mouseleave", () => {
+          if (!card.classList.contains("preset-selected")) {
+            card.style.transform = "";
+            card.style.boxShadow = "";
+          }
+        });
+        card.addEventListener("click", () => {
+          Array.from(grid.children).forEach(c => {
+            c.classList.remove("preset-selected");
+            c.style.outline = "";
+            c.style.transform = "";
+            c.style.boxShadow = "";
+          });
+          card.classList.add("preset-selected");
+          card.style.outline = "3px solid #38bdf8";
+          card.style.boxShadow = "0 0 18px rgba(56, 189, 248, 0.55)";
+        }, true);
+      }
+    });
+  }
+
+  // B) Favoritos de estilos visuales / subtítulos / cine -> sección especial #sec-favoritos
+  function renderStyleFavoritos() {
+    let sec = document.getElementById("sec-favoritos");
+    const secSub = document.getElementById("sec-subtitulos");
+    if (!sec && secSub) {
+      sec = document.createElement("section");
+      sec.id = "sec-favoritos";
+      sec.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <h2 style="margin:0;color:#fbbf24;font-size:16px;letter-spacing:0.8px;">⭐ MIS ESTILOS FAVORITOS</h2>
+            <p style="margin:4px 0 0;color:#cbd5e1;font-size:12px;">Tus estilos visuales, subtítulos y películas guardadas para acceso directo.</p>
+          </div>
+          <span id="fav-count-badge" style="background:rgba(251,191,36,0.18);color:#fde68a;border:1px solid rgba(251,191,36,0.4);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;">0 guardados</span>
+        </div>
+        <div id="grid-favoritos"></div>
+      `;
+      secSub.parentNode.insertBefore(sec, secSub);
+    }
+    if (!sec) return;
+
+    const favs = getList(STYLE_FAVS_KEY);
+    const grid = document.getElementById("grid-favoritos");
+    const badge = document.getElementById("fav-count-badge");
+    grid.innerHTML = "";
+    let count = 0;
+
+    const originalCards = Array.from(document.querySelectorAll(".card")).filter(c => !c.closest("#sec-favoritos"));
+    originalCards.forEach(card => {
+      const key = getCardKey(card);
+      if (!key || key === "::") return;
+
+      let btn = card.querySelector(".fav-star-btn");
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "fav-star-btn";
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          const cur = getList(STYLE_FAVS_KEY);
+          const next = cur.includes(key) ? cur.filter(x => x !== key) : [...cur, key];
+          saveList(STYLE_FAVS_KEY, next);
+          renderStyleFavoritos();
+        });
+        card.appendChild(btn);
+      }
+
+      const isFav = favs.includes(key);
+      btn.classList.toggle("is-fav", isFav);
+      btn.textContent = isFav ? "★" : "☆";
+      btn.title = isFav ? "Quitar estilo de Favoritos" : "Guardar estilo en Favoritos";
+
+      if (isFav) {
+        count++;
+        const clone = card.cloneNode(true);
+        const cloneBtn = clone.querySelector(".fav-star-btn");
+        if (cloneBtn) {
+          cloneBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            const cur = getList(STYLE_FAVS_KEY);
+            saveList(STYLE_FAVS_KEY, cur.filter(x => x !== key));
+            renderStyleFavoritos();
+          });
+        }
+        grid.appendChild(clone);
+      }
+    });
+
+    if (badge) badge.textContent = `${count} guardado${count === 1 ? "" : "s"}`;
+    sec.style.display = count > 0 ? "block" : "none";
+  }
+
+  function initAll() {
+    setupFontPresets();
+    renderStyleFavoritos();
+    const rightCol = document.getElementById("top-grid-right");
+    if (rightCol) {
+      rightCol.addEventListener("click", (e) => {
+        if (e.target && e.target.textContent && e.target.textContent.includes("Guardar")) {
+          setTimeout(setupFontPresets, 100);
+        }
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => setTimeout(initAll, 150));
+  } else {
+    setTimeout(initAll, 150);
+  }
+})();
+</script>
+
+
+
+<script id="size-leading-live-fix">
+(function() {
+  const state = { bold: true, italic: false, underline: false, upper: false, knockout: false, koWidth: 10, size1: 22, size2: 32, leading: 1.05 };
+
+  function getPreviewLines() {
+    const rightCol = document.getElementById("top-grid-right");
+    if (!rightCol) return [];
+    const previewLabel = Array.from(rightCol.querySelectorAll("*")).find(el => el.children.length === 0 && el.textContent.includes("Vista Previa en Vivo"));
+    const previewBox = previewLabel ? previewLabel.nextElementSibling : null;
+    if (!previewBox) return [];
+    return Array.from(previewBox.querySelectorAll("div, span, p")).filter(el => el.children.length === 0 && el.textContent.trim().length > 0);
+  }
+
+  window.applyRichFormat = function applyRichFormat() {
+    const lines = getPreviewLines();
+    if (!lines.length) return;
+    [lines[0], lines[1]].forEach((el, idx) => {
+      if (!el) return;
+      const sz = idx === 0 ? state.size1 : state.size2;
+      el.style.setProperty("font-size", sz + "px", "important");
+      el.style.setProperty("line-height", String(state.leading), "important");
+      el.style.setProperty("font-weight", state.bold ? "800" : "400", "important");
+      el.style.setProperty("font-style", state.italic ? "italic" : "normal", "important");
+      el.style.setProperty("text-decoration", state.underline ? "underline" : "none", "important");
+      el.style.setProperty("text-transform", state.upper ? "uppercase" : "none", "important");
+      el.style.setProperty("overflow", "visible", "important");
+      el.style.setProperty("position", "relative", "important");
+      el.style.setProperty("z-index", idx === 1 ? "2" : "1", "important");
+      if (idx === 1) {
+        const overlap = state.leading < 0.95 ? Math.round((state.leading - 0.95) * state.size2 * 0.75) : 0;
+        el.style.setProperty("margin-top", overlap + "px", "important");
+        el.style.setProperty("-webkit-text-stroke", "0px transparent", "important");
+        const wrap = lines[0].parentElement;
+        if (wrap) {
+          const oldSvg = wrap.querySelector("#knockout-svg-preview");
+          if (state.knockout) {
+            lines[0].style.display = "none";
+            lines[1].style.display = "none";
+            wrap.style.setProperty("display", "flex", "important");
+            wrap.style.setProperty("flex-direction", "column", "important");
+            wrap.style.setProperty("justify-content", "center", "important");
+            wrap.style.setProperty("align-items", "center", "important");
+            const cs0 = window.getComputedStyle(lines[0]);
+            const cs1 = window.getComputedStyle(lines[1]);
+            const sz0 = parseFloat(cs0.fontSize) || 22;
+            const sz1 = parseFloat(cs1.fontSize) || 28;
+            const gapY = sz0 + Math.round((state.leading - 0.95) * sz1 * 0.75) + sz1 * 0.72;
+            const hSvg = Math.max(64, Math.round(gapY + sz1 * 0.45));
+            const strokeW = state.koWidth;
+            const svgHtml = `
+              <svg id="knockout-svg-preview" viewBox="0 0 520 ${hSvg}" style="width:100%;height:${hSvg}px;display:block;overflow:visible;margin:-6px auto 2px;">
+                <defs>
+                  <mask id="ko-text-mask">
+                    <rect x="-100" y="-50" width="720" height="${hSvg + 100}" fill="white"/>
+                    <text x="260" y="${Math.round(sz0 * 0.95) + gapY - sz0}" text-anchor="middle"
+                      font-family="${cs1.fontFamily.replace(/"/g, "'")}"
+                      font-size="${sz1}" font-weight="${cs1.fontWeight}" font-style="${cs1.fontStyle}"
+                      fill="black" stroke="black" stroke-width="${strokeW}" stroke-linejoin="round">${lines[1].textContent}</text>
+                  </mask>
+                </defs>
+                <text x="260" y="${Math.round(sz0 * 0.95)}" text-anchor="middle" mask="url(#ko-text-mask)"
+                  font-family="${cs0.fontFamily.replace(/"/g, "'")}"
+                  font-size="${sz0}" font-weight="${cs0.fontWeight}" font-style="${cs0.fontStyle}"
+                  text-decoration="${cs0.textDecoration}"
+                  fill="${cs0.color}">${lines[0].textContent}</text>
+                <text x="260" y="${Math.round(sz0 * 0.95) + gapY - sz0}" text-anchor="middle"
+                  font-family="${cs1.fontFamily.replace(/"/g, "'")}"
+                  font-size="${sz1}" font-weight="${cs1.fontWeight}" font-style="${cs1.fontStyle}"
+                  text-decoration="${cs1.textDecoration}"
+                  fill="${cs1.color}">${lines[1].textContent}</text>
+              </svg>`;
+            if (oldSvg) {
+              oldSvg.outerHTML = svgHtml;
+            } else {
+              wrap.insertAdjacentHTML("afterbegin", svgHtml);
+            }
+          } else {
+            if (oldSvg) oldSvg.remove();
+            lines[0].style.display = "";
+            lines[1].style.display = "";
+          }
+        }
+      }
+    });
+    const box = lines[0].parentElement;
+    if (box) box.style.setProperty("overflow", "visible", "important");
+  }
+
+  function buildToolbar() {
+    const rightCol = document.getElementById("top-grid-right");
+    if (!rightCol || rightCol.querySelector(".rt-toolbar")) return;
+
+    // Ocultar las dos filas viejas de Peso Fuente 1 / 2
+    const numInputs = Array.from(rightCol.querySelectorAll('input[type="number"]'));
+    let insertAnchor = null;
+    numInputs.forEach(inp => {
+      const row = inp.closest("div");
+      if (row) {
+        if (!insertAnchor) insertAnchor = row;
+        row.style.display = "none";
+      }
+    });
+
+    const bar = document.createElement("div");
+    bar.className = "rt-toolbar";
+    bar.innerHTML = `
+      <button type="button" class="rt-btn active" data-fmt="bold" title="Negrita"><b>B</b></button>
+      <button type="button" class="rt-btn" data-fmt="italic" title="Cursiva"><i>I</i></button>
+      <button type="button" class="rt-btn" data-fmt="underline" title="Subrayado"><u>U</u></button>
+      <button type="button" class="rt-btn" data-fmt="upper" title="Mayúsculas">AA</button>
+      <button type="button" class="rt-btn" data-fmt="knockout" title="Contorno invisible (knockout al solaparse)">✂️ Trazo Invisible</button>
+      <div class="rt-slider-group" id="rt-kow-group" style="display:none;"><span>Grosor</span><input type="range" id="rt-kow-slider" min="2" max="28" step="1" value="10"><strong id="rt-kow-val" style="color:#38bdf8;min-width:28px;">10px</strong></div>
+      <div class="rt-slider-group">
+        <span>Texto 1</span>
+        <input type="range" id="rt-size1-slider" min="12" max="48" step="1" value="22">
+        <strong id="rt-size1-val" style="color:#38bdf8;min-width:30px;">22px</strong>
+      </div>
+      <div class="rt-slider-group">
+        <span>Texto 2</span>
+        <input type="range" id="rt-size2-slider" min="16" max="68" step="1" value="32">
+        <strong id="rt-size2-val" style="color:#38bdf8;min-width:30px;">32px</strong>
+      </div>
+      <div class="rt-slider-group">
+        <span>Interlineado</span>
+        <input type="range" id="rt-lead-slider" min="0.45" max="2.00" step="0.05" value="1.05">
+        <strong id="rt-lead-val" style="color:#38bdf8;min-width:28px;">1.05</strong>
+      </div>
+    `;
+
+    if (insertAnchor && insertAnchor.parentNode) {
+      insertAnchor.parentNode.insertBefore(bar, insertAnchor);
+    }
+
+    bar.querySelectorAll(".rt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.fmt;
+        state[key] = !state[key];
+        btn.classList.toggle("active", state[key]);
+        applyRichFormat();
+      });
+    });
+
+    const sz1Slider = bar.querySelector("#rt-size1-slider");
+    const sz1Val = bar.querySelector("#rt-size1-val");
+    sz1Slider.addEventListener("input", (e) => { e.stopPropagation();
+      state.size1 = parseInt(sz1Slider.value, 10);
+      sz1Val.textContent = state.size1 + "px";
+      applyRichFormat();
+    });
+    const sz2Slider = bar.querySelector("#rt-size2-slider");
+    const sz2Val = bar.querySelector("#rt-size2-val");
+    sz2Slider.addEventListener("input", (e) => { e.stopPropagation();
+      state.size2 = parseInt(sz2Slider.value, 10);
+      sz2Val.textContent = state.size2 + "px";
+      applyRichFormat();
+    });
+
+    const ldSlider = bar.querySelector("#rt-lead-slider");
+    const ldVal = bar.querySelector("#rt-lead-val");
+    ldSlider.addEventListener("input", (e) => { e.stopPropagation();
+      state.leading = parseFloat(ldSlider.value);
+      ldVal.textContent = state.leading.toFixed(2);
+      applyRichFormat();
+    });
+    [sz1Slider, sz2Slider, ldSlider].forEach(sl => {
+      if (sl) sl.addEventListener("change", (e) => { e.stopPropagation(); applyRichFormat(); });
+    });
+
+    const koGroup = bar.querySelector("#rt-kow-group");
+    const koSlider = bar.querySelector("#rt-kow-slider");
+    const koVal = bar.querySelector("#rt-kow-val");
+    bar.querySelector('[data-fmt="knockout"]').addEventListener("click", () => {
+      if (koGroup) koGroup.style.display = state.knockout ? "flex" : "none";
+    });
+    if (koSlider) {
+      koSlider.addEventListener("input", () => {
+        state.koWidth = parseInt(koSlider.value, 10);
+        koVal.textContent = state.koWidth + "px";
+        applyRichFormat();
+      });
+    }
+
+    applyRichFormat();
+  }
+
+  window.getCombinadorConfig = function() {
+    const rightCol = document.getElementById("top-grid-right");
+    if (!rightCol) return null;
+    const selects = Array.from(rightCol.querySelectorAll("select"));
+    const customInput = Array.from(rightCol.querySelectorAll("input")).find(i => i.type === "text" && (i.placeholder || "").includes("+"));
+    const getVal = (sel) => {
+      if (!sel) return "";
+      const txt = sel.selectedOptions && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent.trim() : sel.value;
+      if (!txt || txt.startsWith("—") || txt.toLowerCase().includes("seleccionar")) return "";
+      return txt.replace(/\s*\(.*?\)\s*/g, "").trim();
+    };
+    let f1 = getVal(selects[0]), f2 = getVal(selects[1]), f3 = getVal(selects[2]), f4 = getVal(selects[3]);
+    if (customInput && customInput.value.trim()) {
+      const parts = customInput.value.split("+").map(s => s.trim()).filter(Boolean);
+      if (parts[0]) f1 = parts[0];
+      if (parts[1]) f2 = parts[1];
+      if (parts[2]) f3 = parts[2];
+      if (parts[3]) f4 = parts[3];
+    }
+    const activePreset = rightCol.querySelector(".preset-selected");
+    const presetName = activePreset
+      ? Array.from(activePreset.querySelectorAll("div, span, p")).filter(el => el.children.length === 0 && !el.classList.contains("fav-star-btn")).map(el => el.textContent.trim()).slice(0, 2).join(" ")
+      : "";
+
+    const fuentes = [f1, f2, f3, f4].filter(Boolean);
+    if (!fuentes.length && !presetName) return null;
+
+    const formatos = [];
+    if (state.bold) formatos.push("Negrita");
+    if (state.italic) formatos.push("Cursiva");
+    if (state.underline) formatos.push("Subrayado");
+    if (state.upper) formatos.push("MAYÚSCULAS");
+
+    return {
+      presetName,
+      fuentes,
+      size1: state.size1, size2: state.size2,
+      leading: state.leading,
+      formatos,
+      knockout: state.knockout,
+      koWidth: state.koWidth
+    };
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => setTimeout(buildToolbar, 220));
+  } else {
+    setTimeout(buildToolbar, 220);
+  }
+})();
+</script>
+
+
+<script id="visual-font-picker-js">
+(function() {
+  const RECENTS_KEY = "catalogo_fuentes_recientes_v1";
+  const loaded = new Set();
+
+  function loadFont(name) {
+    const clean = (name || "").replace(/\s*\(.*?\)\s*/g, "").trim();
+    if (!clean || clean.startsWith("-") || clean.toLowerCase().includes("seleccionar") || loaded.has(clean)) return clean;
+    loaded.add(clean);
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "https://googleapis.com" + encodeURIComponent(clean).replace(/%20/g, "+") + ":wght@400;700&display=swap";
+    document.head.appendChild(link);
+    return clean;
+  }
+
+  function getRecents() {
+    try { return JSON.parse(localStorage.getItem(RECENTS_KEY) || "[]"); }
+    catch (_) { return []; }
+  }
+
+  function addRecent(fontLabel) {
+    if (!fontLabel || fontLabel.startsWith("—") || fontLabel.toLowerCase().includes("seleccionar")) return;
+    let list = getRecents().filter(x => x !== fontLabel);
+    list.unshift(fontLabel);
+    if (list.length > 10) list = list.slice(0, 10);
+    localStorage.setItem(RECENTS_KEY, JSON.stringify(list));
+  }
+
+  function enhanceSelect(sel) {
+    if (!sel || sel.dataset.vfpEnhanced) return;
+    sel.dataset.vfpEnhanced = "1";
+    sel.style.display = "none";
+
+    const wrap = document.createElement("div");
+    wrap.className = "vfp-wrap";
+
+    const trigger = document.createElement("div");
+    trigger.className = "vfp-trigger";
+
+    const menu = document.createElement("div");
+    menu.className = "vfp-menu";
+
+    const searchBox = document.createElement("input");
+    searchBox.type = "text";
+    searchBox.placeholder = "🔍 Buscar fuente (ej. Anton, Bebas, Inter)...";
+    searchBox.style.cssText = "width:100%;box-sizing:border-box;background:#020617;color:#f8fafc;border:1px solid rgba(56,189,248,0.45);border-radius:6px;padding:7px 10px;font-size:12px;margin-bottom:6px;outline:none;position:sticky;top:0;z-index:2;";
+    searchBox.addEventListener("click", (e) => e.stopPropagation());
+    menu.appendChild(searchBox);
+
+    const recentsContainer = document.createElement("div");
+    menu.appendChild(recentsContainer);
+
+    const items = [];
+    function syncTrigger() {
+      const opt = sel.selectedOptions[0];
+      const label = opt ? opt.textContent.trim() : "— Seleccionar —";
+      const cleanFont = loadFont(label);
+      trigger.innerHTML = `<span style="font-family:'${cleanFont}', sans-serif;font-size:15px;">${label}</span><span style="font-size:11px;color:#94a3b8;">▼</span>`;
+    }
+
+    function selectFontOption(optValue, label) {
+      sel.value = optValue;
+      addRecent(label);
+      syncTrigger();
+      menu.classList.remove("open");
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+      if (window.applyRichFormat) {
+        setTimeout(window.applyRichFormat, 45);
+      }
+    }
+
+    function renderRecents() {
+      recentsContainer.innerHTML = "";
+      const recs = getRecents();
+      if (!recs.length) return;
+      const hdr = document.createElement("div");
+      hdr.textContent = "🕒 RECIENTES (ÚLTIMAS 10)";
+      hdr.style.cssText = "font-size:10px;font-weight:700;letter-spacing:0.8px;color:#fbbf24;padding:4px 10px 2px;margin-top:2px;";
+      recentsContainer.appendChild(hdr);
+
+      recs.forEach(rLabel => {
+        const matchOpt = Array.from(sel.options).find(o => o.textContent.trim() === rLabel);
+        if (!matchOpt) return;
+        const cleanFont = loadFont(rLabel);
+        const rItem = document.createElement("div");
+        rItem.className = "vfp-item";
+        rItem.style.cssText = `font-family:'${cleanFont}', sans-serif;background:rgba(251,191,36,0.08);margin-bottom:2px;`;
+        rItem.innerHTML = `<span>${rLabel}</span><small style="color:#fbbf24;">★ Reciente</small>`;
+        rItem.addEventListener("click", (e) => {
+          e.stopPropagation();
+          selectFontOption(matchOpt.value, rLabel);
+        });
+        recentsContainer.appendChild(rItem);
+      });
+
+      const sep = document.createElement("div");
+      sep.style.cssText = "height:1px;background:rgba(148,163,184,0.2);margin:6px 4px;";
+      recentsContainer.appendChild(sep);
+    }
+
+    Array.from(sel.options).forEach(opt => {
+      const label = opt.textContent.trim();
+      const cleanFont = loadFont(label);
+      const item = document.createElement("div");
+      item.className = "vfp-item";
+      item.style.fontFamily = `'${cleanFont}', sans-serif`;
+      item.innerHTML = `<span>${label}</span><small>Aa Bb</small>`;
+      item.addEventListener("click", (e) => {
+        e.stopPropagation();
+        selectFontOption(opt.value, label);
+      });
+      items.push({ el: item, text: label.toLowerCase() });
+      menu.appendChild(item);
+    });
+
+    searchBox.addEventListener("input", (e) => {
+      e.stopPropagation();
+      const q = searchBox.value.trim().toLowerCase();
+      recentsContainer.style.display = q ? "none" : "block";
+      items.forEach(({ el, text }) => {
+        el.style.display = (!q || text.includes(q)) ? "flex" : "none";
+      });
+    });
+
+    trigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const wasOpen = menu.classList.contains("open");
+      document.querySelectorAll(".vfp-menu.open").forEach(m => m.classList.remove("open"));
+      if (!wasOpen) {
+        renderRecents();
+        recentsContainer.style.display = "block";
+        menu.classList.add("open");
+        searchBox.value = "";
+        items.forEach(({ el }) => (el.style.display = "flex"));
+        setTimeout(() => searchBox.focus(), 10);
+      }
+    });
+
+    sel.addEventListener("change", () => {
+      syncTrigger();
+      if (window.applyRichFormat) setTimeout(window.applyRichFormat, 45);
+    });
+    syncTrigger();
+
+    wrap.appendChild(trigger);
+    wrap.appendChild(menu);
+    sel.parentNode.insertBefore(wrap, sel.nextSibling);
+  }
+
+  function initVisualPickers() {
+    const rightCol = document.getElementById("top-grid-right");
+    if (!rightCol) return;
+    rightCol.querySelectorAll("select").forEach(enhanceSelect);
+    document.addEventListener("click", () => {
+      document.querySelectorAll(".vfp-menu.open").forEach(m => m.classList.remove("open"));
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => setTimeout(initVisualPickers, 260));
+  } else {
+    setTimeout(initVisualPickers, 260);
+  }
+})();
+</script>
+
+<script id="custom-combos-manager">
+(function() {
+  const CUSTOM_KEY = "catalogo_custom_combos_v1";
+
+  function loadCombos() {
+    try { return JSON.parse(localStorage.getItem(CUSTOM_KEY) || "[]"); }
+    catch (_) { return []; }
+  }
+  function saveCombos(list) {
+    localStorage.setItem(CUSTOM_KEY, JSON.stringify(list));
+  }
+
+  function getPresetsGrid() {
+    const rightCol = document.getElementById("top-grid-right");
+    if (!rightCol) return null;
+    const labels = Array.from(rightCol.querySelectorAll("*")).filter(
+      el => el.children.length === 0 && el.textContent.trim().includes("Plantillas predefinidas")
+    );
+    return labels.length ? labels[0].nextElementSibling : null;
+  }
+
+  function pickPalette(seed) {
+    const paletas = [
+      { bg: "linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%)", c1: "#e0e7ff", c2: "#38bdf8", bdr: "rgba(99,102,241,0.6)" },
+      { bg: "linear-gradient(135deg, #064e3b 0%, #059669 100%)", c1: "#ecfdf5", c2: "#fde047", bdr: "rgba(16,185,129,0.6)" },
+      { bg: "linear-gradient(135deg, #4c0519 0%, #be123c 100%)", c1: "#ffe4e6", c2: "#fda4af", bdr: "rgba(244,63,94,0.6)" },
+      { bg: "linear-gradient(135deg, #451a03 0%, #d97706 100%)", c1: "#fef3c7", c2: "#ffffff", bdr: "rgba(245,158,11,0.65)" },
+      { bg: "linear-gradient(135deg, #0f172a 0%, #0284c7 100%)", c1: "#f0f9ff", c2: "#7dd3fc", bdr: "rgba(14,165,233,0.6)" },
+      { bg: "linear-gradient(135deg, #2e1065 0%, #7e22ce 100%)", c1: "#f3e8ff", c2: "#f472b6", bdr: "rgba(168,85,247,0.6)" }
+    ];
+    let h = 0;
+    for (let i = 0; i < seed.length; i++) h = ((h << 5) - h) + seed.charCodeAt(i);
+    return paletas[Math.abs(h) % paletas.length];
+  }
+
+  function renderSavedCombos() {
+    const grid = getPresetsGrid();
+    if (!grid) return;
+    // Eliminar tarjetas personalizadas previas para re-renderizar limpio
+    grid.querySelectorAll(".custom-saved-preset").forEach(el => el.remove());
+
+    const nuevaBtn = Array.from(grid.children).find(c => c.textContent.includes("Nueva"));
+    const combos = loadCombos();
+
+    combos.forEach(combo => {
+      const pal = pickPalette(combo.id + combo.name);
+      const card = document.createElement("div");
+      card.className = "custom-saved-preset";
+      card.style.cssText = `
+        position: relative;
+        background: ${pal.bg};
+        border: 1px solid ${pal.bdr};
+        border-radius: 10px;
+        padding: 10px 8px;
+        text-align: center;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 68px;
+        box-sizing: border-box;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+        order: 1;
+      `;
+
+      const words = combo.name.trim().split(/\s+/);
+      const line1 = words.length > 1 ? words.slice(0, Math.ceil(words.length / 2)).join(" ") : combo.name;
+      const line2 = words.length > 1 ? words.slice(Math.ceil(words.length / 2)).join(" ") : (combo.f2 || combo.f1 || "CUSTOM");
+      const subLabel = [combo.f1, combo.f2].filter(Boolean).join(" + ") || "Personalizada";
+
+      card.innerHTML = `
+        <div style="font-family:'${combo.f1 || "serif"}',serif;font-size:13px;color:${pal.c1};line-height:1.1;">${line1}</div>
+        <div style="font-family:'${combo.f2 || combo.f1 || "sans-serif"}',sans-serif;font-size:15px;font-weight:800;color:${pal.c2};line-height:1.15;">${line2}</div>
+        <div style="font-size:9px;color:rgba(255,255,255,0.75);margin-top:2px;">${subLabel}</div>
+      `;
+
+      // Botón × para eliminar solo esta combinación nueva
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.textContent = "×";
+      delBtn.title = "Eliminar esta combinación";
+      delBtn.style.cssText = "position:absolute;top:5px;left:5px;width:20px;height:20px;border-radius:50%;border:1px solid rgba(248,113,113,0.5);background:rgba(127,29,29,0.85);color:#fecaca;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:22;";
+      delBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        saveCombos(loadCombos().filter(c => c.id !== combo.id));
+        renderSavedCombos();
+      });
+      card.appendChild(delBtn);
+
+      // Al hacer clic en la combinación guardada, aplicarla en los selectores y Vista Previa
+      card.addEventListener("click", () => {
+        const rightCol = document.getElementById("top-grid-right");
+        if (!rightCol) return;
+        const selects = Array.from(rightCol.querySelectorAll("select"));
+        [combo.f1, combo.f2, combo.f3, combo.f4].forEach((fn, i) => {
+          if (selects[i] && fn) {
+            const opt = Array.from(selects[i].options).find(o => o.textContent.trim().includes(fn) || o.value === fn);
+            if (opt) {
+              selects[i].value = opt.value;
+              selects[i].dispatchEvent(new Event("change", { bubbles: true }));
+            }
+          }
+        });
+
+        // Restaurar tamaños e interlineado en los tiradores
+        const sz1 = document.getElementById("rt-size1-slider");
+        const sz2 = document.getElementById("rt-size2-slider");
+        const ld = document.getElementById("rt-lead-slider");
+        if (sz1 && combo.size1) { sz1.value = combo.size1; sz1.dispatchEvent(new Event("input")); }
+        if (sz2 && combo.size2) { sz2.value = combo.size2; sz2.dispatchEvent(new Event("input")); }
+        if (ld && combo.leading) { ld.value = combo.leading; ld.dispatchEvent(new Event("input")); }
+
+        // Clonar fondo y colores a la Vista Previa en Vivo
+        const previewLabel = Array.from(rightCol.querySelectorAll("*")).find(el => el.children.length === 0 && el.textContent.includes("Vista Previa en Vivo"));
+        const previewBox = previewLabel ? previewLabel.nextElementSibling : null;
+        if (previewBox) {
+          previewBox.style.setProperty("background", pal.bg, "important");
+          previewBox.style.setProperty("border-color", pal.bdr, "important");
+          const lines = Array.from(previewBox.querySelectorAll("div, span, p")).filter(el => el.children.length === 0 && el.textContent.trim().length > 0);
+          if (lines[0]) { lines[0].textContent = line1; lines[0].style.setProperty("color", pal.c1, "important"); }
+          if (lines[1]) { lines[1].textContent = line2; lines[1].style.setProperty("color", pal.c2, "important"); }
+          if (lines[2]) { lines[2].textContent = subLabel; }
+        }
+        if (window.applyRichFormat) setTimeout(window.applyRichFormat, 50);
+      });
+
+      if (nuevaBtn) {
+        grid.insertBefore(card, nuevaBtn);
+      } else {
+        grid.appendChild(card);
+      }
+    });
+  }
+
+  function initSaveButton() {
+    const rightCol = document.getElementById("top-grid-right");
+    if (!rightCol) return;
+    const saveBtn = Array.from(rightCol.querySelectorAll("button")).find(b => b.textContent.includes("Guardar Combinación"));
+    const nameInput = Array.from(rightCol.querySelectorAll("input")).find(i => (i.placeholder || "").includes("Mi Combo"));
+
+    if (saveBtn && !saveBtn.dataset.customBound) {
+      saveBtn.dataset.customBound = "1";
+      saveBtn.addEventListener("click", (e) => {
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        const cfg = window.getCombinadorConfig ? window.getCombinadorConfig() : null;
+        const f1 = cfg && cfg.fuentes[0] ? cfg.fuentes[0] : "Playfair Display";
+        const f2 = cfg && cfg.fuentes[1] ? cfg.fuentes[1] : "Montserrat";
+        const f3 = cfg && cfg.fuentes[2] ? cfg.fuentes[2] : "";
+        const f4 = cfg && cfg.fuentes[3] ? cfg.fuentes[3] : "";
+        const rawName = nameInput ? nameInput.value.trim() : "";
+        const name = rawName || `${f1} ${f2}`;
+
+        const list = loadCombos();
+        list.push({
+          id: "combo_" + Date.now(),
+          name,
+          f1, f2, f3, f4,
+          size1: cfg ? cfg.size1 : 22,
+          size2: cfg ? cfg.size2 : 32,
+          leading: cfg ? cfg.leading : 1.05
+        });
+        saveCombos(list);
+        if (nameInput) nameInput.value = "";
+        renderSavedCombos();
+      }, true);
+    }
+
+    renderSavedCombos();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => setTimeout(initSaveButton, 300));
+  } else {
+    setTimeout(initSaveButton, 300);
+  }
+})();
+</script>
 </body>
 </html>
