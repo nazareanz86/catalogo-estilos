@@ -18,6 +18,21 @@
   .info{padding:16px}
   .info h3{font-size:15px;font-weight:700;margin-bottom:6px;color:#f1f5f9}
   .info p{font-size:12px;line-height:1.45;color:#94a3b8}
+
+  /* Forced compact grid layout for artistic and explanatory styles */
+  #grid-artisticos, #grid-explicativos {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important;
+    gap: 16px !important;
+    width: 100% !important;
+  }
+  #grid-artisticos > *, #grid-explicativos > * {
+    width: auto !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    grid-column: auto !important;
+    margin: 0 !important;
+  }
 </style>
 </head>
 <body>
@@ -213,18 +228,17 @@
 <script>
 // Lista de fuentes disponibles (del catálogo + Fuentes bonitas + sistema)
 const FONT_CATALOG = [
-  // Fuentes del catálogo Kelsie existentes (actualizadas v9+)
   "Relationship of Mélodrame", "Milker", "Rubik", "Provicali", "Montserrat", "Inter",
-  // Fuentes del sistema / web-safe
   "Impact", "Georgia", "Brush Script MT", "system-ui", "Arial", "Helvetica",
   "Times New Roman", "Courier New", "Verdana", "Trebuchet MS", "Comic Sans MS",
-  "Bebas Neue", "Montserrat", "Oswald", "Roboto",
-  "Open Sans", "Lato", "Poppins", "Nunito", "Merriweather", "Playfair Display",
-  "Anton", "Changa One", "Fjalla One", "Archivo", "Cormorant Garamond",
-  "IBM Plex Mono", "Space Mono", "JetBrains Mono", "Fira Code",
-  "Shadow Light", "Balboa", "ID Grotesk", "Times", "Archivo ABRIL",
-  "Athelas", "Moara", "SANS UBER", "Arial Bold", "Provicali"
+  "Bebas Neue", "Oswald", "Roboto", "Open Sans", "Lato", "Poppins", "Nunito",
+  "Merriweather", "Playfair Display", "Anton", "Changa One", "Fjalla One", "Archivo",
+  "Cormorant Garamond", "IBM Plex Mono", "Space Mono", "JetBrains Mono", "Fira Code",
+  "Shadow Light", "Balboa", "ID Grotesk", "Times", "Archivo ABRIL", "Athelas", "Moara",
+  "SANS UBER", "Arial Bold"
 ];
+
+const DEFAULT_COMBOS = []; // Empty - only 4 predefined templates shown
 
 // Cargar combinaciones guardadas de localStorage
 function loadSavedCombos() {
@@ -1803,15 +1817,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <script>
   // FONT_CATALOG already declared in block 1
-"Relationship of Mélodrame", "Milker", "Rubik", "Provicali", "Montserrat", "Inter",
-  "Impact", "Georgia", "Brush Script MT", "system-ui", "Arial", "Helvetica",
-  "Times New Roman", "Courier New", "Verdana", "Trebuchet MS", "Comic Sans MS",
-  "Bebas Neue", "Oswald", "Roboto", "Open Sans", "Lato", "Poppins", "Nunito",
-  "Merriweather", "Playfair Display", "Anton", "Changa One", "Fjalla One", "Archivo",
-  "Cormorant Garamond", "IBM Plex Mono", "Space Mono", "JetBrains Mono", "Fira Code",
-  "Shadow Light", "Balboa", "ID Grotesk", "Times", "Archivo ABRIL", "Athelas", "Moara",
-  "SANS UBER", "Arial Bold"
-
+  const defaultComboNames = [];
 function loadSavedCombos() {
   try { return JSON.parse(localStorage.getItem("kelsie-custom-font-combos") || "[]"); } catch { return []; }
 }
