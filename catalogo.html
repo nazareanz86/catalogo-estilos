@@ -35,6 +35,16 @@
   }
 
 #grid-explicativos, #grid-artisticos { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important; gap: 16px !important; width: 100% !important; }
+
+#grid-explicativos {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+  gap: 16px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  grid-column: 1 / -1 !important;
+  flex-basis: 100% !important;
+}
 </style>
 </head>
 <body>
