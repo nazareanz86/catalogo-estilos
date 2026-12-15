@@ -106,6 +106,20 @@
         <span style="font-weight:800;font-size:14px;color:#fff;">🔤 Combinador de Fuentes y Subtítulos</span>
         <span style="font-size:11px;color:#ffe6e6;opacity:.9;">Vista previa en vivo + guardado en localStorage</span>
       </div>
+      <div style="display:flex; gap:8px; justify-content:flex-start; margin-bottom:14px;">
+        <button class="font-template-btn" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 0%);color:#fff;border:none;padding:12px 16px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;min-width:80px;">Amazing GRACE</button>
+        <button class="font-template-btn" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 0%);color:#fff;border:none;padding:12px 16px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;min-width:80px;">Viral IMPACT</button>
+        <button class="font-template-btn" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 0%);color:#fff;border:none;padding:12px 16px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;min-width:80px;">FUTURO TECH 27</button>
+        <button class="font-template-btn" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 0%);color:#fff;border:none;padding:12px 16px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;min-width:80px;">Editorial GLOW</button>
+      </div>
+
+      <!-- 4 botones de plantillas predefinidas -->
+      <div style="display:flex;gap:8px;justify-content:flex-start;margin-bottom:14px;">
+        <button type="button" class="font-template-btn" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);color:#fff;border:none;padding:8px 14px;border-radius:6px;font-weight:700;font-size:12px;cursor:pointer;min-width:80px;">Amazing GRACE</button>
+        <button type="button" class="font-template-btn" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);color:#fff;border:none;padding:8px 14px;border-radius:6px;font-weight:700;font-size:12px;cursor:pointer;min-width:80px;">Viral IMPACT</button>
+        <button type="button" class="font-template-btn" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);color:#fff;border:none;padding:8px 14px;border-radius:6px;font-weight:700;font-size:12px;cursor:pointer;min-width:80px;">FUTURO TECH 27</button>
+        <button type="button" class="font-template-btn" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);color:#fff;border:none;padding:8px 14px;border-radius:6px;font-weight:700;font-size:12px;cursor:pointer;min-width:80px;">Editorial GLOW</button>
+      </div>
 
       <!-- 4 selectores de fuente -->
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;">
@@ -534,6 +548,131 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Cargar combos guardados
   loadSavedCombosOnInit();
+
+  // Add event listeners for predefined template buttons
+  document.querySelectorAll('.font-template-btn').forEach(button => {
+    button.addEventListener('click', () => {
+      const fontPairs = {
+        'Amazing GRACE': ['Relationship of Mélodrame', 'Montserrat'],
+        'Viral IMPACT': ['Montserrat', 'Bebas Neue'],
+        'FUTURO TECH 27': ['Orbitron', 'Exo 2'],
+        'Editorial GLOW': ['Playfair Display', 'Lora']
+      };
+
+      const fonts = fontPairs[button.textContent];
+      if (fonts) {
+        const selectors = document.querySelectorAll('.font-selector');
+        selectors[0].value = fonts[0];
+        selectors[1].value = fonts[1];
+        updateLivePreview();
+
+        const combos = loadSavedCombos();
+        combos.push({ name: button.textContent, fonts });
+        saveCombosToStorage(combos);
+        renderSavedCombos();
+      }
+    });
+  });
+
+  // Add event listeners for predefined template buttons
+  document.querySelectorAll('.font-template-btn').forEach(button => {
+    button.addEventListener('click', () => {
+      const fontPairs = {
+        'Amazing GRACE': ['Relationship of Mélodrame', 'Montserrat'],
+        'Viral IMPACT': ['Montserrat', 'Bebas Neue'],
+        'FUTURO TECH 27': ['Orbitron', 'Exo 2'],
+        'Editorial GLOW': ['Playfair Display', 'Lora']
+      };
+
+      const fonts = fontPairs[button.textContent];
+      if (fonts) {
+        const selectors = document.querySelectorAll('.font-selector');
+        selectors[0].value = fonts[0];
+        selectors[1].value = fonts[1];
+        updateLivePreview();
+
+        const combos = loadSavedCombos();
+        combos.push({ name: button.textContent, fonts });
+        saveCombosToStorage(combos);
+        renderSavedCombos();
+      }
+    });
+  });
+
+  // Add event listeners for predefined template buttons
+  document.querySelectorAll('.font-template-btn').forEach(button => {
+    button.addEventListener('click', () => {
+      const fontPairs = {
+        'Amazing GRACE': ['Relationship of Mélodrame', 'Montserrat'],
+        'Viral IMPACT': ['Montserrat', 'Bebas Neue'],
+        'FUTURO TECH 27': ['Orbitron', 'Exo 2'],
+        'Editorial GLOW': ['Playfair Display', 'Lora']
+      };
+
+      const fonts = fontPairs[button.textContent];
+      if (fonts) {
+        const selectors = document.querySelectorAll('.font-selector');
+        selectors[0].value = fonts[0];
+        selectors[1].value = fonts[1];
+        updateLivePreview();
+
+        const combos = loadSavedCombos();
+        combos.push({ name: button.textContent, fonts });
+        saveCombosToStorage(combos);
+        renderSavedCombos();
+      }
+    });
+  });
+
+  // Add event listeners for predefined template buttons
+  document.querySelectorAll('.font-template-btn').forEach(button => {
+    button.addEventListener('click', () => {
+      const fontPairs = {
+        'Amazing GRACE': ['Relationship of Mélodrame', 'Montserrat'],
+        'Viral IMPACT': ['Montserrat', 'Bebas Neue'],
+        'FUTURO TECH 27': ['Orbitron', 'Exo 2'],
+        'Editorial GLOW': ['Playfair Display', 'Lora']
+      };
+
+      const fonts = fontPairs[button.textContent];
+      if (fonts) {
+        const selectors = document.querySelectorAll('.font-selector');
+        selectors[0].value = fonts[0];
+        selectors[1].value = fonts[1];
+        updateLivePreview();
+
+        const combos = loadSavedCombos();
+        combos.push({ name: button.textContent, fonts });
+        saveCombosToStorage(combos);
+        renderSavedCombos();
+      }
+    });
+  });
+
+  // Add event listeners for predefined template buttons
+  document.querySelectorAll('.font-template-btn').forEach(button => {
+    button.addEventListener('click', () => {
+      const fontPairs = {
+        'Amazing GRACE': ['Relationship of Mélodrame', 'Montserrat'],
+        'Viral IMPACT': ['Montserrat', 'Bebas Neue'],
+        'FUTURO TECH 27': ['Orbitron', 'Exo 2'],
+        'Editorial GLOW': ['Playfair Display', 'Lora']
+      };
+
+      const fonts = fontPairs[button.textContent];
+      if (fonts) {
+        const selectors = document.querySelectorAll('.font-selector');
+        selectors[0].value = fonts[0];
+        selectors[1].value = fonts[1];
+        updateLivePreview();
+
+        const combos = loadSavedCombos();
+        combos.push({ name: button.textContent, fonts });
+        saveCombosToStorage(combos);
+        renderSavedCombos();
+      }
+    });
+  });
 });
 </script>
 </section>
