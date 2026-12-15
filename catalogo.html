@@ -18,15 +18,6 @@
   .info{padding:16px}
   .info h3{font-size:15px;font-weight:700;margin-bottom:6px;color:#f1f5f9}
   .info p{font-size:12px;line-height:1.45;color:#94a3b8}
-
-  #prompt-modal.open{display:flex}
-  .modal-box{background:#0f172a;border:1px solid #334155;border-radius:16px;max-width:900px;width:90%;max-height:85vh;overflow:auto;box-shadow:0 25px 80px rgba(0,0,0,0.6)}
-  .modal-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #334155}
-  .modal-head h3{font-size:16px;font-weight:800;color:#f8fafc}
-  .close-btn{background:none;border:none;color:#94a3b8;font-size:22px;cursor:pointer;padding:0 8px}
-  .close-btn:hover{color:#fff}
-  #modal-body{padding:20px}
-
 </style>
 </head>
 <body>
@@ -36,11 +27,9 @@
 </header>
 
 <!-- ESCANER DE VIDEO DE REFERENCIA - Sección destacada en la parte superior -->
-
-<!-- GRID SUPERIOR 2 COLUMNAS: ESCANER (IZQ) + COMBINADOR (DER) -->
-<div class="top-tools-grid" style="display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 20px !important; align-items: start !important; margin-bottom:24px;">
-  <div id="scanner-col" style="min-width:0;">
-    <section id="scanner-ref" style="background:linear-gradient(135deg,#0B1220,#111827);border:1px solid #374151;border-radius:18px;padding:28px;margin-bottom:42px;position:relative;overflow:hidden">
+<!-- GRID SUPERIOR 2 COLUMNAS: Escáner (izq) + Combinador (der) -->
+<div id="top-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch;margin-bottom:42px;">
+  <div id="top-grid-left"><section id="scanner-ref" style="background:linear-gradient(135deg,#0B1220,#111827);border:1px solid #374151;border-radius:18px;padding:28px;margin-bottom:42px;position:relative;overflow:hidden">
   <div style="position:absolute;top:0;right:0;width:220px;height:220px;background:radial-gradient(circle at top right,rgba(56,189,248,.15),transparent 70%);pointer-events:none"></div>
   <div style="position:relative;z-index:1">
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
@@ -80,6 +69,12 @@
     </div>
       </label>
     </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <button id="btn-copy-chat" type="button" style="background:#2563eb;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">📋 Copiar para Chat / Code</button>
+      <button id="btn-copy-term" type="button" style="background:#10b981;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">⚡ Copiar Comando Terminal</button>
+    </div>
+  </div>
+
       <div>
         <label style="display:block;font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">🎵 Elegir Mi Audio (opcional)</label>
         <div style="display:flex;gap:8px">
@@ -87,76 +82,93 @@
           <span id="ref-audio-name" style="display:flex;align-items:center;height:48px;padding:0 14px;background:#090d16;border:1px solid #1f2937;border-radius:10px;color:#64748b;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Ningún archivo seleccionado</span>
         </div>
       </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-      <button id="btn-copy-chat" type="button" style="background:#2563eb;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">📋 Copiar para Chat / Code</button>
-      <button id="btn-copy-term" type="button" style="background:#10b981;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">⚡ Copiar Comando Terminal</button>
-    </div>
-  </div>
-
     </div>
 
 
 
     </div>
-  </section>
-  </div>
-  <div id="combo-col" style="grid-column: 2 / -1; display: block !important; height: auto !important; min-height: 300px !important; border:1px solid #334155;border-radius:14px;padding:18px;background:#0f172a;box-shadow:0 10px 30px rgba(0,0,0,0.45);">
-    <div id="font-combo-panel" style="display: block !important; height: auto !important; min-height: 300px !important; width: 100% !important; overflow: visible !important; max-height: none !important;">
+  </section></div>
+  <div id="top-grid-right"><div id="font-combo-panel" style="margin:18px 0;border:1px solid #334155;border-radius:14px;padding:18px;background:#0f172a;box-shadow:0 10px 30px rgba(0,0,0,0.45);">
       <div style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);padding:12px 16px;border-radius:10px 10px 0 0;margin:-18px -18px 14px -18px;display:flex;align-items:center;justify-content:space-between;">
         <span style="font-weight:800;font-size:14px;color:#fff;">🔤 Combinador de Fuentes y Subtítulos</span>
         <span style="font-size:11px;color:#ffe6e6;opacity:.9;">Vista previa en vivo + guardado en localStorage</span>
       </div>
-      <div style="display:flex; gap:8px; justify-content:flex-start; margin-bottom:14px;">
-        <button class="font-template-btn" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 0%);color:#fff;border:none;padding:12px 16px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;min-width:80px;">Amazing GRACE</button>
-        <button class="font-template-btn" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 0%);color:#fff;border:none;padding:12px 16px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;min-width:80px;">Viral IMPACT</button>
-        <button class="font-template-btn" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 0%);color:#fff;border:none;padding:12px 16px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;min-width:80px;">FUTURO TECH 27</button>
-        <button class="font-template-btn" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 0%);color:#fff;border:none;padding:12px 16px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;min-width:80px;">Editorial GLOW</button>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px;">
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Fuente 1 (Principal / Display)</label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Fuente 2 (Secundaria / Impacto)</label>
+      </div>
+      <div id="font-selectors-container" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px;">
+        <select class="font-selector" data-slot="1" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 10px;font-size:13px;cursor:pointer;width:100%;"></select>
+        <select class="font-selector" data-slot="2" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 10px;font-size:13px;cursor:pointer;width:100%;"></select>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px;">
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Peso Fuente 1</label>
+        <input type="number" id="font1-weight-input" min="100" max="900" value="400" style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:6px;padding:6px 10px;font-size:13px;text-align:center;">
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Peso Fuente 2</label>
+        <input type="number" id="font2-weight-input" min="100" max="900" value="400" style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:6px;padding:6px 10px;font-size:13px;text-align:center;">
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px;">
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Fuente 3 (Opcional / Apoyo)</label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Fuente 4 (Opcional / Detalle)</label>
+      </div>
+      <div id="font-selectors-container-extra" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px;">
+        <select class="font-selector" data-slot="3" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 10px;font-size:13px;cursor:pointer;width:100%;"></select>
+        <select class="font-selector" data-slot="4" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 10px;font-size:13px;cursor:pointer;width:100%;"></select>
       </div>
 
-      <!-- 4 botones de plantillas predefinidas -->
-      <div style="display:flex;gap:8px;justify-content:flex-start;margin-bottom:14px;">
-        <button type="button" class="font-template-btn" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);color:#fff;border:none;padding:8px 14px;border-radius:6px;font-weight:700;font-size:12px;cursor:pointer;min-width:80px;">Amazing GRACE</button>
-        <button type="button" class="font-template-btn" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);color:#fff;border:none;padding:8px 14px;border-radius:6px;font-weight:700;font-size:12px;cursor:pointer;min-width:80px;">Viral IMPACT</button>
-        <button type="button" class="font-template-btn" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);color:#fff;border:none;padding:8px 14px;border-radius:6px;font-weight:700;font-size:12px;cursor:pointer;min-width:80px;">FUTURO TECH 27</button>
-        <button type="button" class="font-template-btn" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);color:#fff;border:none;padding:8px 14px;border-radius:6px;font-weight:700;font-size:12px;cursor:pointer;min-width:80px;">Editorial GLOW</button>
+      <div style="margin-bottom:12px;padding:12px;background:#1e293b;border:1px solid #475569;border-radius:8px;">
+        <label style="display:block;font-size:12px;color:#a855f7;font-weight:700;margin-bottom:6px;">✍️ O escribe nombres personalizados (separados por +)</label>
+        <input type="text" id="custom-fonts-input" placeholder="Ej: Bebas Neue + Beautiful Dreams Brush + Inter" style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid #ff1e7a;border-radius:6px;padding:8px 10px;font-size:13px;box-sizing:border-box;">
       </div>
 
-      <!-- 4 selectores de fuente -->
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;">
-        <select class="font-selector" style="padding:10px 12px;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#f8fafc;font-size:13px;min-width:0;"></select>
-        <select class="font-selector" style="padding:10px 12px;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#f8fafc;font-size:13px;min-width:0;"></select>
-        <select class="font-selector" style="padding:10px 12px;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#f8fafc;font-size:13px;min-width:0;"></select>
-        <select class="font-selector" style="padding:10px 12px;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#f8fafc;font-size:13px;min-width:0;"></select>
-      </div>
-
-      <!-- Input fuente personalizada -->
       <div style="margin-bottom:14px;">
-        <label style="display:block;font-size:12px;color:#94a3b8;margin-bottom:6px;">✍️ Fuentes personalizadas (separadas por +)</label>
-        <input type="text" id="custom-fonts-input" placeholder="Ej: MiFuente1 + MiFuente2 + MiFuente3" style="width:100%;padding:10px 12px;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#f8fafc;font-size:13px;box-sizing:border-box;">
-      </div>
-
-      <!-- Input nombre combo -->
-      <div style="margin-bottom:14px;">
-        <label style="display:block;font-size:12px;color:#94a3b8;margin-bottom:6px;">💾 Nombre para guardar la combinación</label>
-        <input type="text" id="combo-name-input" placeholder="Ej: Mi Combo Viral" style="width:100%;padding:10px 12px;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#f8fafc;font-size:13px;box-sizing:border-box;">
-      </div>
-
-      <!-- Vista previa en vivo -->
-      <div style="margin-bottom:14px;">
-        <label style="display:block;font-size:12px;color:#94a3b8;margin-bottom:6px;">👁️ Vista previa en vivo</label>
-        <div id="live-font-preview" style="background:#18181b;border:2px solid #ff1e7a;border-radius:10px;padding:18px;text-align:center;min-height:100px;display:flex;flex-direction:column;justify-content:center;gap:4px;">
-          <div id="preview-line1" style="font-family:Georgia,serif;font-style:italic;font-weight:400;font-size:22px;color:#ff1e7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Amazing</div>
-          <div id="preview-line2" style="font-family:Impact,sans-serif;font-style:normal;font-weight:900;font-size:28px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">GRACE</div>
-          <div id="preview-label" style="font-size:11px;color:#94a3b8;margin-top:4px;text-transform:uppercase;letter-spacing:1px;">GEORGIA + IMPACT</div>
+        <label style="display:block;font-size:12px;color:#a855f7;font-weight:700;margin-bottom:6px;">👁️ Vista Previa en Vivo (estilo tarjetas Kelsie)</label>
+        <div id="live-font-preview" style="background:#0f172a;border:2px solid #334155;border-radius:10px;padding:16px 12px;min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:all 0.15s;">
+          <div id="preview-line1" style="font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:22px;line-height:0.9;letter-spacing:0.02em;color:#ff1e7a;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Amazing</div>
+          <div id="preview-line2" style="font-family:'Playfair Display',system-ui,sans-serif;font-weight:600;font-size:28px;line-height:0.9;letter-spacing:-0.03em;color:#fff;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">GRACE</div>
+          <div id="preview-label" style="font-size:10px;font-weight:800;color:#94a3b8;margin-top:6px;letter-spacing:0.04em;">AMAZING GRACE</div>
         </div>
       </div>
 
-      <!-- Botones de acción -->
-      <div style="display:flex;gap:10px;justify-content:flex-end;">
-        <button type="button" id="btn-new-combo-card" style="background:transparent;color:#ff1e7a;border:1px solid #ff1e7a;padding:10px 16px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;">+ Nuevo</button>
-        <button type="button" id="save-font-combo" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);color:#fff;border:none;padding:10px 20px;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer;">Guardar combinación</button>
+      <div style="margin-top:10px;">
+        <div style="font-size:12px;font-weight:700;color:#a855f7;margin-bottom:8px;">🎯 Plantillas predefinidas</div>
+        <div id="kelsie-font-cards" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;margin-top:8px;">
+          <div class="font-preview-card" data-combo="Amazing GRACE" style="cursor:pointer;background:#f4f4ee;color:#dc2626;border:2px solid #ff1e7a;border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s;" onclick="setTemplateFont('Playfair Display','Amazing GRACE','Playfair Display',600);">
+            <div style="font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:16px;line-height:0.85;letter-spacing:0.02em;color:#78350f;">Amazing</div>
+            <div style="font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:20px;line-height:0.9;letter-spacing:-0.02em;">GRACE</div>
+            <div style="font-size:10px;font-weight:800;color:#78350f;margin-top:4px;letter-spacing:0.04em;">Playfair Display + Serif</div>
+          </div>
+          <div class="font-preview-card" data-combo="Viral IMPACT" style="cursor:pointer;background:#18181b;color:#ffe600;border:2px solid #334155;border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s;" onclick="setTemplateFont('Impact','Viral IMPACT','Impact',900);">
+            <div style="font-family:'Impact',sans-serif;font-weight:900;font-size:18px;line-height:0.8;letter-spacing:-0.03em;color:#ffffff;">Viral</div>
+            <div style="font-family:'Impact',sans-serif;font-weight:900;font-size:22px;line-height:0.9;letter-spacing:-0.04em;">IMPACT</div>
+            <div style="font-size:10px;font-weight:800;color:#94a3b8;margin-top:4px;letter-spacing:0.04em;">Impact + Vibrant</div>
+          </div>
+          <div class="font-preview-card" data-combo="FUTURO TECH 27" style="cursor:pointer;background:#0f172a;color:#00d4ff;border:2px solid #334155;border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s;" onclick="setTemplateFont('Montserrat','FUTURO TECH 27','Montserrat',700);">
+            <div style="font-family:'Montserrat',system-ui,sans-serif;font-weight:700;font-size:14px;line-height:0.9;letter-spacing:0.01em;color:#00e676;">FUTURO</div>
+            <div style="font-family:'Montserrat',system-ui,sans-serif;font-weight:700;font-size:22px;line-height:0.9;letter-spacing:0.01em;">TECH 27</div>
+            <div style="font-size:10px;font-weight:800;color:#cbd5e1;margin-top:4px;letter-spacing:0.04em;">Montserrat + Tech</div>
+          </div>
+          <div class="font-preview-card" data-combo="Editorial GLOW" style="cursor:pointer;background:#fef3c7;color:#92400e;border:2px solid #f59e0b;border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s;" onclick="setTemplateFont('Georgia','Editorial GLOW','Georgia',400);">
+            <div style="font-family:'Georgia',serif;font-style:italic;font-size:16px;line-height:0.85;letter-spacing:0.02em;color:#78350f;">Editorial</div>
+            <div style="font-family:'Georgia',serif;font-weight:400;font-size:22px;line-height:0.88;letter-spacing:-0.03em;">GLOW</div>
+            <div style="font-size:10px;font-weight:800;color:#92400e;margin-top:4px;letter-spacing:0.04em;">Georgia + Serif</div>
+          </div>
+          <div id="btn-new-combo-card-modal" class="font-preview-card" style="cursor:pointer;background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);color:#fff;border:2px dashed rgba(255,255,255,0.5);border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s,background 0.2s;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:90px;">
+            <span style="font-size:20px;line-height:1;">➕</span>
+            <span style="font-weight:900;font-size:12px;letter-spacing:0.02em;margin-top:4px;">Nueva<br>Combinación</span>
+          </div>
+        </div>
       </div>
-  </div>
+
+      <div style="margin-bottom:14px;">
+        <label style="display:block;font-size:12px;color:#a855f7;font-weight:700;margin-bottom:6px;">💾 Nombre para guardar esta combinación</label>
+        <input type="text" id="combo-name-input" placeholder="Ej: Mi Combo Épico" style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:8px 10px;font-size:13px;box-sizing:border-box;">
+      </div>
+
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button id="save-font-combo" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-weight:900;font-size:13px;cursor:pointer;">💾 Guardar Combinación</button>
+      </div>
+    </div></div>
 </div>
 
 <section id="sec-subtitulos" style="max-width:1280px;margin:28px auto 36px;padding:22px;border-radius:16px;background:linear-gradient(180deg,#0f172a 0%,#0b1120 100%);border:1px solid #1e293b;">
@@ -360,10 +372,12 @@ function closeFontComboModal() {
 }
 
 // Cargar plantilla de combinación de fuentes (llena los 4 selects y actualiza vista previa)
-function setTemplateFont(primaryFont, secondaryFont) {
+function setTemplateFont(primaryFont, name, secondaryFont, secondaryWeight) {
   const selects = document.querySelectorAll(".font-selector");
   const font1Select = selects[0];
   const font2Select = selects[1];
+  const font1WeightInput = document.getElementById("font1-weight-input");
+  const font2WeightInput = document.getElementById("font2-weight-input");
 
   // Cargar la fuente principal en el selector 1
   font1Select.value = primaryFont;
@@ -372,6 +386,11 @@ function setTemplateFont(primaryFont, secondaryFont) {
   // Cargar la fuente secundaria en el selector 2
   font2Select.value = secondaryFont;
   font2Select.dispatchEvent(new Event('change'));
+
+  // Establecer pesos de fuente si se proporcionan
+  if (secondaryWeight) {
+    if (font2WeightInput) font2WeightInput.value = secondaryWeight;
+  }
 
   // Actualizar la vista previa
   updateLivePreview();
@@ -548,151 +567,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Cargar combos guardados
   loadSavedCombosOnInit();
-
-  // Add event listeners for predefined template buttons
-  document.querySelectorAll('.font-template-btn').forEach(button => {
-    button.addEventListener('click', () => {
-      const fontPairs = {
-        'Amazing GRACE': ['Relationship of Mélodrame', 'Montserrat'],
-        'Viral IMPACT': ['Montserrat', 'Bebas Neue'],
-        'FUTURO TECH 27': ['Orbitron', 'Exo 2'],
-        'Editorial GLOW': ['Playfair Display', 'Lora']
-      };
-
-      const fonts = fontPairs[button.textContent];
-      if (fonts) {
-        const selectors = document.querySelectorAll('.font-selector');
-        selectors[0].value = fonts[0];
-        selectors[1].value = fonts[1];
-        updateLivePreview();
-
-        const combos = loadSavedCombos();
-        combos.push({ name: button.textContent, fonts });
-        saveCombosToStorage(combos);
-        renderSavedCombos();
-      }
-    });
-  });
-
-  // Add event listeners for predefined template buttons
-  document.querySelectorAll('.font-template-btn').forEach(button => {
-    button.addEventListener('click', () => {
-      const fontPairs = {
-        'Amazing GRACE': ['Relationship of Mélodrame', 'Montserrat'],
-        'Viral IMPACT': ['Montserrat', 'Bebas Neue'],
-        'FUTURO TECH 27': ['Orbitron', 'Exo 2'],
-        'Editorial GLOW': ['Playfair Display', 'Lora']
-      };
-
-      const fonts = fontPairs[button.textContent];
-      if (fonts) {
-        const selectors = document.querySelectorAll('.font-selector');
-        selectors[0].value = fonts[0];
-        selectors[1].value = fonts[1];
-        updateLivePreview();
-
-        const combos = loadSavedCombos();
-        combos.push({ name: button.textContent, fonts });
-        saveCombosToStorage(combos);
-        renderSavedCombos();
-      }
-    });
-  });
-
-  // Add event listeners for predefined template buttons
-  document.querySelectorAll('.font-template-btn').forEach(button => {
-    button.addEventListener('click', () => {
-      const fontPairs = {
-        'Amazing GRACE': ['Relationship of Mélodrame', 'Montserrat'],
-        'Viral IMPACT': ['Montserrat', 'Bebas Neue'],
-        'FUTURO TECH 27': ['Orbitron', 'Exo 2'],
-        'Editorial GLOW': ['Playfair Display', 'Lora']
-      };
-
-      const fonts = fontPairs[button.textContent];
-      if (fonts) {
-        const selectors = document.querySelectorAll('.font-selector');
-        selectors[0].value = fonts[0];
-        selectors[1].value = fonts[1];
-        updateLivePreview();
-
-        const combos = loadSavedCombos();
-        combos.push({ name: button.textContent, fonts });
-        saveCombosToStorage(combos);
-        renderSavedCombos();
-      }
-    });
-  });
-
-  // Add event listeners for predefined template buttons
-  document.querySelectorAll('.font-template-btn').forEach(button => {
-    button.addEventListener('click', () => {
-      const fontPairs = {
-        'Amazing GRACE': ['Relationship of Mélodrame', 'Montserrat'],
-        'Viral IMPACT': ['Montserrat', 'Bebas Neue'],
-        'FUTURO TECH 27': ['Orbitron', 'Exo 2'],
-        'Editorial GLOW': ['Playfair Display', 'Lora']
-      };
-
-      const fonts = fontPairs[button.textContent];
-      if (fonts) {
-        const selectors = document.querySelectorAll('.font-selector');
-        selectors[0].value = fonts[0];
-        selectors[1].value = fonts[1];
-        updateLivePreview();
-
-        const combos = loadSavedCombos();
-        combos.push({ name: button.textContent, fonts });
-        saveCombosToStorage(combos);
-        renderSavedCombos();
-      }
-    });
-  });
-
-  // Add event listeners for predefined template buttons
-  document.querySelectorAll('.font-template-btn').forEach(button => {
-    button.addEventListener('click', () => {
-      const fontPairs = {
-        'Amazing GRACE': ['Relationship of Mélodrame', 'Montserrat'],
-        'Viral IMPACT': ['Montserrat', 'Bebas Neue'],
-        'FUTURO TECH 27': ['Orbitron', 'Exo 2'],
-        'Editorial GLOW': ['Playfair Display', 'Lora']
-      };
-
-      const fonts = fontPairs[button.textContent];
-      if (fonts) {
-        const selectors = document.querySelectorAll('.font-selector');
-        selectors[0].value = fonts[0];
-        selectors[1].value = fonts[1];
-        updateLivePreview();
-
-        const combos = loadSavedCombos();
-        combos.push({ name: button.textContent, fonts });
-        saveCombosToStorage(combos);
-        renderSavedCombos();
-      }
-    });
-  });
 });
 </script>
 </section>
 
 <h2>Estilos Artísticos (Animation-Styles)</h2>
-<div class="grid" id="grid-artisticos" style="display:grid !important;grid-template-columns:repeat(auto-fill,minmax(220px,1fr)) !important;width:100% !important;gap:16px !important;">
-    <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';} document.getElementById('m-title').textContent='#3 · Sumi-e Ink'; updatePrompt();"><div class="preview" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd,#fde68a)"><span class="tag">#1</span><div style="width:70px;height:70px;border-radius:50%;background:rgba(56,189,248,.45);filter:blur(4px)"></div></div><div class="info"><h3>Watercolor</h3><p>Acuarela translúcida con pigmentos húmedos y ondas suaves.</p></div></div></div>
-  <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';} document.getElementById('m-title').textContent='#4 · Impasto Oil'; updatePrompt();"><div class="preview" style="background:#1c1917;background-image:radial-gradient(#d97706 2px,transparent 2px);background-size:14px 14px"><span class="tag">#2</span></div><div class="info"><h3>Roman Mosaic</h3><p>Teselas de piedra con variaciones cálidas y destellos de luz.</p></div></div>
-  <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';} document.getElementById('m-title').textContent='#2 · Roman Mosaic'; updatePrompt();"><div class="preview" style="background:linear-gradient(180deg,#f5f5f4,#d6d3d1)"><span class="tag">#3</span><div style="width:24px;height:24px;border-radius:50%;background:#ef4444;margin-bottom:24px"></div></div><div class="info"><h3>Sumi-e Ink</h3><p>Tinta negra sobre papel de arroz, montañas en aguada y sol rojo.</p></div></div>
-  <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';} document.getElementById('m-title').textContent='#3 · Sumi-e Ink'; updatePrompt();"><div class="preview" style="background:linear-gradient(135deg,#1e3a8a,#f59e0b,#ef4444)"><span class="tag">#4</span></div><div class="info"><h3>Impasto Oil</h3><p>Pinceladas gruesas de óleo con relieve y movimiento expresivo.</p></div></div>
-  <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';} document.getElementById('m-title').textContent='#4 · Impasto Oil'; updatePrompt();"><div class="preview" style="background:linear-gradient(180deg,#020617,#0f172a)"><span class="tag">#5</span><div style="width:8px;height:8px;border-radius:50%;background:#facc15;box-shadow:0 0 18px #facc15"></div></div><div class="info"><h3>Nocturne Gouache</h3><p>Bosque nocturno azul profundo con luciérnagas doradas flotando.</p></div></div>
-  <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';} document.getElementById('m-title').textContent='#5 · Nocturne Gouache'; updatePrompt();"><div class="preview" style="background:#fefce8"><span class="tag">#6</span><div style="width:52px;height:52px;border-radius:50%;background:#f472b6;opacity:.85"></div></div><div class="info"><h3>Botanical Plate</h3><p>Ilustración botánica vintage sobre papel crema con trazos finos.</p></div></div>
-  <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';} document.getElementById('m-title').textContent='#6 · Botanical Plate'; updatePrompt();"><div class="preview" style="background:linear-gradient(180deg,#1e293b,#0f172a)"><span class="tag">#7</span><div style="width:120px;height:40px;background:#334155;border-radius:8px;box-shadow:0 -6px 14px rgba(0,0,0,.6)"></div></div><div class="info"><h3>Paper Cut</h3><p>Capas recortadas de papel superpuestas con sombras 3D.</p></div></div>
-  <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';} document.getElementById('m-title').textContent='#7 · Paper Cut'; updatePrompt();"><div class="preview" style="background:#fffbeb"><span class="tag">#8</span><div style="width:68px;height:68px;border-radius:50%;border:3px solid #d97706"></div></div><div class="info"><h3>Art Nouveau</h3><p>Marco ornamental dorado con curvas orgánicas y tonos pastel.</p></div></div>
-  <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';} document.getElementById('m-title').textContent='#8 · Art Nouveau'; updatePrompt();"><div class="preview" style="background:linear-gradient(180deg,#f59e0b,#ea580c,#7c2d12)"><span class="tag">#9</span></div><div class="info"><h3>Golden Hour</h3><p>Luz cálida rasante de atardecer, reflejos dorados y siluetas.</p></div></div>
-  <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';} document.getElementById('m-title').textContent='#9 · Golden Hour'; updatePrompt();"><div class="preview" style="background:linear-gradient(180deg,#38bdf8,#bae6fd 65%,#4ade80 65%)"><span class="tag">#10</span></div><div class="info"><h3>Ghibli Style</h3><p>Cielos luminosos, nubes esponjosas y praderas verde vibrante.</p></div></div>
+<div class="grid" id="grid-artisticos" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;">
+    <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';}"><div class="preview" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd,#fde68a)"><span class="tag">#1</span><div style="width:70px;height:70px;border-radius:50%;background:rgba(56,189,248,.45);filter:blur(4px)"></div></div><div class="info"><h3>Watercolor</h3><p>Acuarela translúcida con pigmentos húmedos y ondas suaves.</p></div></div></div>
+  <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';}"><div class="preview" style="background:#1c1917;background-image:radial-gradient(#d97706 2px,transparent 2px);background-size:14px 14px"><span class="tag">#2</span></div><div class="info"><h3>Roman Mosaic</h3><p>Teselas de piedra con variaciones cálidas y destellos de luz.</p></div></div>
+  <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';}"><div class="preview" style="background:linear-gradient(180deg,#f5f5f4,#d6d3d1)"><span class="tag">#3</span><div style="width:24px;height:24px;border-radius:50%;background:#ef4444;margin-bottom:24px"></div></div><div class="info"><h3>Sumi-e Ink</h3><p>Tinta negra sobre papel de arroz, montañas en aguada y sol rojo.</p></div></div>
+  <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';}"><div class="preview" style="background:linear-gradient(135deg,#1e3a8a,#f59e0b,#ef4444)"><span class="tag">#4</span></div><div class="info"><h3>Impasto Oil</h3><p>Pinceladas gruesas de óleo con relieve y movimiento expresivo.</p></div></div>
+  <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';}"><div class="preview" style="background:linear-gradient(180deg,#020617,#0f172a)"><span class="tag">#5</span><div style="width:8px;height:8px;border-radius:50%;background:#facc15;box-shadow:0 0 18px #facc15"></div></div><div class="info"><h3>Nocturne Gouache</h3><p>Bosque nocturno azul profundo con luciérnagas doradas flotando.</p></div></div>
+  <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';}"><div class="preview" style="background:#fefce8"><span class="tag">#6</span><div style="width:52px;height:52px;border-radius:50%;background:#f472b6;opacity:.85"></div></div><div class="info"><h3>Botanical Plate</h3><p>Ilustración botánica vintage sobre papel crema con trazos finos.</p></div></div>
+  <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';}"><div class="preview" style="background:linear-gradient(180deg,#1e293b,#0f172a)"><span class="tag">#7</span><div style="width:120px;height:40px;background:#334155;border-radius:8px;box-shadow:0 -6px 14px rgba(0,0,0,.6)"></div></div><div class="info"><h3>Paper Cut</h3><p>Capas recortadas de papel superpuestas con sombras 3D.</p></div></div>
+  <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';}"><div class="preview" style="background:#fffbeb"><span class="tag">#8</span><div style="width:68px;height:68px;border-radius:50%;border:3px solid #d97706"></div></div><div class="info"><h3>Art Nouveau</h3><p>Marco ornamental dorado con curvas orgánicas y tonos pastel.</p></div></div>
+  <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';}"><div class="preview" style="background:linear-gradient(180deg,#f59e0b,#ea580c,#7c2d12)"><span class="tag">#9</span></div><div class="info"><h3>Golden Hour</h3><p>Luz cálida rasante de atardecer, reflejos dorados y siluetas.</p></div></div>
+  <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';}"><div class="preview" style="background:linear-gradient(180deg,#38bdf8,#bae6fd 65%,#4ade80 65%)"><span class="tag">#10</span></div><div class="info"><h3>Ghibli Style</h3><p>Cielos luminosos, nubes esponjosas y praderas verde vibrante.</p></div></div>
 </div>
 
-<div class="grid" style="display:grid !important;grid-template-columns:repeat(auto-fill,minmax(220px,1fr)) !important;width:100% !important;gap:16px !important;">
-  <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';} document.getElementById('m-title').textContent='#10 · Ghibli Style'; updatePrompt();"><div class="preview" style="background:#1e1b4b"><span class="tag">#11</span><span style="background:#facc15;color:#0f172a;font-weight:900;font-size:12px;padding:6px 12px;transform:rotate(-3deg)">COLLAGE</span></div><div class="info"><h3>Collage Explainer</h3><p>Recortes editoriales, papel rasgado y composición dinámica.</p></div></div>
+<div class="grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;">
+  <div class="card" onclick="document.getElementById('m-title').textContent='#11 · Collage Explainer'; updateModalPrompt();"><div class="preview" style="background:#1e1b4b"><span class="tag">#11</span><span style="background:#facc15;color:#0f172a;font-weight:900;font-size:12px;padding:6px 12px;transform:rotate(-3deg)">COLLAGE</span></div><div class="info"><h3>Collage Explainer</h3><p>Recortes editoriales, papel rasgado y composición dinámica.</p></div></div>
   <div class="card"><div class="preview" style="background:#052e16"><span class="tag">#12</span><svg width="110" height="50"><polyline fill="none" stroke="#22c55e" stroke-width="4" points="5,42 35,30 65,35 102,8"/></svg></div><div class="info"><h3>Finance Explainer</h3><p>Gráficos de crecimiento, métricas y visualización de datos.</p></div></div>
   <div class="card"><div class="preview" style="background:#172554"><span class="tag">#13</span><div style="width:54px;height:54px;border-radius:50%;border:2px solid #60a5fa"></div></div><div class="info"><h3>Animated Science</h3><p>Diagramas científicos ilustrados, átomos y educación visual.</p></div></div>
   <div class="card"><div class="preview" style="background:#090d16"><span class="tag">#14</span><div style="width:52px;height:52px;border:2px solid #38bdf8"></div></div><div class="info"><h3>3D Brand Explainer</h3><p>Presentación de marca o producto en perspectiva 3D limpia.</p></div></div>
@@ -1502,15 +1396,6 @@ document.addEventListener("DOMContentLoaded", () => {
   .prompt-area{width:100%;height:230px;background:#090d16;border:1px solid #1f2937;border-radius:12px;padding:14px;color:#e2e8f0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.5;resize:none;margin-bottom:14px}
   .copy-btn{width:100%;background:#2563eb;hover:#1d4ed8;color:#fff;font-weight:800;font-size:14px;padding:13px;border:none;border-radius:12px;cursor:pointer;transition:background .2s}
   .copy-btn.copied{background:#16a34a}
-
-  #prompt-modal.open{display:flex}
-  .modal-box{background:#0f172a;border:1px solid #334155;border-radius:16px;max-width:900px;width:90%;max-height:85vh;overflow:auto;box-shadow:0 25px 80px rgba(0,0,0,0.6)}
-  .modal-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #334155}
-  .modal-head h3{font-size:16px;font-weight:800;color:#f8fafc}
-  .close-btn{background:none;border:none;color:#94a3b8;font-size:22px;cursor:pointer;padding:0 8px}
-  .close-btn:hover{color:#fff}
-  #modal-body{padding:20px}
-
 </style>
 
 <div style="margin-top:10px;">
@@ -1784,7 +1669,9 @@ document.addEventListener("DOMContentLoaded", () => {
 <div id="prompt-modal" onclick="if(event.target===this){this.style.setProperty('display','none','important');this.classList.remove('open')}">
   <div class="modal-box" onclick="event.stopPropagation()">
     <div class="modal-head">
-      <h2 id="m-title">Estilo seleccionado</h2>
+      <h3 id="m-title">Estilo seleccionado</h3>
+      <!-- Hidden textarea for subtitle styles to clear (referenced by #0/#01/#02 cards) -->
+      <textarea id="user-copy-input" style="display:none;"></textarea>
       <button class="close-btn" onclick="const pm=document.getElementById('prompt-modal');pm.style.setProperty('display','none','important');pm.classList.remove('open')">✕</button>
     </div>
     <p style="font-size:12px;color:#94a3b8;margin-bottom:10px"><div style="margin-bottom:10px;"><div style="font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:6px;">📐 Paso 2 · Formato y Opciones:</div><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#0f172a;border:1px solid #334155;padding:12px 16px;border-radius:12px;margin-bottom:14px">
@@ -1798,7 +1685,6 @@ document.addEventListener("DOMContentLoaded", () => {
     <div id="subs-mode-wrap" style="display:flex;align-items:center;gap:6px;background:#1e293b;padding:4px 10px;border-radius:8px;border:1px solid #475569">
       <span style="font-size:12px;color:#38bdf8;font-weight:700">💬 SUBTÍTULOS:</span>
       <select id="opt-subs-mode" style="background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:4px 8px;font-size:12.5px;cursor:pointer">
-        <option value="none">Sin subtítulos (solo animación)</option>
         <option value="normal">Subtítulos tradicionales</option>
         <option value="kelsie">#0 Virales Kelsie (Diseño + SFX)</option>
         <option value="dinamicos">#01 Subtítulos Virales Dinámicos</option>
@@ -2076,12 +1962,7 @@ function updatePrompt() {
       mText.value = "";
     }
 
-    const subsMode = document.getElementById("opt-subs-mode")?.value || "normal";
-
-    if (subsMode === "none") {
-      // Sin subtítulos: inyectar mensaje de que no hay subtítulos hablados
-      prompt = `SIN subtítulos hablados ni texto de locución en pantalla.`;
-    } else if (title.includes("#0 · Kelsie") || title.includes("#0 Virales Kelsie")) {
+    if (title.includes("#0 · Kelsie") || title.includes("#0 Virales Kelsie")) {
       prompt = `Usa /ponytail y /subtitulos-virales-kelsie. Genera subtítulos virales Kelsie (Estilo #0) con animación palabra por palabra a 60fps, modo Color Viral o Blanco y Negro, fuentes Relationship of Mélodrame + sans gruesas, logos multicolor reales, sin comas ni puntos, solo ¿? ¡!.`;
       if (orient === "vertical") prompt += ` Renderízalo vertical 9:16 (1080x1920) 30fps.`;
       else prompt += ` Renderízalo horizontal 16:9 (1920x1080) 30fps.`;
