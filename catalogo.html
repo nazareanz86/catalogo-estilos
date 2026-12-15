@@ -38,7 +38,7 @@
 <!-- ESCANER DE VIDEO DE REFERENCIA - Sección destacada en la parte superior -->
 
 <!-- GRID SUPERIOR 2 COLUMNAS: ESCANER (IZQ) + COMBINADOR (DER) -->
-<div class="top-tools-grid" style="display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 20px !important; align-items: start !important; margin-bottom:24px;">/* Collapses to 1fr on screens < 900px */@media (max-width: 899px) { grid-template-columns: 1fr; }
+<div class="top-tools-grid" style="display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 20px !important; align-items: start !important; margin-bottom:24px;">
   <div id="scanner-col" style="min-width:0;">
     <section id="scanner-ref" style="background:linear-gradient(135deg,#0B1220,#111827);border:1px solid #374151;border-radius:18px;padding:28px;margin-bottom:42px;position:relative;overflow:hidden">
   <div style="position:absolute;top:0;right:0;width:220px;height:220px;background:radial-gradient(circle at top right,rgba(56,189,248,.15),transparent 70%);pointer-events:none"></div>
@@ -100,11 +100,47 @@
     </div>
   </section>
   </div>
-  <div id="combo-col" style="min-width:0;display:flex;flex-direction:column;">
-    <div id="font-combo-panel" style="display: block !important; height: auto !important; overflow: visible !important; margin:18px 0;border:1px solid #334155;border-radius:14px;padding:18px;background:#0f172a;box-shadow:0 10px 30px rgba(0,0,0,0.45);">
+  <div id="combo-col" style="grid-column: 2 / -1; display: block !important; height: auto !important; min-height: 300px !important; border:1px solid #334155;border-radius:14px;padding:18px;background:#0f172a;box-shadow:0 10px 30px rgba(0,0,0,0.45);">
+    <div id="font-combo-panel" style="display: block !important; height: auto !important; min-height: 300px !important; width: 100% !important; overflow: visible !important; max-height: none !important;">
       <div style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);padding:12px 16px;border-radius:10px 10px 0 0;margin:-18px -18px 14px -18px;display:flex;align-items:center;justify-content:space-between;">
         <span style="font-weight:800;font-size:14px;color:#fff;">🔤 Combinador de Fuentes y Subtítulos</span>
         <span style="font-size:11px;color:#ffe6e6;opacity:.9;">Vista previa en vivo + guardado en localStorage</span>
+      </div>
+
+      <!-- 4 selectores de fuente -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;">
+        <select class="font-selector" style="padding:10px 12px;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#f8fafc;font-size:13px;min-width:0;"></select>
+        <select class="font-selector" style="padding:10px 12px;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#f8fafc;font-size:13px;min-width:0;"></select>
+        <select class="font-selector" style="padding:10px 12px;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#f8fafc;font-size:13px;min-width:0;"></select>
+        <select class="font-selector" style="padding:10px 12px;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#f8fafc;font-size:13px;min-width:0;"></select>
+      </div>
+
+      <!-- Input fuente personalizada -->
+      <div style="margin-bottom:14px;">
+        <label style="display:block;font-size:12px;color:#94a3b8;margin-bottom:6px;">✍️ Fuentes personalizadas (separadas por +)</label>
+        <input type="text" id="custom-fonts-input" placeholder="Ej: MiFuente1 + MiFuente2 + MiFuente3" style="width:100%;padding:10px 12px;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#f8fafc;font-size:13px;box-sizing:border-box;">
+      </div>
+
+      <!-- Input nombre combo -->
+      <div style="margin-bottom:14px;">
+        <label style="display:block;font-size:12px;color:#94a3b8;margin-bottom:6px;">💾 Nombre para guardar la combinación</label>
+        <input type="text" id="combo-name-input" placeholder="Ej: Mi Combo Viral" style="width:100%;padding:10px 12px;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#f8fafc;font-size:13px;box-sizing:border-box;">
+      </div>
+
+      <!-- Vista previa en vivo -->
+      <div style="margin-bottom:14px;">
+        <label style="display:block;font-size:12px;color:#94a3b8;margin-bottom:6px;">👁️ Vista previa en vivo</label>
+        <div id="live-font-preview" style="background:#18181b;border:2px solid #ff1e7a;border-radius:10px;padding:18px;text-align:center;min-height:100px;display:flex;flex-direction:column;justify-content:center;gap:4px;">
+          <div id="preview-line1" style="font-family:Georgia,serif;font-style:italic;font-weight:400;font-size:22px;color:#ff1e7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Amazing</div>
+          <div id="preview-line2" style="font-family:Impact,sans-serif;font-style:normal;font-weight:900;font-size:28px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">GRACE</div>
+          <div id="preview-label" style="font-size:11px;color:#94a3b8;margin-top:4px;text-transform:uppercase;letter-spacing:1px;">GEORGIA + IMPACT</div>
+        </div>
+      </div>
+
+      <!-- Botones de acción -->
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button type="button" id="btn-new-combo-card" style="background:transparent;color:#ff1e7a;border:1px solid #ff1e7a;padding:10px 16px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;">+ Nuevo</button>
+        <button type="button" id="save-font-combo" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);color:#fff;border:none;padding:10px 20px;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer;">Guardar combinación</button>
       </div>
   </div>
 </div>
