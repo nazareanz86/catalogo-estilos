@@ -33,6 +33,19 @@
     grid-column: auto !important;
     margin: 0 !important;
   }
+
+/* Fix proporción compacta #1-#10 */
+#grid-artisticos {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important;
+  gap: 16px !important;
+  width: 100% !important;
+}
+#grid-artisticos > div {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
 </style>
 </head>
 <body>
