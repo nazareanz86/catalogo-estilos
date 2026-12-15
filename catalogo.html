@@ -1684,11 +1684,12 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
     <div id="subs-mode-wrap" style="display:flex;align-items:center;gap:6px;background:#1e293b;padding:4px 10px;border-radius:8px;border:1px solid #475569">
       <span style="font-size:12px;color:#38bdf8;font-weight:700">💬 SUBTÍTULOS:</span>
-      <select id="opt-subs-mode" style="background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:4px 8px;font-size:12.5px;cursor:pointer">
-        <option value="normal">Subtítulos tradicionales</option>
-        <option value="kelsie">#0 Virales Kelsie (Diseño + SFX)</option>
+      <select id="opt-subs-mode" style="background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:6px;padding:4px 8px;font-size:12.5px;cursor:pointer">
+        <option value="none" data-inject="SIN subtítulos hablados ni texto de locución en pantalla.">Sin subtítulos (solo animación)</option>
+        <option value="normal" data-inject="">Subtítulos tradicionales</option>
+        <option value="kelsie" data-skill="~/.claude/skills/subtitulos-virales-kelsie/SKILL.md">#0 Virales Kelsie (Diseño + SFX)</option>
         <option value="dinamicos">#01 Subtítulos Virales Dinámicos</option>
-        <option value="bigdeal">#02 BigDeal Estate · Editorial Jerárquico</option>
+        <option value="bigdeal" data-skill="~/.claude/skills/subtitulos-bigdeal-estate-davinci/scripts/subtitulos_bigdeal_estate_davinci.py">#02 BigDeal Estate · Editorial Jerárquico</option>
       </select>
     </div>
 
@@ -1773,30 +1774,7 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
 
     <div id="kelsie-font-cards" style="display:none;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;margin-top:10px;">
-      <div class="font-preview-card" data-combo="Relationship of Mélodrame + Milker" style="cursor:pointer;background:#f4f4ee;color:#dc2626;border:2px solid #ff1e7a;border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s;">
-        <div style="font-family:'Relationship of Mélodrame',Georgia,serif;font-style:italic;font-size:15px;line-height:0.85;letter-spacing:0.02em;">Amazing</div>
-        <div style="font-family:'Milker',Impact,sans-serif;font-weight:900;font-size:22px;line-height:0.88;letter-spacing:-0.03em;">GRACE</div>
-        <div style="font-size:9px;font-weight:800;color:#18181b;margin-top:5px;letter-spacing:0.04em;">MÉLODRAME + MILKER</div>
-      </div>
-      <div class="font-preview-card" data-combo="Relationship of Mélodrame + Rubik" style="cursor:pointer;background:#18181b;color:#ffe600;border:2px solid #334155;border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s;">
-        <div style="font-family:'Relationship of Mélodrame',Georgia,serif;font-style:italic;font-size:19px;line-height:0.8;color:#ffffff;">Viral</div>
-        <div style="font-family:'Rubik',system-ui,sans-serif;font-weight:900;font-size:21px;line-height:0.9;letter-spacing:-0.04em;">IMPACT</div>
-        <div style="font-size:9px;font-weight:800;color:#94a3b8;margin-top:5px;letter-spacing:0.04em;">MÉLODRAME + RUBIK</div>
-      </div>
-      <div class="font-preview-card" data-combo="Relationship of Mélodrame + Provicali" style="cursor:pointer;background:#0f172a;color:#00d4ff;border:2px solid #334155;border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s;">
-        <div style="font-family:'Relationship of Mélodrame',Georgia,serif;font-style:italic;font-size:13px;line-height:0.9;color:#00e676;">FUTURO</div>
-        <div style="font-family:'Provicali',Impact,sans-serif;font-weight:900;font-size:21px;line-height:0.9;letter-spacing:0.01em;">TECH 27</div>
-        <div style="font-size:9px;font-weight:800;color:#cbd5e1;margin-top:5px;letter-spacing:0.04em;">MÉLODRAME + PROVICALI</div>
-      </div>
-      <div class="font-preview-card" data-combo="Relationship of Mélodrame + Montserrat" style="cursor:pointer;background:#fef3c7;color:#92400e;border:2px solid #f59e0b;border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s;">
-        <div style="font-family:'Relationship of Mélodrame',Georgia,serif;font-style:italic;font-size:16px;line-height:0.85;letter-spacing:0.02em;color:#78350f;">Editorial</div>
-        <div style="font-family:'Montserrat',system-ui,sans-serif;font-weight:900;font-size:22px;line-height:0.88;letter-spacing:-0.03em;">GLOW</div>
-        <div style="font-size:9px;font-weight:800;color:#92400e;margin-top:5px;letter-spacing:0.04em;">MÉLODRAME + MONTSERRAT</div>
-      </div>
-      <div id="btn-new-combo-card-modal" class="font-preview-card" style="cursor:pointer;background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);color:#fff;border:2px dashed rgba(255,255,255,0.5);border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s,background 0.2s;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:90px;">
-        <span style="font-size:20px;line-height:1;">➕</span>
-        <span style="font-weight:900;font-size:12px;letter-spacing:0.02em;margin-top:4px;">Nueva<br>Combinación</span>
-      </div>
+      <!-- Saved combos rendered by renderSavedCombos() -->
     </div>
 
 
@@ -1879,6 +1857,12 @@ function saveFontCombo() {
   renderSavedCombos();
   document.getElementById("combo-name-input").value = "";
 }
+function deleteFontCombo(index) {
+  const saved = loadSavedCombos();
+  saved.splice(index, 1);
+  saveCombosToStorage(saved);
+  renderSavedCombos();
+}
 function renderSavedCombos() {
   const container = document.getElementById("saved-combos-grid");
   if (!container) return;
@@ -1886,13 +1870,18 @@ function renderSavedCombos() {
   loadSavedCombos().forEach((c, i) => {
     const card = document.createElement("div");
     card.className = "font-preview-card";
-    card.style.cssText = "cursor:pointer;background:#1e293b;color:#f8fafc;border:2px solid #334155;border-radius:8px;padding:10px 6px;text-align:center;";
-    card.innerHTML = `<div style="font-size:11px;font-weight:800;color:#fff;margin-bottom:4px;">${c.name}</div><div style="font-size:9px;color:#94a3b8;">${c.fonts.join(" + ")}</div>`;
+    card.style.cssText = "cursor:pointer;background:#1e293b;color:#f8fafc;border:2px solid #334155;border-radius:8px;padding:10px 6px;text-align:center;position:relative;";
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "×";
+    deleteBtn.style.cssText = "position:absolute;top:4px;right:4px;background:none;border:none;color:#ff1e7a;font-size:16px;font-weight:bold;cursor:pointer;line-height:1;z-index:5;opacity:0.8;";
+    deleteBtn.onclick = (event) => { event.stopPropagation(); deleteFontCombo(i); };
+    card.innerHTML = '<div style="font-size:11px;font-weight:800;color:#fff;margin-bottom:4px;">' + c.name + '</div><div style="font-size:9px;color:#94a3b8;">' + c.fonts.join(" + ") + '</div>';
     card.onclick = () => {
       const selects = document.querySelectorAll(".font-selector");
       c.fonts.forEach((f, idx) => { if (selects[idx]) selects[idx].value = f; });
       updateLivePreview();
     };
+    card.appendChild(deleteBtn);
     container.appendChild(card);
   });
 }
@@ -1929,6 +1918,21 @@ function getRenderSpecs() {
   const orient = document.getElementById("opt-orient")?.value || "vertical";
   const alpha = document.getElementById("opt-alpha")?.checked ? " + alpha" : "";
   return orient === "vertical" ? "1080x1920 30fps" + alpha : "1920x1080 30fps" + alpha;
+}
+
+
+function populateLocalStorageCombos() {
+  const select = document.getElementById("opt-subs-mode");
+  const saved = JSON.parse(localStorage.getItem("subtitle-combos") || "[]");
+  const existingValues = new Set(Array.from(select.options).map(o => o.value));
+  saved.forEach((combo, i) => {
+    if (!existingValues.has(combo.name)) {
+      const opt = document.createElement("option");
+      opt.value = combo.name;
+      opt.textContent = combo.name;
+      select.appendChild(opt);
+    }
+  });
 }
 
 function updatePrompt() {
