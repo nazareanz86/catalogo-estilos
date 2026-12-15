@@ -33,6 +33,8 @@
     grid-column: auto !important;
     margin: 0 !important;
   }
+
+#grid-explicativos, #grid-artisticos { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important; gap: 16px !important; width: 100% !important; }
 </style>
 </head>
 <body>
@@ -606,7 +608,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 
 
-<div class="grid" id="grid-explicativos" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:16px;">
+<div class="grid" id="grid-explicativos" style="display:grid !important;grid-template-columns:repeat(auto-fill,minmax(220px,1fr)) !important;gap:16px !important;margin-top:16px !important;width:100% !important;max-width:100% !important;">
 <div class="card"><div class="preview" style="background:#052e16"><span class="tag">#12</span><svg width="110" height="50"><polyline fill="none" stroke="#22c55e" stroke-width="4" points="5,42 35,30 65,35 102,8"/></svg></div><div class="grid" id="grid-explicativos" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;">
 <div class="info"><h3>Finance Explainer</h3><p>Gráficos de crecimiento, métricas y visualización de datos.</p></div></div>
   <div class="card"><div class="preview" style="background:#172554"><span class="tag">#13</span><div style="width:54px;height:54px;border-radius:50%;border:2px solid #60a5fa"></div></div><div class="info"><h3>Animated Science</h3><p>Diagramas científicos ilustrados, átomos y educación visual.</p></div></div>
