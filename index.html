@@ -46,6 +46,20 @@
   max-width: 100% !important;
 }
 
+
+/* Override definitivo #1-#10 */
+#grid-artisticos {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important;
+  gap: 16px !important;
+}
+#grid-artisticos > * {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  flex: none !important;
+}
+
 </style>
 </head>
 <body>
@@ -599,7 +613,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </section>
 
 <h2>Estilos Artísticos (Animation-Styles)</h2>
-<div class="grid" id="grid-artisticos" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;">
+<div class="grid" id="grid-artisticos" style="display:grid !important; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)) !important; gap:16px !important; width:100% !important;">
     <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';}"><div class="preview" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd,#fde68a)"><span class="tag">#1</span><div style="width:70px;height:70px;border-radius:50%;background:rgba(56,189,248,.45);filter:blur(4px)"></div></div><div class="info"><h3>Watercolor</h3><p>Acuarela translúcida con pigmentos húmedos y ondas suaves.</p></div></div></div>
   <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';}"><div class="preview" style="background:#1c1917;background-image:radial-gradient(#d97706 2px,transparent 2px);background-size:14px 14px"><span class="tag">#2</span></div><div class="info"><h3>Roman Mosaic</h3><p>Teselas de piedra con variaciones cálidas y destellos de luz.</p></div></div>
   <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';}"><div class="preview" style="background:linear-gradient(180deg,#f5f5f4,#d6d3d1)"><span class="tag">#3</span><div style="width:24px;height:24px;border-radius:50%;background:#ef4444;margin-bottom:24px"></div></div><div class="info"><h3>Sumi-e Ink</h3><p>Tinta negra sobre papel de arroz, montañas en aguada y sol rojo.</p></div></div>
