@@ -3387,29 +3387,26 @@ document.addEventListener("click", function(e) {
 </script>
 <script id="modal-subtitles-prompt-fix">
 setInterval(() => {
-  // Buscar cualquier elemento visible que contenga "Vista previa del Prompt generado"
-  const labels = Array.from(document.querySelectorAll("*")).filter(
-    el => el.children.length === 0 && /Vista previa del Prompt generado/i.test(el.textContent || "") && el.offsetParent !== null
+  const placeholderEl = Array.from(document.querySelectorAll("*")).find(
+    el => el.children.length === 0 && (el.textContent.includes("El prompt se generar") || el.dataset.subPromptBox === "1") && el.offsetParent !== null
   );
-  if (!labels.length) return;
+  if (!placeholderEl) return;
+  placeholderEl.dataset.subPromptBox = "1";
 
-  const modal = labels[0].closest("div[style*='fixed'], div[class*='modal'], #style-modal, #modal") || labels[0].parentElement.parentElement;
+  const modal = placeholderEl.closest("div[style*='fixed'], div[class*='modal'], #style-modal, #modal") || placeholderEl.parentElement.parentElement;
   if (!modal) return;
 
   const titleEl = Array.from(modal.querySelectorAll("h1, h2, h3, div")).find(
-    el => el.children.length === 0 && /#(0|01|02|03|04|Subt[ií]tulos|Kelsie|BigDeal)/i.test(el.textContent || "")
+    el => el.children.length === 0 && el.offsetParent !== null && /#(0|01|02|03|04|Subt[ií]tulos|Kelsie|BigDeal)/i.test(el.textContent || "")
   );
   const title = titleEl ? titleEl.textContent.trim() : "Subtítulos Virales";
   if (!/subt|kelsie|bigdeal|din[aá]mic/i.test(title)) return;
 
-  // Localizar la caja de vista previa (el elemento justo después de "Vista previa del Prompt generado")
-  const previewBox = labels[0].parentElement.nextElementSibling || modal.querySelector("pre, code, [id*='preview'], [id*='prompt']");
-  if (!previewBox) return;
-
-  const taScript = modal.querySelector("textarea");
-  const oriSel = modal.querySelector("select");
+  // Buscar SOLO el textarea visible dentro del modal
+  const taScript = Array.from(modal.querySelectorAll("textarea")).find(t => t !== placeholderEl && t.offsetParent !== null);
+  const oriSel = Array.from(modal.querySelectorAll("select")).find(s => s.offsetParent !== null);
   const oriTxt = oriSel && oriSel.selectedOptions[0] ? oriSel.selectedOptions[0].textContent.trim() : "Vertical 9:16 (1080x1920)";
-  const alphaChk = modal.querySelector("input[type='checkbox']");
+  const alphaChk = Array.from(modal.querySelectorAll("input[type='checkbox']")).find(c => c.offsetParent !== null);
   const isAlpha = alphaChk ? alphaChk.checked : true;
   const guion = taScript ? taScript.value.trim() : "";
 
@@ -3436,11 +3433,12 @@ setInterval(() => {
     "• REGLA DE ENTREGA: Al terminar, abre automáticamente la carpeta contenedora en Finder y el archivo generado."
   ].join("\n");
 
-  previewBox.style.whiteSpace = "pre-wrap";
-  if (previewBox.tagName === "TEXTAREA") previewBox.value = fullPrompt;
-  else previewBox.textContent = fullPrompt;
+  placeholderEl.style.whiteSpace = "pre-wrap";
+  if (placeholderEl.tagName === "TEXTAREA") placeholderEl.value = fullPrompt;
+  else placeholderEl.textContent = fullPrompt;
 
   modal.querySelectorAll("button").forEach(btn => {
+    if (btn.offsetParent === null) return;
     const txt = btn.textContent || "";
     if (txt.includes("Copiar Prompt") && btn.dataset.wired !== "1") {
       btn.dataset.wired = "1";
@@ -3464,7 +3462,7 @@ setInterval(() => {
       };
     }
   });
-}, 250);
+}, 200);
 </script>
 </body>
 </html>
