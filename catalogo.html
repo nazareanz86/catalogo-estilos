@@ -3387,7 +3387,8 @@ document.addEventListener("click", function(e) {
     `• DURACIÓN: ${durLine}`,
     subLine,
     alphaLine,
-    `• AUDIO Y REGLAS: Extrae el audio real del video original y únelo al render final con FFmpeg SIN -shortest (nunca entregues video mudo). Guarda index.html en ~/Documents/HyperFrames_Proyectos/.`
+    `• REGLA ANTI-LIENZO BLANCO (OBLIGATORIA): NUNCA dejes elementos en opacity:0 esperando scripts o CDNs externos. Usa el contenedor raíz con data-composition-id="main" y animaciones @keyframes CSS nativas con animation-delay literal en segundos (ej. animation-delay: 1.50s, sin var()). Antes de entregar, extrae un frame en t=3s con ffmpeg y verifica con Python que NO sea un color sólido; si está vacío, corrígelo antes de terminar.
+• AUDIO Y REGLAS: Extrae el audio real del video original y únelo al render final con FFmpeg SIN -shortest (nunca entregues video mudo). Guarda index.html en ~/Documents/HyperFrames_Proyectos/.`
   ].join("\n");
   const out = isTerm ? `cd ~/Documents/HyperFrames_Proyectos && claude --dangerously-skip-permissions "${body.replace(/"/g, '\\"')}"` : body;
 
