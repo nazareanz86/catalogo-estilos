@@ -3454,7 +3454,7 @@ window.addEventListener("load", () => {
       `• DURACIÓN: ${durLine}`,
       subLine,
       alphaLine,
-      "• AUDIO Y REGLAS: Extrae el audio real y mézclalo con FFmpeg SIN -shortest. Crea SIEMPRE una subcarpeta nueva en ~/Documents/HyperFrames_Proyectos/."
+      "• AUDIO Y REGLAS: Extrae el audio real y mézclalo con FFmpeg SIN -shortest. Crea SIEMPRE una subcarpeta nueva en ~/Documents/HyperFrames_Proyectos/. Al terminar el render final, ejecuta obligatoriamente `open "<carpeta_del_proyecto>"` y `open "<ruta_video_final.mp4>"` en macOS para abrir la carpeta contenedora en Finder y reproducir el video al instante."
     ].join("\n");
 
     const cmd = `cd ~/Documents/HyperFrames_Proyectos && claude --model sonnet --dangerously-skip-permissions "${body.replace(/"/g, '\"')}"`;
