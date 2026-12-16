@@ -2034,7 +2034,7 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
         const koTxt = (cfg.knockout && cfg.leading < 0.95)
           ? ` | Trazo Invisible (Knockout): ${cfg.koWidth}px transparente (máscara SVG/Fusion) aplicado SOLO en las líneas que se solapen`
           : "";
-        return `• TIPOGRAFÍA (COMBINADOR DE FUENTES): Usa ${nombreComb} (${listaFuentes}), Texto 1: ${cfg.size1}px / Texto 2: ${cfg.size2}px, Interlineado ${cfg.leading.toFixed(2)}${fmtTxt}${koTxt}.`;
+        return `• TIPOGRAFÍA (COMBINADOR DE FUENTES): Usa ${nombreComb} (${listaFuentes}), Texto 1: ${cfg.size1}px / Texto 2: ${cfg.size2}px, Interlineado ${cfg.leading.toFixed(2)}, Espaciado ${cfg.spacing}px${fmtTxt}${koTxt}.`;
       })(),
       guionTxt ? `\n• GUION / COPY EXACTO (VOZ EN OFF):\n"${guionTxt}"` : "",
       "",
@@ -2343,9 +2343,16 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
             card.remove();
           });
           card.appendChild(delBtn);
+      const edBtn = document.createElement("button");
+      edBtn.type = "button";
+      edBtn.textContent = "✎";
+      edBtn.title = "Editar combinación";
+      edBtn.style.cssText = "position:absolute;top:5px;left:28px;width:20px;height:20px;border-radius:50%;border:1px solid rgba(56,189,248,0.5);background:rgba(12,74,110,0.88);color:#bae6fd;font-size:11px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:22;";
+      edBtn.addEventListener("click", (e) => { e.stopPropagation(); e.preventDefault(); card.click(); setTimeout(() => setEditState(combo), 30); }, true);
+      card.appendChild(edBtn);
         }
       }
-      if (!builtins.some(b => fKey.includes(b)) && !card.dataset.paletteApplied) {
+      if (!builtins.some(b => fKey.includes(b)) && !card.classList.contains("custom-saved-preset") && !card.dataset.paletteApplied) {
         card.dataset.paletteApplied = "1";
         const paletas = [
           { bg: "linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%)", c1: "#e0e7ff", c2: "#38bdf8", bdr: "rgba(99,102,241,0.55)" },
@@ -2516,7 +2523,7 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
 
 <script id="size-leading-live-fix">
 (function() {
-  const state = { bold: true, italic: false, underline: false, upper: false, knockout: false, koWidth: 10, size1: 22, size2: 32, leading: 1.05 };
+  const state = { bold: true, italic: false, underline: false, upper: false, knockout: false, koWidth: 10, size1: 22, size2: 32, leading: 1.05, spacing: 0 };
 
   function getPreviewLines() {
     const rightCol = document.getElementById("top-grid-right");
@@ -2539,6 +2546,7 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
       el.style.setProperty("font-style", state.italic ? "italic" : "normal", "important");
       el.style.setProperty("text-decoration", state.underline ? "underline" : "none", "important");
       el.style.setProperty("text-transform", state.upper ? "uppercase" : "none", "important");
+      el.style.setProperty("letter-spacing", state.spacing + "px", "important");
       el.style.setProperty("overflow", "visible", "important");
       el.style.setProperty("position", "relative", "important");
       el.style.setProperty("z-index", idx === 1 ? "2" : "1", "important");
@@ -2624,22 +2632,27 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
       <button type="button" class="rt-btn" data-fmt="italic" title="Cursiva"><i>I</i></button>
       <button type="button" class="rt-btn" data-fmt="underline" title="Subrayado"><u>U</u></button>
       <button type="button" class="rt-btn" data-fmt="upper" title="Mayúsculas">AA</button>
-      <button type="button" class="rt-btn" data-fmt="knockout" title="Contorno invisible (knockout al solaparse)">✂️ Trazo Invisible</button>
-      <div class="rt-slider-group" id="rt-kow-group" style="display:none;"><span>Grosor</span><input type="range" id="rt-kow-slider" min="2" max="28" step="1" value="10"><strong id="rt-kow-val" style="color:#38bdf8;min-width:28px;">10px</strong></div>
-      <div class="rt-slider-group">
-        <span>Texto 1</span>
-        <input type="range" id="rt-size1-slider" min="12" max="48" step="1" value="22">
-        <strong id="rt-size1-val" style="color:#38bdf8;min-width:30px;">22px</strong>
+
+      <button type="button" class="rt-btn rt-pop-btn" data-pop="pop-sz" title="Tamaños Texto 1 y 2">🔠 Tamaño</button>
+      <button type="button" class="rt-btn rt-pop-btn" data-pop="pop-ld" title="Interlineado">↕️ Interlineado</button>
+      <button type="button" class="rt-btn rt-pop-btn" data-pop="pop-sp" title="Espaciado entre letras">↔️ Espaciado</button>
+      <button type="button" class="rt-btn" data-fmt="knockout" title="Trazo Invisible al solaparse">✂️ Trazo</button>
+
+      <div id="pop-sz" class="rt-pop-panel" style="display:none;width:100%;gap:8px;margin-top:4px;flex-wrap:wrap;">
+        <div class="rt-slider-group"><span>Texto 1</span><input type="range" id="rt-size1-slider" min="12" max="48" step="1" value="22"><strong id="rt-size1-val" style="color:#38bdf8;min-width:30px;">22px</strong></div>
+        <div class="rt-slider-group"><span>Texto 2</span><input type="range" id="rt-size2-slider" min="16" max="68" step="1" value="32"><strong id="rt-size2-val" style="color:#38bdf8;min-width:30px;">32px</strong></div>
       </div>
-      <div class="rt-slider-group">
-        <span>Texto 2</span>
-        <input type="range" id="rt-size2-slider" min="16" max="68" step="1" value="32">
-        <strong id="rt-size2-val" style="color:#38bdf8;min-width:30px;">32px</strong>
+
+      <div id="pop-ld" class="rt-pop-panel" style="display:none;width:100%;margin-top:4px;">
+        <div class="rt-slider-group"><span>↕️ Interlineado</span><input type="range" id="rt-lead-slider" min="0.45" max="2.00" step="0.05" value="1.05"><strong id="rt-lead-val" style="color:#38bdf8;min-width:30px;">1.05</strong></div>
       </div>
-      <div class="rt-slider-group">
-        <span>Interlineado</span>
-        <input type="range" id="rt-lead-slider" min="0.45" max="2.00" step="0.05" value="1.05">
-        <strong id="rt-lead-val" style="color:#38bdf8;min-width:28px;">1.05</strong>
+
+      <div id="pop-sp" class="rt-pop-panel" style="display:none;width:100%;margin-top:4px;">
+        <div class="rt-slider-group"><span>↔️ Espaciado</span><input type="range" id="rt-space-slider" min="-4" max="14" step="0.5" value="0"><strong id="rt-space-val" style="color:#38bdf8;min-width:32px;">0px</strong></div>
+      </div>
+
+      <div id="rt-kow-group" class="rt-pop-panel" style="display:none;width:100%;margin-top:4px;">
+        <div class="rt-slider-group"><span>✂️ Grosor Trazo Invisible</span><input type="range" id="rt-kow-slider" min="2" max="28" step="1" value="10"><strong id="rt-kow-val" style="color:#38bdf8;min-width:30px;">10px</strong></div>
       </div>
     `;
 
@@ -2647,7 +2660,24 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
       insertAnchor.parentNode.insertBefore(bar, insertAnchor);
     }
 
-    bar.querySelectorAll(".rt-btn").forEach(btn => {
+    bar.querySelectorAll(".rt-pop-btn").forEach(pBtn => {
+      pBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const target = bar.querySelector("#" + pBtn.dataset.pop);
+        const wasOpen = target && target.style.display === "flex";
+        bar.querySelectorAll(".rt-pop-panel").forEach(p => { if (p.id !== "rt-kow-group") p.style.display = "none"; });
+        bar.querySelectorAll(".rt-pop-btn").forEach(b => b.classList.remove("active"));
+        if (target && !wasOpen) {
+          target.style.display = "flex";
+          pBtn.classList.add("active");
+          if (pBtn.dataset.pop === "pop-ld" && !state.knockout) {
+            const koBtn = bar.querySelector('[data-fmt="knockout"]');
+            if (koBtn) koBtn.click();
+          }
+        }
+      });
+    });
+    bar.querySelectorAll(".rt-btn[data-fmt]").forEach(btn => {
       btn.addEventListener("click", () => {
         const key = btn.dataset.fmt;
         state[key] = !state[key];
@@ -2678,7 +2708,17 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
       ldVal.textContent = state.leading.toFixed(2);
       applyRichFormat();
     });
-    [sz1Slider, sz2Slider, ldSlider].forEach(sl => {
+    const spSlider = bar.querySelector("#rt-space-slider");
+    const spVal = bar.querySelector("#rt-space-val");
+    if (spSlider) {
+      spSlider.addEventListener("input", (e) => {
+        e.stopPropagation();
+        state.spacing = parseFloat(spSlider.value);
+        spVal.textContent = state.spacing + "px";
+        applyRichFormat();
+      });
+    }
+    [sz1Slider, sz2Slider, ldSlider, spSlider].forEach(sl => {
       if (sl) sl.addEventListener("change", (e) => { e.stopPropagation(); applyRichFormat(); });
     });
 
@@ -2687,6 +2727,19 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
     const koVal = bar.querySelector("#rt-kow-val");
     bar.querySelector('[data-fmt="knockout"]').addEventListener("click", () => {
       if (koGroup) koGroup.style.display = state.knockout ? "flex" : "none";
+      const popLd = bar.querySelector("#pop-ld");
+      const btnLd = bar.querySelector('[data-pop="pop-ld"]');
+      if (state.knockout) {
+        if (state.leading >= 0.90 && ldSlider) {
+          ldSlider.value = "0.72";
+          ldSlider.dispatchEvent(new Event("input"));
+        }
+        if (popLd) popLd.style.display = "flex";
+        if (btnLd) btnLd.classList.add("active");
+      } else {
+        if (popLd) popLd.style.display = "none";
+        if (btnLd) btnLd.classList.remove("active");
+      }
     });
     if (koSlider) {
       koSlider.addEventListener("input", () => {
@@ -2736,7 +2789,7 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
       presetName,
       fuentes,
       size1: state.size1, size2: state.size2,
-      leading: state.leading,
+      leading: state.leading, spacing: state.spacing,
       formatos,
       knockout: state.knockout,
       koWidth: state.koWidth
@@ -2922,6 +2975,47 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
 <script id="custom-combos-manager">
 (function() {
   const CUSTOM_KEY = "catalogo_custom_combos_v1";
+  let editingId = null;
+  function setEditState(combo) {
+    editingId = combo ? combo.id : null;
+    const rc = document.getElementById("top-grid-right");
+    if (!rc) return;
+    const btn = Array.from(rc.querySelectorAll("button")).find(b => b.textContent.includes("Combinación"));
+    const inp = Array.from(rc.querySelectorAll("input")).find(i => (i.placeholder || "").includes("Mi Combo"));
+    if (inp) {
+      inp.value = combo ? combo.name : "";
+      if (combo) inp.focus();
+      if (!inp.dataset.liveTitleBound) {
+        inp.dataset.liveTitleBound = "1";
+        inp.addEventListener("input", () => {
+          const val = inp.value.trim();
+          if (!val) return;
+          const lbl = Array.from(rc.querySelectorAll("*")).find(el => el.children.length === 0 && el.textContent.includes("Vista Previa en Vivo"));
+          const box = lbl ? lbl.nextElementSibling : null;
+          if (!box) return;
+          const lines = Array.from(box.querySelectorAll("div, span, p")).filter(el => el.children.length === 0 && el.textContent.trim().length > 0);
+          const w = val.split(/\s+/);
+          if (lines[0]) lines[0].textContent = w.length > 1 ? w.slice(0, Math.ceil(w.length/2)).join(" ") : val;
+          if (lines[1]) lines[1].textContent = w.length > 1 ? w.slice(Math.ceil(w.length/2)).join(" ") : "CUSTOM";
+        });
+      }
+    }
+    if (btn) {
+      btn.textContent = combo ? "💾 Actualizar Combinación" : "💾 Guardar Combinación";
+      btn.style.background = combo ? "linear-gradient(135deg, #0284c7, #0369a1)" : "linear-gradient(135deg, #ec4899, #f43f5e)"; btn.style.color = "#ffffff";
+      let cancelBtn = document.getElementById("cancel-edit-btn");
+      if (!cancelBtn && btn.parentNode) {
+        cancelBtn = document.createElement("button");
+        cancelBtn.id = "cancel-edit-btn";
+        cancelBtn.type = "button";
+        cancelBtn.textContent = "✕ Cancelar";
+        cancelBtn.style.cssText = "background:#334155;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;margin-left:6px;display:none;";
+        cancelBtn.onclick = () => setEditState(null);
+        btn.parentNode.appendChild(cancelBtn);
+      }
+      if (cancelBtn) cancelBtn.style.display = combo ? "inline-block" : "none";
+    }
+  }
 
   function loadCombos() {
     try { return JSON.parse(localStorage.getItem(CUSTOM_KEY) || "[]"); }
@@ -3010,6 +3104,19 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
       });
       card.appendChild(delBtn);
 
+      const edCustom = document.createElement("button");
+      edCustom.type = "button";
+      edCustom.textContent = "✎";
+      edCustom.title = "Editar esta combinación";
+      edCustom.style.cssText = "position:absolute;top:5px;left:28px;width:20px;height:20px;border-radius:50%;border:1px solid rgba(56,189,248,0.55);background:rgba(12,74,110,0.9);color:#bae6fd;font-size:11px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:25;";
+      edCustom.addEventListener("click", (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        card.click();
+        setTimeout(() => setEditState(combo), 30);
+      }, true);
+      card.appendChild(edCustom);
+
       // Al hacer clic en la combinación guardada, aplicarla en los selectores y Vista Previa
       card.addEventListener("click", () => {
         const rightCol = document.getElementById("top-grid-right");
@@ -3074,17 +3181,23 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
         const rawName = nameInput ? nameInput.value.trim() : "";
         const name = rawName || `${f1} ${f2}`;
 
-        const list = loadCombos();
-        list.push({
-          id: "combo_" + Date.now(),
+        let list = loadCombos();
+        const newItem = {
+          id: editingId || ("combo_" + Date.now()),
           name,
           f1, f2, f3, f4,
           size1: cfg ? cfg.size1 : 22,
           size2: cfg ? cfg.size2 : 32,
           leading: cfg ? cfg.leading : 1.05
-        });
+        };
+        if (editingId) {
+          const idx = list.findIndex(c => c.id === editingId);
+          if (idx !== -1) list[idx] = newItem; else list.push(newItem);
+        } else {
+          list.push(newItem);
+        }
         saveCombos(list);
-        if (nameInput) nameInput.value = "";
+        setEditState(null);
         renderSavedCombos();
       }, true);
     }
