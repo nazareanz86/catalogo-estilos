@@ -3407,11 +3407,7 @@ document.addEventListener("click", function(e) {
     document.body.appendChild(t);
   }
   if (isTerm) {
-    fetch("http://127.0.0.1:8765", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ cmd: out })
-    }).catch(() => {});
+    window.location.href = "catalogo://run?cmd=" + encodeURIComponent(out);
   }
   t.textContent = isTerm ? "🚀 Abriendo Terminal y ejecutando Claude..." : "✅ Prompt para Chat/Code copiado";
   t.style.opacity = "1";
