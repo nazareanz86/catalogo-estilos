@@ -26,12 +26,23 @@ class Handler(BaseHTTPRequestHandler):
             PROMPT_FILE.write_text(prompt, encoding="utf-8")
             if target == "claude":
                 subprocess.run(["pbcopy"], input=prompt.encode("utf-8"), check=False)
-                apple = 'tell application "Claude"\nactivate\ndelay 0.7\ntell application "System Events" to keystroke "v" using command down\ndelay 0.2\ntell application "System Events" to key code 36\nend tell'
-                subprocess.run(["osascript", "-e", apple], check=False)
+                subprocess.run([
+                    "osascript",
+                    "-e", 'tell application "Claude" to activate',
+                    "-e", "delay 0.7",
+                    "-e", 'tell application "System Events" to keystroke "v" using command down',
+                    "-e", "delay 0.2",
+                    "-e", 'tell application "System Events" to key code 36'
+                ], check=False)
             else:
-                run_line = 'cd ~/Documents/HyperFrames_Proyectos && claude --model sonnet --dangerously-skip-permissions "$(cat ~/.catalogo_prompt.txt)"'
-                esc = run_line.replace('"', '\\"')
-                subprocess.run(["osascript", "-e", f'tell application "Terminal"\nactivate\ndo script "{esc}"\nend tell'], check=False)
+                cmd = 'cd ~/Documents/HyperFrames_Proyectos && claude --model sonnet --dangerously-skip-permissions "$(cat ~/.catalogo_prompt.txt)"'
+                subprocess.run([
+                    "osascript",
+                    "-e", 'tell application "Terminal"',
+                    "-e", "activate",
+                    "-e", f'do script {json.dumps(cmd)}',
+                    "-e", "end tell"
+                ], check=False)
         self.send_response(200); self._cors(); self.end_headers(); self.wfile.write(b"ok")
     def log_message(self, *args): pass
 
