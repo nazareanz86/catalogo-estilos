@@ -3456,7 +3456,7 @@ document.addEventListener("click", function(e) {
     pBox.dataset.subBox = "1";
     const modal = pBox.closest("div[style*='fixed'], div[class*='modal'], #style-modal, #modal") || pBox.parentElement.parentElement;
     if (!modal) return;
-    const tEl = Array.from(modal.querySelectorAll("h1,h2,h3,div")).find(el => el.children.length === 0 && el.offsetParent !== null && /#(0|01|02|03|04|Subt[ií]tulos|Kelsie|BigDeal|Editorial|Founderz)/i.test(el.textContent || ""));
+    const tEl = Array.from(modal.querySelectorAll("h1,h2,h3,div")).find(el => el !== pBox && el.dataset.subBox !== "1" && el.children.length === 0 && el.offsetParent !== null && /#(0|01|02|03|04|Subt[ií]tulos|Kelsie|BigDeal|Editorial|Founderz)/i.test(el.textContent || ""));
     const title = tEl ? tEl.textContent.trim() : "Estilo Visual";
     const ta = Array.from(modal.querySelectorAll("textarea")).find(t => t !== pBox && t.offsetParent !== null);
     if (ta && !document.getElementById("sub-media-box")) {
