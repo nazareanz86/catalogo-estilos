@@ -3383,7 +3383,7 @@ document.addEventListener("click", function(e) {
   const alphaLine = (alpha && alpha.checked) ? "• CANAL ALFA: Renderiza transparente (davinci-alpha / ProRes 4444 .mov)." : "• SALIDA: MP4 H.264 para DaVinci Resolve Studio 21.";
   const body = [
     `Usa /ponytail, /effort low (FreeLLMAPI) y la skill hyperframes (usa GSAP local de node_modules o @keyframes CSS con delays literales en segundos, NUNCA CDNs externos ni var() en animation-delay, y añade data-composition-id="main"). REPLICA FIELMENTE el video "${vidName}" en HyperFrames (${oriTxt}).`,
-    `• ANÁLISIS VISUAL OBLIGATORIO ANTES DE CODIFICAR: Extrae fotogramas clave con ffmpeg (1 cada 2s) y míralos con Read para clonar EXACTAMENTE su color de fondo (si es blanco/crema claro, DEBE ser blanco/crema claro, NO negro), sus tarjetas UI, tipografías, iconos, movimientos de cámara y el guion exacto transcrito con whisper-cli.`,
+    `• ANÁLISIS VISUAL OBLIGATORIO ANTES DE CODIFICAR: Extrae fotogramas clave con ffmpeg (1 cada 2s) y míralos con Read para clonar EXACTAMENTE su color de fondo (si es blanco/crema claro, DEBE ser blanco/crema claro, NO negro), sus tarjetas UI, tipografías, movimientos de cámara y el guion exacto transcrito con whisper-cli. PROHIBIDO usar emojis planos: haz un inventario de cada objeto real del video (cerebros, cursores moviéndose y haciendo clic, personas en acción, televisores, ojos, gráficas, etc.) y recréalos con ilustraciones SVG 2D detalladas multicapa o imágenes PNG/SVG descargadas de la web con fondo transparente, animando cada elemento por separado.`,
     `• DURACIÓN: ${durLine}`,
     subLine,
     alphaLine,
