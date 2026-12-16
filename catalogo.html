@@ -3388,7 +3388,7 @@ document.addEventListener("click", function(e) {
 <script id="modal-subtitles-prompt-fix">
 setInterval(() => {
   const placeholderEl = Array.from(document.querySelectorAll("*")).find(
-    el => el.children.length === 0 && (el.textContent.includes("El prompt se generar") || el.dataset.subPromptBox === "1") && el.offsetParent !== null
+    el => el.children.length === 0 && (el.textContent.includes("El prompt se genera") || el.dataset.subPromptBox === "1") && el.offsetParent !== null
   );
   if (!placeholderEl) return;
   placeholderEl.dataset.subPromptBox = "1";
