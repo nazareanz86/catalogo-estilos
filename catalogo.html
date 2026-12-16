@@ -3361,15 +3361,18 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
 <script id="four-buttons-engine">
 (function() {
   const mount4 = (box, getChat, getCode) => {
-    if (!box || box.dataset.b4 === "1") return;
+    if (!box) return;
+    box._getChat = getChat;
+    box._getCode = getCode;
+    if (box.dataset.b4 === "1") return;
     box.dataset.b4 = "1";
     box.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:10px;";
     box.innerHTML = '<button type="button" class="b4-ocode" style="padding:12px;border-radius:10px;border:1px solid #38BDF8;background:linear-gradient(135deg,#0284C7,#0369A1);color:#fff;font-weight:700;font-size:13px;cursor:pointer;">⚡ Abrir Claude Code</button><button type="button" class="b4-ochat" style="padding:12px;border-radius:10px;border:1px solid #FB923C;background:linear-gradient(135deg,#EA580C,#C2410C);color:#fff;font-weight:700;font-size:13px;cursor:pointer;">💬 Abrir Claude Chat</button><button type="button" class="b4-ccode" style="padding:10px;border-radius:10px;border:1px solid rgba(56,189,248,0.45);background:rgba(15,23,42,0.88);color:#7DD3FC;font-weight:600;font-size:12px;cursor:pointer;">📋 Copiar a Claude Code</button><button type="button" class="b4-cchat" style="padding:10px;border-radius:10px;border:1px solid rgba(251,146,60,0.45);background:rgba(15,23,42,0.88);color:#FDBA74;font-weight:600;font-size:12px;cursor:pointer;">📋 Copiar a Claude Chat</button>';
     const pop = (el, t) => { const o = el.textContent; el.textContent = t; setTimeout(() => el.textContent = o, 1800); };
-    box.querySelector(".b4-ocode").onclick = (e) => { e.preventDefault(); e.stopImmediatePropagation(); pop(e.currentTarget, "🚀 Abriendo Code..."); fetch("http://127.0.0.1:8765", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({target:"code", prompt:getChat()}) }); };
-    box.querySelector(".b4-ochat").onclick = (e) => { e.preventDefault(); e.stopImmediatePropagation(); pop(e.currentTarget, "💬 Abriendo Chat..."); fetch("http://127.0.0.1:8765", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({target:"chat", prompt:getChat()}) }); };
-    box.querySelector(".b4-ccode").onclick = (e) => { e.preventDefault(); e.stopImmediatePropagation(); navigator.clipboard?.writeText(getCode()); pop(e.currentTarget, "✅ ¡Copiado Code!"); };
-    box.querySelector(".b4-cchat").onclick = (e) => { e.preventDefault(); e.stopImmediatePropagation(); navigator.clipboard?.writeText(getChat()); pop(e.currentTarget, "✅ ¡Copiado Chat!"); };
+    box.querySelector(".b4-ocode").onclick = (e) => { e.preventDefault(); e.stopImmediatePropagation(); pop(e.currentTarget, "🚀 Abriendo Code..."); fetch("http://127.0.0.1:8765", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({target:"code", prompt:box._getChat()}) }); };
+    box.querySelector(".b4-ochat").onclick = (e) => { e.preventDefault(); e.stopImmediatePropagation(); pop(e.currentTarget, "💬 Abriendo Chat..."); fetch("http://127.0.0.1:8765", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({target:"chat", prompt:box._getChat()}) }); };
+    box.querySelector(".b4-ccode").onclick = (e) => { e.preventDefault(); e.stopImmediatePropagation(); navigator.clipboard?.writeText(box._getCode()); pop(e.currentTarget, "✅ ¡Copiado Code!"); };
+    box.querySelector(".b4-cchat").onclick = (e) => { e.preventDefault(); e.stopImmediatePropagation(); navigator.clipboard?.writeText(box._getChat()); pop(e.currentTarget, "✅ ¡Copiado Chat!"); };
   };
   setInterval(() => {
     const sb = document.getElementById("btn-copy-term");
