@@ -24,7 +24,7 @@ class Handler(BaseHTTPRequestHandler):
         if cmd:
             if target == "claude":
                 subprocess.run(["pbcopy"], input=cmd.encode("utf-8"), check=False)
-                apple = 'tell application "Claude"\nactivate\ndelay 0.6\ntell application "System Events" to keystroke "v" using command down\ndelay 0.2\ntell application "System Events" to key code 36\nend tell'
+                apple = 'tell application "Claude"\nactivate\ndelay 0.7\ntell application "System Events" to keystroke "v" using command down\ndelay 0.2\ntell application "System Events" to key code 36\nend tell'
                 subprocess.run(["osascript", "-e", apple], check=False)
             else:
                 esc = cmd.replace("\\", "\\\\").replace('"', '\\"')

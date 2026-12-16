@@ -3358,170 +3358,33 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
   }
 })();
 </script>
-<script id="scanner-copy-direct">
+<script id="clean-dual-launcher">
 document.addEventListener("click", function(e) {
-  const btn = e.target.closest("#btn-copy-chat, #btn-copy-term");
-  if (!btn) return;
+  const bChat = e.target.closest("#btn-copy-chat");
+  const bTerm = e.target.closest("#btn-copy-term");
+  if (!bChat && !bTerm) return;
   e.stopImmediatePropagation();
   e.preventDefault();
-  const isTerm = btn.id === "btn-copy-term";
+
   const vid = document.getElementById("ref-video-input");
-  const vidName = (vid && vid.files && vid.files[0]) ? vid.files[0].name : "WhatsApp Video 2026-12-02 at 6.03.20 PM.mp4";
+  const vidName = (vid && vid.files && vid.files[0]) ? vid.files[0].name : "video_referencia.mp4";
   const thumb = document.getElementById("scanner-vid-thumb");
   const d = (thumb && thumb.duration) ? thumb.duration : 0;
-  const durLine = d > 0 ? `Duración: ${d.toFixed(2)}s -> data-duration="${(d + 1.5).toFixed(2)}s" (+1.5s margen).` : "Añade +1.5s extra en data-duration.";
-  const ori = document.getElementById("opt-orient");
-  const oriTxt = ori && ori.selectedOptions[0] ? ori.selectedOptions[0].textContent.trim() : "Vertical 9:16 (1080x1920)";
-  const selSub = document.getElementById("scanner-sub-style");
-  const subVal = selSub ? selSub.value : "replicar";
-  let subLine = "• SUBTÍTULOS: Replica exactamente el estilo, ritmo y animación de los subtítulos que aparecen en el video de referencia.";
-  if (subVal === "none") subLine = "• SUBTÍTULOS: Sin subtítulos (solo animación visual).";
-  else if (subVal === "bigdeal") subLine = "• SUBTÍTULOS: Ejecuta ~/.claude/skills/subtitulos-bigdeal-estate-davinci/scripts/subtitulos_bigdeal_estate_davinci.py (#02 BigDeal Estate).";
-  else if (subVal === "kelsie") subLine = "• SUBTÍTULOS: Usa ~/.claude/skills/subtitulos-virales-kelsie/SKILL.md (#0 Kelsie Style).";
-  else if (subVal === "dinamicos") subLine = "• SUBTÍTULOS: Usa skill #01 Virales Dinámicos en ~/.claude/skills/.";
-  const alpha = document.getElementById("opt-alpha");
-  const alphaLine = (alpha && alpha.checked) ? "• CANAL ALFA: Renderiza transparente (davinci-alpha / ProRes 4444 .mov)." : "• SALIDA: MP4 H.264 para DaVinci Resolve Studio 21.";
-  const body = [
-    `Usa /ponytail, /effort low (FreeLLMAPI) y la skill hyperframes (usa GSAP local de node_modules o @keyframes CSS con delays literales en segundos, NUNCA CDNs externos ni var() en animation-delay, y añade data-composition-id="main"). Localiza primero la ruta exacta de "${vidName}" ejecutando `mdfind -name "${vidName}" | head -n 1` en macOS y REPLICA FIELMENTE ese video en HyperFrames (${oriTxt}).`,
-    `• ANÁLISIS VISUAL OBLIGATORIO ANTES DE CODIFICAR: Extrae fotogramas clave con ffmpeg (1 cada 2s) y míralos con Read para clonar EXACTAMENTE su color de fondo (si es blanco/crema claro, DEBE ser blanco/crema claro, NO negro), sus tarjetas UI, tipografías, movimientos de cámara y el guion exacto transcrito con whisper-cli. PROHIBIDO usar emojis planos: haz un inventario de cada objeto real del video (cerebros, cursores moviéndose y haciendo clic, personas en acción, televisores, ojos, gráficas, etc.), descárgalos usando tus bibliotecas/MCP de imágenes gratuitas configuradas (o Iconify/SVG multicapa), elimínales el fondo automáticamente (con rembg o Python/Pillow) para dejar PNGs transparentes limpios y anímalos individualmente en cada escena.`,
-    `• DURACIÓN: ${durLine}`,
-    subLine,
-    alphaLine,
-    `• PROTOCOLO DE 1 SOLO RENDER VERIFICADO: Aplica estrictamente el Protocolo de 1 Solo Render de hyperframes/SKILL.md: (1) extrae frames cada 1.5s del video original y míralos con Read para clonar paleta, tipografía y objetos reales con PNGs recortados sin fondo o <svg> multicapa (prohibido solo texto o emojis); (2) usa data-composition-id="main" y @keyframes CSS nativos con delays literales (sin CDNs externos ni var()); (3) captura 3 frames de prueba (t=2s, t=6s, t=12s) y míralos con Read ANTES de ejecutar npx hyperframes render para corregir cualquier detalle en HTML y entregar el video idéntico a la primera.
-• AUDIO Y REGLAS: Extrae el audio real del video original y únelo al render final con FFmpeg SIN -shortest (nunca entregues video mudo). Guarda index.html en ~/Documents/HyperFrames_Proyectos/.`
-  ].join("\n");
-  const out = isTerm ? `cd ~/Documents/HyperFrames_Proyectos && claude --model sonnet --dangerously-skip-permissions "${body.replace(/"/g, '\\"')}"` : body;
+  const durLine = d > 0 ? "Duracion: " + d.toFixed(2) + "s -> data-duration=\"" + (d + 1.5).toFixed(2) + "s\" (+1.5s margen)." : "Anade +1.5s extra en data-duration.";
 
-  const ta = document.createElement("textarea");
-  ta.value = out;
-  ta.style.cssText = "position:fixed;top:-9999px;left:-9999px;";
-  document.body.appendChild(ta);
-  ta.select();
-  document.execCommand("copy");
-  document.body.removeChild(ta);
+  const body = "Usa --model sonnet (con vision multimodal) y la skill hyperframes. Localiza \"" + vidName + "\" con mdfind -name \"" + vidName + "\" | head -n 1 y REPLICA FIELMENTE el video en HyperFrames. PROTOCOLO DE 1 SOLO RENDER VERIFICADO: (1) extrae frames cada 1.5s y miralos con Read para clonar paleta, tipografia y objetos reales con PNGs recortados sin fondo o <svg> multicapa (prohibido solo texto o emojis); (2) usa data-composition-id=\"main\" y @keyframes CSS nativos con delays literales (sin CDNs externos ni var()); (3) verifica 3 frames (t=2s, t=6s, t=12s) con Read ANTES de renderizar. " + durLine + " Mezcla el audio real con FFmpeg SIN -shortest en una subcarpeta nueva de ~/Documents/HyperFrames_Proyectos/, y al finalizar ejecuta open carpeta y open video.mp4.";
 
-  let t = document.getElementById("copy-toast-banner");
-  if (!t) {
-    t = document.createElement("div");
-    t.id = "copy-toast-banner";
-    t.style.cssText = "position:fixed;bottom:24px;right:24px;background:#10b981;color:#022c22;font-weight:800;font-size:13px;padding:12px 18px;border-radius:10px;box-shadow:0 10px 25px rgba(0,0,0,0.45);z-index:99999;";
-    document.body.appendChild(t);
+  if (bChat) {
+    bChat.textContent = "💬 Abriendo Claude...";
+    setTimeout(() => { bChat.textContent = "💬 Abrir Claude Chat"; }, 2000);
+    fetch("http://127.0.0.1:8765", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ target: "claude", cmd: body }) });
+  } else if (bTerm) {
+    const cmd = "cd ~/Documents/HyperFrames_Proyectos && claude --model sonnet --dangerously-skip-permissions \"" + body.replace(/"/g, '\\"') + "\"";
+    bTerm.textContent = "🚀 Abriendo Terminal...";
+    setTimeout(() => { bTerm.textContent = "⚡ Abrir Terminal y Ejecutar"; }, 2000);
+    fetch("http://127.0.0.1:8765", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ target: "terminal", cmd: cmd }) });
   }
-  if (isTerm) {
-    
-  }
-  if (isTerm) {
-    fetch("http://127.0.0.1:8765", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ cmd: out })
-    }).finally(() => {
-      window.location.href = "catalogo://go";
-    });
-  }
-  t.textContent = isTerm ? "🚀 Abriendo Terminal y ejecutando Claude..." : "✅ Prompt para Chat/Code copiado";
-  t.style.opacity = "1";
-  setTimeout(() => { t.style.opacity = "0"; }, 2200);
 }, true);
-</script>
-<script id="direct-term-hook">
-window.addEventListener("load", () => {
-  const b = document.getElementById("btn-copy-term");
-  if (!b) return;
-  b.addEventListener("click", (e) => {
-    e.stopImmediatePropagation();
-    e.preventDefault();
-    const vid = document.getElementById("ref-video-input");
-    const vidName = (vid && vid.files && vid.files[0]) ? vid.files[0].name : "video_referencia.mp4";
-    const thumb = document.getElementById("scanner-vid-thumb");
-    const d = (thumb && thumb.duration) ? thumb.duration : 0;
-    const durLine = d > 0 ? `Duración: ${d.toFixed(2)}s -> data-duration="${(d + 1.5).toFixed(2)}s" (+1.5s margen).` : "Añade +1.5s extra en data-duration.";
-    const ori = document.getElementById("opt-orient");
-    const oriTxt = ori && ori.selectedOptions[0] ? ori.selectedOptions[0].textContent.trim() : "Vertical 9:16 (1080x1920)";
-    const selSub = document.getElementById("scanner-sub-style");
-    const subVal = selSub ? selSub.value : "replicar";
-    let subLine = "• SUBTÍTULOS: Replica exactamente los subtítulos del video original.";
-    if (subVal === "none") subLine = "• SUBTÍTULOS: Sin subtítulos.";
-    else if (subVal === "bigdeal") subLine = "• SUBTÍTULOS: Usa ~/.claude/skills/subtitulos-bigdeal-estate-davinci/scripts/subtitulos_bigdeal_estate_davinci.py (#02 BigDeal Estate).";
-    else if (subVal === "kelsie") subLine = "• SUBTÍTULOS: Usa ~/.claude/skills/subtitulos-virales-kelsie/SKILL.md (#0 Kelsie Style).";
-    else if (subVal === "dinamicos") subLine = "• SUBTÍTULOS: Usa skill #01 Virales Dinámicos en ~/.claude/skills/.";
-    const alpha = document.getElementById("opt-alpha");
-    const alphaLine = (alpha && alpha.checked) ? "• CANAL ALFA: Renderiza transparente (davinci-alpha / ProRes 4444 .mov)." : "• SALIDA: MP4 H.264 para DaVinci Resolve Studio 21.";
-
-    const body = [
-      `Usa --model sonnet (con visión multimodal real) y la skill hyperframes. Localiza primero la ruta exacta de "${vidName}" ejecutando mdfind -name "${vidName}" | head -n 1 en macOS y REPLICA FIELMENTE ese video en HyperFrames (${oriTxt}).`,
-      `• PROTOCOLO DE 1 SOLO RENDER VERIFICADO: (1) extrae frames cada 1.5s del video original y míralos con Read para clonar paleta, tipografía y objetos reales con PNGs recortados sin fondo o <svg> multicapa (prohibido solo texto o emojis); (2) usa data-composition-id="main" y @keyframes CSS nativos con delays literales (sin CDNs externos ni var()); (3) captura 3 frames de prueba (t=2s, t=6s, t=12s) y míralos con Read ANTES de ejecutar npx hyperframes render para entregar el video idéntico a la primera.`,
-      `• DURACIÓN: ${durLine}`,
-      subLine,
-      alphaLine,
-      "• AUDIO Y REGLAS: Extrae el audio real y mézclalo con FFmpeg SIN -shortest. Crea SIEMPRE una subcarpeta nueva en ~/Documents/HyperFrames_Proyectos/. Al terminar el render final, ejecuta obligatoriamente `open "<carpeta_del_proyecto>"` y `open "<ruta_video_final.mp4>"` en macOS para abrir la carpeta contenedora en Finder y reproducir el video al instante."
-    ].join("\n");
-
-    const cmd = `cd ~/Documents/HyperFrames_Proyectos && claude --model sonnet --dangerously-skip-permissions "${body.replace(/"/g, '\"')}"`;
-    b.textContent = "🚀 Abriendo Terminal...";
-    setTimeout(() => { b.textContent = "⚡ Abrir Terminal y Ejecutar"; }, 2000);
-    fetch("http://127.0.0.1:8765", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cmd }) });
-  }, true);
-});
-</script>
-<script id="btn-launch-v2">
-setInterval(() => {
-  const b = document.getElementById("btn-copy-term");
-  if (!b || b.dataset.wired === "1") return;
-  b.dataset.wired = "1";
-  b.onclick = function(ev) {
-    ev.stopImmediatePropagation();
-    ev.preventDefault();
-    const vid = document.getElementById("ref-video-input");
-    const vidName = (vid && vid.files && vid.files[0]) ? vid.files[0].name : "video_referencia.mp4";
-    const thumb = document.getElementById("scanner-vid-thumb");
-    const d = (thumb && thumb.duration) ? thumb.duration : 0;
-    const durLine = d > 0 ? `Duración: ${d.toFixed(2)}s -> data-duration="${(d + 1.5).toFixed(2)}s" (+1.5s margen).` : "Añade +1.5s extra en data-duration.";
-    const body = `Usa --model sonnet (con visión multimodal) y la skill hyperframes. Localiza "${vidName}" con mdfind -name "${vidName}" | head -n 1 y REPLICA FIELMENTE el video en HyperFrames. • PROTOCOLO DE 1 SOLO RENDER VERIFICADO: (1) extrae frames cada 1.5s y míralos con Read para clonar paleta, tipografía y objetos reales con PNGs recortados sin fondo o <svg> multicapa (prohibido solo texto o emojis); (2) usa data-composition-id="main" y @keyframes CSS nativos con delays literales (sin CDNs externos ni var()); (3) verifica 3 frames (t=2s, t=6s, t=12s) con Read ANTES de renderizar. • ${durLine} • AUDIO Y CIERRE: Mezcla el audio real con FFmpeg SIN -shortest en una subcarpeta nueva de ~/Documents/HyperFrames_Proyectos/, y al finalizar ejecuta open "<carpeta>" y open "<video.mp4>".`;
-    const cmd = `cd ~/Documents/HyperFrames_Proyectos && claude --model sonnet --dangerously-skip-permissions "${body.replace(/"/g, '\"')}"`;
-    b.textContent = "🚀 Abriendo Terminal...";
-    setTimeout(() => { b.textContent = "⚡ Abrir Terminal y Ejecutar"; }, 2000);
-    fetch("http://127.0.0.1:8765", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cmd }) });
-    return false;
-  };
-}, 400);
-</script>
-<script id="dual-launcher-bridge">
-setInterval(() => {
-  const bChat = document.getElementById("btn-copy-chat");
-  const bTerm = document.getElementById("btn-copy-term");
-  const getPrompt = () => {
-    const vid = document.getElementById("ref-video-input");
-    const vidName = (vid && vid.files && vid.files[0]) ? vid.files[0].name : "video_referencia.mp4";
-    const thumb = document.getElementById("scanner-vid-thumb");
-    const d = (thumb && thumb.duration) ? thumb.duration : 0;
-    const durLine = d > 0 ? `Duración: ${d.toFixed(2)}s -> data-duration="${(d + 1.5).toFixed(2)}s" (+1.5s margen).` : "Añade +1.5s extra en data-duration.";
-    return `Usa --model sonnet (con visión multimodal) y la skill hyperframes. Localiza "${vidName}" con mdfind -name "${vidName}" | head -n 1 y REPLICA FIELMENTE el video en HyperFrames. • PROTOCOLO DE 1 SOLO RENDER VERIFICADO: (1) extrae frames cada 1.5s y míralos con Read para clonar paleta, tipografía y objetos reales con PNGs recortados sin fondo o <svg> multicapa (prohibido solo texto o emojis); (2) usa data-composition-id="main" y @keyframes CSS nativos con delays literales (sin CDNs externos ni var()); (3) verifica 3 frames (t=2s, t=6s, t=12s) con Read ANTES de renderizar. • ${durLine} • AUDIO Y CIERRE: Mezcla el audio real con FFmpeg SIN -shortest en una subcarpeta nueva de ~/Documents/HyperFrames_Proyectos/, y al finalizar ejecuta open "<carpeta>" y open "<video.mp4>".`;
-  };
-  if (bChat && bChat.dataset.dual !== "1") {
-    bChat.dataset.dual = "1";
-    bChat.textContent = "💬 Abrir Claude Chat";
-    bChat.onclick = (e) => {
-      e.preventDefault(); e.stopImmediatePropagation();
-      const prompt = getPrompt();
-      bChat.textContent = "💬 Abriendo Claude...";
-      setTimeout(() => { bChat.textContent = "💬 Abrir Claude Chat"; }, 2000);
-      fetch("http://127.0.0.1:8765", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ target: "claude", cmd: prompt }) });
-      return false;
-    };
-  }
-  if (bTerm && bTerm.dataset.dual !== "1") {
-    bTerm.dataset.dual = "1";
-    bTerm.onclick = (e) => {
-      e.preventDefault(); e.stopImmediatePropagation();
-      const cmd = `cd ~/Documents/HyperFrames_Proyectos && claude --model sonnet --dangerously-skip-permissions "${getPrompt().replace(/"/g, '\"')}"`;
-      bTerm.textContent = "🚀 Abriendo Terminal...";
-      setTimeout(() => { bTerm.textContent = "⚡ Abrir Terminal y Ejecutar"; }, 2000);
-      fetch("http://127.0.0.1:8765", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ target: "terminal", cmd }) });
-      return false;
-    };
-  }
-}, 400);
 </script>
 </body>
 </html>
