@@ -3387,7 +3387,7 @@ document.addEventListener("click", function(e) {
     `• DURACIÓN: ${durLine}`,
     subLine,
     alphaLine,
-    `• REGLA ANTI-LIENZO BLANCO (OBLIGATORIA): NUNCA dejes elementos en opacity:0 esperando scripts o CDNs externos. Usa el contenedor raíz con data-composition-id="main" y animaciones @keyframes CSS nativas con animation-delay literal en segundos (ej. animation-delay: 1.50s, sin var()). Antes de entregar, extrae un frame en t=3s con ffmpeg y verifica con Python que NO sea un color sólido; si está vacío, corrígelo antes de terminar.
+    `• PROTOCOLO DE 1 SOLO RENDER VERIFICADO: Aplica estrictamente el Protocolo de 1 Solo Render de hyperframes/SKILL.md: (1) extrae frames cada 1.5s del video original y míralos con Read para clonar paleta, tipografía y objetos reales con PNGs recortados sin fondo o <svg> multicapa (prohibido solo texto o emojis); (2) usa data-composition-id="main" y @keyframes CSS nativos con delays literales (sin CDNs externos ni var()); (3) captura 3 frames de prueba (t=2s, t=6s, t=12s) y míralos con Read ANTES de ejecutar npx hyperframes render para corregir cualquier detalle en HTML y entregar el video idéntico a la primera.
 • AUDIO Y REGLAS: Extrae el audio real del video original y únelo al render final con FFmpeg SIN -shortest (nunca entregues video mudo). Guarda index.html en ~/Documents/HyperFrames_Proyectos/.`
   ].join("\n");
   const out = isTerm ? `cd ~/Documents/HyperFrames_Proyectos && claude --dangerously-skip-permissions "${body.replace(/"/g, '\\"')}"` : body;
