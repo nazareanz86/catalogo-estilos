@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+import json, subprocess
+from pathlib import Path
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+CAT_FILE = Path.home() / "Documents/catalogo-estilos/catalogo.html"
+
+class Handler(BaseHTTPRequestHandler):
+    def _cors(self):
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+    def do_OPTIONS(self):
+        self.send_response(204); self._cors(); self.end_headers()
+    def do_GET(self):
+        html = CAT_FILE.read_bytes()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.end_headers()
+        self.wfile.write(html)
+    def do_POST(self):
+        length = int(self.headers.get("Content-Length", 0))
+        data = json.loads(self.rfile.read(length).decode("utf-8") or "{}")
+        cmd = data.get("cmd", "").strip()
+        if cmd and "catalogo://" not in cmd:
+            esc = cmd.replace("\\", "\\\\").replace('"', '\\"')
+            subprocess.run(["osascript", "-e", f'tell application "Terminal"\nactivate\ndo script "{esc}"\nend tell'], check=False)
+        self.send_response(200); self._cors(); self.end_headers(); self.wfile.write(b"ok")
+    def log_message(self, *args): pass
+
+if __name__ == "__main__":
+    HTTPServer(("127.0.0.1", 8765), Handler).serve_forever()

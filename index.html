@@ -3424,5 +3424,45 @@ document.addEventListener("click", function(e) {
   setTimeout(() => { t.style.opacity = "0"; }, 2200);
 }, true);
 </script>
+<script id="direct-term-hook">
+window.addEventListener("load", () => {
+  const b = document.getElementById("btn-copy-term");
+  if (!b) return;
+  b.addEventListener("click", (e) => {
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    const vid = document.getElementById("ref-video-input");
+    const vidName = (vid && vid.files && vid.files[0]) ? vid.files[0].name : "video_referencia.mp4";
+    const thumb = document.getElementById("scanner-vid-thumb");
+    const d = (thumb && thumb.duration) ? thumb.duration : 0;
+    const durLine = d > 0 ? `Duración: ${d.toFixed(2)}s -> data-duration="${(d + 1.5).toFixed(2)}s" (+1.5s margen).` : "Añade +1.5s extra en data-duration.";
+    const ori = document.getElementById("opt-orient");
+    const oriTxt = ori && ori.selectedOptions[0] ? ori.selectedOptions[0].textContent.trim() : "Vertical 9:16 (1080x1920)";
+    const selSub = document.getElementById("scanner-sub-style");
+    const subVal = selSub ? selSub.value : "replicar";
+    let subLine = "• SUBTÍTULOS: Replica exactamente los subtítulos del video original.";
+    if (subVal === "none") subLine = "• SUBTÍTULOS: Sin subtítulos.";
+    else if (subVal === "bigdeal") subLine = "• SUBTÍTULOS: Usa ~/.claude/skills/subtitulos-bigdeal-estate-davinci/scripts/subtitulos_bigdeal_estate_davinci.py (#02 BigDeal Estate).";
+    else if (subVal === "kelsie") subLine = "• SUBTÍTULOS: Usa ~/.claude/skills/subtitulos-virales-kelsie/SKILL.md (#0 Kelsie Style).";
+    else if (subVal === "dinamicos") subLine = "• SUBTÍTULOS: Usa skill #01 Virales Dinámicos en ~/.claude/skills/.";
+    const alpha = document.getElementById("opt-alpha");
+    const alphaLine = (alpha && alpha.checked) ? "• CANAL ALFA: Renderiza transparente (davinci-alpha / ProRes 4444 .mov)." : "• SALIDA: MP4 H.264 para DaVinci Resolve Studio 21.";
+
+    const body = [
+      `Usa /ponytail, /effort low (FreeLLMAPI) y la skill hyperframes. Localiza primero la ruta exacta de "${vidName}" ejecutando mdfind -name "${vidName}" | head -n 1 en macOS y REPLICA FIELMENTE ese video en HyperFrames (${oriTxt}).`,
+      `• PROTOCOLO DE 1 SOLO RENDER VERIFICADO: (1) extrae frames cada 1.5s del video original y míralos con Read para clonar paleta, tipografía y objetos reales con PNGs recortados sin fondo o <svg> multicapa (prohibido solo texto o emojis); (2) usa data-composition-id="main" y @keyframes CSS nativos con delays literales (sin CDNs externos ni var()); (3) captura 3 frames de prueba (t=2s, t=6s, t=12s) y míralos con Read ANTES de ejecutar npx hyperframes render para entregar el video idéntico a la primera.`,
+      `• DURACIÓN: ${durLine}`,
+      subLine,
+      alphaLine,
+      "• AUDIO Y REGLAS: Extrae el audio real y mézclalo con FFmpeg SIN -shortest. Crea SIEMPRE una subcarpeta nueva en ~/Documents/HyperFrames_Proyectos/."
+    ].join("\n");
+
+    const cmd = `cd ~/Documents/HyperFrames_Proyectos && claude --dangerously-skip-permissions "${body.replace(/"/g, '\"')}"`;
+    b.textContent = "🚀 Abriendo Terminal...";
+    setTimeout(() => { b.textContent = "⚡ Abrir Terminal y Ejecutar"; }, 2000);
+    fetch("http://127.0.0.1:8765", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cmd }) });
+  }, true);
+});
+</script>
 </body>
 </html>
