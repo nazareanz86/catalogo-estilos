@@ -3442,7 +3442,12 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
       const mb = document.createElement("div");
       mb.id = "sub-media-box";
       mb.style.cssText = "margin-bottom:14px;padding:12px 14px;background:rgba(15,23,42,0.65);border:1px solid rgba(148,163,184,0.28);border-radius:10px;";
-      mb.innerHTML = '<div style="font-size:12px;font-weight:700;color:#93C5FD;margin-bottom:6px;">🎙️ Audio o Video de referencia (se transcribe con whisper-cli y se incluye copia de audio)</div><input type="file" id="sub-media-input" accept="audio/*,video/*" style="font-size:12px;color:#E2E8F0;width:100%;" />';
+      mb.innerHTML = '<div style="font-size:12px;font-weight:700;color:#93C5FD;margin-bottom:6px;">🎙️ Audio o Video de referencia (se transcribe con whisper-cli y se incluye copia de audio)</div><input type="file" id="sub-media-input" accept="audio/*,video/*" style="font-size:12px;color:#E2E8F0;width:100%;margin-bottom:10px;" />
+      <div style="font-size:12px;font-weight:700;color:#FDE047;margin-bottom:5px;">🎨 Paleta de Color de Subtítulos</div>
+      <select id="sub-color-mode" style="width:100%;padding:8px 10px;border-radius:8px;background:#0F172A;color:#F8FAFC;border:1px solid rgba(148,163,184,0.35);font-size:12px;">
+        <option value="color">🌈 Full Color (Paleta semántica, cajas y acentos vibrantes)</option>
+        <option value="bw">🤍🖤 Blanco y Negro (Minimalista alto contraste · blanco puro + negro)</option>
+      </select>';
       ta.parentElement.insertBefore(mb, ta);
     }
 
@@ -3467,7 +3472,11 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
     else if (guion) srcTxt = "• GUION EXACTO A SUBTITULAR:\n\"" + guion + "\"";
 
     pBox.style.whiteSpace = "pre-wrap";
-    pBox.textContent = ["Usa /ponytail y /effort low (FreeLLMAPI). Genera \"" + title + "\" en formato " + ori + ".", sk, out, srcTxt, "• REGLA DE ORO: Al terminar, ejecuta open -R y open sobre el archivo generado para abrir la carpeta en Finder y el archivo."].join("\n");
+    const cSel = document.getElementById("sub-color-mode");
+    const cRule = (cSel && cSel.value === "bw")
+      ? "• PALETA DE COLOR: MODO BLANCO Y NEGRO ESTRICTO (solo blanco puro #FFFFFF, negro #000000 y escala de grises de alto contraste, sin colores neón ni cajas de colores)."
+      : "• PALETA DE COLOR: MODO FULL COLOR (paleta semántica vibrante con cajas de color y acentos destacados).";
+    pBox.textContent = ["Usa /ponytail y /effort low (FreeLLMAPI). Genera \"" + title + "\" en formato " + ori + ".", sk, cRule, out, srcTxt, "• REGLA DE ORO: Al terminar, ejecuta open -R y open sobre el archivo generado para abrir la carpeta en Finder y el archivo."].join("\n");
 
     const mBtn = Array.from(modal.querySelectorAll("button")).find(b => b.offsetParent !== null && /Copiar Prompt|Abrir Terminal/i.test(b.textContent || ""));
     if (mBtn && mBtn.parentElement) render4(mBtn.parentElement, "modal");
