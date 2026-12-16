@@ -437,6 +437,13 @@ body {
 }
 </style>
 
+<style id="preset-hover-and-stable-box">
+.custom-saved-preset:hover {
+  transform: translateY(-3px) scale(1.02) !important;
+  box-shadow: 0 8px 20px rgba(251, 191, 36, 0.35), 0 0 12px rgba(255, 255, 255, 0.2) !important;
+  filter: brightness(1.08) !important;
+}
+</style>
 </head>
 <body>
 <header>
@@ -464,7 +471,7 @@ body {
         <label style="display:block;font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">🎞️ Elegir Video de Referencia</label>
         <div style="display:flex;gap:8px">
           <input id="ref-video-input" type="file" accept="video/*" style="flex:1;background:#090d16;border:1px solid #374151;border-radius:10px;padding:12px 14px;color:#f8fafc;font-size:13px;cursor:pointer">
-          <span id="ref-video-name" style="display:flex;align-items:center;height:48px;padding:0 14px;background:#090d16;border:1px solid #1f2937;border-radius:10px;color:#64748b;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Ningún archivo seleccionado</span>
+          <span id="ref-video-name" style="display:none !important;display:flex;align-items:center;height:48px;padding:0 14px;background:#090d16;border:1px solid #1f2937;border-radius:10px;color:#64748b;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Ningún archivo seleccionado</span>
         </div>
       </div>
   <div id="render-opts" style="margin-top:16px">
@@ -476,10 +483,7 @@ body {
           <option value="horizontal">🖥️ Horizontal 16:9 (1920x1080)</option>
         </select>
       </div>
-      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#1e293b;padding:6px 12px;border-radius:8px;border:1px solid #475569">
-        <input type="checkbox" id="opt-subs" style="accent-color:#38bdf8;width:16px;height:16px;cursor:pointer">
-        <span style="font-size:13px;color:#f8fafc;font-weight:600">💬 Incluir Subtítulos</span>
-      </label>
+      
       <label style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#1e293b;padding:6px 12px;border-radius:8px;border:1px solid #475569">
         <input type="checkbox" id="opt-alpha" style="accent-color:#10b981;width:16px;height:16px;cursor:pointer">
         <span style="font-size:13px;color:#f8fafc;font-weight:600">🏁 Fondo Transparente (Canal Alfa .mov)</span>
@@ -488,19 +492,30 @@ body {
     </div>
       </div>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div id="scanner-live-card" style="background:rgba(9,13,22,0.72);border:1px solid #1e293b;border-radius:12px;padding:12px 14px;margin:12px 0 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:84px;">
+  <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+    <video id="scanner-vid-thumb" muted playsinline style="display:none;width:62px;height:62px;object-fit:cover;border-radius:8px;border:1px solid #38bdf8;background:#000;"></video>
+    <div id="scanner-placeholder-icon" style="width:46px;height:46px;border-radius:10px;background:rgba(56,189,248,0.12);border:1px dashed rgba(56,189,248,0.35);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🎞️</div>
+    <div style="min-width:0;">
+      <div id="scanner-status-title" style="font-size:13px;font-weight:700;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Listo para escanear referencia</div>
+      <div id="scanner-status-meta" style="font-size:11px;color:#94a3b8;margin-top:3px;">Sube un video y/o audio para detectar duración exacta (+1.5s margen) y enlazar tu tipografía.</div>
+    </div>
+  </div>
+  <select id="scanner-sub-style" style="display:block;background:#1e293b;color:#f8fafc;border:1px solid #38bdf8;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:600;cursor:pointer;flex-shrink:0;">
+    <option value="replicar">🎬 Replicar subtítulos del video</option>
+    <option value="none">🚫 Sin subtítulos</option>
+    <option value="bigdeal">#02 BigDeal Estate</option>
+    <option value="kelsie">#0 Kelsie Style</option>
+    <option value="dinamicos">#01 Virales Dinámicos</option>
+  </select>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
       <button id="btn-copy-chat" type="button" style="background:#2563eb;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">📋 Copiar para Chat / Code</button>
       <button id="btn-copy-term" type="button" style="background:#10b981;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">⚡ Copiar Comando Terminal</button>
     </div>
   </div>
 
-      <div>
-        <label style="display:block;font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">🎵 Elegir Mi Audio (opcional)</label>
-        <div style="display:flex;gap:8px">
-          <input id="ref-audio-input" type="file" accept="audio/*" style="flex:1;background:#090d16;border:1px solid #374151;border-radius:10px;padding:12px 14px;color:#f8fafc;font-size:13px;cursor:pointer">
-          <span id="ref-audio-name" style="display:flex;align-items:center;height:48px;padding:0 14px;background:#090d16;border:1px solid #1f2937;border-radius:10px;color:#64748b;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Ningún archivo seleccionado</span>
-        </div>
-      </div>
+      
     
 
 
@@ -1276,6 +1291,94 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     requestAnimationFrame(tick);
   });
+  function buildScannerPrompt(esTerminal) {
+    const vidName = (vidInp && vidInp.files && vidInp.files[0]) ? vidInp.files[0].name : "video_referencia.mp4";
+    const audName = (audInp && audInp.files && audInp.files[0]) ? audInp.files[0].name : "";
+    const oriEl = document.getElementById("opt-orient");
+    const oriTxt = oriEl && oriEl.selectedOptions[0] ? oriEl.selectedOptions[0].textContent.trim() : "Vertical 9:16 (1080x1920)";
+    const isAlpha = document.getElementById("opt-alpha") && document.getElementById("opt-alpha").checked;
+    const subVal = selSub ? selSub.value : "replicar";
+    let subLine = "• SUBTÍTULOS: Replica exactamente el estilo, ritmo y animación de los subtítulos que aparecen en el video de referencia.";
+    if (subVal === "none") subLine = "• SUBTÍTULOS: Sin subtítulos (solo animación visual).";
+    else if (subVal === "bigdeal") subLine = "• SUBTÍTULOS (#02 BigDeal Estate): Ejecuta ~/.claude/skills/subtitulos-bigdeal-estate-davinci/scripts/subtitulos_bigdeal_estate_davinci.py con detección exacta y estilo editorial jerárquico.";
+    else if (subVal === "kelsie") subLine = "• SUBTÍTULOS (#0 Kelsie Style): Usa ~/.claude/skills/subtitulos-virales-kelsie/SKILL.md (paleta semántica, ProRes 4444 transparente + SFX .wav).";
+    else if (subVal === "dinamicos") subLine = "• SUBTÍTULOS (#01 Virales Dinámicos): Usa la skill de subtítulos virales dinámicos en ~/.claude/skills/.";
+
+    const cfg = window.getCombinadorConfig ? window.getCombinadorConfig() : null;
+    const fontLine = cfg
+      ? `• TIPOGRAFÍA (COMBINADOR): ${cfg.fuentes.join(" + ") || cfg.presetName} (Texto 1: ${cfg.size1}px / Texto 2: ${cfg.size2}px, Interlineado: ${cfg.leading.toFixed(2)}, Espaciado: ${cfg.spacing}px${cfg.knockout ? `, Trazo Invisible ${cfg.koWidth}px solo al solaparse` : ""}).`
+      : "";
+
+    const promptBody = [
+      `Usa /ponytail y /effort low (FreeLLMAPI). Analiza segundo a segundo el video "${vidName}"${audName ? ` y sincronízalo con el audio "${audName}"` : ""} para replicar su ritmo, estructura visual y animaciones en HyperFrames (${oriTxt}).`,
+      `• DURACIÓN Y MARGEN: ${durLine}`,
+      subLine,
+      fontLine,
+      isAlpha ? "• CANAL ALFA: Renderiza con fondo transparente (davinci-alpha / ProRes 4444 .mov)." : "• SALIDA: MP4 H.264 listo para DaVinci Resolve Studio 21.",
+      "• REGLAS OBLIGATORIAS: Guarda index.html en ~/Documents/HyperFrames_Proyectos/, usa whisper-cli y FFmpeg SIN -shortest."
+    ].filter(Boolean).join("\n");
+
+    if (esTerminal) {
+      const escaped = promptBody.replace(/"/g, '\\"');
+      return `cd ~/Documents/HyperFrames_Proyectos && claude --dangerously-skip-permissions "${escaped}"`;
+    }
+    return promptBody;
+  }
+
+  function copyTextReliable(text, onDone) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(onDone).catch(() => fallbackCopy(text, onDone));
+    } else {
+      fallbackCopy(text, onDone);
+    }
+  }
+  function fallbackCopy(text, onDone) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.cssText = "position:fixed;top:-9999px;left:-9999px;opacity:0;";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { document.execCommand("copy"); } catch (_) {}
+    document.body.removeChild(ta);
+    onDone();
+  }
+
+  function showToast(msg) {
+    let t = document.getElementById("scanner-copy-toast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "scanner-copy-toast";
+      t.style.cssText = "position:fixed;bottom:24px;right:24px;z-index:999999;background:#059669;color:#ffffff;padding:12px 18px;border-radius:10px;font-size:13px;font-weight:700;box-shadow:0 10px 25px rgba(0,0,0,0.5);border:1px solid #34d399;transition:opacity 0.25s ease;";
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.opacity = "1";
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => { t.style.opacity = "0"; }, 2400);
+  }
+
+  function wireCopyBtn(id, esTerminal) {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    btn.style.cssText += ";position:relative;z-index:50;pointer-events:auto;cursor:pointer;transition:transform 0.1s ease, filter 0.15s ease;";
+    btn.onclick = function(e) {
+      e.stopPropagation();
+      e.preventDefault();
+      btn.style.transform = "scale(0.97)";
+      setTimeout(() => { btn.style.transform = "scale(1)"; }, 120);
+      const txt = buildScannerPrompt(esTerminal);
+      fallbackCopy(txt, () => {
+        const orig = btn.innerHTML;
+        btn.innerHTML = "✅ ¡Copiado!";
+        showToast(esTerminal ? "⚡ Comando de Terminal copiado al portapapeles" : "📋 Prompt para Chat / Code copiado");
+        setTimeout(() => { btn.innerHTML = orig; }, 1800);
+      });
+    };
+  }
+
+  wireCopyBtn("btn-copy-chat", false);
+  wireCopyBtn("btn-copy-term", true);
 })();
 </script>
 
@@ -2285,7 +2388,7 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
   }
 
   // A) Favoritos de combinaciones de fuentes -> dentro de su propio espacio arriba
-  function setupFontPresets() {
+  window.setupFontPresets = function setupFontPresets() {
     const rightCol = document.getElementById("top-grid-right");
     if (!rightCol) return;
     const labels = Array.from(rightCol.querySelectorAll("*")).filter(el => el.children.length === 0 && el.textContent.trim().includes("Plantillas predefinidas"));
@@ -3144,6 +3247,7 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
         const previewLabel = Array.from(rightCol.querySelectorAll("*")).find(el => el.children.length === 0 && el.textContent.includes("Vista Previa en Vivo"));
         const previewBox = previewLabel ? previewLabel.nextElementSibling : null;
         if (previewBox) {
+          previewBox.style.setProperty("min-height", "124px", "important");
           previewBox.style.setProperty("background", pal.bg, "important");
           previewBox.style.setProperty("border-color", pal.bdr, "important");
           const lines = Array.from(previewBox.querySelectorAll("div, span, p")).filter(el => el.children.length === 0 && el.textContent.trim().length > 0);
@@ -3203,6 +3307,7 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
     }
 
     renderSavedCombos();
+    if (window.setupFontPresets) window.setupFontPresets();
   }
 
   if (document.readyState === "loading") {
@@ -3211,6 +3316,99 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
     setTimeout(initSaveButton, 300);
   }
 })();
+</script>
+<script id="scanner-polish-js">
+(function() {
+  const vidInp = document.getElementById("ref-video-input");
+  const audInp = document.getElementById("ref-audio-input");
+  const thumb = document.getElementById("scanner-vid-thumb");
+  const icon = document.getElementById("scanner-placeholder-icon");
+  const titleEl = document.getElementById("scanner-status-title");
+  const metaEl = document.getElementById("scanner-status-meta");
+  const chkSubs = document.getElementById("opt-subs");
+  const selSub = document.getElementById("scanner-sub-style");
+
+  if (chkSubs && selSub) {
+    chkSubs.addEventListener("change", () => { selSub.style.display = chkSubs.checked ? "block" : "none"; });
+  }
+  if (vidInp) {
+    vidInp.addEventListener("change", () => {
+      const f = vidInp.files && vidInp.files[0];
+      if (!f) return;
+      thumb.src = URL.createObjectURL(f);
+      thumb.style.display = "block";
+      if (icon) icon.style.display = "none";
+      titleEl.textContent = "🎬 " + f.name;
+      thumb.onloadedmetadata = () => {
+        const d = thumb.duration || 0;
+        metaEl.textContent = `Duración: ${d.toFixed(2)}s → data-duration recomendado: ${(d + 1.5).toFixed(2)}s (+1.5s margen)`;
+      };
+    });
+  }
+  if (audInp) {
+    audInp.addEventListener("change", () => {
+      const f = audInp.files && audInp.files[0];
+      if (!f) return;
+      const a = new Audio(URL.createObjectURL(f));
+      a.onloadedmetadata = () => {
+        const d = a.duration || 0;
+        metaEl.textContent = `🎙️ Audio: ${f.name} (${d.toFixed(2)}s) → data-duration: ${(d + 1.5).toFixed(2)}s (+1.5s)`;
+      };
+    });
+  }
+})();
+</script>
+<script id="scanner-copy-direct">
+document.addEventListener("click", function(e) {
+  const btn = e.target.closest("#btn-copy-chat, #btn-copy-term");
+  if (!btn) return;
+  e.stopImmediatePropagation();
+  e.preventDefault();
+  const isTerm = btn.id === "btn-copy-term";
+  const vid = document.getElementById("ref-video-input");
+  const vidName = (vid && vid.files && vid.files[0]) ? vid.files[0].name : "WhatsApp Video 2026-12-02 at 6.03.20 PM.mp4";
+  const thumb = document.getElementById("scanner-vid-thumb");
+  const d = (thumb && thumb.duration) ? thumb.duration : 0;
+  const durLine = d > 0 ? `Duración: ${d.toFixed(2)}s -> data-duration="${(d + 1.5).toFixed(2)}s" (+1.5s margen).` : "Añade +1.5s extra en data-duration.";
+  const ori = document.getElementById("opt-orient");
+  const oriTxt = ori && ori.selectedOptions[0] ? ori.selectedOptions[0].textContent.trim() : "Vertical 9:16 (1080x1920)";
+  const selSub = document.getElementById("scanner-sub-style");
+  const subVal = selSub ? selSub.value : "replicar";
+  let subLine = "• SUBTÍTULOS: Replica exactamente el estilo, ritmo y animación de los subtítulos que aparecen en el video de referencia.";
+  if (subVal === "none") subLine = "• SUBTÍTULOS: Sin subtítulos (solo animación visual).";
+  else if (subVal === "bigdeal") subLine = "• SUBTÍTULOS: Ejecuta ~/.claude/skills/subtitulos-bigdeal-estate-davinci/scripts/subtitulos_bigdeal_estate_davinci.py (#02 BigDeal Estate).";
+  else if (subVal === "kelsie") subLine = "• SUBTÍTULOS: Usa ~/.claude/skills/subtitulos-virales-kelsie/SKILL.md (#0 Kelsie Style).";
+  else if (subVal === "dinamicos") subLine = "• SUBTÍTULOS: Usa skill #01 Virales Dinámicos en ~/.claude/skills/.";
+  const alpha = document.getElementById("opt-alpha");
+  const alphaLine = (alpha && alpha.checked) ? "• CANAL ALFA: Renderiza transparente (davinci-alpha / ProRes 4444 .mov)." : "• SALIDA: MP4 H.264 para DaVinci Resolve Studio 21.";
+  const body = [
+    `Usa /ponytail y /effort low (FreeLLMAPI). Analiza segundo a segundo "${vidName}" y replica su ritmo y animaciones en HyperFrames (${oriTxt}).`,
+    `• DURACIÓN: ${durLine}`,
+    subLine,
+    alphaLine,
+    "• REGLAS: Guarda index.html en ~/Documents/HyperFrames_Proyectos/, usa whisper-cli y FFmpeg SIN -shortest."
+  ].join("\n");
+  const out = isTerm ? `cd ~/Documents/HyperFrames_Proyectos && claude --dangerously-skip-permissions "${body.replace(/"/g, '\\"')}"` : body;
+
+  const ta = document.createElement("textarea");
+  ta.value = out;
+  ta.style.cssText = "position:fixed;top:-9999px;left:-9999px;";
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand("copy");
+  document.body.removeChild(ta);
+
+  let t = document.getElementById("copy-toast-banner");
+  if (!t) {
+    t = document.createElement("div");
+    t.id = "copy-toast-banner";
+    t.style.cssText = "position:fixed;bottom:24px;right:24px;background:#10b981;color:#022c22;font-weight:800;font-size:13px;padding:12px 18px;border-radius:10px;box-shadow:0 10px 25px rgba(0,0,0,0.45);z-index:99999;";
+    document.body.appendChild(t);
+  }
+  t.textContent = isTerm ? "✅ Comando Terminal copiado" : "✅ Prompt para Chat/Code copiado";
+  t.style.opacity = "1";
+  setTimeout(() => { t.style.opacity = "0"; }, 2200);
+}, true);
 </script>
 </body>
 </html>
