@@ -3421,7 +3421,7 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
     pBox.style.whiteSpace = "pre-wrap";
     pBox.textContent = getMP();
     const mBtn = Array.from(modal.querySelectorAll("button")).find(b => b.offsetParent !== null && /Copiar Prompt|Abrir Terminal/i.test(b.textContent || ""));
-    if (mBtn && mBtn.parentElement && mBtn.parentElement.dataset.b4 !== "1") {
+    if (mBtn && mBtn.parentElement) { mBtn.parentElement.dataset.b4 = "";
       mount4(mBtn.parentElement, getMP, () => "cd ~/Documents/HyperFrames_Proyectos && claude --model sonnet --dangerously-skip-permissions \"" + getMP().replace(/"/g, '\\"') + "\"");
     }
   }, 250);
@@ -3457,7 +3457,7 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
     }
     // 3. Limpiar automáticamente 1 segundo después de pulsar cualquiera de los 4 botones
     if (e.target.closest(".b4-ocode, .b4-ochat, .b4-ccode, .b4-cchat")) {
-      setTimeout(clearAllInputs, 1000);
+      setTimeout(clearAllInputs, 2500);
     }
   }, true);
 })();
