@@ -14,9 +14,14 @@ class Handler(BaseHTTPRequestHandler):
     def do_OPTIONS(self):
         self.send_response(204); self._cors(); self.end_headers()
     def do_GET(self):
-        html = CAT_FILE.read_bytes()
-        self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.end_headers()
-        self.wfile.write(html)
+        import mimetypes
+        rel = self.path.split("?")[0].lstrip("/") or "catalogo.html"
+        target = (Path.home() / "Documents/catalogo-estilos" / rel).resolve()
+        if not target.exists() or not target.is_file():
+            target = CAT_FILE
+        ctype = mimetypes.guess_type(str(target))[0] or "application/octet-stream"
+        self.send_response(200); self.send_header("Content-Type", ctype); self.end_headers()
+        self.wfile.write(target.read_bytes())
     def do_POST(self):
         length = int(self.headers.get("Content-Length", 0))
         data = json.loads(self.rfile.read(length).decode("utf-8") or "{}")
