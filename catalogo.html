@@ -3382,11 +3382,12 @@ document.addEventListener("click", function(e) {
   const alpha = document.getElementById("opt-alpha");
   const alphaLine = (alpha && alpha.checked) ? "• CANAL ALFA: Renderiza transparente (davinci-alpha / ProRes 4444 .mov)." : "• SALIDA: MP4 H.264 para DaVinci Resolve Studio 21.";
   const body = [
-    `Usa /ponytail y /effort low (FreeLLMAPI). Analiza segundo a segundo "${vidName}" y replica su ritmo y animaciones en HyperFrames (${oriTxt}).`,
+    `Usa /ponytail y /effort low (FreeLLMAPI). REPLICA FIELMENTE el video "${vidName}" en HyperFrames (${oriTxt}).`,
+    `• ANÁLISIS VISUAL OBLIGATORIO ANTES DE CODIFICAR: Extrae fotogramas clave con ffmpeg (1 cada 2s) y míralos con Read para clonar EXACTAMENTE su color de fondo (si es blanco/crema claro, DEBE ser blanco/crema claro, NO negro), sus tarjetas UI, tipografías, iconos, movimientos de cámara y el guion exacto transcrito con whisper-cli.`,
     `• DURACIÓN: ${durLine}`,
     subLine,
     alphaLine,
-    "• REGLAS: Guarda index.html en ~/Documents/HyperFrames_Proyectos/, usa whisper-cli y FFmpeg SIN -shortest."
+    `• AUDIO Y REGLAS: Extrae el audio real del video original y únelo al render final con FFmpeg SIN -shortest (nunca entregues video mudo). Guarda index.html en ~/Documents/HyperFrames_Proyectos/.`
   ].join("\n");
   const out = isTerm ? `cd ~/Documents/HyperFrames_Proyectos && claude --dangerously-skip-permissions "${body.replace(/"/g, '\\"')}"` : body;
 
