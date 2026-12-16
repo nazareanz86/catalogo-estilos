@@ -3372,17 +3372,16 @@ document.addEventListener("click", function(e) {
   const d = (thumb && thumb.duration) ? thumb.duration : 0;
   const durLine = d > 0 ? "Duracion: " + d.toFixed(2) + "s -> data-duration=\"" + (d + 1.5).toFixed(2) + "s\" (+1.5s margen)." : "Anade +1.5s extra en data-duration.";
 
-  const body = "Usa --model sonnet (con vision multimodal) y la skill hyperframes. Localiza \"" + vidName + "\" con mdfind -name \"" + vidName + "\" | head -n 1 y REPLICA FIELMENTE el video en HyperFrames. PROTOCOLO DE 1 SOLO RENDER VERIFICADO: (1) extrae frames cada 1.5s y miralos con Read para clonar paleta, tipografia y objetos reales 100% originales creados con <svg> vectoriales multicapa limpios o assets descargados de bibliotecas gratuitas con fondo removido (PROHIBIDO recortar trozos de fotogramas del video original); (2) usa data-composition-id=\"main\" y @keyframes CSS nativos con delays literales (sin CDNs externos ni var()); (3) verifica 3 frames (t=2s, t=6s, t=12s) con Read ANTES de renderizar. " + durLine + " Mezcla el audio real con FFmpeg SIN -shortest en una subcarpeta nueva de ~/Documents/HyperFrames_Proyectos/, y al finalizar ejecuta open carpeta y open video.mp4.";
+  const prompt = "Usa --model sonnet (con vision multimodal) y la skill hyperframes. Localiza \"" + vidName + "\" con mdfind -name \"" + vidName + "\" | head -n 1 y REPLICA FIELMENTE el video en HyperFrames. PROTOCOLO DE 1 SOLO RENDER VERIFICADO: (1) extrae frames cada 1.5s y miralos con Read para clonar paleta, tipografia y objetos reales 100% originales creados con <svg> vectoriales multicapa limpios o assets descargados de bibliotecas gratuitas con fondo removido (PROHIBIDO recortar trozos de fotogramas del video original, prohibido solo texto o emojis); (2) usa data-composition-id=\"main\" y @keyframes CSS nativos con delays literales (sin CDNs externos ni var()); (3) verifica 3 frames (t=2s, t=6s, t=12s) con Read ANTES de renderizar. " + durLine + " Mezcla el audio real con FFmpeg SIN -shortest en una subcarpeta nueva de ~/Documents/HyperFrames_Proyectos/, y al finalizar ejecuta open carpeta y open video.mp4.";
 
   if (bChat) {
     bChat.textContent = "💬 Abriendo Claude...";
     setTimeout(() => { bChat.textContent = "💬 Abrir Claude Chat"; }, 2000);
-    fetch("http://127.0.0.1:8765", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ target: "claude", cmd: body }) });
+    fetch("http://127.0.0.1:8765", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ target: "claude", prompt: prompt }) });
   } else if (bTerm) {
-    const cmd = "cd ~/Documents/HyperFrames_Proyectos && claude --model sonnet --dangerously-skip-permissions \"" + body.replace(/"/g, '\\"') + "\"";
     bTerm.textContent = "🚀 Abriendo Terminal...";
     setTimeout(() => { bTerm.textContent = "⚡ Abrir Terminal y Ejecutar"; }, 2000);
-    fetch("http://127.0.0.1:8765", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ target: "terminal", cmd: cmd }) });
+    fetch("http://127.0.0.1:8765", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ target: "terminal", prompt: prompt }) });
   }
 }, true);
 </script>

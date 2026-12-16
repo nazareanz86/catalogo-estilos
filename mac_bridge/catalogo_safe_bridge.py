@@ -4,6 +4,7 @@ from pathlib import Path
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 CAT_FILE = Path.home() / "Documents/catalogo-estilos/catalogo.html"
+PROMPT_FILE = Path.home() / ".catalogo_prompt.txt"
 
 class Handler(BaseHTTPRequestHandler):
     def _cors(self):
@@ -19,15 +20,17 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         length = int(self.headers.get("Content-Length", 0))
         data = json.loads(self.rfile.read(length).decode("utf-8") or "{}")
-        cmd = data.get("cmd", "").strip()
+        prompt = data.get("prompt", "").strip()
         target = data.get("target", "terminal")
-        if cmd:
+        if prompt:
+            PROMPT_FILE.write_text(prompt, encoding="utf-8")
             if target == "claude":
-                subprocess.run(["pbcopy"], input=cmd.encode("utf-8"), check=False)
+                subprocess.run(["pbcopy"], input=prompt.encode("utf-8"), check=False)
                 apple = 'tell application "Claude"\nactivate\ndelay 0.7\ntell application "System Events" to keystroke "v" using command down\ndelay 0.2\ntell application "System Events" to key code 36\nend tell'
                 subprocess.run(["osascript", "-e", apple], check=False)
             else:
-                esc = cmd.replace("\\", "\\\\").replace('"', '\\"')
+                run_line = 'cd ~/Documents/HyperFrames_Proyectos && claude --model sonnet --dangerously-skip-permissions "$(cat ~/.catalogo_prompt.txt)"'
+                esc = run_line.replace('"', '\\"')
                 subprocess.run(["osascript", "-e", f'tell application "Terminal"\nactivate\ndo script "{esc}"\nend tell'], check=False)
         self.send_response(200); self._cors(); self.end_headers(); self.wfile.write(b"ok")
     def log_message(self, *args): pass
