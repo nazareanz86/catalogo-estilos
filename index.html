@@ -3475,5 +3475,25 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
 })();
 
 </script>
+<script id="modal-click-priority">
+document.addEventListener("click", function(e) {
+  const btn = e.target.closest(".b4-ocode, .b4-ochat, .b4-ccode, .b4-cchat");
+  if (!btn) return;
+  const pBox = Array.from(document.querySelectorAll("*")).find(el => el.dataset.subBox === "1" && el.offsetParent !== null);
+  if (!pBox) return;
+  e.stopImmediatePropagation();
+  e.preventDefault();
+  const prompt = pBox.textContent.trim();
+  if (btn.classList.contains("b4-ocode")) {
+    fetch("http://127.0.0.1:8765", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({target:"code", prompt}) });
+  } else if (btn.classList.contains("b4-ochat")) {
+    fetch("http://127.0.0.1:8765", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({target:"chat", prompt}) });
+  } else if (btn.classList.contains("b4-ccode")) {
+    navigator.clipboard?.writeText('cd ~/Documents/HyperFrames_Proyectos && claude --model sonnet --dangerously-skip-permissions "' + prompt.replace(/"/g, '\\"') + '"');
+  } else if (btn.classList.contains("b4-cchat")) {
+    navigator.clipboard?.writeText(prompt);
+  }
+}, true);
+</script>
 </body>
 </html>
