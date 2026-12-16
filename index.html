@@ -3392,98 +3392,6 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
   }, true);
 })();
 </script>
-<script id="four-buttons-engine">
-(function() {
-  const render4 = (box, mode) => {
-    if (!box || box.dataset.b4 === mode) return;
-    box.dataset.b4 = mode;
-    box.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:10px;";
-    box.innerHTML = '<button type="button" class="b4-ocode" style="padding:12px;border-radius:10px;border:1px solid #38BDF8;background:linear-gradient(135deg,#0284C7,#0369A1);color:#fff;font-weight:700;font-size:13px;cursor:pointer;">⚡ Abrir Claude Code</button><button type="button" class="b4-ochat" style="padding:12px;border-radius:10px;border:1px solid #FB923C;background:linear-gradient(135deg,#EA580C,#C2410C);color:#fff;font-weight:700;font-size:13px;cursor:pointer;">💬 Abrir Claude Chat</button><button type="button" class="b4-ccode" style="padding:10px;border-radius:10px;border:1px solid rgba(56,189,248,0.45);background:rgba(15,23,42,0.88);color:#7DD3FC;font-weight:600;font-size:12px;cursor:pointer;">📋 Copiar a Claude Code</button><button type="button" class="b4-cchat" style="padding:10px;border-radius:10px;border:1px solid rgba(251,146,60,0.45);background:rgba(15,23,42,0.88);color:#FDBA74;font-weight:600;font-size:12px;cursor:pointer;">📋 Copiar a Claude Chat</button>';
-    const readPrompt = () => {
-      if (mode === "modal") {
-        const pBox = Array.from(document.querySelectorAll("*")).find(el => el.dataset.subBox === "1" && el.offsetParent !== null);
-        return pBox ? pBox.textContent.trim() : "";
-      }
-      const v = document.getElementById("ref-video-input");
-      const vn = (v && v.files && v.files[0]) ? v.files[0].name : "video_referencia.mp4";
-      const th = document.getElementById("scanner-vid-thumb");
-      const d = (th && th.duration) ? th.duration : 0;
-      const dl = d > 0 ? "Duracion: " + d.toFixed(2) + "s -> data-duration=\"" + (d + 1.5).toFixed(2) + "s\" (+1.5s margen)." : "Anade +1.5s extra en data-duration.";
-      const subSel = document.getElementById("scanner-sub-style");
-      const subVal = subSel ? subSel.value : "replicar";
-      let subRule = "SUBTITULOS: Replica exactamente los subtitulos del video original.";
-      if (subVal === "kelsie") subRule = "SUBTITULOS: OMITE Y NO COPIES los subtitulos quemados del video original y crea nuevos usando ~/.claude/skills/subtitulos-virales-kelsie/SKILL.md.";
-      else if (subVal === "bigdeal") subRule = "SUBTITULOS: OMITE Y NO COPIES los subtitulos quemados del video original y crea nuevos usando ~/.claude/skills/subtitulos-bigdeal-estate-davinci/scripts/subtitulos_bigdeal_estate_davinci.py.";
-      else if (subVal === "dinamicos") subRule = "SUBTITULOS: OMITE Y NO COPIES los subtitulos quemados del video original y crea nuevos usando la skill #01 Subtitulos Virales Dinamicos.";
-      else if (subVal === "none") subRule = "SUBTITULOS: OMITE Y NO COPIES ningun subtitulo quemado del video original; deja el video limpio sin subtitulos.";
-      return "Usa --model sonnet (con vision multimodal) y la skill hyperframes. Localiza \"" + vn + "\" con mdfind -name \"" + vn + "\" | head -n 1 y REPLICA FIELMENTE el video en HyperFrames. " + subRule + " PROTOCOLO DE 1 SOLO RENDER VERIFICADO: (1) extrae frames cada 1.5s y miralos con Read para clonar paleta, tipografia y objetos reales 100% originales creados con <svg> vectoriales multicapa limpios (PROHIBIDO recortar fotogramas originales, prohibido solo texto o emojis); (2) usa data-composition-id=\"main\" y @keyframes CSS nativos con delays literales; (3) verifica 3 frames (t=2s, t=6s, t=12s) con Read ANTES de renderizar. " + dl + " Mezcla el audio real con FFmpeg SIN -shortest en una subcarpeta nueva de ~/Documents/HyperFrames_Proyectos/, y al finalizar ejecuta open -R y open sobre el video final.";
-    };
-    const pop = (el, t) => { const o = el.textContent; el.textContent = t; setTimeout(() => el.textContent = o, 1800); };
-    box.querySelector(".b4-ocode").onclick = (e) => { e.preventDefault(); e.stopImmediatePropagation(); const p = readPrompt(); pop(e.currentTarget, "🚀 Abriendo Code..."); fetch("http://127.0.0.1:8765", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({target:"code", prompt:p}) }); };
-    box.querySelector(".b4-ochat").onclick = (e) => { e.preventDefault(); e.stopImmediatePropagation(); const p = readPrompt(); pop(e.currentTarget, "💬 Abriendo Chat..."); fetch("http://127.0.0.1:8765", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({target:"chat", prompt:p}) }); };
-    box.querySelector(".b4-ccode").onclick = (e) => { e.preventDefault(); e.stopImmediatePropagation(); const p = readPrompt(); navigator.clipboard?.writeText('cd ~/Documents/HyperFrames_Proyectos && claude --model sonnet --dangerously-skip-permissions "' + p.replace(/"/g, '\\"') + '"'); pop(e.currentTarget, "✅ ¡Copiado Code!"); };
-    box.querySelector(".b4-cchat").onclick = (e) => { e.preventDefault(); e.stopImmediatePropagation(); const p = readPrompt(); navigator.clipboard?.writeText(p); pop(e.currentTarget, "✅ ¡Copiado Chat!"); };
-  };
-  setInterval(() => {
-    const sb = document.getElementById("btn-copy-term");
-    if (sb && sb.parentElement) render4(sb.parentElement, "scanner");
-
-    const pBox = Array.from(document.querySelectorAll("*")).find(el => el.children.length === 0 && (el.textContent.includes("El prompt se genera") || el.dataset.subBox === "1") && el.offsetParent !== null);
-    if (!pBox) return;
-    pBox.dataset.subBox = "1";
-    const modal = pBox.closest("div[style*='fixed'], div[class*='modal'], #style-modal, #modal") || pBox.parentElement.parentElement;
-    if (!modal) return;
-
-    const tEl = Array.from(modal.querySelectorAll("h1,h2,h3,div")).find(el => el.children.length === 0 && el.offsetParent !== null && /#(0|01|02|03|04|Subt[ií]tulos|Kelsie|BigDeal|Editorial|Founderz)/i.test(el.textContent || ""));
-    const title = tEl ? tEl.textContent.trim() : "Estilo Visual";
-    const ta = Array.from(modal.querySelectorAll("textarea")).find(t => t !== pBox && t.offsetParent !== null);
-
-    if (ta && !document.getElementById("sub-media-box")) {
-      const mb = document.createElement("div");
-      mb.id = "sub-media-box";
-      mb.style.cssText = "margin-bottom:14px;padding:12px 14px;background:rgba(15,23,42,0.65);border:1px solid rgba(148,163,184,0.28);border-radius:10px;";
-      mb.innerHTML = '<div style="font-size:12px;font-weight:700;color:#93C5FD;margin-bottom:6px;">🎙️ Audio o Video de referencia (se transcribe con whisper-cli y se incluye copia de audio)</div><input type="file" id="sub-media-input" accept="audio/*,video/*" style="font-size:12px;color:#E2E8F0;width:100%;margin-bottom:10px;" />
-      <div style="font-size:12px;font-weight:700;color:#FDE047;margin-bottom:5px;">🎨 Paleta de Color de Subtítulos</div>
-      <select id="sub-color-mode" style="width:100%;padding:8px 10px;border-radius:8px;background:#0F172A;color:#F8FAFC;border:1px solid rgba(148,163,184,0.35);font-size:12px;">
-        <option value="color">🌈 Full Color (Paleta semántica, cajas y acentos vibrantes)</option>
-        <option value="bw">🤍🖤 Blanco y Negro (Minimalista alto contraste · blanco puro + negro)</option>
-      </select>';
-      ta.parentElement.insertBefore(mb, ta);
-    }
-
-    const sel = Array.from(modal.querySelectorAll("select")).find(s => s.offsetParent !== null);
-    const ori = sel && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent.trim() : "Vertical 9:16 (1080x1920)";
-    const chk = document.getElementById("modal-alpha") || Array.from(modal.querySelectorAll("input[type='checkbox']")).find(c => c.offsetParent !== null && c.id !== "opt-alpha");
-    const isA = chk ? chk.checked : true;
-    const guion = ta ? ta.value.trim() : "";
-    const mi = document.getElementById("sub-media-input");
-    const mn = (mi && mi.files && mi.files[0]) ? mi.files[0].name : "";
-
-    let sk = "• SKILL: Usa la skill correspondiente en ~/.claude/skills/ para \"" + title + "\".";
-    if (/kelsie/i.test(title)) sk = "• SKILL: Usa ~/.claude/skills/subtitulos-virales-kelsie/SKILL.md (#0 Subtítulos Virales Kelsie: palabra por palabra a 60fps, paleta semántica, cajas multicolor).";
-    else if (/bigdeal/i.test(title)) sk = "• SKILL: Usa ~/.claude/skills/subtitulos-bigdeal-estate-davinci/scripts/subtitulos_bigdeal_estate_davinci.py (#02 BigDeal Estate: Text+ directo en DaVinci Resolve Studio 21, blanco + amarillo/dorado, Poppins Bold).";
-    else if (/01|din[aá]mic/i.test(title)) sk = "• SKILL: Usa la skill #01 Subtítulos Virales Dinámicos en ~/.claude/skills/ (tarjetas editoriales animadas, zona segura Meta 1080x1920).";
-
-    const out = isA ? "• SALIDA Y AUDIO: Renderiza con fondo transparente (davinci-alpha / ProRes 4444 .mov) E INCLUYE SIEMPRE UNA COPIA DEL AUDIO ORIGINAL MEZCLADO (sin -shortest) listo para DaVinci Resolve Studio 21." : "• SALIDA Y AUDIO: Renderiza MP4 H.264 de alta calidad E INCLUYE SIEMPRE UNA COPIA DEL AUDIO ORIGINAL MEZCLADO (sin -shortest) listo para DaVinci Resolve Studio 21.";
-
-    let srcTxt = "• TRANSCRIPCIÓN: Transcribe el clip activo en DaVinci Resolve Studio 21 con whisper-cli palabra por palabra y alinea cada texto al milisegundo.";
-    if (mn && guion) srcTxt = "• AISLAMIENTO ESTRICTO: Trabaja EXCLUSIVAMENTE con \"" + mn + "\". Localízalo con mdfind -name \"" + mn + "\" | head -n 1, transcribe con whisper-cli para obtener timestamps exactos, ALINEA CADA SUBTÍTULO AL MILISEGUNDO CON EL AUDIO y usa este texto:\n\"" + guion + "\"";
-    else if (mn) srcTxt = "• AISLAMIENTO ESTRICTO: Trabaja EXCLUSIVAMENTE con \"" + mn + "\". Localízalo con mdfind -name \"" + mn + "\" | head -n 1, extrae el audio si es video, transcríbelo palabra por palabra con whisper-cli, ALINEA CADA SUBTÍTULO AL MILISEGUNDO CON LA VOZ y mezcla siempre una copia del audio original.";
-    else if (guion) srcTxt = "• GUION EXACTO A SUBTITULAR:\n\"" + guion + "\"";
-
-    pBox.style.whiteSpace = "pre-wrap";
-    const cSel = document.getElementById("sub-color-mode");
-    const cRule = (cSel && cSel.value === "bw")
-      ? "• PALETA DE COLOR: MODO BLANCO Y NEGRO ESTRICTO (solo blanco puro #FFFFFF, negro #000000 y escala de grises de alto contraste, sin colores neón ni cajas de colores)."
-      : "• PALETA DE COLOR: MODO FULL COLOR (paleta semántica vibrante con cajas de color y acentos destacados).";
-    pBox.textContent = ["Usa /ponytail y /effort low (FreeLLMAPI). Genera \"" + title + "\" en formato " + ori + ".", sk, cRule, out, srcTxt, "• REGLA DE ORO: Al terminar, ejecuta open -R y open sobre el archivo generado para abrir la carpeta en Finder y el archivo."].join("\n");
-
-    const mBtn = Array.from(modal.querySelectorAll("button")).find(b => b.offsetParent !== null && /Copiar Prompt|Abrir Terminal/i.test(b.textContent || ""));
-    if (mBtn && mBtn.parentElement) render4(mBtn.parentElement, "modal");
-  }, 250);
-})();
-
-</script>
 <script id="modal-click-priority">
 document.addEventListener("click", function(e) {
   const btn = e.target.closest(".b4-ocode, .b4-ochat, .b4-ccode, .b4-cchat");
@@ -3503,6 +3411,86 @@ document.addEventListener("click", function(e) {
     navigator.clipboard?.writeText(prompt);
   }
 }, true);
+</script>
+<script id="four-buttons-engine">
+(function() {
+  const render4 = (box, mode) => {
+    if (!box || box.dataset.b4 === mode) return;
+    box.dataset.b4 = mode;
+    box.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:10px;";
+    box.innerHTML = '<button type="button" class="b4-ocode" style="padding:12px;border-radius:10px;border:1px solid #38BDF8;background:linear-gradient(135deg,#0284C7,#0369A1);color:#fff;font-weight:700;font-size:13px;cursor:pointer;">⚡ Abrir Claude Code</button><button type="button" class="b4-ochat" style="padding:12px;border-radius:10px;border:1px solid #FB923C;background:linear-gradient(135deg,#EA580C,#C2410C);color:#fff;font-weight:700;font-size:13px;cursor:pointer;">💬 Abrir Claude Chat</button><button type="button" class="b4-ccode" style="padding:10px;border-radius:10px;border:1px solid rgba(56,189,248,0.45);background:rgba(15,23,42,0.88);color:#7DD3FC;font-weight:600;font-size:12px;cursor:pointer;">📋 Copiar a Claude Code</button><button type="button" class="b4-cchat" style="padding:10px;border-radius:10px;border:1px solid rgba(251,146,60,0.45);background:rgba(15,23,42,0.88);color:#FDBA74;font-weight:600;font-size:12px;cursor:pointer;">📋 Copiar a Claude Chat</button>';
+  };
+  const getScannerPrompt = () => {
+    const v = document.getElementById("ref-video-input");
+    const vn = (v && v.files && v.files[0]) ? v.files[0].name : "video_referencia.mp4";
+    const th = document.getElementById("scanner-vid-thumb");
+    const d = (th && th.duration) ? th.duration : 0;
+    const dl = d > 0 ? "Duracion: " + d.toFixed(2) + "s -> data-duration=\"" + (d + 1.5).toFixed(2) + "s\" (+1.5s margen)." : "Anade +1.5s extra en data-duration.";
+    const subSel = document.getElementById("scanner-sub-style");
+    const subVal = subSel ? subSel.value : "replicar";
+    let subRule = "SUBTITULOS: Replica exactamente los subtitulos del video original.";
+    if (subVal === "kelsie") subRule = "SUBTITULOS: OMITE Y NO COPIES los subtitulos quemados del video original y crea nuevos usando ~/.claude/skills/subtitulos-virales-kelsie/SKILL.md.";
+    else if (subVal === "bigdeal") subRule = "SUBTITULOS: OMITE Y NO COPIES los subtitulos quemados del video original y crea nuevos usando ~/.claude/skills/subtitulos-bigdeal-estate-davinci/scripts/subtitulos_bigdeal_estate_davinci.py.";
+    else if (subVal === "dinamicos") subRule = "SUBTITULOS: OMITE Y NO COPIES los subtitulos quemados del video original y crea nuevos usando la skill #01 Subtitulos Virales Dinamicos.";
+    else if (subVal === "none") subRule = "SUBTITULOS: OMITE Y NO COPIES ningun subtitulo quemado del video original; deja el video limpio sin subtitulos.";
+    return "Usa --model sonnet (con vision multimodal) y la skill hyperframes. Localiza \"" + vn + "\" con mdfind -name \"" + vn + "\" | head -n 1 y REPLICA FIELMENTE el video en HyperFrames. " + subRule + " PROTOCOLO DE 1 SOLO RENDER VERIFICADO: (1) extrae frames cada 1.5s y miralos con Read para clonar paleta, tipografia y objetos reales 100% originales creados con <svg> vectoriales multicapa limpios (PROHIBIDO recortar fotogramas originales, prohibido solo texto o emojis); (2) usa data-composition-id=\"main\" y @keyframes CSS nativos con delays literales; (3) verifica 3 frames (t=2s, t=6s, t=12s) con Read ANTES de renderizar. " + dl + " Mezcla el audio real con FFmpeg SIN -shortest en una subcarpeta nueva de ~/Documents/HyperFrames_Proyectos/, y al finalizar ejecuta open -R y open sobre el video final.";
+  };
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest(".b4-ocode, .b4-ochat, .b4-ccode, .b4-cchat");
+    if (!btn) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    const isModal = btn.parentElement && btn.parentElement.dataset.b4 === "modal";
+    const pBox = isModal ? Array.from(document.querySelectorAll("*")).find(el => el.dataset.subBox === "1" && el.offsetParent !== null) : null;
+    const prompt = (isModal && pBox) ? pBox.textContent.trim() : getScannerPrompt();
+    const orig = btn.textContent;
+    if (btn.classList.contains("b4-ocode")) { btn.textContent = "🚀 Abriendo Code..."; setTimeout(() => { btn.textContent = orig; }, 1800); fetch("http://127.0.0.1:8765", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({target:"code", prompt}) }); }
+    else if (btn.classList.contains("b4-ochat")) { btn.textContent = "💬 Abriendo Chat..."; setTimeout(() => { btn.textContent = orig; }, 1800); fetch("http://127.0.0.1:8765", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({target:"chat", prompt}) }); }
+    else if (btn.classList.contains("b4-ccode")) { navigator.clipboard?.writeText('cd ~/Documents/HyperFrames_Proyectos && claude --model sonnet --dangerously-skip-permissions "' + prompt.replace(/"/g, '\\"') + '"'); btn.textContent = "✅ ¡Copiado Code!"; setTimeout(() => { btn.textContent = orig; }, 1800); }
+    else if (btn.classList.contains("b4-cchat")) { navigator.clipboard?.writeText(prompt); btn.textContent = "✅ ¡Copiado Chat!"; setTimeout(() => { btn.textContent = orig; }, 1800); }
+  }, true);
+  setInterval(() => {
+    const sb = document.getElementById("btn-copy-term");
+    if (sb && sb.parentElement) render4(sb.parentElement, "scanner");
+    const pBox = Array.from(document.querySelectorAll("*")).find(el => el.children.length === 0 && (el.textContent.includes("El prompt se genera") || el.dataset.subBox === "1") && el.offsetParent !== null);
+    if (!pBox) return;
+    pBox.dataset.subBox = "1";
+    const modal = pBox.closest("div[style*='fixed'], div[class*='modal'], #style-modal, #modal") || pBox.parentElement.parentElement;
+    if (!modal) return;
+    const tEl = Array.from(modal.querySelectorAll("h1,h2,h3,div")).find(el => el.children.length === 0 && el.offsetParent !== null && /#(0|01|02|03|04|Subt[ií]tulos|Kelsie|BigDeal|Editorial|Founderz)/i.test(el.textContent || ""));
+    const title = tEl ? tEl.textContent.trim() : "Estilo Visual";
+    const ta = Array.from(modal.querySelectorAll("textarea")).find(t => t !== pBox && t.offsetParent !== null);
+    if (ta && !document.getElementById("sub-media-box")) {
+      const mb = document.createElement("div");
+      mb.id = "sub-media-box";
+      mb.style.cssText = "margin-bottom:14px;padding:12px 14px;background:rgba(15,23,42,0.65);border:1px solid rgba(148,163,184,0.28);border-radius:10px;";
+      mb.innerHTML = '<div style="font-size:12px;font-weight:700;color:#93C5FD;margin-bottom:6px;">🎙️ Audio o Video de referencia (se transcribe con whisper-cli y se incluye copia de audio)</div><input type="file" id="sub-media-input" accept="audio/*,video/*" style="font-size:12px;color:#E2E8F0;width:100%;margin-bottom:10px;" /><div style="font-size:12px;font-weight:700;color:#FDE047;margin-bottom:5px;">🎨 Paleta de Color de Subtítulos</div><select id="sub-color-mode" style="width:100%;padding:8px 10px;border-radius:8px;background:#0F172A;color:#F8FAFC;border:1px solid rgba(148,163,184,0.35);font-size:12px;"><option value="color">🌈 Full Color (Paleta semántica, cajas y acentos vibrantes)</option><option value="bw">🤍🖤 Blanco y Negro (Minimalista alto contraste · blanco puro + negro)</option></select>';
+      ta.parentElement.insertBefore(mb, ta);
+    }
+    const sel = Array.from(modal.querySelectorAll("select")).find(s => s.offsetParent !== null && s.id !== "sub-color-mode");
+    const ori = sel && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent.trim() : "Vertical 9:16 (1080x1920)";
+    const chk = document.getElementById("modal-alpha") || Array.from(modal.querySelectorAll("input[type='checkbox']")).find(c => c.offsetParent !== null && c.id !== "opt-alpha");
+    const isA = chk ? chk.checked : true;
+    const guion = ta ? ta.value.trim() : "";
+    const mi = document.getElementById("sub-media-input");
+    const mn = (mi && mi.files && mi.files[0]) ? mi.files[0].name : "";
+    const cSel = document.getElementById("sub-color-mode");
+    const cRule = (cSel && cSel.value === "bw") ? "• PALETA DE COLOR: MODO BLANCO Y NEGRO ESTRICTO (solo blanco puro #FFFFFF, negro #000000 y escala de grises de alto contraste, sin colores neón ni cajas de colores)." : "• PALETA DE COLOR: MODO FULL COLOR (paleta semántica vibrante con cajas de color y acentos destacados).";
+    let sk = "• SKILL: Usa la skill correspondiente en ~/.claude/skills/ para \"" + title + "\".";
+    if (/kelsie/i.test(title)) sk = "• SKILL: Usa ~/.claude/skills/subtitulos-virales-kelsie/SKILL.md (#0 Subtítulos Virales Kelsie: palabra por palabra a 60fps, paleta semántica, cajas multicolor).";
+    else if (/bigdeal/i.test(title)) sk = "• SKILL: Usa ~/.claude/skills/subtitulos-bigdeal-estate-davinci/scripts/subtitulos_bigdeal_estate_davinci.py (#02 BigDeal Estate: Text+ directo en DaVinci Resolve Studio 21, blanco + amarillo/dorado, Poppins Bold).";
+    else if (/01|din[aá]mic/i.test(title)) sk = "• SKILL: Usa la skill #01 Subtítulos Virales Dinámicos en ~/.claude/skills/ (tarjetas editoriales animadas, zona segura Meta 1080x1920).";
+    const out = isA ? "• SALIDA Y AUDIO: Renderiza con fondo transparente (davinci-alpha / ProRes 4444 .mov) E INCLUYE SIEMPRE UNA COPIA DEL AUDIO ORIGINAL MEZCLADO (sin -shortest) listo para DaVinci Resolve Studio 21." : "• SALIDA Y AUDIO: Renderiza MP4 H.264 de alta calidad E INCLUYE SIEMPRE UNA COPIA DEL AUDIO ORIGINAL MEZCLADO (sin -shortest) listo para DaVinci Resolve Studio 21.";
+    let srcTxt = "• TRANSCRIPCIÓN: Transcribe el clip activo en DaVinci Resolve Studio 21 con whisper-cli palabra por palabra y alinea cada texto al milisegundo.";
+    if (mn && guion) srcTxt = "• AISLAMIENTO ESTRICTO: Trabaja EXCLUSIVAMENTE con \"" + mn + "\". Localízalo con mdfind -name \"" + mn + "\" | head -n 1, transcribe con whisper-cli para obtener timestamps exactos, ALINEA CADA SUBTÍTULO AL MILISEGUNDO CON EL AUDIO y usa este texto:\n\"" + guion + "\"";
+    else if (mn) srcTxt = "• AISLAMIENTO ESTRICTO: Trabaja EXCLUSIVAMENTE con \"" + mn + "\". Localízalo con mdfind -name \"" + mn + "\" | head -n 1, extrae el audio si es video, transcríbelo palabra por palabra con whisper-cli, ALINEA CADA SUBTÍTULO AL MILISEGUNDO CON LA VOZ y mezcla siempre una copia del audio original.";
+    else if (guion) srcTxt = "• GUION EXACTO A SUBTITULAR:\n\"" + guion + "\"";
+    pBox.style.whiteSpace = "pre-wrap";
+    pBox.textContent = ["Usa /ponytail y /effort low (FreeLLMAPI). Genera \"" + title + "\" en formato " + ori + ".", sk, cRule, out, srcTxt, "• REGLA DE ORO: Al terminar, ejecuta open -R y open sobre el archivo generado para abrir la carpeta en Finder y el archivo."].join("\n");
+    const mBtn = Array.from(modal.querySelectorAll("button")).find(b => b.offsetParent !== null && /Copiar Prompt|Abrir Terminal/i.test(b.textContent || ""));
+    if (mBtn && mBtn.parentElement) render4(mBtn.parentElement, "modal");
+  }, 250);
+})();
+
 </script>
 </body>
 </html>
