@@ -3408,7 +3408,7 @@ document.addEventListener("click", function(e) {
     document.body.appendChild(t);
   }
   if (isTerm) {
-    window.location.href = "catalogo://run?cmd=" + encodeURIComponent(out);
+    window.location.href = "catalogo://go";
   }
   t.textContent = isTerm ? "🚀 Abriendo Terminal y ejecutando Claude..." : "✅ Prompt para Chat/Code copiado";
   t.style.opacity = "1";
