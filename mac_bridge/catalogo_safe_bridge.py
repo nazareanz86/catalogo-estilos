@@ -14,17 +14,21 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(204); self._cors(); self.end_headers()
     def do_GET(self):
         html = CAT_FILE.read_bytes()
-        self.send_response(200)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
-        self.end_headers()
+        self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.end_headers()
         self.wfile.write(html)
     def do_POST(self):
         length = int(self.headers.get("Content-Length", 0))
         data = json.loads(self.rfile.read(length).decode("utf-8") or "{}")
         cmd = data.get("cmd", "").strip()
-        if cmd and "catalogo://" not in cmd:
-            esc = cmd.replace("\\", "\\\\").replace('"', '\\"')
-            subprocess.run(["osascript", "-e", f'tell application "Terminal"\nactivate\ndo script "{esc}"\nend tell'], check=False)
+        target = data.get("target", "terminal")
+        if cmd:
+            if target == "claude":
+                subprocess.run(["pbcopy"], input=cmd.encode("utf-8"), check=False)
+                apple = 'tell application "Claude"\nactivate\ndelay 0.6\ntell application "System Events" to keystroke "v" using command down\ndelay 0.2\ntell application "System Events" to key code 36\nend tell'
+                subprocess.run(["osascript", "-e", apple], check=False)
+            else:
+                esc = cmd.replace("\\", "\\\\").replace('"', '\\"')
+                subprocess.run(["osascript", "-e", f'tell application "Terminal"\nactivate\ndo script "{esc}"\nend tell'], check=False)
         self.send_response(200); self._cors(); self.end_headers(); self.wfile.write(b"ok")
     def log_message(self, *args): pass
 

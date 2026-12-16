@@ -3464,5 +3464,64 @@ window.addEventListener("load", () => {
   }, true);
 });
 </script>
+<script id="btn-launch-v2">
+setInterval(() => {
+  const b = document.getElementById("btn-copy-term");
+  if (!b || b.dataset.wired === "1") return;
+  b.dataset.wired = "1";
+  b.onclick = function(ev) {
+    ev.stopImmediatePropagation();
+    ev.preventDefault();
+    const vid = document.getElementById("ref-video-input");
+    const vidName = (vid && vid.files && vid.files[0]) ? vid.files[0].name : "video_referencia.mp4";
+    const thumb = document.getElementById("scanner-vid-thumb");
+    const d = (thumb && thumb.duration) ? thumb.duration : 0;
+    const durLine = d > 0 ? `Duración: ${d.toFixed(2)}s -> data-duration="${(d + 1.5).toFixed(2)}s" (+1.5s margen).` : "Añade +1.5s extra en data-duration.";
+    const body = `Usa --model sonnet (con visión multimodal) y la skill hyperframes. Localiza "${vidName}" con mdfind -name "${vidName}" | head -n 1 y REPLICA FIELMENTE el video en HyperFrames. • PROTOCOLO DE 1 SOLO RENDER VERIFICADO: (1) extrae frames cada 1.5s y míralos con Read para clonar paleta, tipografía y objetos reales con PNGs recortados sin fondo o <svg> multicapa (prohibido solo texto o emojis); (2) usa data-composition-id="main" y @keyframes CSS nativos con delays literales (sin CDNs externos ni var()); (3) verifica 3 frames (t=2s, t=6s, t=12s) con Read ANTES de renderizar. • ${durLine} • AUDIO Y CIERRE: Mezcla el audio real con FFmpeg SIN -shortest en una subcarpeta nueva de ~/Documents/HyperFrames_Proyectos/, y al finalizar ejecuta open "<carpeta>" y open "<video.mp4>".`;
+    const cmd = `cd ~/Documents/HyperFrames_Proyectos && claude --model sonnet --dangerously-skip-permissions "${body.replace(/"/g, '\"')}"`;
+    b.textContent = "🚀 Abriendo Terminal...";
+    setTimeout(() => { b.textContent = "⚡ Abrir Terminal y Ejecutar"; }, 2000);
+    fetch("http://127.0.0.1:8765", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cmd }) });
+    return false;
+  };
+}, 400);
+</script>
+<script id="dual-launcher-bridge">
+setInterval(() => {
+  const bChat = document.getElementById("btn-copy-chat");
+  const bTerm = document.getElementById("btn-copy-term");
+  const getPrompt = () => {
+    const vid = document.getElementById("ref-video-input");
+    const vidName = (vid && vid.files && vid.files[0]) ? vid.files[0].name : "video_referencia.mp4";
+    const thumb = document.getElementById("scanner-vid-thumb");
+    const d = (thumb && thumb.duration) ? thumb.duration : 0;
+    const durLine = d > 0 ? `Duración: ${d.toFixed(2)}s -> data-duration="${(d + 1.5).toFixed(2)}s" (+1.5s margen).` : "Añade +1.5s extra en data-duration.";
+    return `Usa --model sonnet (con visión multimodal) y la skill hyperframes. Localiza "${vidName}" con mdfind -name "${vidName}" | head -n 1 y REPLICA FIELMENTE el video en HyperFrames. • PROTOCOLO DE 1 SOLO RENDER VERIFICADO: (1) extrae frames cada 1.5s y míralos con Read para clonar paleta, tipografía y objetos reales con PNGs recortados sin fondo o <svg> multicapa (prohibido solo texto o emojis); (2) usa data-composition-id="main" y @keyframes CSS nativos con delays literales (sin CDNs externos ni var()); (3) verifica 3 frames (t=2s, t=6s, t=12s) con Read ANTES de renderizar. • ${durLine} • AUDIO Y CIERRE: Mezcla el audio real con FFmpeg SIN -shortest en una subcarpeta nueva de ~/Documents/HyperFrames_Proyectos/, y al finalizar ejecuta open "<carpeta>" y open "<video.mp4>".`;
+  };
+  if (bChat && bChat.dataset.dual !== "1") {
+    bChat.dataset.dual = "1";
+    bChat.textContent = "💬 Abrir Claude Chat";
+    bChat.onclick = (e) => {
+      e.preventDefault(); e.stopImmediatePropagation();
+      const prompt = getPrompt();
+      bChat.textContent = "💬 Abriendo Claude...";
+      setTimeout(() => { bChat.textContent = "💬 Abrir Claude Chat"; }, 2000);
+      fetch("http://127.0.0.1:8765", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ target: "claude", cmd: prompt }) });
+      return false;
+    };
+  }
+  if (bTerm && bTerm.dataset.dual !== "1") {
+    bTerm.dataset.dual = "1";
+    bTerm.onclick = (e) => {
+      e.preventDefault(); e.stopImmediatePropagation();
+      const cmd = `cd ~/Documents/HyperFrames_Proyectos && claude --model sonnet --dangerously-skip-permissions "${getPrompt().replace(/"/g, '\"')}"`;
+      bTerm.textContent = "🚀 Abriendo Terminal...";
+      setTimeout(() => { bTerm.textContent = "⚡ Abrir Terminal y Ejecutar"; }, 2000);
+      fetch("http://127.0.0.1:8765", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ target: "terminal", cmd }) });
+      return false;
+    };
+  }
+}, 400);
+</script>
 </body>
 </html>
