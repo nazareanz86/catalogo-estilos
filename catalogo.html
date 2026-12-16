@@ -3387,21 +3387,26 @@ document.addEventListener("click", function(e) {
 </script>
 <script id="modal-subtitles-prompt-fix">
 setInterval(() => {
-  const modal = document.querySelector("[id*='modal'], .modal, [role='dialog']");
-  if (!modal || modal.offsetParent === null) return;
+  // Buscar cualquier elemento visible que contenga "Vista previa del Prompt generado"
+  const labels = Array.from(document.querySelectorAll("*")).filter(
+    el => el.children.length === 0 && /Vista previa del Prompt generado/i.test(el.textContent || "") && el.offsetParent !== null
+  );
+  if (!labels.length) return;
 
-  const titleEl = modal.querySelector("h2, h3, .modal-title");
-  const title = titleEl ? titleEl.textContent.trim() : "";
-  const isSub = /subt|kelsie|bigdeal|din[aá]mic/i.test(title);
-  if (!isSub) return;
+  const modal = labels[0].closest("div[style*='fixed'], div[class*='modal'], #style-modal, #modal") || labels[0].parentElement.parentElement;
+  if (!modal) return;
+
+  const titleEl = Array.from(modal.querySelectorAll("h1, h2, h3, div")).find(
+    el => el.children.length === 0 && /#(0|01|02|03|04|Subt[ií]tulos|Kelsie|BigDeal)/i.test(el.textContent || "")
+  );
+  const title = titleEl ? titleEl.textContent.trim() : "Subtítulos Virales";
+  if (!/subt|kelsie|bigdeal|din[aá]mic/i.test(title)) return;
+
+  // Localizar la caja de vista previa (el elemento justo después de "Vista previa del Prompt generado")
+  const previewBox = labels[0].parentElement.nextElementSibling || modal.querySelector("pre, code, [id*='preview'], [id*='prompt']");
+  if (!previewBox) return;
 
   const taScript = modal.querySelector("textarea");
-  const previewBox = Array.from(modal.querySelectorAll("div, pre, textarea")).find(
-    el => el !== taScript && (el.textContent.includes("El prompt se generar") || el.dataset.subPrompt === "1")
-  );
-  if (!previewBox) return;
-  previewBox.dataset.subPrompt = "1";
-
   const oriSel = modal.querySelector("select");
   const oriTxt = oriSel && oriSel.selectedOptions[0] ? oriSel.selectedOptions[0].textContent.trim() : "Vertical 9:16 (1080x1920)";
   const alphaChk = modal.querySelector("input[type='checkbox']");
@@ -3420,21 +3425,21 @@ setInterval(() => {
     : "• SALIDA Y DAVINCI: Renderiza MP4 H.264 de alta calidad listo para importar en DaVinci Resolve Studio 21.";
 
   const guionSpec = guion
-    ? `• GUION / COPY EXACTO A SUBTITULAR:\n"${guion}"`
+    ? "• GUION / COPY EXACTO A SUBTITULAR:\n\"" + guion + "\""
     : "• GUION / AUDIO: Transcribe automáticamente con whisper-cli el audio/video activo en DaVinci Resolve (o el archivo indicado) y aplica los subtítulos palabra por palabra.";
 
   const fullPrompt = [
-    `Usa /ponytail y /effort low (FreeLLMAPI). Genera los subtítulos estilo "${title}" en formato ${oriTxt}.`,
+    "Usa /ponytail y /effort low (FreeLLMAPI). Genera los subtítulos estilo \"" + title + "\" en formato " + oriTxt + ".",
     skillSpec,
     outSpec,
     guionSpec,
     "• REGLA DE ENTREGA: Al terminar, abre automáticamente la carpeta contenedora en Finder y el archivo generado."
   ].join("\n");
 
+  previewBox.style.whiteSpace = "pre-wrap";
   if (previewBox.tagName === "TEXTAREA") previewBox.value = fullPrompt;
   else previewBox.textContent = fullPrompt;
 
-  // Conectar botones del modal (Copiar Prompt y Abrir Terminal)
   modal.querySelectorAll("button").forEach(btn => {
     const txt = btn.textContent || "";
     if (txt.includes("Copiar Prompt") && btn.dataset.wired !== "1") {
@@ -3459,7 +3464,7 @@ setInterval(() => {
       };
     }
   });
-}, 300);
+}, 250);
 </script>
 </body>
 </html>
