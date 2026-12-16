@@ -3402,13 +3402,28 @@ setInterval(() => {
   const title = titleEl ? titleEl.textContent.trim() : "Subtítulos Virales";
   if (!/subt|kelsie|bigdeal|din[aá]mic/i.test(title)) return;
 
-  // Buscar SOLO el textarea visible dentro del modal
   const taScript = Array.from(modal.querySelectorAll("textarea")).find(t => t !== placeholderEl && t.offsetParent !== null);
+
+  // Inyectar selector de Audio/Video justo encima de Paso 3 si aún no existe
+  if (taScript && !document.getElementById("sub-media-box")) {
+    const mediaBox = document.createElement("div");
+    mediaBox.id = "sub-media-box";
+    mediaBox.style.cssText = "margin-bottom:14px;padding:12px 14px;background:rgba(15,23,42,0.65);border:1px solid rgba(148,163,184,0.28);border-radius:10px;";
+    mediaBox.innerHTML = `
+      <div style="font-size:12px;font-weight:700;color:#93C5FD;margin-bottom:6px;">🎙️ Audio o Video de referencia (opcional · se transcribe con whisper-cli)</div>
+      <input type="file" id="sub-media-input" accept="audio/*,video/*" style="font-size:12px;color:#E2E8F0;width:100%;" />
+    `;
+    taScript.parentElement.insertBefore(mediaBox, taScript);
+  }
+
   const oriSel = Array.from(modal.querySelectorAll("select")).find(s => s.offsetParent !== null);
   const oriTxt = oriSel && oriSel.selectedOptions[0] ? oriSel.selectedOptions[0].textContent.trim() : "Vertical 9:16 (1080x1920)";
-  const alphaChk = Array.from(modal.querySelectorAll("input[type='checkbox']")).find(c => c.offsetParent !== null);
+  const alphaChk = document.getElementById("modal-alpha") || Array.from(document.querySelectorAll("input[type='checkbox']")).find(c => c.offsetParent !== null && c.id !== "opt-alpha");
   const isAlpha = alphaChk ? alphaChk.checked : true;
   const guion = taScript ? taScript.value.trim() : "";
+
+  const mediaInp = document.getElementById("sub-media-input");
+  const mediaName = (mediaInp && mediaInp.files && mediaInp.files[0]) ? mediaInp.files[0].name : "";
 
   let skillSpec = "• SKILL Y MOTOR: Usa ~/.claude/skills/subtitulos-virales-kelsie/SKILL.md (#0 Subtítulos Virales Kelsie: palabra por palabra a 60fps, paleta semántica, Relationship of Melodrame + sans gruesas, cajas multicolor).";
   if (/bigdeal/i.test(title)) {
@@ -3419,17 +3434,24 @@ setInterval(() => {
 
   const outSpec = isAlpha
     ? "• SALIDA Y DAVINCI: Renderiza con fondo transparente (davinci-alpha / ProRes 4444 .mov) listo para superponer en la línea de tiempo de DaVinci Resolve Studio 21."
-    : "• SALIDA Y DAVINCI: Renderiza MP4 H.264 de alta calidad listo para importar en DaVinci Resolve Studio 21.";
+    : "• SALIDA Y DAVINCI: Renderiza MP4 H.264 de alta calidad (con audio sincronizado si se adjuntó archivo) listo para DaVinci Resolve Studio 21.";
 
-  const guionSpec = guion
-    ? "• GUION / COPY EXACTO A SUBTITULAR:\n\"" + guion + "\""
-    : "• GUION / AUDIO: Transcribe automáticamente con whisper-cli el audio/video activo en DaVinci Resolve (o el archivo indicado) y aplica los subtítulos palabra por palabra.";
+  let sourceSpec = "";
+  if (mediaName && guion) {
+    sourceSpec = "• AUDIO/VIDEO Y GUION: Localiza \"" + mediaName + "\" con mdfind -name \"" + mediaName + "\" | head -n 1, transcribe con whisper-cli para obtener los timestamps exactos de cada palabra y alínealos con este guion corregido:\n\"" + guion + "\"";
+  } else if (mediaName) {
+    sourceSpec = "• AUDIO/VIDEO A TRANSCRIBIR: Localiza \"" + mediaName + "\" con mdfind -name \"" + mediaName + "\" | head -n 1, extrae el audio si es video y transcríbelo automáticamente palabra por palabra con whisper-cli para generar los subtítulos.";
+  } else if (guion) {
+    sourceSpec = "• GUION / COPY EXACTO A SUBTITULAR (sin archivo externo):\n\"" + guion + "\"";
+  } else {
+    sourceSpec = "• TRANSCRIPCIÓN AUTOMÁTICA: Si hay un clip activo en DaVinci Resolve Studio 21, extrae y transcribe su audio con whisper-cli automáticamente palabra por palabra.";
+  }
 
   const fullPrompt = [
     "Usa /ponytail y /effort low (FreeLLMAPI). Genera los subtítulos estilo \"" + title + "\" en formato " + oriTxt + ".",
     skillSpec,
     outSpec,
-    guionSpec,
+    sourceSpec,
     "• REGLA DE ENTREGA: Al terminar, abre automáticamente la carpeta contenedora en Finder y el archivo generado."
   ].join("\n");
 
@@ -3462,7 +3484,7 @@ setInterval(() => {
       };
     }
   });
-}, 200);
+}, 250);
 </script>
 </body>
 </html>
