@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-import json, subprocess
+import json, mimetypes, subprocess
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-CAT_FILE = Path.home() / "Documents/catalogo-estilos/catalogo.html"
+BASE_DIR = Path.home() / "Documents/catalogo-estilos"
 PROMPT_FILE = Path.home() / ".catalogo_prompt.txt"
 
 class Handler(BaseHTTPRequestHandler):
@@ -14,11 +14,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_OPTIONS(self):
         self.send_response(204); self._cors(); self.end_headers()
     def do_GET(self):
-        import mimetypes
         rel = self.path.split("?")[0].lstrip("/") or "catalogo.html"
-        target = (Path.home() / "Documents/catalogo-estilos" / rel).resolve()
+        target = (BASE_DIR / rel).resolve()
         if not target.exists() or not target.is_file():
-            target = CAT_FILE
+            target = BASE_DIR / "catalogo.html"
         ctype = mimetypes.guess_type(str(target))[0] or "application/octet-stream"
         self.send_response(200); self.send_header("Content-Type", ctype); self.end_headers()
         self.wfile.write(target.read_bytes())
@@ -26,28 +25,16 @@ class Handler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length", 0))
         data = json.loads(self.rfile.read(length).decode("utf-8") or "{}")
         prompt = data.get("prompt", "").strip()
-        target = data.get("target", "terminal")
+        target = data.get("target", "code")
         if prompt:
             PROMPT_FILE.write_text(prompt, encoding="utf-8")
-            if target == "claude":
+            if target == "chat":
                 subprocess.run(["pbcopy"], input=prompt.encode("utf-8"), check=False)
-                subprocess.run([
-                    "osascript",
-                    "-e", 'tell application "Claude" to activate',
-                    "-e", "delay 0.7",
-                    "-e", 'tell application "System Events" to keystroke "v" using command down',
-                    "-e", "delay 0.2",
-                    "-e", 'tell application "System Events" to key code 36'
-                ], check=False)
+                app = "Claude Normal" if Path("/Applications/Claude Normal.app").exists() or Path.home().joinpath("Applications/Claude Normal.app").exists() else "Claude"
+                subprocess.run(["osascript", "-e", f'tell application "{app}" to activate', "-e", "delay 0.7", "-e", 'tell application "System Events" to keystroke "v" using command down'], check=False)
             else:
                 cmd = 'cd ~/Documents/HyperFrames_Proyectos && claude --model sonnet --dangerously-skip-permissions "$(cat ~/.catalogo_prompt.txt)"'
-                subprocess.run([
-                    "osascript",
-                    "-e", 'tell application "Terminal"',
-                    "-e", "activate",
-                    "-e", f'do script {json.dumps(cmd)}',
-                    "-e", "end tell"
-                ], check=False)
+                subprocess.run(["osascript", "-e", 'tell application "Terminal"', "-e", "activate", "-e", f'do script {json.dumps(cmd)}', "-e", "end tell"], check=False)
         self.send_response(200); self._cors(); self.end_headers(); self.wfile.write(b"ok")
     def log_message(self, *args): pass
 
