@@ -3428,5 +3428,39 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
 })();
 
 </script>
+<script id="auto-reset-inputs">
+(function() {
+  const clearAllInputs = () => {
+    const refVid = document.getElementById("ref-video-input");
+    if (refVid) refVid.value = "";
+    const subMedia = document.getElementById("sub-media-input");
+    if (subMedia) subMedia.value = "";
+  };
+
+  // 1. Limpiar siempre al cargar o recargar la página (evita caché de Firefox en <input type="file">)
+  window.addEventListener("pageshow", clearAllInputs);
+  window.addEventListener("load", clearAllInputs);
+
+  // 2. Limpiar el input de archivo y el guion cada vez que abres una tarjeta nueva del catálogo
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".card, [data-style], [onclick*='openModal'], .style-card")) {
+      setTimeout(() => {
+        const subMedia = document.getElementById("sub-media-input");
+        if (subMedia) subMedia.value = "";
+        const modal = document.querySelector("[id*='modal'], .modal, [role='dialog']");
+        if (modal) {
+          modal.querySelectorAll("textarea").forEach(ta => {
+            if (!ta.textContent.includes("Usa ") && ta.dataset.subBox !== "1") ta.value = "";
+          });
+        }
+      }, 80);
+    }
+    // 3. Limpiar automáticamente 1 segundo después de pulsar cualquiera de los 4 botones
+    if (e.target.closest(".b4-ocode, .b4-ochat, .b4-ccode, .b4-cchat")) {
+      setTimeout(clearAllInputs, 1000);
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>
