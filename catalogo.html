@@ -3385,5 +3385,81 @@ document.addEventListener("click", function(e) {
   }
 }, true);
 </script>
+<script id="modal-subtitles-prompt-fix">
+setInterval(() => {
+  const modal = document.querySelector("[id*='modal'], .modal, [role='dialog']");
+  if (!modal || modal.offsetParent === null) return;
+
+  const titleEl = modal.querySelector("h2, h3, .modal-title");
+  const title = titleEl ? titleEl.textContent.trim() : "";
+  const isSub = /subt|kelsie|bigdeal|din[aá]mic/i.test(title);
+  if (!isSub) return;
+
+  const taScript = modal.querySelector("textarea");
+  const previewBox = Array.from(modal.querySelectorAll("div, pre, textarea")).find(
+    el => el !== taScript && (el.textContent.includes("El prompt se generar") || el.dataset.subPrompt === "1")
+  );
+  if (!previewBox) return;
+  previewBox.dataset.subPrompt = "1";
+
+  const oriSel = modal.querySelector("select");
+  const oriTxt = oriSel && oriSel.selectedOptions[0] ? oriSel.selectedOptions[0].textContent.trim() : "Vertical 9:16 (1080x1920)";
+  const alphaChk = modal.querySelector("input[type='checkbox']");
+  const isAlpha = alphaChk ? alphaChk.checked : true;
+  const guion = taScript ? taScript.value.trim() : "";
+
+  let skillSpec = "• SKILL Y MOTOR: Usa ~/.claude/skills/subtitulos-virales-kelsie/SKILL.md (#0 Subtítulos Virales Kelsie: palabra por palabra a 60fps, paleta semántica, Relationship of Melodrame + sans gruesas, cajas multicolor).";
+  if (/bigdeal/i.test(title)) {
+    skillSpec = "• SKILL Y MOTOR: Usa ~/.claude/skills/subtitulos-bigdeal-estate-davinci/scripts/subtitulos_bigdeal_estate_davinci.py (#02 BigDeal Estate: plantilla Text+ directa en DaVinci Resolve Studio 21, texto grande blanco + acentos amarillo/dorado, tipografía Poppins Bold).";
+  } else if (/01|din[aá]mic/i.test(title)) {
+    skillSpec = "• SKILL Y MOTOR: Usa la skill #01 Subtítulos Virales Dinámicos en ~/.claude/skills/ (tarjetas editoriales con animaciones variadas, fondo translúcido, zona segura Meta 1080x1920).";
+  }
+
+  const outSpec = isAlpha
+    ? "• SALIDA Y DAVINCI: Renderiza con fondo transparente (davinci-alpha / ProRes 4444 .mov) listo para superponer en la línea de tiempo de DaVinci Resolve Studio 21."
+    : "• SALIDA Y DAVINCI: Renderiza MP4 H.264 de alta calidad listo para importar en DaVinci Resolve Studio 21.";
+
+  const guionSpec = guion
+    ? `• GUION / COPY EXACTO A SUBTITULAR:\n"${guion}"`
+    : "• GUION / AUDIO: Transcribe automáticamente con whisper-cli el audio/video activo en DaVinci Resolve (o el archivo indicado) y aplica los subtítulos palabra por palabra.";
+
+  const fullPrompt = [
+    `Usa /ponytail y /effort low (FreeLLMAPI). Genera los subtítulos estilo "${title}" en formato ${oriTxt}.`,
+    skillSpec,
+    outSpec,
+    guionSpec,
+    "• REGLA DE ENTREGA: Al terminar, abre automáticamente la carpeta contenedora en Finder y el archivo generado."
+  ].join("\n");
+
+  if (previewBox.tagName === "TEXTAREA") previewBox.value = fullPrompt;
+  else previewBox.textContent = fullPrompt;
+
+  // Conectar botones del modal (Copiar Prompt y Abrir Terminal)
+  modal.querySelectorAll("button").forEach(btn => {
+    const txt = btn.textContent || "";
+    if (txt.includes("Copiar Prompt") && btn.dataset.wired !== "1") {
+      btn.dataset.wired = "1";
+      btn.onclick = (e) => {
+        e.preventDefault(); e.stopImmediatePropagation();
+        navigator.clipboard?.writeText(fullPrompt);
+        btn.textContent = "✅ ¡Prompt Copiado!";
+        setTimeout(() => { btn.textContent = "📋 Copiar Prompt"; }, 2000);
+      };
+    } else if (txt.includes("Abrir Terminal") && btn.dataset.wired !== "1") {
+      btn.dataset.wired = "1";
+      btn.onclick = (e) => {
+        e.preventDefault(); e.stopImmediatePropagation();
+        btn.textContent = "🚀 Abriendo Terminal...";
+        setTimeout(() => { btn.textContent = "⚡ Abrir Terminal y Ejecutar"; }, 2000);
+        fetch("http://127.0.0.1:8765", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ target: "terminal", prompt: fullPrompt })
+        });
+      };
+    }
+  });
+}, 300);
+</script>
 </body>
 </html>
