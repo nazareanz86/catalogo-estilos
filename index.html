@@ -3433,14 +3433,14 @@ setInterval(() => {
   }
 
   const outSpec = isAlpha
-    ? "• SALIDA Y DAVINCI: Renderiza con fondo transparente (davinci-alpha / ProRes 4444 .mov) listo para superponer en la línea de tiempo de DaVinci Resolve Studio 21."
-    : "• SALIDA Y DAVINCI: Renderiza MP4 H.264 de alta calidad (con audio sincronizado si se adjuntó archivo) listo para DaVinci Resolve Studio 21.";
+    ? "• SALIDA Y AUDIO: Renderiza con fondo transparente (davinci-alpha / ProRes 4444 .mov) E INCLUYE SIEMPRE UNA COPIA DEL AUDIO ORIGINAL MEZCLADO (sin -shortest) listo para superponer en DaVinci Resolve Studio 21."
+    : "• SALIDA Y AUDIO: Renderiza MP4 H.264 de alta calidad E INCLUYE SIEMPRE UNA COPIA DEL AUDIO ORIGINAL MEZCLADO (sin -shortest) listo para DaVinci Resolve Studio 21.";
 
   let sourceSpec = "";
   if (mediaName && guion) {
-    sourceSpec = "• AUDIO/VIDEO Y GUION: Localiza \"" + mediaName + "\" con mdfind -name \"" + mediaName + "\" | head -n 1, transcribe con whisper-cli para obtener los timestamps exactos de cada palabra y alínealos con este guion corregido:\n\"" + guion + "\"";
+    sourceSpec = "• AUDIO/VIDEO Y GUION: Localiza \"" + mediaName + "\" con mdfind -name \"" + mediaName + "\" | head -n 1, transcribe con whisper-cli para obtener los timestamps exactos de cada palabra, ALINEA CADA SUBTÍTULO AL MILISEGUNDO CON EL AUDIO y mezcla el audio original en el render final:\n\"" + guion + "\"";
   } else if (mediaName) {
-    sourceSpec = "• AUDIO/VIDEO A TRANSCRIBIR: Localiza \"" + mediaName + "\" con mdfind -name \"" + mediaName + "\" | head -n 1, extrae el audio si es video y transcríbelo automáticamente palabra por palabra con whisper-cli para generar los subtítulos.";
+    sourceSpec = "• AUDIO/VIDEO A TRANSCRIBIR: Localiza \"" + mediaName + "\" con mdfind -name \"" + mediaName + "\" | head -n 1, extrae el audio si es video, transcríbelo palabra por palabra con whisper-cli, ALINEA CADA SUBTÍTULO AL MILISEGUNDO CON LA VOZ y mezcla siempre una copia del audio original en el render final.";
   } else if (guion) {
     sourceSpec = "• GUION / COPY EXACTO A SUBTITULAR (sin archivo externo):\n\"" + guion + "\"";
   } else {
@@ -3452,7 +3452,7 @@ setInterval(() => {
     skillSpec,
     outSpec,
     sourceSpec,
-    "• REGLA DE ENTREGA: Al terminar, abre automáticamente la carpeta contenedora en Finder y el archivo generado."
+    "• REGLA DE ENTREGA: Al terminar, ejecuta open -R "<archivo>" y open "<archivo>" para abrir la carpeta contenedora en Finder y el archivo generado."
   ].join("\n");
 
   placeholderEl.style.whiteSpace = "pre-wrap";
