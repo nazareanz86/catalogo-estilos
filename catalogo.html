@@ -163,43 +163,6 @@
       </div>
 
 
-function updateLivePreviewKelsie(colorAccent, colorSecondary, colorBackground) {
-  const previewLine1 = document.getElementById('preview-line1');
-  const previewLine2 = document.getElementById('preview-line2');
-  const previewLabel = document.getElementById('preview-label');
-  
-  if (preset === 'A' || preset === 'B') {
-    // Línea superior: color crema/blanco, línea central: acento viral
-    previewLine1.style.color = '#ffffff';
-    previewLine1.style.fontFamily = "'Playfair Display',Georgia,serif";
-    previewLine1.style.fontStyle = 'italic';
-    previewLine1.style.fontWeight = '600';
-    previewLine1.style.fontSize = '24px';
-    previewLine1.style.letterSpacing = '0.02em';
-    
-    previewLine2.style.color = colorAccent;
-    previewLine2.style.fontFamily = "'Montserrat',sans-serif";
-    previewLine2.style.fontWeight = preset === 'A' ? '600' : '500';
-    previewLine2.style.fontSize = preset === 'A' ? '16px' : '15px';
-    previewLine2.style.letterSpacing = '-0.02em';
-  } else if (preset === 'C') {
-    // Clean Punch: diferentes combinaciones
-    previewLine1.style.color = colorBackground;
-    previewLine1.style.fontFamily = "'Anton',sans-serif";
-    previewLine1.style.fontWeight = '900';
-    previewLine1.style.fontSize = '26px';
-    previewLine1.style.letterSpacing = '0.02em';
-    
-    previewLine2.style.color = colorAccent;
-    previewLine2.style.fontFamily = "'Inter',sans-serif";
-    previewLine2.style.fontWeight = '500';
-    previewLine2.style.fontSize = '15px';
-    previewLine2.style.letterSpacing = '0.02em';
-  }
-  
-  previewLabel.textContent = `Preset ${preset.charAt(0).toUpperCase() + preset.slice(1)}`;
-}
-
 
       <div style="margin-bottom:14px;">
         <label style="display:block;font-size:12px;color:#a855f7;font-weight:700;margin-bottom:6px;">👁️ Vista Previa en Vivo (estilo tarjetas Kelsie)</label>
@@ -685,6 +648,43 @@ document.addEventListener("DOMContentLoaded", () => {
     <div class="card" onclick="abrirModalEstilo('#21 Documental Paper Cut', 'Stop-motion 15fps, papel rasgado, grabados vintage, sellos y SFX.', false)"><div class="preview" style="background-color:#0f172a;background-image:linear-gradient(45deg,#1e293b 25%,transparent 25%),linear-gradient(-45deg,#1e293b 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1e293b 75%),linear-gradient(-45deg,transparent 75%,#1e293b 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0;flex-direction:column;gap:6px"><span class="tag">#21</span><span style="background:rgba(37,99,235,0.28);backdrop-filter:blur(8px);border:1px solid rgba(56,189,248,0.6);border-radius:8px;padding:4px 10px;color:#fff;font-weight:900;font-size:10px;box-shadow:0 4px 12px rgba(0,0,0,0.4)">STOP MOTION</span><span style="background:#10b981;color:#052e16;font-weight:900;font-size:9px;padding:2px 8px;border-radius:5px">PAPER CUT</span></div><div class="info"><h3>#21 Documental Paper Cut</h3><p>Stop-motion 15fps, papel rasgado, grabados vintage, sellos y SFX.</p></div></div>
   </div>
 </div>
+function updateLivePreviewKelsie(colorAccent, colorSecondary, colorBackground) {
+  const previewLine1 = document.getElementById('preview-line1');
+  const previewLine2 = document.getElementById('preview-line2');
+  const previewLabel = document.getElementById('preview-label');
+  
+  if (preset === 'A' || preset === 'B') {
+    // Línea superior: color crema/blanco, línea central: acento viral
+    previewLine1.style.color = '#ffffff';
+    previewLine1.style.fontFamily = "'Playfair Display',Georgia,serif";
+    previewLine1.style.fontStyle = 'italic';
+    previewLine1.style.fontWeight = '600';
+    previewLine1.style.fontSize = '24px';
+    previewLine1.style.letterSpacing = '0.02em';
+    
+    previewLine2.style.color = colorAccent;
+    previewLine2.style.fontFamily = "'Montserrat',sans-serif";
+    previewLine2.style.fontWeight = preset === 'A' ? '600' : '500';
+    previewLine2.style.fontSize = preset === 'A' ? '16px' : '15px';
+    previewLine2.style.letterSpacing = '-0.02em';
+  } else if (preset === 'C') {
+    // Clean Punch: diferentes combinaciones
+    previewLine1.style.color = colorBackground;
+    previewLine1.style.fontFamily = "'Anton',sans-serif";
+    previewLine1.style.fontWeight = '900';
+    previewLine1.style.fontSize = '26px';
+    previewLine1.style.letterSpacing = '0.02em';
+    
+    previewLine2.style.color = colorAccent;
+    previewLine2.style.fontFamily = "'Inter',sans-serif";
+    previewLine2.style.fontWeight = '500';
+    previewLine2.style.fontSize = '15px';
+    previewLine2.style.letterSpacing = '0.02em';
+  }
+  
+  previewLabel.textContent = `Preset ${preset.charAt(0).toUpperCase() + preset.slice(1)}`;
+}
+
 <section id="sec-cine-full" style="max-width:1280px;width:calc(100vw - 48px);margin:28px auto 48px;display:block;grid-column:1 / -1;">
 <section id="sec-cine-full" style="max-width:1280px;width:calc(100vw - 48px);margin:28px auto 48px;display:block;grid-column:1 / -1;">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px">
