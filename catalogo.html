@@ -900,6 +900,50 @@
     requestAnimationFrame(tick);
   });
 })();
+
+const FONT_CATALOG = [
+  "Relationship of Mélodrame", "Milker", "Rubik", "Provicali", "Montserrat", "Inter",
+  "Impact", "Georgia", "Brush Script MT", "system-ui", "Arial", "Helvetica",
+  "Times New Roman", "Courier New", "Verdana", "Trebuchet MS", "Comic Sans MS",
+  "Bebas Neue", "Oswald", "Roboto", "Open Sans", "Lato", "Poppins", "Nunito",
+  "Merriweather", "Playfair Display", "Anton", "Changa One", "Fjalla One", "Archivo",
+  "Cormorant Garamond", "IBM Plex Mono", "Space Mono", "JetBrains Mono", "Fira Code",
+  "Shadow Light", "Balboa", "ID Grotesk", "Times", "Archivo ABRIL", "Athelas", "Moara",
+  "SANS UBER", "Arial Bold"
+];
+
+function loadSavedCombos() {
+  try { return JSON.parse(localStorage.getItem("kelsie-custom-font-combos") || "[]"); } catch { return []; }
+}
+function saveCombosToStorage(combos) { localStorage.setItem("kelsie-custom-font-combos", JSON.stringify(combos)); }
+function populateFontSelects() {
+  const selects = document.querySelectorAll(".font-selector");
+  const uniqueFonts = [...new Set(FONT_CATALOG)].sort();
+  selects.forEach(select => {
+    const currentVal = select.value;
+    select.innerHTML = '<option value="">— Seleccionar —</option>' +
+      uniqueFonts.map(f => `<option value="${f}">${f}</option>`).join("") +
+      '<option value="__custom__">✍️ Personalizada...</option>';
+    if (currentVal) select.value = currentVal;
+  });
+}
+function updateLivePreview() {
+  const selects = document.querySelectorAll(".font-selector");
+  const vals = Array.from(selects).map(s => s.value);
+  const line1 = document.getElementById("preview-line1");
+  const line2 = document.getElementById("preview-line2");
+  const label = document.getElementById("preview-label");
+  if (vals[0] || vals[1]) {
+    if (line1) line1.style.fontFamily = (vals[0] || "Georgia") + ", serif";
+    if (line2) line2.style.fontFamily = (vals[1] || "Impact") + ", sans-serif";
+    if (label) label.textContent = (vals[0] || "—") + " + " + (vals[1] || "—");
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  populateFontSelects();
+  document.querySelectorAll(".font-selector").forEach(s => s.addEventListener("change", updateLivePreview));
+});
 </script>
 <style>
   .card{cursor:pointer}
@@ -1318,15 +1362,16 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 </div></div>
 <script>
-  // FONT_CATALOG already declared in block 1
-"Relationship of Mélodrame", "Milker", "Rubik", "Provicali", "Montserrat", "Inter",
+const FONT_CATALOG = [
+  "Relationship of Mélodrame", "Milker", "Rubik", "Provicali", "Montserrat", "Inter",
   "Impact", "Georgia", "Brush Script MT", "system-ui", "Arial", "Helvetica",
   "Times New Roman", "Courier New", "Verdana", "Trebuchet MS", "Comic Sans MS",
   "Bebas Neue", "Oswald", "Roboto", "Open Sans", "Lato", "Poppins", "Nunito",
   "Merriweather", "Playfair Display", "Anton", "Changa One", "Fjalla One", "Archivo",
   "Cormorant Garamond", "IBM Plex Mono", "Space Mono", "JetBrains Mono", "Fira Code",
   "Shadow Light", "Balboa", "ID Grotesk", "Times", "Archivo ABRIL", "Athelas", "Moara",
-  "SANS UBER", "Arial Bold"
+  "SANS UBER", "Arial Bold", "Corinthiago", "Bootzy TM", "Brillante", "American Captain"
+];
 
 function loadSavedCombos() {
   try { return JSON.parse(localStorage.getItem("kelsie-custom-font-combos") || "[]"); } catch { return []; }
