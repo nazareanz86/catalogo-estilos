@@ -1,145 +1,58 @@
 {
-  "project": "EBM_Captions_V2",
-  "captions": [
-    {
-      "name": "Kelsie_Bloque_Editorial",
-      "template_path": "/path/to/kelsie_bloque_editorial.setting",
-      "preview_mp4": "previews_captions/autocaptions_kelsie_bloque_editorial.mp4",
-      "control_map": {
-        "text": "KELSIE_B",
-        "color": null,
-        "font": "Helvetica Neue"
-      }
-    },
-    {
-      "name": "MCP Test Lower Third",
-      "template_path": "/path/to/mcp-test-lower-third.setting",
-      "preview_mp4": "previews_captions/autocaptions_mcp-test-lower-third.mp4",
-      "control_map": {
-        "text": "MCP TEST",
-        "color": null,
-        "font": "Open Sans"
-      }
-    },
-    {
-      "name": "MCP Test Wipe",
-      "template_path": "/path/to/mcp-test-wipe.setting",
-      "preview_mp4": "previews_captions/autocaptions_mcp-test-wipe.mp4",
-      "control_map": {
-        "text": "MCP TEST",
-        "color": null,
-        "font": "Open Sans"
-      }
-    },
-    {
-      "name": "MCP Test Cross Dissolve",
-      "template_path": "/path/to/mcp-test-cross-dissolve.setting",
-      "preview_mp4": "previews_captions/autocaptions_mcp-test-cross-dissolve.mp4",
-      "control_map": {
-        "text": "MCP TEST",
-        "color": null,
-        "font": "Open Sans"
-      }
-    },
-    {
-      "name": "MCP Test Vignette",
-      "template_path": "/path/to/mcp-test-vignette.setting",
-      "preview_mp4": "previews_captions/autocaptions_mcp-test-vignette.mp4",
-      "control_map": {
-        "text": "MCP TEST",
-        "color": null,
-        "font": "Open Sans"
-      }
-    },
-    {
-      "name": "MCP Test Fade Title",
-      "template_path": "/path/to/mcp-test-fade-title.setting",
-      "preview_mp4": "previews_captions/autocaptions_mcp-test-fade-title.mp4",
-      "control_map": {
-        "text": "MCP TEST",
-        "color": null,
-        "font": "Open Sans"
-      }
-    },
-    {
-      "name": "MCP Test Noise",
-      "template_path": "/path/to/mcp-test-noise.setting",
-      "preview_mp4": "previews_captions/autocaptions_mcp-test-noise.mp4",
-      "control_map": {
-        "text": "MCP TEST",
-        "color": null,
-        "font": "Open Sans"
-      }
-    },
-    {
-      "name": "MCP Test Glow",
-      "template_path": "/path/to/mcp-test-glow.setting",
-      "preview_mp4": "previews_captions/autocaptions_mcp-test-glow.mp4",
-      "control_map": {
-        "text": "MCP TEST",
-        "color": null,
-        "font": "Open Sans"
-      }
-    },
-    {
-      "name": "MCP Test Title",
-      "template_path": "/path/to/mcp-test-title.setting",
-      "preview_mp4": "previews_captions/autocaptions_mcp-test-title.mp4",
-      "control_map": {
-        "text": "MCP TEST",
-        "color": null,
-        "font": "Open Sans"
-      }
-    },
-    {
-      "name": "MCP Test Blur",
-      "template_path": "/path/to/mcp-test-blur.setting",
-      "preview_mp4": "previews_captions/autocaptions_mcp-test-blur.mp4",
-      "control_map": {
-        "text": "MCP TEST",
-        "color": null,
-        "font": "Open Sans"
-      }
-    },
-    {
-      "name": "MCP Test Color Tint",
-      "template_path": "/path/to/mcp-test-color-tint.setting",
-      "preview_mp4": "previews_captions/autocaptions_mcp-test-color-tint.mp4",
-      "control_map": {
-        "text": "MCP TEST",
-        "color": null,
-        "font": "Open Sans"
-      }
-    },
-    {
-      "name": "MCP Test Solid Color",
-      "template_path": "/path/to/mcp-test-solid-color.setting",
-      "preview_mp4": "previews_captions/autocaptions_mcp-test-solid-color.mp4",
-      "control_map": {
-        "text": "MCP TEST",
-        "color": null,
-        "font": "Open Sans"
-      }
-    },
-    {
-      "name": "MCP Test Gradient",
-      "template_path": "/path/to/mcp-test-gradient.setting",
-      "preview_mp4": "previews_captions/autocaptions_mcp-test-gradient.mp4",
-      "control_map": {
-        "text": "MCP TEST",
-        "color": null,
-        "font": "Open Sans"
-      }
-    },
-    {
-      "name": "MCP Test Iris",
-      "template_path": "/path/to/mcp-test-iris.setting",
-      "preview_mp4": "previews_captions/autocaptions_mcp-test-iris.mp4",
-      "control_map": {
-        "text": "MCP TEST",
-        "color": null,
-        "font": "Open Sans"
-      }
-    }
-  ]
+  "template_01": {
+    "preview_url": "https://github.io/template_01.mp4",
+    "preview_local": "/previews_captions/template_01.mp4"
+  },
+  "template_02": {
+    "preview_url": "https://github.io/template_02.mp4",
+    "preview_local": "/previews_captions/template_02.mp4"
+  },
+  "template_03": {
+    "preview_url": "https://github.io/template_03.mp4",
+    "preview_local": "/previews_captions/template_03.mp4"
+  },
+  "template_04": {
+    "preview_url": "https://github.io/template_04.mp4",
+    "preview_local": "/previews_captions/template_04.mp4"
+  },
+  "template_05": {
+    "preview_url": "https://github.io/template_05.mp4",
+    "preview_local": "/previews_captions/template_05.mp4"
+  },
+  "template_06": {
+    "preview_url": "https://github.io/template_06.mp4",
+    "preview_local": "/previews_captions/template_06.mp4"
+  },
+  "template_07": {
+    "preview_url": "https://github.io/template_07.mp4",
+    "preview_local": "/previews_captions/template_07.mp4"
+  },
+  "template_08": {
+    "preview_url": "https://github.io/template_08.mp4",
+    "preview_local": "/previews_captions/template_08.mp4"
+  },
+  "template_09": {
+    "preview_url": "https://github.io/template_09.mp4",
+    "preview_local": "/previews_captions/template_09.mp4"
+  },
+  "template_10": {
+    "preview_url": "https://github.io/template_10.mp4",
+    "preview_local": "/previews_captions/template_10.mp4"
+  },
+  "template_11": {
+    "preview_url": "https://github.io/template_11.mp4",
+    "preview_local": "/previews_captions/template_11.mp4"
+  },
+  "template_12": {
+    "preview_url": "https://github.io/template_12.mp4",
+    "preview_local": "/previews_captions/template_12.mp4"
+  },
+  "template_13": {
+    "preview_url": "https://github.io/template_13.mp4",
+    "preview_local": "/previews_captions/template_13.mp4"
+  },
+  "template_14": {
+    "preview_url": "https://github.io/template_14.mp4",
+    "preview_local": "/previews_captions/template_14.mp4"
+  }
 }
