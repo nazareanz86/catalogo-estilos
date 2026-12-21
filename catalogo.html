@@ -12,9 +12,9 @@
   header p{color:#94a3b8;font-size:14px}
   h2{font-size:12px;letter-spacing:1.5px;color:#60a5fa;text-transform:uppercase;margin:34px 0 18px;font-weight:700}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
-  .card{background:#111827;border:1px solid #1f2937;border-radius:14px;overflow:hidden;transition:transform .2s,border-color .2s}
+  .card{background:#111827;border:1px solid #1f2937;border-radius:14px;overflow:visible;transition:transform .2s,border-color .2s}
   .card:hover{transform:translateY(-4px);border-color:#3b82f6}
-  .preview{height:132px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .preview{height:132px;position:relative;display:flex;align-items:center;justify-content:center;overflow:visible}
   .tag{position:absolute;top:10px;left:10px;background:rgba(15,23,42,.85);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;border:1px solid rgba(255,255,255,.12)}
   .info{padding:16px}
   .info h3{font-size:15px;font-weight:700;margin-bottom:6px;color:#f1f5f9}
@@ -34,7 +34,7 @@
 <header>
 <h1>Catálogo Visual de Estilos</h1>
 <p>Muestras animadas en vivo. Dile a Claude el <strong>número</strong> o nombre del estilo y tu escena.</p>
-</header><div class="top-tools-grid" style="display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 20px !important; align-items: start !important; margin-bottom: 24px;"><div id="col-escaner" style="min-width: 0;"><section id="scanner-ref" style="background:linear-gradient(135deg,#0B1220,#111827);border:1px solid #374151;border-radius:18px;padding:28px;position:relative;overflow:hidden"><div style="position:absolute;top:0;right:0;width:220px;height:220px;background:radial-gradient(circle at top right,rgba(56,189,248,.15),transparent 70%);pointer-events:none"></div>
+</header><div class="top-tools-grid" style="display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 20px !important; align-items: stretch !important; margin-bottom: 24px !important;"><div id="col-escaner" style="min-width: 0;"><section id="scanner-ref" style="background:linear-gradient(135deg,#0B1220,#111827);border:1px solid #374151;border-radius:18px;padding:28px;position:relative;overflow:visible"><div style="position:absolute;top:0;right:0;width:220px;height:220px;background:radial-gradient(circle at top right,rgba(56,189,248,.15),transparent 70%);pointer-events:none"></div>
     <div style="position:relative;z-index:1">
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
         <span style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#38bdf8,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:22px">🎬</span>
@@ -48,7 +48,7 @@
           <label style="display:block;font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">🎞️ Elegir Video</label>
           <div style="display:flex;gap:8px">
             <input id="ref-video-input" type="file" accept="video/*" style="flex:1;background:#090d16;border:1px solid #374151;border-radius:10px;padding:12px 14px;color:#f8fafc;font-size:13px;cursor:pointer">
-            <span id="ref-video-name" style="display:flex;align-items:center;height:48px;padding:0 14px;background:#090d16;border:1px solid #1f2937;border-radius:10px;color:#64748b;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Ningún archivo</span>
+            <span id="ref-video-name" style="display:flex;align-items:center;height:48px;padding:0 14px;background:#090d16;border:1px solid #1f2937;border-radius:10px;color:#64748b;font-size:12px;white-space:nowrap;overflow:visible;text-overflow:ellipsis">Ningún archivo</span>
           </div>
         </div>
       </div>
@@ -93,7 +93,7 @@
 <h2 style="margin:34px 0 18px;font-size:14px;letter-spacing:1.5px;color:#60a5fa;text-transform:uppercase;font-weight:700">Estilos Artísticos (Animation-Styles)</h2>
 <div id="grid-artisticos" style="display: grid !important; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)) !important; gap: 18px !important; width: 100% !important;">
 <!-- Cards #1-#10 irán aquí -->
-</div><h2>Estilos Artísticos (Animation-Styles)</h2>
+</div>
 <div class="grid" id="grid-artisticos" style="display:grid !important;grid-template-columns:repeat(auto-fill,minmax(250px,1fr)) !important;width:100% !important;gap:18px !important;">
 </div>
 <div class="card" onclick="const ta=document.querySelector('textarea'); ta.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';} document.getElementById('m-title').textContent='#4 · Impasto Oil'; updatePrompt();"><div class="preview" style="background:#1c1917;background-image:radial-gradient(#d97706 2px,transparent 2px);background-size:14px 14px"><span class="tag">#2</span></div><div class="info"><h3>Roman Mosaic</h3><p>Teselas de piedra con variaciones cálidas y destellos de luz.</p></div></div>
@@ -127,7 +127,7 @@
 <div class="card"><div class="preview" style="background:#090d16"><span class="tag">#14</span><div style="width:52px;height:52px;border:2px solid #38bdf8"></div></div><div class="info"><h3>3D Brand Explainer</h3><p>Presentación de marca o producto en perspectiva 3D limpia.</p></div></div>
 <div class="card"><div class="preview" style="background:#09090b"><span class="tag">#15</span><span style="border:1px solid #ef4444;color:#ef4444;font-size:11px;font-weight:800;padding:5px 10px">EVIDENCE #15</span></div><div class="info"><h3>3D True Crime</h3><p>Estética documental oscura y reconstrucción atmosférica.</p></div></div>
 <div class="card" onclick="if(event.target.tagName==='SELECT')return; const mode=document.getElementById('sel-ed-mode').value; const prompt=mode==='dark'?'Usa /ponytail y /editorial-lex en MODO OSCURO (Editorial UI Dark: fondo carbón #0B0F19, cuadrícula luminosa y tarjetas oscuras de alto contraste).':'Usa /ponytail y /editorial-lex en MODO BLANCO (Editorial UI Lex: cuadrícula infinita móvil sobre fondo claro, tarjetas macOS con salto elástico).'; const ta=document.querySelector('textarea'); ta.value=prompt;">
-<div class="preview" style="background:#0f172a;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:6px;min-height:110px">
+<div class="preview" style="background:#0f172a;position:relative;overflow:visible;display:flex;align-items:center;justify-content:center;gap:6px;min-height:110px">
 <span class="tag">#16</span>
 <div style="background:#f8fafc;color:#0f172a;padding:5px 8px;border-radius:6px;font-weight:800;font-size:9px">☀️ DÍA</div>
 <div style="background:#1e293b;color:#38bdf8;border:1px solid #38bdf8;padding:5px 8px;border-radius:6px;font-weight:800;font-size:9px">🌙 NOCHE</div>
@@ -145,7 +145,7 @@
 <div class="card"><div class="preview" style="background:#F5F2EB;background-image:linear-gradient(rgba(20,20,19,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(20,20,19,.12) 1px,transparent 1px);background-size:16px 16px;flex-direction:column;gap:6px"><span class="tag">#19</span><span style="background:#141413;border:1px solid #FF5500;border-radius:6px;padding:4px 10px;color:#F5F2EB;font-weight:900;font-size:10px">BLUEPRINT</span><span style="background:#FF5500;color:#fff;font-weight:900;font-size:9px;padding:2px 8px;border-radius:5px">PDOOM EDITORIAL</span></div><div class="info"><h3>Blueprint Editorial (pdoom)</h3><p>Fondo papel hueso #F5F2EB con cuadrícula técnica, tinta negra #141413, acento naranja señal #FF5500, grano fílmico y tipografías Cormorant y Archivo.</p></div></div>
 <div class="card" onclick="const prompt='Usa ~/.claude/skills/estilo-20-viral-corporativo.md (Estilo #20 Viral Corporativo). Genera una capa transparente en ProRes 4444 (.mov con canal alfa) alternando módulos de alta retención (glass-widgets, backdrop-word, claude-ui, phone-fan, orbit, white-collage, comment-box, dot-reveal y digital-zoom) sincronizada con mi audio: '; const ta=document.querySelector('textarea'); ta.value=prompt;"><div class="preview" style="background-color:#0f172a;background-image:linear-gradient(45deg,#1e293b 25%,transparent 25%),linear-gradient(-45deg,#1e293b 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1e293b 75%),linear-gradient(-45deg,transparent 75%,#1e293b 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0;flex-direction:column;gap:6px"><span class="tag">#20</span><span style="background:rgba(37,99,235,0.28);backdrop-filter:blur(8px);border:1px solid rgba(56,189,248,0.6);border-radius:8px;padding:4px 10px;color:#fff;font-weight:900;font-size:10px;box-shadow:0 4px 12px rgba(0,0,0,0.4)">GLASS + ORBIT + UI</span><span style="background:#10b981;color:#052e16;font-weight:900;font-size:9px;padding:2px 8px;border-radius:5px">ALPHA PRORES 4444</span></div><div class="info"><h3>Viral Corporativo (Alpha)</h3><p>Overlay 100% transparente (.mov ProRes 4444) para Pista V2 en DaVinci: glass-widgets, backdrop-word, claude-ui, orbit, phone-fan y comment-box.</p></div></div>
 <div class="card" onclick="if(event.target.tagName==='SELECT')return; const sc=document.getElementById('sel-papel-scene').value; const prompt='Usa /ponytail y /papel-documental. Crea una animación en estilo #21 Documental Paper Cut (stop-motion 15fps, papel rasgado, grabados vintage, sellos y SFX)'+(sc==='COMPLETO'?' encadenando varias escenas sincronizadas con mi audio':' usando la escena '+sc)+'.'; const ta=document.querySelector('textarea'); ta.value=prompt;">
-<div class="preview" style="background:#1c1917;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:110px">
+<div class="preview" style="background:#1c1917;position:relative;overflow:visible;display:flex;align-items:center;justify-content:center;min-height:110px">
 <span class="tag">#21</span>
 <div style="background:#f5f0e1;color:#1c1917;padding:8px 14px;font-family:serif;font-weight:900;font-size:12px;transform:rotate(-2deg);box-shadow:0 4px 10px rgba(0,0,0,0.4);border-bottom:2px dashed #a8a29e">
       PAPER CUT <span style="background:#dc2626;color:#fff;padding:1px 5px;font-size:10px;margin-left:4px">CONFIDENCIAL</span>
