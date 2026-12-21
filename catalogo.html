@@ -48,7 +48,59 @@
 }
 .vfp-menu.open {
   display: block;
-}</style>
+}
+<style id="equal-top-cards">
+#top-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 20px !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  max-width: 1440px !important;
+  margin: 0 auto 36px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+#top-grid-left, #top-grid-right {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#top-grid-left > section,
+#top-grid-right > div:first-child,
+#top-grid-right > section:first-child {
+  flex: 1 1 auto !important;
+  height: 100% !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  box-sizing: border-box !important;
+}
+#top-grid-left h2, #top-grid-right h2 {
+  margin-top: 0 !important;
+}
+</style>
+<style id="plantillas-hover-active">
+.preset-card, [onclick*="applyPreset"], [onclick*="selectPreset"], [onclick*="cargarPlantilla"], [onclick*="nuevaCombinacion"] {
+  cursor: pointer !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, filter 0.16s ease !important;
+  border: 2px solid transparent !important;
+}
+.preset-card:hover, [onclick*="applyPreset"]:hover, [onclick*="selectPreset"]:hover, [onclick*="cargarPlantilla"]:hover, [onclick*="nuevaCombinacion"]:hover {
+  transform: translateY(-4px) scale(1.03) !important;
+  border-color: rgba(251, 191, 36, 0.85) !important;
+  box-shadow: 0 10px 24px rgba(251, 191, 36, 0.28), 0 0 14px rgba(255, 255, 255, 0.18) !important;
+  filter: brightness(1.08) !important;
+}
+.preset-selected {
+  transform: translateY(-3px) scale(1.02) !important;
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35), 0 12px 26px rgba(56, 189, 248, 0.35) !important;
+}
+</style></style>
 </head>
 <body>
 <header>
@@ -225,6 +277,12 @@
   </div>
 
 
+
+  <!-- Botones de navegación por pestañas -->
+  <div style="display:flex;justify-content:center;gap:24px;margin:24px 0;">
+    <button id="btn-hyperframes" class="tab-btn active" onclick="showTab('hyperframes')" style="background:#1e293b;color:#f8fafc;border:1px solid #334155;padding:10px 24px;border-radius:8px;font-weight:600;cursor:pointer;">Estilos HyperFrames</button>
+    <button id="btn-autocaptions" class="tab-btn" onclick="showTab('autocaptions')" style="background:#0f172a;color:#f8fafc;border:1px solid #334155;padding:10px 24px;border-radius:8px;font-weight:600;cursor:pointer;">AutoCaptions DaVinci</button>
+  </div>
 
   <div class="grid" id="grid-subtitulos" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;">
     <div class="card" onclick="abrirModalEstilo('#0 · Subtítulos Virales Kelsie', '', true)">
@@ -1075,6 +1133,40 @@ function applyPresetKelsie(preset) {
   .prompt-area{width:100%;height:230px;background:#090d16;border:1px solid #1f2937;border-radius:12px;padding:14px;color:#e2e8f0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.5;resize:none;margin-bottom:14px}
   .copy-btn{width:100%;background:#2563eb;hover:#1d4ed8;color:#fff;font-weight:800;font-size:14px;padding:13px;border:none;border-radius:12px;cursor:pointer;transition:background .2s}
   .copy-btn.copied{background:#16a34a}
+
+  /* Botones de barra de texto - fondo oscuro con borde */
+  .text-btn, .toolbar-btn, .btn, button {
+    background: #1e293b !important;
+    color: #f8fafc !important;
+    border: 1px solid #334155 !important;
+  }
+  
+  /* Botones hover */
+  .text-btn:hover, .toolbar-btn:hover, .btn:hover, button:hover {
+    background: #0f172a !important;
+    border-color: #60a5fa !important;
+  }
+  
+  /* Tarjetas de plantillas predefinidas - fondo oscuro */
+  .preset-card, [onclick*="applyPreset"], [onclick*="selectPreset"], [onclick*="cargarPlantilla"], [onclick*="nuevaCombina"],
+  .template-card, .preset-item {
+    background: #0f172a !important;
+    color: #f8fafc !important;
+    border: 1px solid #334155 !important;
+  }
+  
+  /* Tarjetas hover */
+  .preset-card:hover, [onclick*="applyPreset"]:hover, [onclick*="selectPreset"]:hover, [onclick*="cargarPlantilla"]:hover, [onclick*="nuevaCombina"]:hover,
+  .template-card:hover, .preset-item:hover {
+    background: #1e293b !important;
+    border-color: #a78bfa !important;
+  }
+  
+  /* Estados activos */
+  .preset-card.active, [onclick*="applyPreset"].active, [onclick*="selectPreset"].active {
+    background: #38bdf8 !important;
+    color: #0f172a !important;
+  }
 </style>
 
 <div style="margin-top:10px;">
