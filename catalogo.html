@@ -34,55 +34,50 @@
 <header>
 <h1>Catálogo Visual de Estilos</h1>
 <p>Muestras animadas en vivo. Dile a Claude el <strong>número</strong> o nombre del estilo y tu escena.</p>
-</header><div id="top-grid" style="max-width:1280px;margin:0 auto 42px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-bottom:42px;">
-  <div id="top-grid-left" style="min-width:0;">
-    <section id="scanner-ref" style="background:linear-gradient(135deg,#0B1220,#111827);border:1px solid #374151;border-radius:18px;padding:28px;position:relative;overflow:hidden">
-      <div style="position:relative;z-index:1">
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
-          <span style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#38bdf8,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:22px">🎬</span>
-          <div>
-            <h2 style="font-size:20px;font-weight:800;color:#60a5fa;margin:0;text-transform:none;letter-spacing:0">Escaner de Video de Referencia</h2>
-            <p style="font-size:13px;color:#94a3b8;margin:4px 0 0">Analiza segundo a segundo cualquier video y genera estructura para HyperFrames</p>
-          </div>
+</header><div class="top-tools-grid" style="display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 20px !important; align-items: start !important; margin-bottom: 28px !important;">
+  <section id="scanner-ref" style="background:linear-gradient(135deg,#0B1220,#111827);border:1px solid #374151;border-radius:18px;padding:28px;position:relative;overflow:hidden">
+    <div style="position:relative;z-index:1">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+        <span style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#38bdf8,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:22px">🎬</span>
+        <div>
+          <h2 style="font-size:18px;font-weight:800;color:#60a5fa;margin:0;text-transform:none;letter-spacing:0">Escaner de Video</h2>
+          <p style="font-size:12px;color:#94a3b8;margin:4px 0 0">Analiza video y genera estructura para HyperFrames</p>
         </div>
-        <div style="margin-bottom:20px">
-          <label style="display:block;font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">🎞️ Elegir Video de Referencia</label>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:20px">
+        <div>
+          <label style="display:block;font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">🎞️ Elegir Video</label>
           <div style="display:flex;gap:8px">
             <input id="ref-video-input" type="file" accept="video/*" style="flex:1;background:#090d16;border:1px solid #374151;border-radius:10px;padding:12px 14px;color:#f8fafc;font-size:13px;cursor:pointer">
+            <span id="ref-video-name" style="display:flex;align-items:center;height:48px;padding:0 14px;background:#090d16;border:1px solid #1f2937;border-radius:10px;color:#64748b;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Ningún archivo</span>
           </div>
         </div>
-        <select id="scanner-sub-style" style="display:block;width:100%;background:#1e293b;color:#f8fafc;border:1px solid #38bdf8;border-radius:8px;padding:10px;font-size:13px;font-weight:600;margin-bottom:16px;">
-            <option value="replicar">🎬 Replicar subtítulos del video</option>
-            <option value="none">🚫 Sin subtítulos</option>
-            <option value="bigdeal">#02 BigDeal Estate</option>
-            <option value="kelsie">#0 Kelsie Style</option>
-            <option value="dinamicos">#01 Virales Dinámicos</option>
-        </select>
-        <div id="scanner-status-title" style="font-size:14px;font-weight:700;color:#e2e8f0;margin-bottom:6px;">Listo para escanear referencia</div>
-        <div id="scanner-status-meta" style="font-size:12px;color:#94a3b8;margin-bottom:18px;">Sube un video/audio para detectar duración y tipografía.</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-            <button id="btn-copy-chat" type="button" style="background:#2563eb;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer">📋 Copiar Chat</button>
-            <button id="btn-copy-term" type="button" style="background:#10b981;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer">⚡ Abrir Terminal</button>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:20px">
+        <button onclick="window.open('claude-code://')" style="background:#2563eb;color:#fff;border:none;border-radius:8px;padding:10px 16px;font-size:12px;cursor:pointer">Abrir Claude Code</button>
+        <button onclick="window.open('claude://')" style="background:#4f46e5;color:#fff;border:none;border-radius:8px;padding:10px 16px;font-size:12px;cursor:pointer">Abrir Claude Chat</button>
+      </div>
+    </div>
+  </section>
+  <div id="col-combinador" style="display:flex;flex-direction:column;gap:16px;">
+    <div id="font-combo-panel" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);border-radius:12px;padding:16px;box-shadow:0 4px 12px rgba(0,0,0,0.3);">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <span style="font-weight:800;font-size:14px;color:#fff;">🔤 Combinador de Fuentes</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px;">
+        <select class="font-selector" style="padding:10px 12px;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#f8fafc;font-size:13px;"></select>
+        <select class="font-selector" style="padding:10px 12px;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#f8fafc;font-size:13px;"></select>
+      </div>
+      <div style="margin-top:12px;padding-top:12px;border-top:1px solid #ff1e7a">
+        <div id="live-font-preview" style="background:#0f172a;border:2px solid #334155;border-radius:10px;padding:16px 12px;min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+          <div id="preview-line1" style="font-family:Georgia,serif;font-style:italic;font-size:22px;color:#ff1e7a;">Amazing</div>
+          <div id="preview-line2" style="font-family:Impact,sans-serif;font-weight:900;font-size:28px;color:#fff;">GRACE</div>
         </div>
-      </div>
-    </section>
-  </div>
-  <div id="top-grid-right" style="min-width:0;">
-    <div id="font-combo-panel" style="border:1px solid #334155;border-radius:14px;padding:18px;background:#0f172a;box-shadow:0 10px 30px rgba(0,0,0,0.45);">
-      <div style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);padding:12px 16px;border-radius:10px 10px 0 0;margin:-18px -18px 14px -18px;display:flex;align-items:center;justify-content:space-between;">
-        <span style="font-weight:800;font-size:14px;color:#fff;">🔤 Combinador de Fuentes y Subtítulos</span>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px;">
-        <select class="font-selector" data-slot="1" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px;font-size:13px;"></select>
-        <select class="font-selector" data-slot="2" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px;font-size:13px;"></select>
-      </div>
-      <div id="live-font-preview" style="background:#0f172a;border:2px solid #334155;border-radius:10px;padding:16px 12px;margin-top:14px;">
-        <div id="preview-line1" style="font-family:Georgia,serif;font-style:italic;font-size:22px;color:#ff1e7a;text-align:center;">Amazing</div>
-        <div id="preview-line2" style="font-family:Impact,sans-serif;font-weight:900;font-size:28px;color:#fff;text-align:center;">GRACE</div>
       </div>
     </div>
   </div>
 </div><h3 style="margin:0 0 12px;color:#94a3b8;font-size:13px;text-transform:uppercase;letter-spacing:1px">Subtítulos para DaVinci</h3>
+</h3>
 <div class="grid" id="grid-subtitulos" style="display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:12px !important;width:100% !important;">
 <!-- Card #0 - Kelsie -->
 <div class="card subtitulo-card" onclick="const mText=document.getElementById('m-text'); if(mText){mText.dataset.userTyped='false';} document.getElementById('user-copy-input')?.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';}; document.getElementById('m-title').textContent='#0 · Kelsie'; updatePrompt();" style="cursor:pointer"><div class="preview" style="background:url('img/subtitulos-kelsie.jpg') center/cover no-repeat;position:relative"><span class="tag">#0</span><div style="position:absolute;inset:0;background:rgba(0,0,0,0.3)"></div><div style="position:absolute;bottom:8px;left:8px;right:8px;color:#fff;font-size:10px;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,0.8)">Kelsie · Subtítulos Virales</div></div><div class="info"><h3>Subtítulos Virales Kelsie</h3><p>Palabra por palabra a 60fps, exporta .mov ProRes 4444 + .wav</p></div></div>
