@@ -28,7 +28,27 @@
   .close-btn:hover{color:#fff}
   #modal-body{padding:20px}
 
-</style>
+
+  /* Font dropdown menu control - copied from skill file */
+.vfp-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 240px;
+  overflow-y: auto;
+  background: #0f172a;
+  border: 1px solid #38bdf8;
+  border-radius: 10px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+  z-index: 9999;
+  padding: 4px;
+  scrollbar-width: thin;
+}
+.vfp-menu.open {
+  display: block;
+}</style>
 </head>
 <body>
 <header>
@@ -142,43 +162,6 @@
         <input type="text" id="custom-fonts-input" placeholder="Ej: Bebas Neue + Beautiful Dreams Brush + Inter" style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid #ff1e7a;border-radius:6px;padding:8px 10px;font-size:13px;box-sizing:border-box;">
       </div>
 
-function applyPresetKelsie(preset) {
-  const fontSelectors = document.querySelectorAll('.font-selector');
-  const font1Input = document.getElementById('font1-weight-input');
-  const font2Input = document.getElementById('font2-weight-input');
-  
-  // Reset selections
-  fontSelectors.forEach(s => s.selected = false);
-  
-  if (preset === 'A') {
-    // Preset A: Viral Contrast - Montserrat Medium + Playfair Display Bold Italic + Montserrat Regular
-    fontSelectors[0].value = 'Playfair Display';
-    fontSelectors[1].value = 'Montserrat';
-    fontSelectors[2].value = 'Montserrat';
-    font1Input.value = 600;
-    font2Input.value = 400;
-    // Aplicar colores y estilos
-    updateLivePreviewKelsie('#ff1e7a', '#ffe600', '#ffffff');
-  } else if (preset === 'B') {
-    // Preset B: Editorial Pop - Montserrat Medium + Playfair Display Bold Italic + Montserrat SemiBold
-    fontSelectors[0].value = 'Playfair Display';
-    fontSelectors[1].value = 'Montserrat';
-    fontSelectors[2].value = 'Montserrat';
-    font1Input.value = 500;
-    font2Input.value = 500;
-    // Aplicar colores y estilos
-    updateLivePreviewKelsie('#f5b841', '#7cffb2', '#ffffff');
-  } else if (preset === 'C') {
-    // Preset C: Clean Punch - Inter Medium + Anton + Inter Regular
-    fontSelectors[0].value = 'Anton';
-    fontSelectors[1].value = 'Inter';
-    fontSelectors[2].value = 'Inter';
-    font1Input.value = 500;
-    font2Input.value = 400;
-    // Aplicar colores y estilos
-    updateLivePreviewKelsie('#ff7a59', '#ffffff', '#ffffff');
-  }
-}
 
 function updateLivePreviewKelsie(colorAccent, colorSecondary, colorBackground) {
   const previewLine1 = document.getElementById('preview-line1');
@@ -949,6 +932,43 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
       requestAnimationFrame(tick);
+function applyPresetKelsie(preset) {
+  const fontSelectors = document.querySelectorAll('.font-selector');
+  const font1Input = document.getElementById('font1-weight-input');
+  const font2Input = document.getElementById('font2-weight-input');
+  
+  // Reset selections
+  fontSelectors.forEach(s => s.selected = false);
+  
+  if (preset === 'A') {
+    // Preset A: Viral Contrast - Montserrat Medium + Playfair Display Bold Italic + Montserrat Regular
+    fontSelectors[0].value = 'Playfair Display';
+    fontSelectors[1].value = 'Montserrat';
+    fontSelectors[2].value = 'Montserrat';
+    font1Input.value = 600;
+    font2Input.value = 400;
+    // Aplicar colores y estilos
+    updateLivePreviewKelsie('#ff1e7a', '#ffe600', '#ffffff');
+  } else if (preset === 'B') {
+    // Preset B: Editorial Pop - Montserrat Medium + Playfair Display Bold Italic + Montserrat SemiBold
+    fontSelectors[0].value = 'Playfair Display';
+    fontSelectors[1].value = 'Montserrat';
+    fontSelectors[2].value = 'Montserrat';
+    font1Input.value = 500;
+    font2Input.value = 500;
+    // Aplicar colores y estilos
+    updateLivePreviewKelsie('#f5b841', '#7cffb2', '#ffffff');
+  } else if (preset === 'C') {
+    // Preset C: Clean Punch - Inter Medium + Anton + Inter Regular
+    fontSelectors[0].value = 'Anton';
+    fontSelectors[1].value = 'Inter';
+    fontSelectors[2].value = 'Inter';
+    font1Input.value = 500;
+    font2Input.value = 400;
+    // Aplicar colores y estilos
+    updateLivePreviewKelsie('#ff7a59', '#ffffff', '#ffffff');
+  }
+}
     }
     requestAnimationFrame(tick);
   });
