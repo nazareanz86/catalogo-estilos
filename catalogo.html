@@ -194,14 +194,22 @@
         <select class="font-selector" data-slot="1" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 10px;font-size:13px;cursor:pointer;width:100%;"></select>
         <select class="font-selector" data-slot="2" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 10px;font-size:13px;cursor:pointer;width:100%;"></select>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px;">
-        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Tamaño Fuente (px)</label>
-        <input type="number" id="font1-weight-input" min="100" max="900" value="400" style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:6px;padding:6px 10px;font-size:13px;text-align:center;">
-        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Interlineado</label>
-        <input type="number" id="font2-weight-input" min="100" max="900" value="400" style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:6px;padding:6px 10px;font-size:13px;text-align:center;">
+      <div style="background: #0b1120; border: 1px solid #1e293b; border-radius: 10px; padding: 10px; display: flex; flex-wrap: wrap; gap: 8px;">
+      <button type="button" class="rt-btn active" data-fmt="bold" title="Negrita"><b>B</b></button>
+      <button type="button" class="rt-btn" data-fmt="italic" title="Cursiva"><i>I</i></button>
+      <button type="button" class="rt-btn" data-fmt="underline" title="Subrayado"><u>U</u></button>
+      <button type="button" class="rt-btn" data-fmt="upper" title="Mayúsculas">AA</button>
+      <button type="button" class="rt-btn rt-pop-btn" data-pop="pop-sz" title="Tamaños Texto 1 y 2">🔠 Tamaño</button>
+      <button type="button" class="rt-btn rt-pop-btn" data-pop="pop-ld" title="Interlineado">↕️ Interlineado</button>
+      <button type="button" class="rt-btn rt-pop-btn" data-pop="pop-sp" title="Espaciado entre letras">↔️ Espaciado</button>
+      <button type="button" class="rt-btn" data-fmt="knockout" title="Trazo Invisible al solaparse">✂️ Trazo</button>
+      <div id="pop-sz" class="rt-pop-panel" style="display:none;width:100%;gap:8px;margin-top:4px;flex-wrap:wrap;">
+        <div class="rt-slider-group"><span>Texto 1</span><input type="range" id="rt-size1-slider" min="12" max="48" step="1" value="22"><strong id="rt-size1-val" style="color:#38bdf8;min-width:30px;">22px</strong></div>
+        <div class="rt-slider-group"><span>Texto 2</span><input type="range" id="rt-size2-slider" min="16" max="68" step="1" value="32"><strong id="rt-size2-val" style="color:#38bdf8;min-width:30px;">32px</strong></div>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px;">
-        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Fuente 3 (Opcional / Apoyo)</label>
+      <div id="pop-ld" class="rt-pop-panel" style="display:none;width:100%;margin-top:4px;">
+        <div class="rt-slider-group"><span>↕️ Interlineado</span><input type="range" id="rt-lead-slider" min="0.45" max="2.00" step="0.05" value="1.05"><strong id="rt-lead-val" style="color:#38bdf8;min-width:30px;">1.05</strong></div>
+      </div>
         <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Fuente 4 (Opcional / Detalle)</label>
       </div>
       <div id="font-selectors-container-extra" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px;">
