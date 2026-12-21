@@ -77,6 +77,10 @@
     </div>
   </div>
 </div><h3 style="margin:0 0 12px;color:#94a3b8;font-size:13px;text-transform:uppercase;letter-spacing:1px">Subtítulos para DaVinci</h3>
+<div style="display: flex; justify-content: center; gap: 16px; margin: 16px 0 24px 0;">
+  <button id="btn-hyperframes" onclick="showTab('hyperframes')" style="background: linear-gradient(135deg, #0284c7, #0ea5e9); border: 1px solid #38bdf8; color: #ffffff; font-weight: 700; border-radius: 10px; padding: 12px 24px; transition: all 0.25s ease; cursor: pointer;">Estilos HyperFrames</button>
+  <button id="btn-autocaptions" onclick="showTab('autocaptions')" style="background: linear-gradient(135deg, #c2410c, #ea580c); border: 1px solid #fb923c; color: #ffffff; font-weight: 700; border-radius: 10px; padding: 12px 24px; transition: all 0.25s ease; cursor: pointer;">AutoCaptions DaVinci</button>
+</div>
 <div class="grid" id="grid-subtitulos" style="display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:12px !important;width:100% !important;">
 <!-- Card #0 - Kelsie -->
 <div class="card subtitulo-card" onclick="const mText=document.getElementById('m-text'); if(mText){mText.dataset.userTyped='false';} document.getElementById('user-copy-input')?.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';}; document.getElementById('m-title').textContent='#0 · Kelsie'; updatePrompt();" style="cursor:pointer"><div class="preview" style="background:url('img/subtitulos-kelsie.jpg') center/cover no-repeat;position:relative"><span class="tag">#0</span><div style="position:absolute;inset:0;background:rgba(0,0,0,0.3)"></div><div style="position:absolute;bottom:8px;left:8px;right:8px;color:#fff;font-size:10px;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,0.8)">Kelsie · Subtítulos Virales</div></div><div class="info"><h3>Subtítulos Virales Kelsie</h3><p>Palabra por palabra a 60fps, exporta .mov ProRes 4444 + .wav</p></div></div>
