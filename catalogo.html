@@ -34,7 +34,8 @@
 <header>
 <h1>Catálogo Visual de Estilos</h1>
 <p>Muestras animadas en vivo. Dile a Claude el <strong>número</strong> o nombre del estilo y tu escena.</p>
-</header><div class="top-tools-grid" style="display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 20px !important; align-items: start !important; margin-bottom: 28px !important;"><div id="col-escaner" style="min-width: 0;"><section id="scanner-ref" style="background:linear-gradient(135deg,#0B1220,#111827);border:1px solid #374151;border-radius:18px;padding:28px;position:relative;overflow:hidden"><div style="position:absolute;top:0;right:0;width:220px;height:220px;background:radial-gradient(circle at top right,rgba(56,189,248,.15),transparent 70%);pointer-events:none"></div>
+</header><div class="top-tools-grid" style="display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 20px !important; align-items: start !important; margin-bottom: 28px !important;">
+  <section id="scanner-ref" style="background:linear-gradient(135deg,#0B1220,#111827);border:1px solid #374151;border-radius:18px;padding:28px;position:relative;overflow:hidden">
     <div style="position:relative;z-index:1">
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
         <span style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#38bdf8,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:22px">🎬</span>
@@ -43,7 +44,7 @@
           <p style="font-size:12px;color:#94a3b8;margin:4px 0 0">Analiza video y genera estructura para HyperFrames</p>
         </div>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:20px">
         <div>
           <label style="display:block;font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">🎞️ Elegir Video</label>
           <div style="display:flex;gap:8px">
@@ -52,31 +53,30 @@
           </div>
         </div>
       </div>
-    </div></section></div><div id="col-subtitulos" style="display: flex; flex-direction: column; gap: 16px;"><div id="font-combo-panel" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);border-radius:12px;padding:16px;box-shadow:0 4px 12px rgba(0,0,0,0.3);"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
-      <span style="font-weight:800;font-size:14px;color:#fff">🔤 Combinador de Fuentes</span>
+      <div style="display:flex;gap:10px;margin-top:20px">
+        <button onclick="window.open('claude-code://')" style="background:#2563eb;color:#fff;border:none;border-radius:8px;padding:10px 16px;font-size:12px;cursor:pointer">Abrir Claude Code</button>
+        <button onclick="window.open('claude://')" style="background:#4f46e5;color:#fff;border:none;border-radius:8px;padding:10px 16px;font-size:12px;cursor:pointer">Abrir Claude Chat</button>
+      </div>
     </div>
-    <!-- Botones predefinidos (solo 1 fila) -->
-    <div style="display:flex;gap:8px;justify-content:flex-start;margin-bottom:14px;flex-wrap:wrap">
-      <button class="font-template-btn" style="background:#18181b;color:#fff;border:none;padding:10px 14px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;min-width:90px;">Amazing GRACE</button>
-      <button class="font-template-btn" style="background:#18181b;color:#fff;border:none;padding:10px 14px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;min-width:90px;">Viral IMPACT</button>
-      <button class="font-template-btn" style="background:#18181b;color:#fff;border:none;padding:10px 14px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;min-width:90px;">FUTURO TECH 27</button>
-      <button class="font-template-btn" style="background:#18181b;color:#fff;border:none;padding:10px 14px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;min-width:90px;">Editorial GLOW</button>
+  </section>
+  <div id="col-combinador" style="display:flex;flex-direction:column;gap:16px;">
+    <div id="font-combo-panel" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);border-radius:12px;padding:16px;box-shadow:0 4px 12px rgba(0,0,0,0.3);">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <span style="font-weight:800;font-size:14px;color:#fff;">🔤 Combinador de Fuentes</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px;">
+        <select class="font-selector" style="padding:10px 12px;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#f8fafc;font-size:13px;"></select>
+        <select class="font-selector" style="padding:10px 12px;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#f8fafc;font-size:13px;"></select>
+      </div>
+      <div style="margin-top:12px;padding-top:12px;border-top:1px solid #ff1e7a">
+        <div id="live-font-preview" style="background:#0f172a;border:2px solid #334155;border-radius:10px;padding:16px 12px;min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+          <div id="preview-line1" style="font-family:Georgia,serif;font-style:italic;font-size:22px;color:#ff1e7a;">Amazing</div>
+          <div id="preview-line2" style="font-family:Impact,sans-serif;font-weight:900;font-size:28px;color:#fff;">GRACE</div>
+        </div>
+      </div>
     </div>
-    <!-- 4 selectores de fuente en 2x2 -->
-    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px;">
-      <select class="font-selector" style="padding:10px 12px;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#f8fafc;font-size:13px;min-width:0;"></select>
-      <select class="font-selector" style="padding:10px 12px;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#f8fafc;font-size:13px;min-width:0;"></select>
-      <select class="font-selector" style="padding:10px 12px;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#f8fafc;font-size:13px;min-width:0;"></select>
-      <select class="font-selector" style="padding:10px 12px;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#f8fafc;font-size:13px;min-width:0;"></select>
-    </div>
-    <div style="display:flex;gap:10px;justify-content:flex-end;margin-bottom:12px">
-      <button type="button" id="btn-new-combo-card" style="background:transparent;color:#ff1e7a;border:1px solid #ff1e7a;padding:8px 14px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;">+ Nuevo</button>
-      <button type="button" id="save-font-combo" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);color:#fff;border:none;padding:8px 16px;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer;">Guardar</button>
-    </div><div style="margin-top:12px;padding-top:12px;border-top:1px solid #ff1e7a">
-<div style="font-family:'Brush Script MT',cursive;font-style:italic;font-weight:400;font-size:20px;color:#fff;margin-bottom:6px;text-align:center">Amazing</div>
-<div style="font-family:Impact,sans-serif;font-style:normal;font-weight:900;font-size:26px;color:#ffe600;text-align:center">GRACE</div>
-<div style="font-size:11px;color:#94a3b8;margin-top:6px;text-align:center">GEORGIA + IMPACT</div>
-</div></div><h3 style="margin:0 0 12px;color:#94a3b8;font-size:13px;text-transform:uppercase;letter-spacing:1px">Subtítulos para DaVinci</h3>
+  </div>
+</div><h3 style="margin:0 0 12px;color:#94a3b8;font-size:13px;text-transform:uppercase;letter-spacing:1px">Subtítulos para DaVinci</h3>
 <div class="grid" id="grid-subtitulos" style="display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:12px !important;width:100% !important;">
 <!-- Card #0 - Kelsie -->
 <div class="card subtitulo-card" onclick="const mText=document.getElementById('m-text'); if(mText){mText.dataset.userTyped='false';} document.getElementById('user-copy-input')?.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';}; document.getElementById('m-title').textContent='#0 · Kelsie'; updatePrompt();" style="cursor:pointer"><div class="preview" style="background:url('img/subtitulos-kelsie.jpg') center/cover no-repeat;position:relative"><span class="tag">#0</span><div style="position:absolute;inset:0;background:rgba(0,0,0,0.3)"></div><div style="position:absolute;bottom:8px;left:8px;right:8px;color:#fff;font-size:10px;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,0.8)">Kelsie · Subtítulos Virales</div></div><div class="info"><h3>Subtítulos Virales Kelsie</h3><p>Palabra por palabra a 60fps, exporta .mov ProRes 4444 + .wav</p></div></div>
