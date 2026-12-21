@@ -1,0 +1,145 @@
+{
+  "project": "EBM_Captions_V2",
+  "captions": [
+    {
+      "name": "Kelsie_Bloque_Editorial",
+      "template_path": "/path/to/kelsie_bloque_editorial.setting",
+      "preview_mp4": "previews_captions/autocaptions_kelsie_bloque_editorial.mp4",
+      "control_map": {
+        "text": "KELSIE_B",
+        "color": null,
+        "font": "Helvetica Neue"
+      }
+    },
+    {
+      "name": "MCP Test Lower Third",
+      "template_path": "/path/to/mcp-test-lower-third.setting",
+      "preview_mp4": "previews_captions/autocaptions_mcp-test-lower-third.mp4",
+      "control_map": {
+        "text": "MCP TEST",
+        "color": null,
+        "font": "Open Sans"
+      }
+    },
+    {
+      "name": "MCP Test Wipe",
+      "template_path": "/path/to/mcp-test-wipe.setting",
+      "preview_mp4": "previews_captions/autocaptions_mcp-test-wipe.mp4",
+      "control_map": {
+        "text": "MCP TEST",
+        "color": null,
+        "font": "Open Sans"
+      }
+    },
+    {
+      "name": "MCP Test Cross Dissolve",
+      "template_path": "/path/to/mcp-test-cross-dissolve.setting",
+      "preview_mp4": "previews_captions/autocaptions_mcp-test-cross-dissolve.mp4",
+      "control_map": {
+        "text": "MCP TEST",
+        "color": null,
+        "font": "Open Sans"
+      }
+    },
+    {
+      "name": "MCP Test Vignette",
+      "template_path": "/path/to/mcp-test-vignette.setting",
+      "preview_mp4": "previews_captions/autocaptions_mcp-test-vignette.mp4",
+      "control_map": {
+        "text": "MCP TEST",
+        "color": null,
+        "font": "Open Sans"
+      }
+    },
+    {
+      "name": "MCP Test Fade Title",
+      "template_path": "/path/to/mcp-test-fade-title.setting",
+      "preview_mp4": "previews_captions/autocaptions_mcp-test-fade-title.mp4",
+      "control_map": {
+        "text": "MCP TEST",
+        "color": null,
+        "font": "Open Sans"
+      }
+    },
+    {
+      "name": "MCP Test Noise",
+      "template_path": "/path/to/mcp-test-noise.setting",
+      "preview_mp4": "previews_captions/autocaptions_mcp-test-noise.mp4",
+      "control_map": {
+        "text": "MCP TEST",
+        "color": null,
+        "font": "Open Sans"
+      }
+    },
+    {
+      "name": "MCP Test Glow",
+      "template_path": "/path/to/mcp-test-glow.setting",
+      "preview_mp4": "previews_captions/autocaptions_mcp-test-glow.mp4",
+      "control_map": {
+        "text": "MCP TEST",
+        "color": null,
+        "font": "Open Sans"
+      }
+    },
+    {
+      "name": "MCP Test Title",
+      "template_path": "/path/to/mcp-test-title.setting",
+      "preview_mp4": "previews_captions/autocaptions_mcp-test-title.mp4",
+      "control_map": {
+        "text": "MCP TEST",
+        "color": null,
+        "font": "Open Sans"
+      }
+    },
+    {
+      "name": "MCP Test Blur",
+      "template_path": "/path/to/mcp-test-blur.setting",
+      "preview_mp4": "previews_captions/autocaptions_mcp-test-blur.mp4",
+      "control_map": {
+        "text": "MCP TEST",
+        "color": null,
+        "font": "Open Sans"
+      }
+    },
+    {
+      "name": "MCP Test Color Tint",
+      "template_path": "/path/to/mcp-test-color-tint.setting",
+      "preview_mp4": "previews_captions/autocaptions_mcp-test-color-tint.mp4",
+      "control_map": {
+        "text": "MCP TEST",
+        "color": null,
+        "font": "Open Sans"
+      }
+    },
+    {
+      "name": "MCP Test Solid Color",
+      "template_path": "/path/to/mcp-test-solid-color.setting",
+      "preview_mp4": "previews_captions/autocaptions_mcp-test-solid-color.mp4",
+      "control_map": {
+        "text": "MCP TEST",
+        "color": null,
+        "font": "Open Sans"
+      }
+    },
+    {
+      "name": "MCP Test Gradient",
+      "template_path": "/path/to/mcp-test-gradient.setting",
+      "preview_mp4": "previews_captions/autocaptions_mcp-test-gradient.mp4",
+      "control_map": {
+        "text": "MCP TEST",
+        "color": null,
+        "font": "Open Sans"
+      }
+    },
+    {
+      "name": "MCP Test Iris",
+      "template_path": "/path/to/mcp-test-iris.setting",
+      "preview_mp4": "previews_captions/autocaptions_mcp-test-iris.mp4",
+      "control_map": {
+        "text": "MCP TEST",
+        "color": null,
+        "font": "Open Sans"
+      }
+    }
+  ]
+}
