@@ -2797,84 +2797,188 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
   }
 
   window.applyRichFormat = function applyRichFormat() {
-    const lines = getPreviewLines();
-    if (!lines.length) return;
-    [lines[0], lines[1]].forEach((el, idx) => {
-      if (!el) return;
-      const sz = idx === 0 ? state.size1 : state.size2;
-      el.style.setProperty("font-size", sz + "px", "important");
-      el.style.setProperty("line-height", String(state.leading), "important");
-      el.style.setProperty("font-weight", state.bold ? "800" : "400", "important");
-      el.style.setProperty("font-style", state.italic ? "italic" : "normal", "important");
-      el.style.setProperty("text-decoration", state.underline ? "underline" : "none", "important");
-      el.style.setProperty("text-transform", state.upper ? "uppercase" : "none", "important");
-      el.style.setProperty("letter-spacing", state.spacing + "px", "important");
-      el.style.setProperty("overflow", "visible", "important");
-      el.style.setProperty("position", "relative", "important");
-      el.style.setProperty("z-index", idx === 1 ? "2" : "1", "important");
-      if (idx === 1) {
-        const overlap = state.leading < 0.95 ? Math.round((state.leading - 0.95) * state.size2 * 0.75) : 0;
-        el.style.setProperty("margin-top", overlap + "px", "important");
-        el.style.setProperty("-webkit-text-stroke", "0px transparent", "important");
-        const wrap = lines[0].parentElement;
-        if (wrap) {
-          const oldSvg = wrap.querySelector("#knockout-svg-preview");
-          if (state.knockout) {
-            lines[0].style.display = "none";
-            lines[1].style.display = "none";
-            wrap.style.setProperty("display", "flex", "important");
-            wrap.style.setProperty("flex-direction", "column", "important");
-            wrap.style.setProperty("justify-content", "center", "important");
-            wrap.style.setProperty("align-items", "center", "important");
-            const cs0 = window.getComputedStyle(lines[0]);
-            const cs1 = window.getComputedStyle(lines[1]);
-            const sz0 = parseFloat(cs0.fontSize) || 22;
-            const sz1 = parseFloat(cs1.fontSize) || 28;
-            const gapY = sz0 + Math.round((state.leading - 0.95) * sz1 * 0.75) + sz1 * 0.72;
-            const hSvg = Math.max(64, Math.round(gapY + sz1 * 0.45));
-            const strokeW = state.koWidth;
-            const svgHtml = `
-              <svg id="knockout-svg-preview" viewBox="0 0 520 ${hSvg}" style="width:100%;height:${hSvg}px;display:block;overflow:visible;margin:-6px auto 2px;">
-                <defs>
-                  <mask id="ko-text-mask">
-                    <rect x="-100" y="-50" width="720" height="${hSvg + 100}" fill="white"/>
-                    <text x="260" y="${Math.round(sz0 * 0.95) + gapY - sz0}" text-anchor="middle"
-                      font-family="${cs1.fontFamily.replace(/"/g, "'")}"
-                      font-size="${sz1}" font-weight="${cs1.fontWeight}" font-style="${cs1.fontStyle}"
-                      fill="black" stroke="black" stroke-width="${strokeW}" stroke-linejoin="round">${lines[1].textContent}</text>
-                  </mask>
-                </defs>
-                <text x="260" y="${Math.round(sz0 * 0.95)}" text-anchor="middle" mask="url(#ko-text-mask)"
-                  font-family="${cs0.fontFamily.replace(/"/g, "'")}"
-                  font-size="${sz0}" font-weight="${cs0.fontWeight}" font-style="${cs0.fontStyle}"
-                  text-decoration="${cs0.textDecoration}"
-                  fill="${cs0.color}">${lines[0].textContent}</text>
-                <text x="260" y="${Math.round(sz0 * 0.95) + gapY - sz0}" text-anchor="middle"
-                  font-family="${cs1.fontFamily.replace(/"/g, "'")}"
-                  font-size="${sz1}" font-weight="${cs1.fontWeight}" font-style="${cs1.fontStyle}"
-                  text-decoration="${cs1.textDecoration}"
-                  fill="${cs1.color}">${lines[1].textContent}</text>
-              </svg>`;
-            if (oldSvg) {
-              oldSvg.outerHTML = svgHtml;
-            } else {
-              wrap.insertAdjacentHTML("afterbegin", svgHtml);
-            }
-          } else {
-            if (oldSvg) oldSvg.remove();
-            lines[0].style.display = "";
-            lines[1].style.display = "";
-          }
-        }
-      }
+    // Aplicar formato solo a la línea activa según targetState
+    const { active, line1, line2, line3, line4, all: allState } = targetState;
+    const rightCol = document.getElementById("top-grid-right");
+    if (!rightCol) return;
+
+    // Determinar qué líneas afectar
+    const targetLines = active === "all" ? [1, 2, 3, 4] : [active];
+
+    // Construir objetos de estilo por línea
+    const styles = {};
+    targetLines.forEach(idx => {
+      const s = { bold: false, italic: false, uppercase: false, underline: false, size: 0, lineHeight: 0, letterSpacing: 0, stroke: 0 };
+      if (idx === 1) Object.assign(s, line1);
+      if (idx === 2) Object.assign(s, line2);
+      if (idx === 3) Object.assign(s, line3);
+      if (idx === 4) Object.assign(s, line4);
+      styles["line" + idx] = s;
     });
-    const box = lines[0].parentElement;
-    if (box) box.style.setProperty("overflow", "visible", "important");
+
+    // Obtener líneas de preview
+    const previewLine1 = document.getElementById("preview-line1");
+    const previewLine2 = document.getElementById("preview-line2");
+
+    // Aplicar estilo a cada línea que esté en el objetivo
+    function setLineStyle(el, s) {
+      if (!el) return;
+      el.style.fontWeight = s.bold ? "800" : "400";
+      el.style.fontStyle = s.italic ? "italic" : "normal";
+      el.style.textDecoration = s.underline ? "underline" : "none";
+      el.style.textTransform = s.uppercase ? "uppercase" : "none";
+      el.style.fontSize = s.size + "px";
+      el.style.lineHeight = s.lineHeight;
+      el.style.letterSpacing = s.letterSpacing + "px";
+      if (s.stroke && s.stroke > 0) {
+        el.style.WebkitTextStroke = s.stroke + "px white transparent";
+      }
+    }
+
+    // Aplicar a preview-line1 si está en objetivo
+    if (targetLines.includes(1) && previewLine1) {
+      setLineStyle(previewLine1, styles.line1);
+    }
+    // Aplicar a preview-line2 si está en objetivo
+    if (targetLines.includes(2) && previewLine2) {
+      setLineStyle(previewLine2, styles.line2);
+    }
+
+    // Actualizar knockout SVG para líneas objetivo
+    const wrap = previewLine1 ? previewLine1.parentElement : null;
+    if (wrap && state.knockout) {
+      // Ocultar/ mostrar según líneas objetivo
+      [previewLine1, previewLine2].forEach((el, i) => {
+        const idx = i + 1;
+        el.style.display = targetLines.includes(idx) ? "none" : "";
+      });
+      wrap.style.display = "flex";
+      wrap.style.flexDirection = "column";
+      wrap.style.justifyContent = "center";
+      wrap.style.alignItems = "center";
+    }
   }
+
 
   function buildToolbar() {
     const rightCol = document.getElementById("top-grid-right");
     if (!rightCol || rightCol.querySelector(".rt-toolbar")) return;
+
+    // --- Selector de objetivo "Editar texto:" ---
+    const targetPillsContainer = document.createElement("div");
+    targetPillsContainer.style.cssText = "display:flex;gap:6px;margin-bottom:8px;";
+    targetPillsContainer.innerHTML = `
+      <div style="display:flex;gap:2px;padding:2px 6px;border:1px solid #cbd5e1;border-radius:20px;background:#f1f5f9;">
+        <span style="font-size:10px;color:#64748b;">Editar texto:</span>
+        <span class="pill active" data-target="1">1·Principal</span>
+        <span class="pill" data-target="2">2·Secundaria</span>
+        <span class="pill" data-target="3">3·Apoyo</span>
+        <span class="pill" data-target="4">4·Detalle</span>
+        <span class="pill" data-target="all">Todas</span>
+      </div>
+    `;
+    // Inyectar antes de la toolbar
+    const toolbarPlaceholder = document.createElement("div");
+    toolbarPlaceholder.style.cssText = "height:24px;";
+    rightCol.insertBefore(targetPillsContainer, rightCol.firstChild);
+    rightCol.insertBefore(toolbarPlaceholder, rightCol.firstChild);
+
+    // Estado de formato por línea: líneas 1-4 y "all"
+    // Cada línea tiene: bold, italic, uppercase, underline, size, lineHeight, letterSpacing, stroke
+    const targetState = {
+      active: 1, // línea activa: 1,2,3,4 o "all"
+      line1: { bold: true, italic: false, uppercase: false, underline: false, size: 22, lineHeight: 1.05, letterSpacing: 0, stroke: 0 },
+      line2: { bold: false, italic: false, uppercase: false, underline: false, size: 32, lineHeight: 1.05, letterSpacing: 0, stroke: 0 },
+      line3: { bold: false, italic: false, uppercase: false, underline: false, size: 28, lineHeight: 1.05, letterSpacing: 0, stroke: 0 },
+      line4: { bold: false, italic: false, uppercase: false, underline: false, size: 24, lineHeight: 1.05, letterSpacing: 0, stroke: 0 },
+      all: { bold: true, italic: false, uppercase: false, underline: false, size: 22, lineHeight: 1.05, letterSpacing: 0, stroke: 0 }
+    };
+
+    // Aplicar formato a la(s) línea(s) activa(s) objetivo
+    function applyFormatToTarget() {
+      const { active, line1, line2, line3, line4, all: allState } = targetState;
+      const rightCol = document.getElementById("top-grid-right");
+      if (!rightCol) return;
+
+      // Determinar qué líneas afectar
+      const targetLines = active === "all" ? [1, 2, 3, 4] : [active];
+
+      // Construir estilos por línea
+      const styles = {};
+      targetLines.forEach(idx => {
+        const s = { bold: false, italic: false, uppercase: false, underline: false, size: 0, lineHeight: 0, letterSpacing: 0, stroke: 0 };
+        if (idx === 1) Object.assign(s, line1);
+        if (idx === 2) Object.assign(s, line2);
+        if (idx === 3) Object.assign(s, line3);
+        if (idx === 4) Object.assign(s, line4);
+        styles[`line${idx}`] = s;
+      });
+
+      // Aplicar estilo a cada línea de preview
+      function setLineStyle(el, s) {
+        if (!el) return;
+        el.style.fontWeight = s.bold ? "800" : "400";
+        el.style.fontStyle = s.italic ? "italic" : "normal";
+        el.style.textDecoration = s.underline ? "underline" : "none";
+        el.style.textTransform = s.uppercase ? "uppercase" : "none";
+        el.style.fontSize = `${s.size}px`;
+        el.style.lineHeight = s.lineHeight;
+        el.style.letterSpacing = `${s.letterSpacing}px`;
+        if (s.stroke && s.stroke > 0) {
+          el.style.WebkitTextStroke = `${s.stroke}px white transparent`;
+        }
+      }
+
+      const previewLine1 = document.getElementById("preview-line1");
+      const previewLine2 = document.getElementById("preview-line2");
+
+      // Aplicar a preview-line1 si está en objetivo
+      if (targetLines.includes(1) && previewLine1) {
+        setLineStyle(previewLine1, styles.line1);
+      }
+      // Aplicar a preview-line2 si está en objetivo
+      if (targetLines.includes(2) && previewLine2) {
+        setLineStyle(previewLine2, styles.line2);
+      }
+
+      // Actualizar knockout SVG para líneas objetivo
+      const wrap = previewLine1 ? previewLine1.parentElement : null;
+      if (wrap && state.knockout) {
+        // Ocultar/ mostrar según líneas objetivo
+        [previewLine1, previewLine2].forEach((el, i) => {
+          const idx = i + 1;
+          el.style.display = targetLines.includes(idx) ? "none" : "";
+        });
+        wrap.style.display = "flex";
+        wrap.style.flexDirection = "column";
+        wrap.style.justifyContent = "center";
+        wrap.style.alignItems = "center";
+      }
+    }
+
+    // Actualizar apariencia visual de las píldoras
+    function updatePillVisuals() {
+      document.querySelectorAll(".pill").forEach(pill => {
+        const t = pill.dataset.target;
+        pill.classList.toggle("active", targetState.active === t || (targetState.active === "all" && t === "all"));
+      });
+    }
+
+    // Manejar clic en píldora - cambiar línea activa
+    targetPillsContainer.querySelectorAll(".pill").forEach(pill => {
+      pill.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const t = pill.dataset.target;
+        // Desactivar todas
+        document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+        // Activar seleccionada
+        pill.classList.add("active");
+        // Actualizar estado
+        targetState.active = t === "all" ? "all" : parseInt(t);
+        updatePillVisuals();
+        applyFormatToTarget();
+      });
+    });
 
     // Ocultar las dos filas viejas de Peso Fuente 1 / 2
     const numInputs = Array.from(rightCol.querySelectorAll('input[type="number"]'));
@@ -2939,49 +3043,88 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
         }
       });
     });
+
+    // Botones B/I/U/AA: aplicar solo a la línea objetivo activa
     bar.querySelectorAll(".rt-btn[data-fmt]").forEach(btn => {
       btn.addEventListener("click", () => {
-        const key = btn.dataset.fmt;
-        state[key] = !state[key];
-        btn.classList.toggle("active", state[key]);
-        applyRichFormat();
+        const key = btn.dataset.fmt; // bold, italic, underline, upper
+        // Toggle solo en la línea activa
+        if (targetState.active === "all") {
+          // Si es "all", aplicar a todas las líneas targetState.all
+          targetState.all[key] = !targetState.all[key];
+          // Propagar a líneas individuales (promedio simple o mantener consistencia)
+          [targetState.line1, targetState.line2, targetState.line3, targetState.line4].forEach(line => {
+            line[key] = targetState.all[key];
+          });
+        } else {
+          const lineKey = `line${targetState.active}`;
+          if (targetState[lineKey]) {
+            targetState[lineKey][key] = !targetState[lineKey][key];
+          }
+        }
+        btn.classList.toggle("active", targetState.active === "all" ? targetState.all[key] : (targetState[`line${targetState.active}`] && targetState[`line${targetState.active}`][key]));
+        applyFormatToTarget();
       });
     });
 
     const sz1Slider = bar.querySelector("#rt-size1-slider");
     const sz1Val = bar.querySelector("#rt-size1-val");
     sz1Slider.addEventListener("input", (e) => { e.stopPropagation();
-      state.size1 = parseInt(sz1Slider.value, 10);
-      sz1Val.textContent = state.size1 + "px";
-      applyRichFormat();
+      if (targetState.active === "all") {
+        targetState.all.size = parseInt(sz1Slider.value, 10);
+        [targetState.line1, targetState.line2, targetState.line3, targetState.line4].forEach(line => line.size = targetState.all.size);
+      } else {
+        const lineKey = `line${targetState.active}`;
+        if (targetState[lineKey]) targetState[lineKey].size = parseInt(sz1Slider.value, 10);
+      }
+      sz1Val.textContent = (targetState.active === "all" ? targetState.all.size : (targetState[`line${targetState.active}`] || {}).size || 0) + "px";
+      applyFormatToTarget();
     });
     const sz2Slider = bar.querySelector("#rt-size2-slider");
     const sz2Val = bar.querySelector("#rt-size2-val");
     sz2Slider.addEventListener("input", (e) => { e.stopPropagation();
-      state.size2 = parseInt(sz2Slider.value, 10);
-      sz2Val.textContent = state.size2 + "px";
-      applyRichFormat();
+      if (targetState.active === "all") {
+        targetState.all.size = parseInt(sz2Slider.value, 10);
+        [targetState.line1, targetState.line2, targetState.line3, targetState.line4].forEach(line => line.size = targetState.all.size);
+      } else {
+        const lineKey = `line${targetState.active}`;
+        if (targetState[lineKey]) targetState[lineKey].size = parseInt(sz2Slider.value, 10);
+      }
+      sz2Val.textContent = (targetState.active === "all" ? targetState.all.size : (targetState[`line${targetState.active}`] || {}).size || 0) + "px";
+      applyFormatToTarget();
     });
 
     const ldSlider = bar.querySelector("#rt-lead-slider");
     const ldVal = bar.querySelector("#rt-lead-val");
     ldSlider.addEventListener("input", (e) => { e.stopPropagation();
-      state.leading = parseFloat(ldSlider.value);
-      ldVal.textContent = state.leading.toFixed(2);
-      applyRichFormat();
+      if (targetState.active === "all") {
+        targetState.all.leading = parseFloat(ldSlider.value);
+        [targetState.line1, targetState.line2, targetState.line3, targetState.line4].forEach(line => line.lineHeight = targetState.all.leading);
+      } else {
+        const lineKey = `line${targetState.active}`;
+        if (targetState[lineKey]) targetState[lineKey].lineHeight = parseFloat(ldSlider.value);
+      }
+      ldVal.textContent = (targetState.active === "all" ? targetState.all.leading : (targetState[`line${targetState.active}`] || {}).lineHeight || 1.05) + "";
+      applyFormatToTarget();
     });
     const spSlider = bar.querySelector("#rt-space-slider");
     const spVal = bar.querySelector("#rt-space-val");
     if (spSlider) {
       spSlider.addEventListener("input", (e) => {
         e.stopPropagation();
-        state.spacing = parseFloat(spSlider.value);
-        spVal.textContent = state.spacing + "px";
-        applyRichFormat();
+        if (targetState.active === "all") {
+          targetState.all.spacing = parseFloat(spSlider.value);
+          [targetState.line1, targetState.line2, targetState.line3, targetState.line4].forEach(line => line.letterSpacing = targetState.all.spacing);
+        } else {
+          const lineKey = `line${targetState.active}`;
+          if (targetState[lineKey]) targetState[lineKey].letterSpacing = parseFloat(spSlider.value);
+        }
+        spVal.textContent = (targetState.active === "all" ? targetState.all.spacing : (targetState[`line${targetState.active}`] || {}).letterSpacing || 0) + "px";
+        applyFormatToTarget();
       });
     }
     [sz1Slider, sz2Slider, ldSlider, spSlider].forEach(sl => {
-      if (sl) sl.addEventListener("change", (e) => { e.stopPropagation(); applyRichFormat(); });
+      if (sl) sl.addEventListener("change", (e) => { e.stopPropagation(); applyFormatToTarget(); });
     });
 
     const koGroup = bar.querySelector("#rt-kow-group");
