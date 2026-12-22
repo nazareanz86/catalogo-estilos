@@ -601,9 +601,12 @@ body {
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:20px">
       <div>
-        <label style="display:block;font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">🎞️ Elegir Video de Referencia</label>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <label style="display:block;font-size:12px;font-weight:700;color:#94a3b8;margin:0;text-transform:uppercase;letter-spacing:0.5px">🎞️ Elegir Video de Referencia</label>
+          <button type="button" id="ref-video-close" onclick="event.preventDefault(); event.stopPropagation(); quitarVideoReferencia();" style="display:none;align-items:center;gap:5px;padding:4px 12px;border-radius:999px;background:linear-gradient(135deg,rgba(239,68,68,0.22),rgba(185,28,28,0.28));border:1px solid rgba(248,113,113,0.55);color:#fecaca;font-size:12px;font-weight:600;text-transform:none;cursor:pointer;">✕ Quitar vídeo</button>
+        </div>
         <div style="display:flex;gap:8px">
-          <input id="ref-video-input" type="file" accept="video/*" style="flex:1;background:#090d16;border:1px solid #374151;border-radius:10px;padding:12px 14px;color:#f8fafc;font-size:13px;cursor:pointer">
+          <input id="ref-video-input" type="file" accept="video/*" style="flex:1;background:#090d16;border:1px solid #374151;border-radius:10px;padding:12px 14px;color:#f8fafc;font-size:13px;cursor:pointer" onchange="document.getElementById('ref-video-close').style.display='inline-flex';">
           <span id="ref-video-name" style="display:none !important;display:flex;align-items:center;height:48px;padding:0 14px;background:#090d16;border:1px solid #1f2937;border-radius:10px;color:#64748b;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Ningún archivo seleccionado</span>
         </div>
       </div>
@@ -636,9 +639,9 @@ body {
   <select id="scanner-sub-style" style="display:block;background:#1e293b;color:#f8fafc;border:1px solid #38bdf8;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:600;cursor:pointer;flex-shrink:0;">
     <option value="replicar">🎬 Replicar subtítulos del video</option>
     <option value="none">🚫 Sin subtítulos</option>
-    <option value="bigdeal">#02 BigDeal Estate</option>
     <option value="kelsie">#0 Kelsie Style</option>
     <option value="dinamicos">#01 Virales Dinámicos</option>
+    <option value="bigdeal">#02 BigDeal Estate</option>
   </select>
 </div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
@@ -3512,6 +3515,26 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
       };
     });
   }
+  // quitarVideoReferencia function
+  window.quitarVideoReferencia = () => {
+    const vidInp = document.getElementById("ref-video-input");
+    const thumb = document.getElementById("scanner-vid-thumb");
+    const icon = document.getElementById("scanner-placeholder-icon");
+    const titleEl = document.getElementById("scanner-status-title");
+    const metaEl = document.getElementById("scanner-status-meta");
+    const closeBtn = document.getElementById("ref-video-close");
+    if (vidInp) vidInp.value = "";
+    if (thumb) {
+      thumb.src = "";
+      thumb.style.display = "none";
+    }
+    if (icon) icon.style.display = "flex";
+    if (titleEl) titleEl.textContent = "Listo para escanear referencia";
+    if (metaEl) metaEl.textContent = "Sube un video y/o audio para detectar duración exacta (+1.5s margen) y enlazar tu tipografía.";
+    if (closeBtn) closeBtn.style.display = "none";
+    // Clear any stored video reference
+    window.currentRefVideo = null;
+  };
 })();
 </script>
 <script id="auto-reset-inputs">
