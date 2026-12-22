@@ -28,50 +28,255 @@
   .close-btn:hover{color:#fff}
   #modal-body{padding:20px}
 
+
+  /* Font dropdown menu control - copied from skill file */
+.vfp-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 240px;
+  overflow-y: auto;
+  background: #0f172a;
+  border: 1px solid #38bdf8;
+  border-radius: 10px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+  z-index: 9999;
+  padding: 4px;
+  scrollbar-width: thin;
+}
+.vfp-menu.open {
+  display: block;
+}
+<style id="equal-top-cards">
+#top-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 20px !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  max-width: 1440px !important;
+  margin: 0 auto 36px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+#top-grid-left, #top-grid-right {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#top-grid-left > section,
+#top-grid-right > div:first-child,
+#top-grid-right > section:first-child {
+  flex: 1 1 auto !important;
+  height: 100% !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  box-sizing: border-box !important;
+}
+#top-grid-left h2, #top-grid-right h2 {
+  margin-top: 0 !important;
+}
 </style>
+<style id="plantillas-hover-active">
+.preset-card, [onclick*="applyPreset"], [onclick*="selectPreset"], [onclick*="cargarPlantilla"], [onclick*="nuevaCombinacion"] {
+  cursor: pointer !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, filter 0.16s ease !important;
+  border: 2px solid transparent !important;
+}
+.preset-card:hover, [onclick*="applyPreset"]:hover, [onclick*="selectPreset"]:hover, [onclick*="cargarPlantilla"]:hover, [onclick*="nuevaCombinacion"]:hover {
+  transform: translateY(-4px) scale(1.03) !important;
+  border-color: rgba(251, 191, 36, 0.85) !important;
+  box-shadow: 0 10px 24px rgba(251, 191, 36, 0.28), 0 0 14px rgba(255, 255, 255, 0.18) !important;
+  filter: brightness(1.08) !important;
+}
+.preset-selected {
+  transform: translateY(-3px) scale(1.02) !important;
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35), 0 12px 26px rgba(56, 189, 248, 0.35) !important;
+}
+</style></style>
 </head>
 <body>
 <header>
-<h1>Catálogo Visual de Estilos</h1>
-<p>Muestras animadas en vivo. Dile a Claude el <strong>número</strong> o nombre del estilo y tu escena.</p>
-</header><div class="top-tools-grid" style="display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 20px !important; align-items: start !important; margin-bottom: 28px !important;">
-  <section id="scanner-ref" style="background:linear-gradient(135deg,#0B1220,#111827);border:1px solid #374151;border-radius:18px;padding:28px;position:relative;overflow:hidden">
-    <div style="position:relative;z-index:1">
-      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
-        <span style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#38bdf8,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:22px">🎬</span>
-        <div>
-          <h2 style="font-size:18px;font-weight:800;color:#60a5fa;margin:0;text-transform:none;letter-spacing:0">Escaner de Video</h2>
-          <p style="font-size:12px;color:#94a3b8;margin:4px 0 0">Analiza video y genera estructura para HyperFrames</p>
+  <h1>Catálogo Visual de Estilos</h1>
+  <p>Muestras animadas en vivo. Dile a Claude el <strong>número</strong> o nombre del estilo y tu escena.</p>
+</header>
+
+<!-- ESCANER DE VIDEO DE REFERENCIA - Sección destacada en la parte superior -->
+<!-- GRID SUPERIOR 2 COLUMNAS: Escáner (izq) + Combinador (der) -->
+<div id="top-grid" style="max-width:1280px;margin:0 auto 42px;grid-template-columns:1fr 1fr !important;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch;margin-bottom:42px;">
+  <div id="top-grid-left" style="min-width:0;">
+<section id="scanner-ref" style="background:linear-gradient(135deg,#0B1220,#111827);border:1px solid #374151;border-radius:18px;padding:28px;margin-bottom:42px;position:relative;overflow:hidden">
+  <div style="position:absolute;top:0;right:0;width:220px;height:220px;background:radial-gradient(circle at top right,rgba(56,189,248,.15),transparent 70%);pointer-events:none"></div>
+  <div style="position:relative;z-index:1">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+      <span style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#38bdf8,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:22px">🎬</span>
+      <div>
+        <h2 style="font-size:20px;font-weight:800;color:#60a5fa;margin:0;text-transform:none;letter-spacing:0">Escaner de Video de Referencia</h2>
+        <p style="font-size:13px;color:#94a3b8;margin:4px 0 0">Analiza segundo a segundo cualquier video y genera estructura para HyperFrames</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:20px">
+      <div>
+        <label style="display:block;font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">🎞️ Elegir Video de Referencia</label>
+        <div style="display:flex;gap:8px">
+          <input id="ref-video-input" type="file" accept="video/*" style="flex:1;background:#090d16;border:1px solid #374151;border-radius:10px;padding:12px 14px;color:#f8fafc;font-size:13px;cursor:pointer">
+          <span id="ref-video-name" style="display:none !important;display:flex;align-items:center;height:48px;padding:0 14px;background:#090d16;border:1px solid #1f2937;border-radius:10px;color:#64748b;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Ningún archivo seleccionado</span>
         </div>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:20px">
-        <div>
-          <label style="display:block;font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">🎞️ Elegir Video</label>
-          <div style="display:flex;gap:8px">
-            <input id="ref-video-input" type="file" accept="video/*" style="flex:1;background:#090d16;border:1px solid #374151;border-radius:10px;padding:12px 14px;color:#f8fafc;font-size:13px;cursor:pointer">
-            <span id="ref-video-name" style="display:flex;align-items:center;height:48px;padding:0 14px;background:#090d16;border:1px solid #1f2937;border-radius:10px;color:#64748b;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Ningún archivo</span>
+  <div id="render-opts" style="margin-top:16px">
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#0f172a;border:1px solid #334155;padding:12px 16px;border-radius:12px;margin-bottom:14px">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:12px;color:#94a3b8;font-weight:600">📐 ORIENTACIÓN:</span>
+        <select id="opt-orient" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer">
+          <option value="vertical">📱 Vertical 9:16 (1080x1920)</option>
+          <option value="horizontal">🖥️ Horizontal 16:9 (1920x1080)</option>
+        </select>
+      </div>
+      
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#1e293b;padding:6px 12px;border-radius:8px;border:1px solid #475569">
+        <input type="checkbox" id="opt-alpha" style="accent-color:#10b981;width:16px;height:16px;cursor:pointer">
+        <span style="font-size:13px;color:#f8fafc;font-weight:600">🏁 Fondo Transparente (Canal Alfa .mov)</span>
+    
+      </label>
+    </div>
+      </div>
+    </div>
+    <div id="scanner-live-card" style="background:rgba(9,13,22,0.72);border:1px solid #1e293b;border-radius:12px;padding:12px 14px;margin:12px 0 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:84px;">
+  <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+    <video id="scanner-vid-thumb" muted playsinline style="display:none;width:62px;height:62px;object-fit:cover;border-radius:8px;border:1px solid #38bdf8;background:#000;"></video>
+    <div id="scanner-placeholder-icon" style="width:46px;height:46px;border-radius:10px;background:rgba(56,189,248,0.12);border:1px dashed rgba(56,189,248,0.35);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🎞️</div>
+    <div style="min-width:0;">
+      <div id="scanner-status-title" style="font-size:13px;font-weight:700;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Listo para escanear referencia</div>
+      <div id="scanner-status-meta" style="font-size:11px;color:#94a3b8;margin-top:3px;">Sube un video y/o audio para detectar duración exacta (+1.5s margen) y enlazar tu tipografía.</div>
+    </div>
+  </div>
+  <select id="scanner-sub-style" style="display:block;background:#1e293b;color:#f8fafc;border:1px solid #38bdf8;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:600;cursor:pointer;flex-shrink:0;">
+    <option value="replicar">🎬 Replicar subtítulos del video</option>
+    <option value="none">🚫 Sin subtítulos</option>
+    <option value="bigdeal">#02 BigDeal Estate</option>
+    <option value="kelsie">#0 Kelsie Style</option>
+    <option value="dinamicos">#01 Virales Dinámicos</option>
+  </select>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <button id="btn-copy-chat" type="button" style="background:#2563eb;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">📋 Copiar para Chat / Code</button>
+      <button id="btn-copy-term" type="button" style="background:#10b981;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">⚡ Abrir Terminal y Ejecutar</button>
+    </div>
+  </div>
+
+      
+    
+
+
+
+    
+  </section>
+</div>
+<div id="top-grid-right" style="min-width:0;">
+<div id="font-combo-panel" style="margin:18px 0;border:1px solid #334155;border-radius:14px;padding:18px;background:#0f172a;box-shadow:0 10px 30px rgba(0,0,0,0.45);">
+      <div style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);padding:12px 16px;border-radius:10px 10px 0 0;margin:-18px -18px 14px -18px;display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-weight:800;font-size:14px;color:#fff;">🔤 Combinador de Fuentes y Subtítulos</span>
+        <span style="font-size:11px;color:#ffe6e6;opacity:.9;">Vista previa en vivo + guardado en localStorage</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px;">
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Fuente 1 (Principal / Display)</label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;">Fuente 2 (Secundaria / Impacto)</label>
+      </div>
+      <div id="font-selectors-container" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px;">
+        <select class="font-selector" data-slot="1" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 10px;font-size:13px;cursor:pointer;width:100%;"></select>
+        <select class="font-selector" data-slot="2" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 10px;font-size:13px;cursor:pointer;width:100%;"></select>
+      </div>
+      <div style="background: #0b1120; border: 1px solid #1e293b; border-radius: 10px; padding: 10px; display: flex; flex-wrap: wrap; gap: 8px;">
+      <button type="button" class="rt-btn active" data-fmt="bold" title="Negrita"><b>B</b></button>
+      <button type="button" class="rt-btn" data-fmt="italic" title="Cursiva"><i>I</i></button>
+      <button type="button" class="rt-btn" data-fmt="underline" title="Subrayado"><u>U</u></button>
+      <button type="button" class="rt-btn" data-fmt="upper" title="Mayúsculas">AA</button>
+      <button type="button" class="rt-btn rt-pop-btn" data-pop="pop-sz" title="Tamaños Texto 1 y 2">🔠 Tamaño</button>
+      <button type="button" class="rt-btn rt-pop-btn" data-pop="pop-ld" title="Interlineado">↕️ Interlineado</button>
+      <button type="button" class="rt-btn rt-pop-btn" data-pop="pop-sp" title="Espaciado entre letras">↔️ Espaciado</button>
+      <button type="button" class="rt-btn" data-fmt="knockout" title="Trazo Invisible al solaparse">✂️ Trazo</button>
+      <div id="pop-sz" class="rt-pop-panel" style="display:none;width:100%;gap:8px;margin-top:4px;flex-wrap:wrap;">
+        <div class="rt-slider-group"><span>Texto 1</span><input type="range" id="rt-size1-slider" min="12" max="48" step="1" value="22"><strong id="rt-size1-val" style="color:#38bdf8;min-width:30px;">22px</strong></div>
+        <div class="rt-slider-group"><span>Texto 2</span><input type="range" id="rt-size2-slider" min="16" max="68" step="1" value="32"><strong id="rt-size2-val" style="color:#38bdf8;min-width:30px;">32px</strong></div>
+      </div>
+      <div id="pop-ld" class="rt-pop-panel" style="display:none;width:100%;margin-top:4px;">
+        <div class="rt-slider-group"><span>↕️ Interlineado</span><input type="range" id="rt-lead-slider" min="0.45" max="2.00" step="0.05" value="1.05"><strong id="rt-lead-val" style="color:#38bdf8;min-width:30px;">1.05</strong></div>
+      </div>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a855f7;font-weight:700;"><div style="width:100%;height:6px;"></div>Fuente 4 (Opcional / Detalle)</label>
+      </div>
+      <div id="font-selectors-container-extra" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px;">
+        <select class="font-selector" data-slot="3" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 10px;font-size:13px;cursor:pointer;width:100%;"></select>
+        <select class="font-selector" data-slot="4" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 10px;font-size:13px;cursor:pointer;width:100%;"></select>
+      </div>
+
+      <div style="margin-bottom:12px;padding:12px;background:#1e293b;border:1px solid #475569;border-radius:8px;">
+        <label style="display:block;font-size:12px;color:#a855f7;font-weight:700;margin-bottom:6px;">✍️ O escribe nombres personalizados (separados por +)</label>
+        <input type="text" id="custom-fonts-input" placeholder="Ej: Bebas Neue + Beautiful Dreams Brush + Inter" style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid #ff1e7a;border-radius:6px;padding:8px 10px;font-size:13px;box-sizing:border-box;">
+      </div>
+
+
+
+      <div style="margin-bottom:14px;">
+        <label style="display:block;font-size:12px;color:#a855f7;font-weight:700;margin-bottom:6px;">👁️ Vista Previa en Vivo (estilo tarjetas Kelsie)</label>
+        <div id="live-font-preview" style="background:#0f172a;border:2px solid #334155;border-radius:10px;padding:16px 12px;min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:all 0.15s;">
+          <div id="preview-line1" style="font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:22px;line-height:0.9;letter-spacing:0.02em;color:#ff1e7a;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Amazing</div>
+          <div id="preview-line2" style="font-family:'Playfair Display',system-ui,sans-serif;font-weight:600;font-size:28px;line-height:0.9;letter-spacing:-0.03em;color:#fff;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">GRACE</div>
+          <div id="preview-label" style="font-size:10px;font-weight:800;color:#94a3b8;margin-top:6px;letter-spacing:0.04em;">AMAZING GRACE</div>
+        </div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <div style="font-size:12px;font-weight:700;color:#a855f7;margin-bottom:8px;">🎯 Plantillas predefinidas</div>
+        <div id="kelsie-font-cards" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;margin-top:8px;">
+          <div class="font-preview-card" data-combo="Amazing GRACE" style="cursor:pointer;background:#f4f4ee;color:#dc2626;border:2px solid #ff1e7a;border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s;" onclick="setTemplateFont('Playfair Display','Amazing GRACE','Playfair Display',600);">
+            <div style="font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:16px;line-height:0.85;letter-spacing:0.02em;color:#78350f;">Amazing</div>
+            <div style="font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:20px;line-height:0.9;letter-spacing:-0.02em;">GRACE</div>
+            <div style="font-size:10px;font-weight:800;color:#78350f;margin-top:4px;letter-spacing:0.04em;">Playfair Display + Serif</div>
+          </div>
+          <div class="font-preview-card" data-combo="Viral IMPACT" style="cursor:pointer;background:#18181b;color:#ffe600;border:2px solid #334155;border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s;" onclick="setTemplateFont('Impact','Viral IMPACT','Impact',900);">
+            <div style="font-family:'Impact',sans-serif;font-weight:900;font-size:18px;line-height:0.8;letter-spacing:-0.03em;color:#ffffff;">Viral</div>
+            <div style="font-family:'Impact',sans-serif;font-weight:900;font-size:22px;line-height:0.9;letter-spacing:-0.04em;">IMPACT</div>
+            <div style="font-size:10px;font-weight:800;color:#94a3b8;margin-top:4px;letter-spacing:0.04em;">Impact + Vibrant</div>
+          </div>
+          <div class="font-preview-card" data-combo="FUTURO TECH 27" style="cursor:pointer;background:#0f172a;color:#00d4ff;border:2px solid #334155;border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s;" onclick="setTemplateFont('Montserrat','FUTURO TECH 27','Montserrat',700);">
+            <div style="font-family:'Montserrat',system-ui,sans-serif;font-weight:700;font-size:14px;line-height:0.9;letter-spacing:0.01em;color:#00e676;">FUTURO</div>
+            <div style="font-family:'Montserrat',system-ui,sans-serif;font-weight:700;font-size:22px;line-height:0.9;letter-spacing:0.01em;">TECH 27</div>
+            <div style="font-size:10px;font-weight:800;color:#cbd5e1;margin-top:4px;letter-spacing:0.04em;">Montserrat + Tech</div>
+          </div>
+          <div class="font-preview-card" data-combo="Editorial GLOW" style="cursor:pointer;background:#fef3c7;color:#92400e;border:2px solid #f59e0b;border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s;" onclick="setTemplateFont('Georgia','Editorial GLOW','Georgia',400);">
+            <div style="font-family:'Georgia',serif;font-style:italic;font-size:16px;line-height:0.85;letter-spacing:0.02em;color:#78350f;">Editorial</div>
+            <div style="font-family:'Georgia',serif;font-weight:400;font-size:22px;line-height:0.88;letter-spacing:-0.03em;">GLOW</div>
+            <div style="font-size:10px;font-weight:800;color:#92400e;margin-top:4px;letter-spacing:0.04em;">Georgia + Serif</div>
+          </div>
+          <div id="btn-new-combo-card-modal" class="font-preview-card" style="cursor:pointer;background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);color:#fff;border:2px dashed rgba(255,255,255,0.5);border-radius:8px;padding:10px 6px;text-align:center;transition:transform 0.15s,background 0.2s;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:90px;">
+            <span style="font-size:20px;line-height:1;">➕</span>
+            <span style="font-weight:900;font-size:12px;letter-spacing:0.02em;margin-top:4px;">Nueva<br>Combinación</span>
           </div>
         </div>
       </div>
-      <div style="display:flex;gap:10px;margin-top:20px">
-        <button onclick="window.open('claude-code://')" style="background:#2563eb;color:#fff;border:none;border-radius:8px;padding:10px 16px;font-size:12px;cursor:pointer">Abrir Claude Code</button>
-        <button onclick="window.open('claude://')" style="background:#4f46e5;color:#fff;border:none;border-radius:8px;padding:10px 16px;font-size:12px;cursor:pointer">Abrir Claude Chat</button>
+
+      <div style="margin-bottom:14px;">
+        <label style="display:block;font-size:12px;color:#a855f7;font-weight:700;margin-bottom:6px;">💾 Nombre para guardar esta combinación</label>
+        <input type="text" id="combo-name-input" placeholder="Ej: Mi Combo Épico" style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:8px 10px;font-size:13px;box-sizing:border-box;">
       </div>
-    </div>
-  </section>
-  <div id="col-combinador" style="display:flex;flex-direction:column;gap:16px;">
-    <div id="font-combo-panel" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);border-radius:12px;padding:16px;box-shadow:0 4px 12px rgba(0,0,0,0.3);">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
-        <span style="font-weight:800;font-size:14px;color:#fff;">🔤 Combinador de Fuentes</span>
+
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button id="save-font-combo" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-weight:900;font-size:13px;cursor:pointer;">💾 Guardar Combinación</button>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px;">
-        <select class="font-selector" style="padding:10px 12px;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#f8fafc;font-size:13px;"></select>
-        <select class="font-selector" style="padding:10px 12px;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#f8fafc;font-size:13px;"></select>
-      </div>
-      <div style="margin-top:12px;padding-top:12px;border-top:1px solid #ff1e7a">
-        <div id="live-font-preview" style="background:#0f172a;border:2px solid #334155;border-radius:10px;padding:16px 12px;min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
-          <div id="preview-line1" style="font-family:Georgia,serif;font-style:italic;font-size:22px;color:#ff1e7a;">Amazing</div>
-          <div id="preview-line2" style="font-family:Impact,sans-serif;font-weight:900;font-size:28px;color:#fff;">GRACE</div>
+    </div></div>
+</div>
+</div>
+
+
+<div id="preview-line2" style="font-family:Impact,sans-serif;font-weight:900;font-size:28px;color:#fff;">GRACE</div>
         </div>
       </div>
     </div>
@@ -88,10 +293,6 @@
 <div class="card subtitulo-card" onclick="const mText=document.getElementById('m-text'); if(mText){mText.dataset.userTyped='false';} document.getElementById('user-copy-input')?.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';}; document.getElementById('m-title').textContent='#01 · Virales Dinámicos'; updatePrompt();" style="cursor:pointer"><div class="preview" style="background:linear-gradient(135deg,#1e1b4b,#0f172a);display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:16px"><span class="tag">#01</span><span style="background:#38bdf8;color:#0f172a;font-weight:700;font-size:9px;padding:4px 8px;border-radius:6px">DINÁMICO</span><span style="background:#22c55e;color:#fff;font-weight:700;font-size:9px;padding:4px 8px;border-radius:6px">TARJETAS</span></div><div class="info"><h3>Subtítulos Virales Dinámicos</h3><p>Tarjetas editoriales, zona segura Meta 1080×1920</p></div></div>
 <!-- Card #02 - BigDeal Estate -->
 <div class="card subtitulo-card" onclick="const mText=document.getElementById('m-text'); if(mText){mText.dataset.userTyped='false';} document.getElementById('user-copy-input')?.value=''; const pm=document.getElementById('prompt-modal'); if(pm){pm.classList.add('open');pm.style.cssText='display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important';}; document.getElementById('m-title').textContent='#02 · BigDeal Estate'; updatePrompt();" style="cursor:pointer"><div class="preview" style="background:url('img/bigdeal-estate-editorial.jpg') center/cover no-repeat;position:relative"><span class="tag">#02</span><div style="position:absolute;inset:0;background:rgba(0,0,0,0.45)"></div><div style="position:absolute;bottom:8px;left:8px;right:8px;color:#fff;font-size:10px;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,0.8)">Imanol & Olatz · BigDeal Estate</div></div><div class="info"><h3>BigDeal Estate · Editorial Jerárquico</h3><p>Plantilla Text+ en DaVinci: texto grande + pequeño</p></div></div>
-</div></div></div>
-<div style="display: flex; justify-content: center; gap: 16px; margin: 16px 0 24px 0;">
-  <button id="btn-hyperframes" onclick="showTab('hyperframes')" style="background: linear-gradient(135deg, #0284c7, #0ea5e9); border: 1px solid #38bdf8; color: #ffffff; font-weight: 700; border-radius: 10px; padding: 12px 24px; transition: all 0.25s ease; cursor: pointer;">Estilos HyperFrames</button>
-  <button id="btn-autocaptions" onclick="showTab('autocaptions')" style="background: linear-gradient(135deg, #c2410c, #ea580c); border: 1px solid #fb923c; color: #ffffff; font-weight: 700; border-radius: 10px; padding: 12px 24px; transition: all 0.25s ease; cursor: pointer;">AutoCaptions DaVinci</button>
 </div>
 <div id="tab-hyperframes" style="display: block;">
 <h2 style="margin:34px 0 18px;font-size:14px;letter-spacing:1.5px;color:#60a5fa;text-transform:uppercase;font-weight:700">Estilos Artísticos (Animation-Styles)</h2>
@@ -118,7 +319,7 @@
 <div class="card"><div class="preview" style="background:#09090b"><span class="tag">#15</span><span style="border:1px solid #ef4444;color:#ef4444;font-size:11px;font-weight:800;padding:5px 10px">EVIDENCE #15</span></div><div class="info"><h3>3D True Crime</h3><p>Estética documental oscura y reconstrucción atmosférica.</p></div></div>
 <div class="card" onclick="document.getElementById('m-title').textContent='#16 · Editorial UI'; updateModalPrompt();"><div class="preview" style="background:#1e1b4b"><span class="tag">#16</span><span style="background:#facc15;color:#0f172a;font-weight:900;font-size:12px;padding:6px 12px;transform:rotate(-3deg)">COLLAGE</span></div><div class="info"><h3>Editorial UI</h3><p>Cuadrícula infinita móvil, tarjetas macOS con salto elástico.</p></div></div>
 <div class="card" onclick="document.getElementById('m-title').textContent='#17 · [Style Name]'; updateModalPrompt();"><div class="preview" style="background:#1e1b4b"><span class="tag">#17</span></div><div class="info"><h3>[Style Name]</h3><p>[Style Description]</p></div></div>
-<div class="card" onclick="document.getElementById('m-title').textContent='#18 · Founderz'; updateModalPrompt();"><div class="preview" style="background:#FFFFFF;flex-direction:column;gap:6px"><span class="tag">#18</span><span style="background:#EEEDFA;border:2px solid #584EC8;border-radius:8px;padding:4px 10px;color:#1D1B2E;font-weight:900;font-size:10px">UI REAL + CURSOR</span><span style="background:#A3D9C5;color:#1D1B2E;font-weight:900;font-size:9px;padding:2px 8px;border-radius:5px">CABLES & NODOS</span></div><div class="info"><h3>Founderz</h3><p>Horizontal 1920×1080 sobre fondo blanco, tarjetas con píldora violeta cabalgada, logos oficiales multicolores y cables punteados en flujo.</p></div></div>
+<div class="card" onclick="document.getElementById('m-title').textContent='#18 · Founderz'; updateModalPrompt();"><div class="preview" style="background: rgba(15, 23, 42, 0.72); color: #f8fafc;flex-direction:column;gap:6px"><span class="tag">#18</span><span style="background:#EEEDFA;border:2px solid #584EC8;border-radius:8px;padding:4px 10px;color:#1D1B2E;font-weight:900;font-size:10px">UI REAL + CURSOR</span><span style="background:#A3D9C5;color:#1D1B2E;font-weight:900;font-size:9px;padding:2px 8px;border-radius:5px">CABLES & NODOS</span></div><div class="info"><h3>Founderz</h3><p>Horizontal 1920×1080 sobre fondo blanco, tarjetas con píldora violeta cabalgada, logos oficiales multicolores y cables punteados en flujo.</p></div></div>
 <div class="card" onclick="document.getElementById('m-title').textContent='#19 · Blueprint Editorial'; updateModalPrompt();"><div class="preview" style="background:#F5F2EB;background-image:linear-gradient(rgba(20,20,19,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(20,20,19,.12) 1px,transparent 1px);background-size:16px 16px;flex-direction:column;gap:6px"><span class="tag">#19</span><span style="background:#141413;border:1px solid #FF5500;border-radius:6px;padding:4px 10px;color:#F5F2EB;font-weight:900;font-size:10px">BLUEPRINT</span><span style="background:#FF5500;color:#fff;font-weight:900;font-size:9px;padding:2px 8px;border-radius:5px">PDOOM EDITORIAL</span></div><div class="info"><h3>Blueprint Editorial (pdoom)</h3><p>Fondo papel hueso #F5F2EB con cuadrícula técnica, tinta negra #141413, acento naranja señal #FF5500, grano fílmico y tipografías Cormorant y Archivo.</p></div></div>
 <div class="card" onclick="document.getElementById('m-title').textContent='#20 · Viral Corporativo (Alpha)'; updateModalPrompt();"><div class="preview" style="background-color:#0f172a;background-image:linear-gradient(45deg,#1e293b 25%,transparent 25%),linear-gradient(-45deg,#1e293b 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1e293b 75%),linear-gradient(-45deg,transparent 75%,#1e293b 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0;flex-direction:column;gap:6px"><span class="tag">#20</span><span style="background:rgba(37,99,235,0.28);backdrop-filter:blur(8px);border:1px solid rgba(56,189,248,0.6);border-radius:8px;padding:4px 10px;color:#fff;font-weight:900;font-size:10px;box-shadow:0 4px 12px rgba(0,0,0,0.4)">GLASS + ORBIT + UI</span><span style="background:#10b981;color:#052e16;font-weight:900;font-size:9px;padding:2px 8px;border-radius:5px">ALPHA PRORES 4444</span></div><div class="info"><h3>Viral Corporativo (Alpha)</h3><p>Overlay 100% transparente (.mov ProRes 4444) para Pista V2 en DaVinci: glass-widgets, backdrop-word, claude-ui, orbit, phone-fan y comment-box.</p></div></div>
 <div class="card" onclick="document.getElementById('m-title').textContent='#21 · Documental Paper Cut'; updateModalPrompt();"><div class="preview" style="background-color:#0f172a;background-image:linear-gradient(45deg,#1e293b 25%,transparent 25%),linear-gradient(-45deg,#1e293b 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1e293b 75%),linear-gradient(-45deg,transparent 75%,#1e293b 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0;flex-direction:column;gap:6px"><span class="tag">#21</span><span style="background:rgba(37,99,235,0.28);backdrop-filter:blur(8px);border:1px solid rgba(56,189,248,0.6);border-radius:8px;padding:4px 10px;color:#fff;font-weight:900;font-size:10px;box-shadow:0 4px 12px rgba(0,0,0,0.4)">STOP MOTION</span><span style="background:#10b981;color:#052e16;font-weight:900;font-size:9px;padding:2px 8px;border-radius:5px">PAPER CUT</span></div><div class="info"><h3>#21 Documental Paper Cut</h3><p>Stop-motion 15fps, papel rasgado, grabados vintage, sellos y SFX.</p></div></div>
@@ -145,7 +346,7 @@
 </select>
 </div>
 </div>
-<div class="card"><div class="preview" style="background:#FFFFFF;flex-direction:column;gap:6px"><span class="tag">#18</span><span style="background:#EEEDFA;border:2px solid #584EC8;border-radius:8px;padding:4px 10px;color:#1D1B2E;font-weight:900;font-size:10px">UI REAL + CURSOR</span><span style="background:#A3D9C5;color:#1D1B2E;font-weight:900;font-size:9px;padding:2px 8px;border-radius:5px">CABLES & NODOS</span></div><div class="info"><h3>Founderz</h3><p>Horizontal 1920×1080 sobre fondo blanco, tarjetas con píldora violeta cabalgada, logos oficiales multicolores y cables punteados en flujo.</p></div></div>
+<div class="card"><div class="preview" style="background: rgba(15, 23, 42, 0.72); color: #f8fafc;flex-direction:column;gap:6px"><span class="tag">#18</span><span style="background:#EEEDFA;border:2px solid #584EC8;border-radius:8px;padding:4px 10px;color:#1D1B2E;font-weight:900;font-size:10px">UI REAL + CURSOR</span><span style="background:#A3D9C5;color:#1D1B2E;font-weight:900;font-size:9px;padding:2px 8px;border-radius:5px">CABLES & NODOS</span></div><div class="info"><h3>Founderz</h3><p>Horizontal 1920×1080 sobre fondo blanco, tarjetas con píldora violeta cabalgada, logos oficiales multicolores y cables punteados en flujo.</p></div></div>
 <div class="card"><div class="preview" style="background:#F5F2EB;background-image:linear-gradient(rgba(20,20,19,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(20,20,19,.12) 1px,transparent 1px);background-size:16px 16px;flex-direction:column;gap:6px"><span class="tag">#19</span><span style="background:#141413;border:1px solid #FF5500;border-radius:6px;padding:4px 10px;color:#F5F2EB;font-weight:900;font-size:10px">BLUEPRINT</span><span style="background:#FF5500;color:#fff;font-weight:900;font-size:9px;padding:2px 8px;border-radius:5px">PDOOM EDITORIAL</span></div><div class="info"><h3>Blueprint Editorial (pdoom)</h3><p>Fondo papel hueso #F5F2EB con cuadrícula técnica, tinta negra #141413, acento naranja señal #FF5500, grano fílmico y tipografías Cormorant y Archivo.</p></div></div>
 <div class="card" onclick="const prompt='Usa ~/.claude/skills/estilo-20-viral-corporativo.md (Estilo #20 Viral Corporativo). Genera una capa transparente en ProRes 4444 (.mov con canal alfa) alternando módulos de alta retención (glass-widgets, backdrop-word, claude-ui, phone-fan, orbit, white-collage, comment-box, dot-reveal y digital-zoom) sincronizada con mi audio: '; const ta=document.querySelector('textarea'); ta.value=prompt;"><div class="preview" style="background-color:#0f172a;background-image:linear-gradient(45deg,#1e293b 25%,transparent 25%),linear-gradient(-45deg,#1e293b 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1e293b 75%),linear-gradient(-45deg,transparent 75%,#1e293b 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0;flex-direction:column;gap:6px"><span class="tag">#20</span><span style="background:rgba(37,99,235,0.28);backdrop-filter:blur(8px);border:1px solid rgba(56,189,248,0.6);border-radius:8px;padding:4px 10px;color:#fff;font-weight:900;font-size:10px;box-shadow:0 4px 12px rgba(0,0,0,0.4)">GLASS + ORBIT + UI</span><span style="background:#10b981;color:#052e16;font-weight:900;font-size:9px;padding:2px 8px;border-radius:5px">ALPHA PRORES 4444</span></div><div class="info"><h3>Viral Corporativo (Alpha)</h3><p>Overlay 100% transparente (.mov ProRes 4444) para Pista V2 en DaVinci: glass-widgets, backdrop-word, claude-ui, orbit, phone-fan y comment-box.</p></div></div>
 <div class="card" onclick="if(event.target.tagName==='SELECT')return; const sc=document.getElementById('sel-papel-scene').value; const prompt='Usa /ponytail y /papel-documental. Crea una animación en estilo #21 Documental Paper Cut (stop-motion 15fps, papel rasgado, grabados vintage, sellos y SFX)'+(sc==='COMPLETO'?' encadenando varias escenas sincronizadas con mi audio':' usando la escena '+sc)+'.'; const ta=document.querySelector('textarea'); ta.value=prompt;">
