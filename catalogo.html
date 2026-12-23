@@ -5313,20 +5313,22 @@ body.light-mode .lm-subtext { color: #475569 !important; }
         el.querySelectorAll('*').forEach(c => c.style.setProperty('color', '#ffffff', 'important'));
       }
 
-      // 2. Cabecera Escaner de Video (degradado azul-indigo en Modo Claro, intacto en Modo Oscuro)
-      if (txt.includes('Escaner de Video') && txt.includes('HyperFrames') && el.offsetHeight > 45 && el.offsetHeight < 135 && el.offsetWidth < 740) {
+      // 2. Solo el recuadro compacto del titulo "Escaner de Video de Referencia" con radial-gradient suave en Modo Claro
+      if (/^Escaner de Video de Referencia$/i.test(txt) && el.offsetHeight > 18 && el.offsetHeight < 75 && el.children.length <= 1) {
         if (esLight) {
-          el.style.setProperty('background', 'linear-gradient(135deg, #2563eb 0%, #3b82f6 52%, #6366f1 100%)', 'important');
-          el.style.setProperty('border-radius', '14px', 'important');
-          el.style.setProperty('padding', '14px 18px', 'important');
+          el.style.setProperty('background', 'radial-gradient(circle at 18% 25%, #60a5fa 0%, #3b82f6 58%, #6366f1 100%)', 'important');
+          el.style.setProperty('border-radius', '12px', 'important');
+          el.style.setProperty('padding', '8px 16px', 'important');
+          el.style.setProperty('display', 'inline-block', 'important');
+          el.style.setProperty('box-shadow', '0 6px 16px rgba(59, 130, 246, 0.24), inset 0 1px 0 rgba(255,255,255,0.45)', 'important');
           el.style.setProperty('color', '#ffffff', 'important');
-          el.querySelectorAll('*').forEach(c => c.style.setProperty('color', '#ffffff', 'important'));
         } else {
           el.style.removeProperty('background');
           el.style.removeProperty('border-radius');
           el.style.removeProperty('padding');
+          el.style.removeProperty('display');
+          el.style.removeProperty('box-shadow');
           el.style.removeProperty('color');
-          el.querySelectorAll('*').forEach(c => c.style.removeProperty('color'));
         }
       }
 
