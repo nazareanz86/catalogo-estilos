@@ -5874,5 +5874,78 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 })();
 </script>
 
+
+<style id="fix-guardar-combo-claro">
+  /* 1. Quitar el recuadro blanco envolvente de la fila Guardar Combinación en Modo Claro */
+  body.light-mode .fila-guardar-limpia {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  /* 2. Botón Guardar Combinación con degradado cálido y texto blanco nítido en Modo Claro */
+  body.light-mode .btn-guardar-calido {
+    background: linear-gradient(135deg, #e11d48 0%, #f43f5e 48%, #f97316 100%) !important;
+    background-color: #f43f5e !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 6px 16px rgba(244, 63, 94, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+  body.light-mode .btn-guardar-calido * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+</style>
+<script id="fix-guardar-combo-claro-js">
+(function() {
+  function ajustarFilaGuardar() {
+    const esLight = document.body.classList.contains('light-mode');
+    document.querySelectorAll('button').forEach(btn => {
+      if (btn.closest('[id*="modal"], [class*="modal"]')) return;
+      const txt = (btn.textContent || '').replace(/\s+/g, ' ').trim();
+      if (/Guardar Combinaci/i.test(txt) && btn.offsetHeight > 24 && btn.offsetHeight < 70) {
+        btn.classList.add('btn-guardar-calido');
+        if (esLight) {
+          btn.style.setProperty('background', 'linear-gradient(135deg, #e11d48 0%, #f43f5e 48%, #f97316 100%)', 'important');
+          btn.style.setProperty('color', '#ffffff', 'important');
+          btn.style.setProperty('-webkit-text-fill-color', '#ffffff', 'important');
+          btn.style.setProperty('border', '1px solid rgba(255, 255, 255, 0.35)', 'important');
+        } else {
+          btn.style.removeProperty('background');
+          btn.style.removeProperty('color');
+          btn.style.removeProperty('-webkit-text-fill-color');
+          btn.style.removeProperty('border');
+        }
+
+        const fila = btn.parentElement;
+        if (fila && fila.offsetHeight < 95 && fila.offsetWidth < 760) {
+          fila.classList.add('fila-guardar-limpia');
+          if (esLight) {
+            fila.style.setProperty('background', 'transparent', 'important');
+            fila.style.setProperty('border', 'none', 'important');
+            fila.style.setProperty('box-shadow', 'none', 'important');
+          } else {
+            fila.style.removeProperty('background');
+            fila.style.removeProperty('border');
+            fila.style.removeProperty('box-shadow');
+          }
+        }
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ajustarFilaGuardar);
+  else ajustarFilaGuardar();
+  setTimeout(ajustarFilaGuardar, 250);
+  setTimeout(ajustarFilaGuardar, 600);
+  document.addEventListener('click', e => {
+    if (e.target && e.target.id === 'theme-toggle-btn') setTimeout(ajustarFilaGuardar, 20);
+  });
+})();
+</script>
+
 </body>
 </html>
