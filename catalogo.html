@@ -7619,5 +7619,20 @@ document.addEventListener('click', function(e) {
 }, true);
 </script>
 
+
+<script id="redirect-ac-clean">
+(function() {
+  document.addEventListener('click', function(e) {
+    const el = e.target.closest('button, a, div');
+    if (!el || el.children.length > 2) return;
+    if (/AutoCaptions DaVinci/i.test(el.textContent || '') && (el.tagName === 'BUTTON' || el.tagName === 'A' || el.id === 'btn-tab-autocaptions')) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.location.href = 'autocaptions.html';
+    }
+  }, true);
+})();
+</script>
+
 </body>
 </html>
