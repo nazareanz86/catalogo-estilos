@@ -746,7 +746,7 @@ body {
       </div>
 
       <div style="margin-bottom:14px;">
-        <label style="display:block;font-size:12px;color:#a855f7;font-weight:700;margin-bottom:6px;">💾 Nombre para guardar esta combinación</label>
+        <label style="display:block;font-size:12px;color:#a855f7;font-weight:700;margin-bottom:6px;"><div style="margin-top:16px;margin-bottom:6px;display:block;">💾 Nombre para guardar esta combinación</div></label>
         <input type="text" id="combo-name-input" placeholder="Ej: Mi Combo Épico" style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:8px 10px;font-size:13px;box-sizing:border-box;">
       </div>
 
@@ -4883,46 +4883,42 @@ window.limpiarVideoReferencia = limpiarVideoReferencia;
 </script>
 
 
-<script id="combinaciones-circulo-cromatico">
+
+<script id="cromatico-solo-tarjetas">
 (function() {
-  const PALETA_CROMATICA = [
-    'linear-gradient(135deg, #be123c 0%, #881337 100%)', // Rojo Carmesí
-    'linear-gradient(135deg, #c2410c 0%, #7c2d12 100%)', // Naranja Terracota
-    'linear-gradient(135deg, #b45309 0%, #78350f 100%)', // Ámbar Dorado
-    'linear-gradient(135deg, #4d7c0f 0%, #365314 100%)', // Verde Lima Profundo
-    'linear-gradient(135deg, #047857 0%, #064e3b 100%)', // Esmeralda
-    'linear-gradient(135deg, #0f766e 0%, #115e59 100%)', // Turquesa / Teal
-    'linear-gradient(135deg, #0369a1 0%, #0c4a6e 100%)', // Azul Cielo Intenso
-    'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)', // Azul Cobalto
-    'linear-gradient(135deg, #4338ca 0%, #312e81 100%)', // Índigo
-    'linear-gradient(135deg, #6d28d9 0%, #4c1d95 100%)', // Violeta Real
-    'linear-gradient(135deg, #a21caf 0%, #701a75 100%)', // Púrpura Fucsia
-    'linear-gradient(135deg, #be185d 0%, #831843 100%)'  // Magenta
+  const PALETA = [
+    'linear-gradient(135deg, #be123c 0%, #881337 100%)',
+    'linear-gradient(135deg, #c2410c 0%, #7c2d12 100%)',
+    'linear-gradient(135deg, #b45309 0%, #78350f 100%)',
+    'linear-gradient(135deg, #4d7c0f 0%, #365314 100%)',
+    'linear-gradient(135deg, #047857 0%, #064e3b 100%)',
+    'linear-gradient(135deg, #0f766e 0%, #115e59 100%)',
+    'linear-gradient(135deg, #0369a1 0%, #0c4a6e 100%)',
+    'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)',
+    'linear-gradient(135deg, #4338ca 0%, #312e81 100%)',
+    'linear-gradient(135deg, #6d28d9 0%, #4c1d95 100%)',
+    'linear-gradient(135deg, #a21caf 0%, #701a75 100%)',
+    'linear-gradient(135deg, #be185d 0%, #831843 100%)'
   ];
 
-  function colorearCombinaciones() {
-    // Buscar tarjetas de plantillas/combinaciones guardadas (excluyendo las 4 base si ya tienen color)
-    const grids = document.querySelectorAll('[id*="preset"], [id*="combo"], [id*="combinacion"], [class*="preset-grid"]');
-    grids.forEach(grid => {
-      const cards = Array.from(grid.children).filter(el => el.tagName === 'DIV' || el.tagName === 'BUTTON');
-      cards.forEach((card, idx) => {
-        if (idx >= 4 || !card.dataset.cromaticoApplied) {
-          // Si es una combinación nueva (índice >= 4) o no tiene degradado vibrante aún
-          if (idx >= 4) {
-            const bg = PALETA_CROMATICA[(idx - 4) % PALETA_CROMATICA.length];
-            card.style.setProperty('background', bg, 'important');
-            card.style.setProperty('border-color', 'rgba(255,255,255,0.22)', 'important');
-            card.dataset.cromaticoApplied = '1';
-          }
-        }
-      });
+  function pintarSoloTarjetasNuevas() {
+    const nuevaBtn = Array.from(document.querySelectorAll('div, button')).find(el =>
+      el.children.length <= 3 && /Nueva\s*Combinaci/i.test(el.textContent || '') && el.offsetHeight > 40 && el.offsetHeight < 180
+    );
+    if (!nuevaBtn || !nuevaBtn.parentElement) return;
+    const grid = nuevaBtn.parentElement;
+    const tarjetas = Array.from(grid.children).filter(el => el !== nuevaBtn && (el.tagName === 'DIV' || el.tagName === 'BUTTON'));
+    tarjetas.forEach((card, idx) => {
+      if (idx >= 4 && !card.dataset.cromaticoDone) {
+        card.style.setProperty('background', PALETA[(idx - 4) % PALETA.length], 'important');
+        card.dataset.cromaticoDone = '1';
+      }
     });
   }
 
-  // Observar automáticamente cuando se agregue o guarde una nueva combinación
-  const obs = new MutationObserver(() => colorearCombinaciones());
+  const obs = new MutationObserver(pintarSoloTarjetasNuevas);
   function init() {
-    colorearCombinaciones();
+    pintarSoloTarjetasNuevas();
     obs.observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
