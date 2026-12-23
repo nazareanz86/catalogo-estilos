@@ -4926,5 +4926,114 @@ window.limpiarVideoReferencia = limpiarVideoReferencia;
 })();
 </script>
 
+
+<!-- THEME-SWITCHER-CLARO-OSCURO -->
+<style id="theme-claro-oscuro-css">
+  #theme-toggle-btn {
+    position: fixed;
+    top: 14px;
+    right: 18px;
+    z-index: 9999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(15, 23, 42, 0.88);
+    color: #f8fafc;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    transition: all 0.2s ease;
+  }
+  #theme-toggle-btn:hover {
+    transform: translateY(-1px);
+    border-color: #38bdf8;
+  }
+
+  /* MODO CLARO */
+  body.light-mode {
+    background: #f1f5f9 !important;
+    background-image: none !important;
+    color: #0f172a !important;
+  }
+  body.light-mode #theme-toggle-btn {
+    background: rgba(255, 255, 255, 0.92);
+    color: #0f172a;
+    border-color: #cbd5e1;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+  }
+  body.light-mode .card,
+  body.light-mode [class*="card"],
+  body.light-mode [class*="panel"],
+  body.light-mode section {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06) !important;
+  }
+  /* Preservar tarjetas de vista previa oscuras y tarjetas con degradados cromaticos */
+  body.light-mode [data-cromatico-done="1"],
+  body.light-mode [data-cromatico-locked="1"],
+  body.light-mode .preview-box,
+  body.light-mode [id*="preview-box"],
+  body.light-mode [id*="live-preview"] {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+  }
+  body.light-mode h1,
+  body.light-mode h2,
+  body.light-mode h3,
+  body.light-mode h4,
+  body.light-mode label,
+  body.light-mode p,
+  body.light-mode span:not([style*="color"]) {
+    color: #1e293b;
+  }
+  body.light-mode input[type="text"],
+  body.light-mode input[type="number"],
+  body.light-mode input[type="file"],
+  body.light-mode select,
+  body.light-mode textarea {
+    background-color: #f8fafc !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+  body.light-mode .rt-slider-group {
+    background-color: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+</style>
+
+<button type="button" id="theme-toggle-btn" title="Cambiar entre Modo Claro y Modo Oscuro">☀️ Modo Claro</button>
+
+<script id="theme-claro-oscuro-js">
+(function() {
+  const btn = document.getElementById('theme-toggle-btn');
+  function aplicarTema(modo) {
+    if (modo === 'light') {
+      document.body.classList.add('light-mode');
+      btn.textContent = '🌙 Modo Oscuro';
+    } else {
+      document.body.classList.remove('light-mode');
+      btn.textContent = '☀️ Modo Claro';
+    }
+  }
+  const guardado = localStorage.getItem('catalogo_theme_mode') || 'dark';
+  aplicarTema(guardado);
+
+  btn.addEventListener('click', function() {
+    const esClaro = document.body.classList.contains('light-mode');
+    const nuevo = esClaro ? 'dark' : 'light';
+    localStorage.setItem('catalogo_theme_mode', nuevo);
+    aplicarTema(nuevo);
+  });
+})();
+</script>
+
 </body>
 </html>
