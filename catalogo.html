@@ -4860,7 +4860,7 @@ window.limpiarVideoReferencia = limpiarVideoReferencia;
     var root = card ? (card.closest('.card') || document) : document;
     var selects = root.querySelectorAll('select');
     selects.forEach(function(sel) {
-      if (sel.options.length <= 2) {
+      if (!sel.dataset.macLoaded && (sel.id.includes("font") || sel.id.includes("fuente") || Array.from(sel.options).some(o => o.text.includes("Seleccionar")))) { sel.dataset.macLoaded = "1";
         var valActual = sel.value;
         FUENTES_MAC.forEach(function(fn) {
           var opt = document.createElement('option');
