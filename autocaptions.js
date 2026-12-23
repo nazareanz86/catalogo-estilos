@@ -19,9 +19,18 @@ function renderFavs() {
   const f = getF();
   document.getElementById('fav-count-lbl').textContent = `❤️ FAVORITOS AUTOCAPTIONS (${f.length})`;
   const b = document.getElementById('fav-acc-body');
-  b.innerHTML = f.length
-    ? f.map(x => `<div class="mini-fav" onclick="document.getElementById('tpl-${x.num}')?.scrollIntoView({behavior:'smooth',block:'center'})"><button onclick="event.stopPropagation();toggleFav('${x.num}','')">✕</button><video src="${GH}template_${x.num}.mp4#t=1.2" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='./previews_captions/template_${x.num}.mp4#t=1.2';}" preload="metadata" muted loop playsinline></video><span>#${x.num}</span></div>`).join('')
-    : '<span class="muted" style="grid-column:1/-1;">Pulsa ♡ en cualquier plantilla para guardarla aquí.</span>';
+  if (!f.length) {
+    b.innerHTML = '<span class="muted" style="grid-column:1/-1;">Pulsa ♡ en cualquier plantilla para guardarla aquí.</span>';
+    return;
+  }
+  b.innerHTML = f.map(x => `
+    <div class="mini-fav" onclick="document.getElementById('tpl-${x.num}')?.scrollIntoView({behavior:'smooth',block:'center'})">
+      <button onclick="event.stopPropagation();toggleFav('${x.num}','')">✕</button>
+      <video src="${GH}template_${x.num}.mp4" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='./previews_captions/template_${x.num}.mp4';}" autoplay muted loop playsinline></video>
+      <span>#${x.num}</span>
+    </div>
+  `).join('');
+  b.querySelectorAll('video').forEach(v => { v.muted = true; v.play().catch(() => {}); });
 }
 
 function capturarFrameVideo(num) {
