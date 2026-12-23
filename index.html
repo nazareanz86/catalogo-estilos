@@ -5192,68 +5192,87 @@ window.limpiarVideoReferencia = limpiarVideoReferencia;
 
 
 
+
 <style id="theme-botones-claros-css">
-  body.light-mode .btn-secundario-claro {
-    background: #e2e8f0 !important;
-    background-color: #e2e8f0 !important;
+  body.light-mode .btn-azul-suave-claro {
+    background: #e0ecff !important;
+    background-color: #e0ecff !important;
     background-image: none !important;
-    color: #0f172a !important;
-    border: 1px solid #cbd5e1 !important;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06) !important;
+    color: #1e3a8a !important;
+    border: 1px solid #bfd6ff !important;
+    box-shadow: 0 1px 2px rgba(30, 58, 138, 0.08) !important;
   }
-  body.light-mode .btn-secundario-claro * {
-    color: #0f172a !important;
+  body.light-mode .btn-azul-suave-claro * {
+    color: #1e3a8a !important;
   }
-  body.light-mode .btn-secundario-claro:hover {
-    background: #cbd5e1 !important;
-    background-color: #cbd5e1 !important;
+  body.light-mode .btn-azul-suave-claro:hover {
+    background: #cfe2ff !important;
+    background-color: #cfe2ff !important;
   }
 </style>
 <script id="theme-botones-claros-js">
 (function() {
-  function aclararBotonesOscuros() {
+  function ajustarBotonesYResponsivo() {
     const esLight = document.body.classList.contains('light-mode');
     document.querySelectorAll('button, [role="button"], .preset-card, div').forEach(el => {
+      // Nunca tocar elementos dentro de modales ocultos
+      if (el.closest('[id*="modal"], [class*="modal"]')) return;
+
       const txt = (el.textContent || '').trim();
+      const esToolFmt = /(Tamaño|Interlineado|Espaciado|Trazo|^B$|^I$|^AA$)/i.test(txt) && el.offsetHeight > 20 && el.offsetHeight < 52 && el.children.length <= 3 && txt.length <= 18;
       const esCopiar = /Copiar a Claude (Code|Chat)/i.test(txt) && el.offsetHeight > 20 && el.offsetHeight < 65 && el.children.length <= 3;
-      const esToolFmt = /^(B|I|AA|Tamaño|Interlineado|Espaciado|Trazo)$/i.test(txt) && el.offsetHeight > 20 && el.offsetHeight < 50 && el.children.length <= 2;
       const esNuevaComb = /Nueva\s*Combinaci/i.test(txt) && el.offsetHeight > 45 && el.offsetHeight < 140 && el.children.length <= 4;
 
-      if (esCopiar || esToolFmt || esNuevaComb) {
+      if (esToolFmt || esCopiar || esNuevaComb) {
         const bg = window.getComputedStyle(el).backgroundColor || '';
         const esAzulActivo = /rgb\(\s*(2|14|37|59|3)\s*,/.test(bg);
         if (!esAzulActivo) {
-          el.classList.add('btn-secundario-claro');
+          el.classList.add('btn-azul-suave-claro');
           if (esLight) {
-            el.style.setProperty('background', '#e2e8f0', 'important');
-            el.style.setProperty('color', '#0f172a', 'important');
-            el.style.setProperty('border-color', '#cbd5e1', 'important');
+            el.style.setProperty('background', '#e0ecff', 'important');
+            el.style.setProperty('color', '#1e3a8a', 'important');
+            el.style.setProperty('border-color', '#bfd6ff', 'important');
           } else {
             el.style.removeProperty('background');
             el.style.removeProperty('color');
             el.style.removeProperty('border-color');
           }
         } else {
-          el.classList.remove('btn-secundario-claro');
+          el.classList.remove('btn-azul-suave-claro');
           el.style.removeProperty('background');
           el.style.removeProperty('color');
         }
       }
-    });
 
-    // Asegurar que "Listo para escanear referencia" no se estreche en 4 lineas
-    document.querySelectorAll('div').forEach(el => {
-      if (/Listo para escanear referencia/i.test(el.textContent || '') && el.offsetHeight < 130 && el.children.length <= 4) {
-        el.style.setProperty('flex', '1 1 auto', 'important');
-        el.style.setProperty('min-width', '220px', 'important');
+      // Escalar boton "Replicar subtitulos del video" y permitir salto de linea limpio en su fila
+      if (/Replicar subt[ií]tulos del video/i.test(txt) && el.offsetHeight > 20 && el.offsetHeight < 70 && el.children.length <= 3) {
+        el.style.setProperty('flex', '1 1 170px', 'important');
+        el.style.setProperty('min-width', '0', 'important');
+        el.style.setProperty('max-width', '100%', 'important');
+        el.style.setProperty('white-space', 'normal', 'important');
+        el.style.setProperty('line-height', '1.2', 'important');
+        if (el.parentElement) {
+          el.parentElement.style.setProperty('display', 'flex', 'important');
+          el.parentElement.style.setProperty('flex-wrap', 'wrap', 'important');
+          el.parentElement.style.setProperty('gap', '10px', 'important');
+          el.parentElement.style.setProperty('align-items', 'center', 'important');
+        }
+      }
+
+      // Evitar que "Listo para escanear referencia" corte o desborde su texto por abajo
+      if (/Listo para escanear referencia/i.test(txt) && el.offsetHeight < 160 && el.children.length <= 4) {
+        el.style.setProperty('flex', '1 1 210px', 'important');
+        el.style.setProperty('min-width', '0', 'important');
+        el.style.setProperty('height', 'auto', 'important');
+        el.style.setProperty('overflow', 'visible', 'important');
       }
     });
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aclararBotonesOscuros);
-  else aclararBotonesOscuros();
-  setTimeout(aclararBotonesOscuros, 250);
-  document.addEventListener('click', () => setTimeout(aclararBotonesOscuros, 40), true);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ajustarBotonesYResponsivo);
+  else ajustarBotonesYResponsivo();
+  setTimeout(ajustarBotonesYResponsivo, 250);
+  document.addEventListener('click', () => setTimeout(ajustarBotonesYResponsivo, 40), true);
 })();
 </script>
 
