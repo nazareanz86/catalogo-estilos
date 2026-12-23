@@ -6583,7 +6583,27 @@ body.light-mode .lm-subtext { color: #475569 !important; }
       });
       card.querySelectorAll('button, label').forEach(btn => {
         const btxt = (btn.textContent || '').trim();
-        if (/Copiar a Claude (Code|Chat)|Fondo Transparente/i.test(btxt)) {
+        if (/Abrir Claude Code/i.test(btxt)) {
+          btn.style.setProperty('background', 'linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%)', 'important');
+          btn.style.setProperty('color', '#ffffff', 'important');
+          btn.style.setProperty('-webkit-text-fill-color', '#ffffff', 'important');
+          btn.style.setProperty('border', '1px solid #1d4ed8', 'important');
+          btn.style.setProperty('border-radius', '10px', 'important');
+          btn.querySelectorAll('*').forEach(c => {
+            c.style.setProperty('color', '#ffffff', 'important');
+            c.style.setProperty('-webkit-text-fill-color', '#ffffff', 'important');
+          });
+        } else if (/Abrir Claude Chat/i.test(btxt)) {
+          btn.style.setProperty('background', 'linear-gradient(135deg, #ea580c 0%, #f97316 100%)', 'important');
+          btn.style.setProperty('color', '#ffffff', 'important');
+          btn.style.setProperty('-webkit-text-fill-color', '#ffffff', 'important');
+          btn.style.setProperty('border', '1px solid #c2410c', 'important');
+          btn.style.setProperty('border-radius', '10px', 'important');
+          btn.querySelectorAll('*').forEach(c => {
+            c.style.setProperty('color', '#ffffff', 'important');
+            c.style.setProperty('-webkit-text-fill-color', '#ffffff', 'important');
+          });
+        } else if (/Copiar a Claude (Code|Chat)|Fondo Transparente/i.test(btxt)) {
           btn.style.setProperty('background', '#e0ecff', 'important');
           btn.style.setProperty('background-image', 'none', 'important');
           btn.style.setProperty('color', '#1e3a8a', 'important');
