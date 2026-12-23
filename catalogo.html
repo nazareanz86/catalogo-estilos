@@ -599,7 +599,13 @@ body {
       </div>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:20px">
+     <!-- Fila superior: texto del selector + botón quitar vídeo -->
+     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+       <span style="font-size:12px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.5px">🎬 ELEGIR VIDEO DE REFERENCIA</span>
+       <button type="button" id="ref-video-close" style="display: none; align-items: center; gap: 5px; padding: 4px 12px; border-radius: 999px; background: rgba(239,68,68,0.18); border: 1px solid rgba(248,113,113,0.5); color: #fecaca; font-size: 12px; font-weight: 600; text-transform: none; cursor: pointer;">✕ Quitar vídeo</button>
+     </div>
+
+     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:20px">
       <div>
         <label style="display:block;font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">🎞️ Elegir Video de Referencia</label>
         <div style="display:flex;gap:8px">
@@ -621,6 +627,10 @@ body {
         <input type="checkbox" id="opt-alpha" style="accent-color:#10b981;width:16px;height:16px;cursor:pointer">
         <span style="font-size:13px;color:#f8fafc;font-weight:600">🏁 Fondo Transparente (Canal Alfa .mov)</span>
       </label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;flex:1 1 220px;min-width:0;">
+                <input type="checkbox" id="opt-subs" style="accent-color:#f59e0b;width:16px;height:16px;cursor:pointer">
+                <span style="font-size:13px;color:#f8fafc;font-weight:600">📝 Incluir subtítulos en análisis</span>
+              </label>
     </div>
   </div>
     </div>
@@ -3534,6 +3544,9 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
       thumb.style.display = "block";
       if (icon) icon.style.display = "none";
       titleEl.textContent = "🎬 " + f.name;
+      // Mostrar botón de quitar vídeo
+      const closeBtn = document.getElementById("ref-video-close");
+      if (closeBtn) closeBtn.style.display = "inline-flex";
       thumb.onloadedmetadata = () => {
         const d = thumb.duration || 0;
         metaEl.textContent = `Duración: ${d.toFixed(2)}s → data-duration recomendado: ${(d + 1.5).toFixed(2)}s (+1.5s margen)`;
@@ -3549,6 +3562,16 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
         const d = a.duration || 0;
         metaEl.textContent = `🎙️ Audio: ${f.name} (${d.toFixed(2)}s) → data-duration: ${(d + 1.5).toFixed(2)}s (+1.5s)`;
       };
+    });
+  }
+
+  // Handler for "Quitar vídeo" button
+  const refCloseBtn = document.getElementById("ref-video-close");
+  if (refCloseBtn) {
+    refCloseBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      limpiarVideoReferencia();
     });
   }
 })();
@@ -4724,6 +4747,33 @@ function aplicarAutoCaptions(){
   alert('Aplicando en DaVinci Resolve con:\n\n' + prompt + '\n\n(Conectar con DaVinci Resolve Studio 21 vía bridge en http://127.0.0.1:8765)');
 }
 
+function limpiarVideoReferencia() {
+  const input = document.getElementById('ref-video-input');
+  const nameSpan = document.getElementById('ref-video-name');
+  const closeBtn = document.getElementById('ref-video-close');
+  const thumb = document.getElementById('scanner-vid-thumb');
+  const placeholder = document.getElementById('scanner-placeholder-icon');
+  const statusTitle = document.getElementById('scanner-status-title');
+  const statusMeta = document.getElementById('scanner-status-meta');
+
+  // Vaciar el input de archivo
+  input.value = '';
+
+  // Ocultar nombre de archivo
+  nameSpan.style.display = 'none !important';
+
+  // Ocultar botón de quitar
+  closeBtn.style.display = 'none';
+
+  // Limpiar miniatura de video
+  thumb.style.display = 'none';
+  placeholder.style.display = 'flex';
+
+  // Restablecer texto y meta de estado
+  statusTitle.textContent = 'Listo para escanear referencia';
+  statusMeta.textContent = 'Sube un video y/o audio para detectar duración exacta (+1.5s margen) y enlazar tu tipografía.';
+}
+window.limpiarVideoReferencia = limpiarVideoReferencia;
 
 /* Default: overlay hidden, no pointer events (clicks pass through page) */
 .ac-overlay{
