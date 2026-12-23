@@ -7583,24 +7583,22 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
 </style>
 
 
+
 <style id="fix-opacidad-modal-tv">
-  /* Eliminar cualquier velo o capa oscura semitransparente al abrir submenus y modales */
-  #modal-sub, #prompt-modal, #modal-preview, #modal-preview-modo {
-    background: transparent !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
+  /* Desenfocar el fondo sin poner velo oscuro ni opacidad encima de la ventana activa */
+  #modal-sub, #prompt-modal, #modal-preview, #modal-preview-modo,
+  body.light-mode #modal-sub, body.light-mode #prompt-modal,
+  body.light-mode #modal-preview, body.light-mode #modal-preview-modo {
+    background: rgba(255, 255, 255, 0.01) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
   }
-  body.light-mode #modal-sub,
-  body.light-mode #prompt-modal,
-  body.light-mode #modal-preview,
-  body.light-mode #modal-preview-modo {
-    background: transparent !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
-  /* Dar elevacion limpia a la tarjeta del submenu sin oscurecer toda la pantalla */
-  #modal-sub > div, #prompt-modal > div, #modal-preview > div, #modal-preview-modo > div {
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(148, 163, 184, 0.25) !important;
+  /* Garantizar que la ventana del submenu al frente tenga opacidad 1 y cero capas encima */
+  #modal-sub > div, #prompt-modal > div, #modal-preview > div, #modal-preview-modo > div,
+  #tab-autocaptions {
+    opacity: 1 !important;
+    filter: none !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(148, 163, 184, 0.28) !important;
   }
 </style>
 
