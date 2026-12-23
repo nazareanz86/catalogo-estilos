@@ -1,6 +1,10 @@
 (function() {
   const IDS = ['modal-sub', 'prompt-modal', 'modal-preview', 'modal-preview-modo'];
 
+  function esModoClaro() {
+    return document.body.classList.contains('light-mode') || localStorage.getItem('catalogo_theme_mode') === 'light';
+  }
+
   function getAbiertos() {
     return IDS.map(id => document.getElementById(id)).filter(m => {
       if (!m) return false;
@@ -11,13 +15,17 @@
 
   function syncBodyLock() {
     const hay = getAbiertos().length > 0;
-    document.documentElement.style.overflow = hay ? 'hidden' : '';
-    document.body.style.overflow = hay ? 'hidden' : '';
+    if (hay) {
+      document.documentElement.style.setProperty('overflow', 'hidden', 'important');
+      document.body.style.setProperty('overflow', 'hidden', 'important');
+    } else {
+      document.documentElement.style.removeProperty('overflow');
+      document.body.style.removeProperty('overflow');
+    }
   }
 
   function cerrarModalForzado(m) {
     if (!m) return;
-    // Ejecutar onclick original si existe en la X o en el overlay
     const xBtn = Array.from(m.querySelectorAll('button, span')).find(b => /^[✕✖×xX]$/.test((b.textContent || '').trim()) || /^Cerrar$/i.test((b.textContent || '').trim()));
     if (xBtn && typeof xBtn.onclick === 'function') {
       try { xBtn.onclick.call(xBtn); } catch (e) {}
@@ -26,46 +34,71 @@
       try { m.onclick.call(m, { target: m }); } catch (e) {}
     }
     m.style.setProperty('display', 'none', 'important');
-    document.querySelectorAll("button").forEach(b=>{if(/Guardar Combinaci/i.test(b.textContent||""))b.classList.add("btn-guardar-calido-ambos");});
     syncBodyLock();
   }
 
-  // Bloquear scroll del fondo desenfocado cuando hay un modal abierto
-  window.addEventListener('wheel', function(e) {
-    const abiertos = getAbiertos();
-    if (!abiertos.length) return;
-    const modal = abiertos[abiertos.length - 1];
-    const card = modal.firstElementChild;
-
-    if (!card || !card.contains(e.target)) {
-      e.preventDefault();
-      return;
+  function aplicarTemaModalClaro(m) {
+    if (!m || !esModoClaro()) return;
+    m.style.setProperty('background', 'rgba(15, 23, 42, 0.38)', 'important');
+    m.style.setProperty('backdrop-filter', 'blur(8px)', 'important');
+    const card = m.firstElementChild;
+    if (card) {
+      card.style.setProperty('background', 'linear-gradient(155deg, rgba(255,255,255,0.97) 0%, rgba(241,245,252,0.94) 100%)', 'important');
+      card.style.setProperty('border', '1px solid #ffffff', 'important');
+      card.style.setProperty('color', '#0f172a', 'important');
+      card.querySelectorAll('h2, h3, label, span, p, div').forEach(el => {
+        if (!el.closest('button')) {
+          el.style.setProperty('color', '#0f172a', 'important');
+          el.style.setProperty('-webkit-text-fill-color', '#0f172a', 'important');
+        }
+      });
+      card.querySelectorAll('select, textarea, input').forEach(inp => {
+        inp.style.setProperty('background', '#ffffff', 'important');
+        inp.style.setProperty('color', '#0f172a', 'important');
+        inp.style.setProperty('-webkit-text-fill-color', '#0f172a', 'important');
+        inp.style.setProperty('border', '1px solid #cbd5e1', 'important');
+      });
+      card.querySelectorAll('pre, div[style*="background"]').forEach(box => {
+        if (box !== card && !box.querySelector('button[style*="linear-gradient"]')) {
+          box.style.setProperty('background', '#e9eff8', 'important');
+          box.style.setProperty('border', '1px solid #cbd5e1', 'important');
+        }
+      });
     }
-
-    let scroller = e.target;
-    while (scroller && scroller !== modal) {
-      const st = window.getComputedStyle(scroller);
-      if ((st.overflowY === 'auto' || st.overflowY === 'scroll') && scroller.scrollHeight > scroller.clientHeight) break;
-      scroller = scroller.parentElement;
-    }
-
-    if (!scroller || scroller === modal) {
-      e.preventDefault();
-      return;
-    }
-
-    const arriba = scroller.scrollTop <= 0 && e.deltaY < 0;
-    const abajo = Math.ceil(scroller.scrollTop + scroller.clientHeight) >= scroller.scrollHeight && e.deltaY > 0;
-    if (arriba || abajo) e.preventDefault();
-  }, { passive: false, capture: true });
+  }
 
   function preparar() {
+    // 1. Asegurar reset limpio al cambiar entre Oscuro y Claro
+    const themeBtn = document.getElementById('theme-toggle-btn');
+    if (themeBtn && !themeBtn.dataset.resetHook) {
+      themeBtn.dataset.resetHook = '1';
+      themeBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const nuevo = esModoClaro() ? 'dark' : 'light';
+        localStorage.setItem('catalogo_theme_mode', nuevo);
+        window.location.reload();
+      }, true);
+    }
+
+    // 2. Configurar los 4 modales en ambos modos
     IDS.forEach(id => {
       const m = document.getElementById(id);
       if (!m || m.dataset.modalFixOk) return;
       m.dataset.modalFixOk = '1';
 
-      // Cerrar al hacer clic fuera de la tarjeta (en el overlay desenfocado)
+      m.style.setProperty('overflow-y', 'auto', 'important');
+      m.style.setProperty('overscroll-behavior', 'contain', 'important');
+      m.style.setProperty('z-index', '2147483646', 'important');
+
+      const card = m.firstElementChild;
+      if (card) {
+        card.style.setProperty('max-height', '88vh', 'important');
+        card.style.setProperty('overflow-y', 'auto', 'important');
+        card.style.setProperty('overscroll-behavior', 'contain', 'important');
+      }
+
+      // Cerrar al hacer clic fuera de la tarjeta
       m.addEventListener('mousedown', function(e) {
         if (e.target === m) {
           e.preventDefault();
@@ -74,7 +107,7 @@
         }
       }, true);
 
-      // Cerrar al hacer clic en la X o Cerrar
+      // Cerrar en X o Cerrar
       m.querySelectorAll('button, span').forEach(b => {
         const t = (b.textContent || '').trim();
         if (/^[✕✖×xX]$/.test(t) || /^Cerrar$/i.test(t)) {
@@ -85,31 +118,26 @@
         }
       });
 
-      new MutationObserver(syncBodyLock).observe(m, { attributes: true, attributeFilter: ['style'] });
+      new MutationObserver(() => {
+        syncBodyLock();
+        if ((m.style.display === 'flex' || m.style.display === 'block')) {
+          aplicarTemaModalClaro(m);
+        }
+      }).observe(m, { attributes: true, attributeFilter: ['style'] });
     });
 
-    // Reset limpio al pulsar el botón de tema para no mezclar estados entre Claro y Oscuro
-    const themeBtn = document.getElementById('theme-toggle-btn');
-    if (themeBtn && !themeBtn.dataset.resetHook) {
-      themeBtn.dataset.resetHook = '1';
-      themeBtn.addEventListener('click', function(e) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        const actual = localStorage.getItem('catalogo_theme_mode') || 'dark';
-        localStorage.setItem('catalogo_theme_mode', actual === 'light' ? 'dark' : 'light');
-        window.location.reload();
-      }, true);
+    // 3. En Modo Claro, asegurar que ninguna capa decorativa bloquee clics sobre tarjetas
+    if (esModoClaro()) {
+      document.querySelectorAll('.card, .style-card, [onclick]').forEach(el => {
+        if (!el.closest('[id*="modal"]')) {
+          el.style.setProperty('pointer-events', 'auto', 'important');
+          el.style.setProperty('cursor', 'pointer', 'important');
+        }
+      });
     }
 
     syncBodyLock();
   }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', preparar);
-  else preparar();
-  setTimeout(preparar, 300);
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') getAbiertos().forEach(cerrarModalForzado);
-  });
 
   function pintarGuardarCalido() {
     document.querySelectorAll('button').forEach(b => {
@@ -122,8 +150,15 @@
       }
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pintarGuardarCalido);
-  else pintarGuardarCalido();
-  setTimeout(pintarGuardarCalido, 300);
 
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => { preparar(); pintarGuardarCalido(); });
+  } else {
+    preparar();
+    pintarGuardarCalido();
+  }
+  setTimeout(() => { preparar(); pintarGuardarCalido(); }, 300);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') getAbiertos().forEach(cerrarModalForzado);
+  });
 })();
