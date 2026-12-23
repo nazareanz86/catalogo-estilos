@@ -7110,5 +7110,34 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 })();
 </script>
 
+
+<script id="fix-corazones-redes-globales">
+(function() {
+  function convertirEstrellasACorazones() {
+    document.querySelectorAll('button, span, h2, h3, div').forEach(el => {
+      if (el.children.length > 0) return;
+      const t = (el.textContent || '').trim();
+      if (t === '★') {
+        el.textContent = '♥';
+        el.style.setProperty('color', '#f43f5e', 'important');
+        el.style.setProperty('font-size', '18px', 'important');
+      } else if (t === '☆') {
+        el.textContent = '♡';
+        el.style.setProperty('color', '#94a3b8', 'important');
+        el.style.setProperty('font-size', '18px', 'important');
+      } else if (t.includes('⭐') && /Favoritos/i.test(t)) {
+        el.textContent = t.replace(/⭐/g, '❤️');
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', convertirEstrellasACorazones);
+  else convertirEstrellasACorazones();
+  setTimeout(convertirEstrellasACorazones, 200);
+  setTimeout(convertirEstrellasACorazones, 600);
+  document.addEventListener('click', () => setTimeout(convertirEstrellasACorazones, 30), true);
+})();
+</script>
+
 </body>
 </html>
