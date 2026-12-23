@@ -6200,5 +6200,60 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 })();
 </script>
 
+
+<style id="fix-escaner-oscuro-limpio">
+  /* En Modo Oscuro, quitar el rectángulo azul detrás del texto del Escáner */
+  body:not(.light-mode) .pill-header-azul,
+  body:not(.light-mode) .pill-header-azul > div,
+  body:not(.light-mode) .escaner-texto-oscuro-limpio {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+</style>
+<script id="fix-escaner-oscuro-limpio-js">
+(function() {
+  function limpiarHeaderEscanerOscuro() {
+    const esLight = document.body.classList.contains('light-mode');
+    document.querySelectorAll('h1, h2, h3, div, span').forEach(el => {
+      if (el.closest('[id*="modal"], [class*="modal"]')) return;
+      const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (/^Escaner de Video de Referencia$/i.test(txt) && el.children.length <= 1) {
+        let box = el.parentElement;
+        while (box && box.parentElement && box.offsetHeight < 95 && !/ELEGIR VIDEO/i.test(box.parentElement.textContent || '')) {
+          box = box.parentElement;
+        }
+        if (box && box.offsetHeight >= 40 && box.offsetHeight <= 135) {
+          box.classList.add('escaner-texto-oscuro-limpio');
+          if (!esLight) {
+            box.style.setProperty('background', 'transparent', 'important');
+            box.style.setProperty('background-image', 'none', 'important');
+            box.style.setProperty('box-shadow', 'none', 'important');
+            box.style.setProperty('border', 'none', 'important');
+            box.querySelectorAll('div').forEach(d => {
+              if (!d.querySelector('svg, img') && d.offsetWidth > 120) {
+                d.style.setProperty('background', 'transparent', 'important');
+                d.style.setProperty('background-image', 'none', 'important');
+              }
+            });
+          }
+        }
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', limpiarHeaderEscanerOscuro);
+  else limpiarHeaderEscanerOscuro();
+  setTimeout(limpiarHeaderEscanerOscuro, 250);
+  setTimeout(limpiarHeaderEscanerOscuro, 600);
+  document.addEventListener('click', e => {
+    if (e.target && e.target.id === 'theme-toggle-btn') setTimeout(limpiarHeaderEscanerOscuro, 25);
+  });
+})();
+</script>
+
 </body>
 </html>
