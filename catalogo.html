@@ -5345,7 +5345,9 @@ window.limpiarVideoReferencia = limpiarVideoReferencia;
 
 
 
+
 <style id="theme-selects-toolbar-css">
+  body.light-mode select,
   body.light-mode .select-custom-claro {
     background: #f8fafc !important;
     background-color: #f8fafc !important;
@@ -5353,6 +5355,7 @@ window.limpiarVideoReferencia = limpiarVideoReferencia;
     color: #0f172a !important;
     border: 1px solid #cbd5e1 !important;
   }
+  body.light-mode select *,
   body.light-mode .select-custom-claro * {
     color: #0f172a !important;
   }
@@ -5368,121 +5371,56 @@ window.limpiarVideoReferencia = limpiarVideoReferencia;
     border: 1px solid #bfd6ff !important;
     color: #0f172a !important;
   }
-  body.light-mode .preview-kelsie-claro h1,
-  body.light-mode .preview-kelsie-claro h2,
-  body.light-mode .preview-kelsie-claro div:first-child,
-  body.light-mode .preview-kelsie-claro span:first-child {
+  body.light-mode .preview-kelsie-claro * {
     color: #0f172a !important;
+  }
+  body.light-mode .btn-nueva-comb-claro {
+    background: #e0ecff !important;
+    background-color: #e0ecff !important;
+    background-image: none !important;
+    color: #1e3a8a !important;
+    border: 2px dashed #93c5fd !important;
+  }
+  body.light-mode .btn-nueva-comb-claro * {
+    color: #1e3a8a !important;
   }
 </style>
 <script id="theme-selects-toolbar-js">
 (function() {
-  let bloqueado = false;
-  function aclararUltimosTres() {
-    if (bloqueado) return;
-    bloqueado = true;
-    try {
-      const esLight = document.body.classList.contains('light-mode');
-
-      // 1. Localizar las etiquetas "Fuente 1 (Principal" y "Fuente 2 (Secundaria" y aclarar su caja/boton desplegable siguiente
-      document.querySelectorAll('label, div, span').forEach(lbl => {
-        if (lbl.closest('[id*="modal"], [class*="modal"]')) return;
-        const t = (lbl.textContent || '').trim();
-        if ((/^Fuente 1 \(Principal/i.test(t) || /^Fuente 2 \(Secundaria/i.test(t)) && lbl.children.length <= 2) {
-          const cont = lbl.parentElement;
-          if (cont) {
-            cont.querySelectorAll('select, button, [role="combobox"], [role="button"], div').forEach(el => {
-              if (el === lbl || el.contains(lbl)) return;
-              if (el.offsetHeight >= 26 && el.offsetHeight <= 60) {
-                el.classList.add('select-custom-claro');
-                if (esLight) {
-                  el.style.setProperty('background', '#f8fafc', 'important');
-                  el.style.setProperty('background-color', '#f8fafc', 'important');
-                  el.style.setProperty('color', '#0f172a', 'important');
-                  el.style.setProperty('border', '1px solid #cbd5e1', 'important');
-                } else {
-                  el.style.removeProperty('background');
-                  el.style.removeProperty('background-color');
-                  el.style.removeProperty('color');
-                  el.style.removeProperty('border');
-                }
-              }
-            });
-          }
+  function marcarElementosClaros() {
+    document.querySelectorAll('label, div, span').forEach(lbl => {
+      if (lbl.closest('[id*="modal"], [class*="modal"]')) return;
+      const t = (lbl.textContent || '').trim();
+      if ((/^Fuente 1 \(Principal/i.test(t) || /^Fuente 2 \(Secundaria/i.test(t)) && lbl.children.length <= 2) {
+        const cont = lbl.parentElement;
+        if (cont) {
+          cont.querySelectorAll('select, button, [role="combobox"], [role="button"], div').forEach(el => {
+            if (el !== lbl && !el.contains(lbl) && el.offsetHeight >= 26 && el.offsetHeight <= 60) {
+              el.classList.add('select-custom-claro');
+            }
+          });
         }
-      });
+      }
+    });
 
-      // 2. Selects nativos
-      document.querySelectorAll('select').forEach(sel => {
-        if (sel.closest('[id*="modal"], [class*="modal"]')) return;
-        if (esLight) {
-          sel.style.setProperty('background', '#f8fafc', 'important');
-          sel.style.setProperty('color', '#0f172a', 'important');
-          sel.style.setProperty('border', '1px solid #cbd5e1', 'important');
-        } else {
-          sel.style.removeProperty('background');
-          sel.style.removeProperty('color');
-          sel.style.removeProperty('border');
-        }
-      });
-
-      // 3. Barra de herramientas, Caja de Vista Previa en Vivo y Boton "+ Nueva Combinacion"
-      document.querySelectorAll('div, button').forEach(el => {
-        if (el.closest('[id*="modal"], [class*="modal"]')) return;
-        const txt = (el.textContent || '').trim();
-
-        // Barra herramientas
-        if (txt.includes('Tamaño') && txt.includes('Interlineado') && txt.includes('Trazo') && el.offsetHeight > 35 && el.offsetHeight < 130) {
-          if (esLight) {
-            el.style.setProperty('background', '#e6ecf5', 'important');
-            el.style.setProperty('border', '1px solid #cbd5e1', 'important');
-          } else {
-            el.style.removeProperty('background');
-            el.style.removeProperty('border');
-          }
-        }
-
-        // Caja de Vista Previa en Vivo (Amazing GRACE)
-        if (txt.includes('Amazing') && txt.includes('GRACE') && !txt.includes('Viral') && el.offsetHeight >= 90 && el.offsetHeight <= 230 && el.offsetWidth >= 240) {
-          el.classList.add('preview-kelsie-claro');
-          if (esLight) {
-            el.style.setProperty('background', 'linear-gradient(135deg, #f8fafc 0%, #e6eefb 100%)', 'important');
-            el.style.setProperty('border', '1px solid #bfd6ff', 'important');
-            el.style.setProperty('color', '#0f172a', 'important');
-          } else {
-            el.style.removeProperty('background');
-            el.style.removeProperty('border');
-            el.style.removeProperty('color');
-          }
-        }
-
-        // Boton "+ Nueva Combinacion"
-        if (txt.includes('Nueva') && txt.includes('Combinaci') && !txt.includes('Amazing') && el.offsetHeight > 45 && el.offsetHeight < 140 && el.children.length <= 4) {
-          if (esLight) {
-            el.style.setProperty('background', '#e0ecff', 'important');
-            el.style.setProperty('background-color', '#e0ecff', 'important');
-            el.style.setProperty('color', '#1e3a8a', 'important');
-            el.style.setProperty('border', '2px dashed #93c5fd', 'important');
-          } else {
-            el.style.removeProperty('background');
-            el.style.removeProperty('background-color');
-            el.style.removeProperty('color');
-            el.style.removeProperty('border');
-          }
-        }
-      });
-    } finally {
-      bloqueado = false;
-    }
+    document.querySelectorAll('div, button').forEach(el => {
+      if (el.closest('[id*="modal"], [class*="modal"]')) return;
+      const txt = (el.textContent || '').trim();
+      if (txt.includes('Tamaño') && txt.includes('Interlineado') && txt.includes('Trazo') && el.offsetHeight > 35 && el.offsetHeight < 130) {
+        el.classList.add('barra-herramientas-clara');
+      }
+      if (txt.includes('Amazing') && txt.includes('GRACE') && !txt.includes('Viral') && el.offsetHeight >= 90 && el.offsetHeight <= 230 && el.offsetWidth >= 240) {
+        el.classList.add('preview-kelsie-claro');
+      }
+      if (txt.includes('Nueva') && txt.includes('Combinaci') && !txt.includes('Amazing') && el.offsetHeight > 45 && el.offsetHeight < 140 && el.children.length <= 4) {
+        el.classList.add('btn-nueva-comb-claro');
+      }
+    });
   }
 
-  const obs = new MutationObserver(() => aclararUltimosTres());
-  function init() {
-    aclararUltimosTres();
-    obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', marcarElementosClaros);
+  else marcarElementosClaros();
+  setTimeout(marcarElementosClaros, 300);
 })();
 </script>
 
