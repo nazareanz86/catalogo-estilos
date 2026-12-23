@@ -98,7 +98,7 @@ function renderDestPills() {
 }
 
 function removeDestItem(lbl) {
-  if (DEST_LIST.length > 1) {
+  if (true) {
     DEST_LIST = DEST_LIST.filter(x => x !== lbl);
     renderDestPills();
     updatePrompt();
@@ -158,7 +158,7 @@ function updatePrompt() {
   if (lblPct) lblPct.textContent = `${pctBase} % Base · ${pctDest} % Dest.`;
   const n = document.getElementById('sel-normal').value;
   const dMode = document.getElementById('sel-dest-mode')?.value || 'single';
-  const d = dMode === 'random' ? `🎲 MODO ALEATORIO (rotar sin repetir entre todos los ${window.TPLS.length} presets disponibles)` : (dMode === 'multi' ? `Combinación de ${DEST_LIST.length} estilos (${DEST_LIST.join(' + ')})` : document.getElementById('sel-destacada').value);
+  const d = dMode === 'random' ? `🎲 MODO ALEATORIO (rotar sin repetir entre todos los ${window.TPLS.length} presets disponibles)` : (dMode === 'multi' ? `${DEST_LIST.length ? `Combinación de ${DEST_LIST.length} estilos (${DEST_LIST.join(' + ')})` : 'Ningún estilo destacado seleccionado (0/10)'}` : document.getElementById('sel-destacada').value);
   const m = document.getElementById('sel-modo').value;
   const o = document.getElementById('sel-orient').value;
   const s = document.getElementById('chk-sfx').checked;
