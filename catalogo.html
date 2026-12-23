@@ -6257,128 +6257,153 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 
 
 
+
 <style id="fix-autocaptions-y-modal">
   html.modal-abierto-lock,
   body.modal-abierto-lock {
     overflow: hidden !important;
     overscroll-behavior: none !important;
+    height: 100% !important;
   }
 </style>
 <script id="fix-autocaptions-y-modal-js">
 (function() {
-  const MODAL_IDS = ['modal-sub', 'prompt-modal', 'modal-preview', 'modal-preview-modo'];
+  // Detecta CUALQUIER overlay/modal visible en pantalla (por ID o por posición fixed + blur/z-index alto)
+  function obtenerModalesVisibles() {
+    const visibles = [];
+    document.querySelectorAll('div, section, dialog').forEach(el => {
+      if (el.id === 'theme-toggle-btn') return;
+      const st = window.getComputedStyle(el);
+      if (st.display === 'none' || st.visibility === 'hidden' || parseFloat(st.opacity || '1') === 0) return;
+      const esFixedPantalla = (st.position === 'fixed') && el.offsetWidth >= window.innerWidth * 0.75 && el.offsetHeight >= window.innerHeight * 0.75;
+      const z = parseInt(st.zIndex || '0', 10);
+      if (esFixedPantalla && z >= 50) {
+        visibles.push(el);
+      }
+    });
+    return visibles;
+  }
 
-  function cerrarModal(m) {
-    if (!m) return;
-    // Si tiene botón X interno con onclick propio, ejecutarlo primero; si sigue abierto, ocultarlo
-    const xBtn = Array.from(m.querySelectorAll('button')).find(b => /^[✕✖×xX]$/.test((b.textContent || '').trim()) || /cerrar/i.test(b.textContent || ''));
+  function cerrarModalElement(ov) {
+    if (!ov) return;
+    // Ejecutar cualquier handler original de cierre si existe en X o en el overlay
+    const xBtn = Array.from(ov.querySelectorAll('button, [role="button"], span')).find(b => /^[✕✖×xX]$/.test((b.textContent || '').trim()));
     if (xBtn && typeof xBtn.onclick === 'function') {
       try { xBtn.onclick.call(xBtn); } catch (e) {}
     }
-    m.style.display = 'none';
-    actualizarBloqueoScroll();
+    if (typeof ov.onclick === 'function') {
+      try { ov.onclick.call(ov, { target: ov }); } catch (e) {}
+    }
+    ov.style.setProperty('display', 'none', 'important');
+    actualizarEstadoModales();
   }
 
-  function actualizarBloqueoScroll() {
-    let abierto = false;
-    MODAL_IDS.forEach(id => {
-      const m = document.getElementById(id);
-      if (m && window.getComputedStyle(m).display !== 'none') {
-        abierto = true;
-      }
-    });
-    if (abierto) {
+  function actualizarEstadoModales() {
+    const abiertos = obtenerModalesVisibles();
+    if (abiertos.length > 0) {
       document.documentElement.classList.add('modal-abierto-lock');
       document.body.classList.add('modal-abierto-lock');
+      abiertos.forEach(ov => {
+        if (!ov.dataset.universalHooked) {
+          ov.dataset.universalHooked = '1';
+          // 1. Cerrar al hacer clic fuera de la tarjeta interior
+          ov.addEventListener('mousedown', function(e) {
+            if (e.target === ov) {
+              e.preventDefault();
+              e.stopPropagation();
+              cerrarModalElement(ov);
+            }
+          }, true);
+
+          // 2. Asegurar que la X siempre cierre aunque el handler original falle
+          ov.querySelectorAll('button, [role="button"], span').forEach(b => {
+            if (/^[✕✖×xX]$/.test((b.textContent || '').trim())) {
+              b.addEventListener('click', function(e) {
+                e.stopPropagation();
+                cerrarModalElement(ov);
+              }, true);
+            }
+          });
+        }
+      });
     } else {
       document.documentElement.classList.remove('modal-abierto-lock');
       document.body.classList.remove('modal-abierto-lock');
     }
   }
 
-  function configurarModales() {
-    MODAL_IDS.forEach(id => {
-      const m = document.getElementById(id);
-      if (!m || m.dataset.modalReady) return;
-      m.dataset.modalReady = '1';
+  // 3. Evitar que la rueda del raton / trackpad haga scroll en la pagina desenfocada de atras
+  window.addEventListener('wheel', function(e) {
+    const abiertos = obtenerModalesVisibles();
+    if (abiertos.length === 0) return;
+    const modalActivo = abiertos[abiertos.length - 1];
+    const cajaInterior = modalActivo.firstElementChild;
 
-      // Permitir scroll interno fluido solo dentro de la tarjeta del modal
-      const inner = m.firstElementChild;
-      if (inner) {
-        inner.style.setProperty('overscroll-behavior', 'contain', 'important');
+    // Si el puntero esta fuera de la caja interior, bloquear scroll por completo
+    if (!cajaInterior || !cajaInterior.contains(e.target)) {
+      e.preventDefault();
+      return;
+    }
+
+    // Buscar el contenedor con scroll dentro del modal
+    let scroller = e.target;
+    while (scroller && scroller !== modalActivo) {
+      const st = window.getComputedStyle(scroller);
+      if ((st.overflowY === 'auto' || st.overflowY === 'scroll') && scroller.scrollHeight > scroller.clientHeight) {
+        break;
       }
+      scroller = scroller.parentElement;
+    }
 
-      // 1. Cerrar al hacer clic fuera de la ventana (sobre el fondo oscuro m)
-      m.addEventListener('click', function(e) {
-        if (e.target === m) {
-          cerrarModal(m);
-        }
-      });
+    if (!scroller || scroller === modalActivo) {
+      e.preventDefault();
+      return;
+    }
 
-      // 2. Asegurar que el botón X siempre cierre el modal aunque tenga otro handler
-      m.querySelectorAll('button').forEach(btn => {
-        const t = (btn.textContent || '').trim();
-        if (/^[✕✖×xX]$/.test(t) || /^Cerrar$/i.test(t)) {
-          btn.addEventListener('click', function() {
-            setTimeout(() => {
-              m.style.display = 'none';
-              actualizarBloqueoScroll();
-            }, 10);
-          });
-        }
-      });
-    });
+    // Si ya llego arriba del todo o abajo del todo en el modal, frenar el evento para que no pase al fondo
+    const arriba = scroller.scrollTop <= 0 && e.deltaY < 0;
+    const abajo = Math.ceil(scroller.scrollTop + scroller.clientHeight) >= scroller.scrollHeight && e.deltaY > 0;
+    if (arriba || abajo) {
+      e.preventDefault();
+    }
+  }, { passive: false, capture: true });
 
-    // Vigilar cambios de visibilidad (style="display:flex" / "display:none") en los modales
-    const obs = new MutationObserver(() => actualizarBloqueoScroll());
-    MODAL_IDS.forEach(id => {
-      const m = document.getElementById(id);
-      if (m) obs.observe(m, { attributes: true, attributeFilter: ['style', 'class'] });
-    });
-    actualizarBloqueoScroll();
-  }
-
-  function conectarAutoCaptions14() {
+  // 4. Conectar pestanas AutoCaptions DaVinci (14 tarjetas) y Estilos HyperFrames
+  function conectarPestanas() {
     document.querySelectorAll('button').forEach(btn => {
       if (btn.closest('[id*="modal"], [class*="modal"]')) return;
       const txt = (btn.textContent || '').replace(/\s+/g, ' ').trim();
-
       if (/AutoCaptions DaVinci/i.test(txt) && txt.length < 35 && !btn.dataset.ac14Ready) {
         btn.dataset.ac14Ready = '1';
         btn.addEventListener('click', function() {
-          if (typeof window.filtrarSubsAutoCaptions === 'function') {
-            window.filtrarSubsAutoCaptions(true);
-          }
-          // Asegurar que las 14 tarjetas ac-card-1..14 queden visibles
+          if (typeof window.filtrarSubsAutoCaptions === 'function') window.filtrarSubsAutoCaptions(true);
           for (let i = 1; i <= 14; i++) {
             const c = document.getElementById('ac-card-' + i);
             if (c) c.style.removeProperty('display');
           }
         });
       }
-
       if (/Estilos HyperFrames/i.test(txt) && txt.length < 35 && !btn.dataset.hf14Ready) {
         btn.dataset.hf14Ready = '1';
         btn.addEventListener('click', function() {
-          if (typeof window.filtrarSubsAutoCaptions === 'function') {
-            window.filtrarSubsAutoCaptions(false);
-          }
+          if (typeof window.filtrarSubsAutoCaptions === 'function') window.filtrarSubsAutoCaptions(false);
         });
       }
     });
   }
 
-  function initTodo() {
-    configurarModales();
-    conectarAutoCaptions14();
+  function init() {
+    conectarPestanas();
+    actualizarEstadoModales();
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initTodo);
-  else initTodo();
-  setTimeout(initTodo, 250);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+  setTimeout(init, 250);
+  document.addEventListener('click', () => setTimeout(actualizarEstadoModales, 20), true);
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
-      MODAL_IDS.forEach(id => cerrarModal(document.getElementById(id)));
+      obtenerModalesVisibles().forEach(cerrarModalElement);
     }
   });
 })();
