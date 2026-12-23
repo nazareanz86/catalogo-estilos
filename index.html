@@ -6765,7 +6765,6 @@ body.light-mode .lm-subtext { color: #475569 !important; }
         ta.classList.add('ac-visible');
         ta.style.setProperty('display', 'block', 'important');
         ta.querySelectorAll('video').forEach(v => {
-          v.muted = true;
           v.loop = true;
           v.playsInline = true;
           v.play().catch(() => {});
@@ -7024,6 +7023,73 @@ body.light-mode .lm-subtext { color: #475569 !important; }
   else alargarSoloCuadroPrompt();
   setTimeout(alargarSoloCuadroPrompt, 200);
   document.addEventListener('click', () => setTimeout(alargarSoloCuadroPrompt, 30), true);
+})();
+</script>
+
+
+<style id="fix-panel-izq-y-audio-ac">
+  #modal-sub > div,
+  #modal-sub > div > div {
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+</style>
+<script id="fix-panel-izq-y-audio-ac-js">
+(function() {
+  function liberarPanelIzquierdo() {
+    const ms = document.getElementById('modal-sub');
+    if (ms && ms.firstElementChild) {
+      ms.firstElementChild.style.setProperty('max-height', 'none', 'important');
+      ms.firstElementChild.style.setProperty('height', 'auto', 'important');
+      ms.firstElementChild.style.setProperty('overflow', 'visible', 'important');
+    }
+  }
+
+  // Control real de audio en los videos preview y en sus botones de altavoz
+  document.addEventListener('click', function(e) {
+    const ta = document.getElementById('tab-autocaptions');
+    if (!ta || !ta.contains(e.target)) return;
+
+    // Si pulsa el boton de sonido/mute dentro de una tarjeta
+    const muteBtn = e.target.closest('button');
+    if (muteBtn && /[🔊🔇🔈🔉]/.test(muteBtn.textContent || '')) {
+      e.preventDefault();
+      e.stopPropagation();
+      const card = muteBtn.closest('[id^="ac-card-"], .card, div');
+      const vid = card ? card.querySelector('video') : null;
+      if (vid) {
+        const activarAudio = vid.muted || vid.paused;
+        document.querySelectorAll('#tab-autocaptions video').forEach(v => {
+          if (v !== vid) { v.muted = true; v.pause(); }
+        });
+        vid.muted = !activarAudio;
+        vid.volume = 0.95;
+        if (activarAudio) vid.play().catch(() => {});
+        muteBtn.textContent = vid.muted ? '🔇' : '🔊';
+      }
+      return;
+    }
+
+    // Si hace clic directamente sobre la tarjeta o el video preview, reproducir con sonido
+    const card = e.target.closest('[id^="ac-card-"], [onclick*="AutoCaptions"], .card');
+    const vid = card ? card.querySelector('video') : e.target.closest('video');
+    if (vid) {
+      document.querySelectorAll('#tab-autocaptions video').forEach(v => {
+        if (v !== vid) { v.muted = true; }
+      });
+      vid.muted = false;
+      vid.volume = 0.95;
+      vid.play().catch(() => {});
+      const b = card ? Array.from(card.querySelectorAll('button')).find(x => /[🔊🔇🔈🔉]/.test(x.textContent || '')) : null;
+      if (b) b.textContent = '🔊';
+    }
+  }, true);
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', liberarPanelIzquierdo);
+  else liberarPanelIzquierdo();
+  setTimeout(liberarPanelIzquierdo, 200);
+  document.addEventListener('click', () => setTimeout(liberarPanelIzquierdo, 30), true);
 })();
 </script>
 
