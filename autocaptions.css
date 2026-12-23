@@ -107,3 +107,24 @@ body.light-mode::before {
 body.light-mode .panel-box {
   background: rgba(248, 250, 253, 0.80) !important;
 }
+
+
+.btn-exec {
+  position: relative;
+  overflow: hidden;
+}
+.btn-exec::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.45) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+.btn-exec:hover::after {
+  left: 145%;
+}
