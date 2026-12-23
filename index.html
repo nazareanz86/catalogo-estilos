@@ -6415,18 +6415,7 @@ body.light-mode .lm-subtext { color: #475569 !important; }
     document.querySelectorAll('button').forEach(btn => {
       if (btn.closest('[id*="modal"], [class*="modal"]')) return;
       const txt = (btn.textContent || '').replace(/\s+/g, ' ').trim();
-      if (/AutoCaptions DaVinci/i.test(txt) && txt.length < 35 && !btn.dataset.acHook) {
-        btn.dataset.acHook = '1';
-        btn.addEventListener('click', function() {
-          if (typeof window.filtrarSubsAutoCaptions === 'function') window.filtrarSubsAutoCaptions(true);
-        });
-      }
-      if (/Estilos HyperFrames/i.test(txt) && txt.length < 35 && !btn.dataset.hfHook) {
-        btn.dataset.hfHook = '1';
-        btn.addEventListener('click', function() {
-          if (typeof window.filtrarSubsAutoCaptions === 'function') window.filtrarSubsAutoCaptions(false);
-        });
-      }
+      
     });
 
     refrescarScrollLock();
@@ -6678,39 +6667,6 @@ body.light-mode .lm-subtext { color: #475569 !important; }
       }).observe(m, { attributes: true, attributeFilter: ['style'] });
     });
 
-    // 2.5 Conectar pestañas AutoCaptions DaVinci (14 tarjetas + videos) y Estilos HyperFrames
-    document.querySelectorAll('button').forEach(btn => {
-      if (btn.closest('[id*="modal"], [class*="modal"]')) return;
-      const txt = (btn.textContent || '').replace(/\s+/g, ' ').trim();
-
-      if (/AutoCaptions DaVinci/i.test(txt) && txt.length < 35 && !btn.dataset.acReady) {
-        btn.dataset.acReady = '1';
-        btn.addEventListener('click', function() {
-          if (typeof window.filtrarSubsAutoCaptions === 'function') {
-            window.filtrarSubsAutoCaptions(true);
-          }
-          // Asegurar que las 14 tarjetas #ac-card-1..14 y sus videos preview queden visibles y reproducibles
-          for (let i = 1; i <= 14; i++) {
-            const c = document.getElementById('ac-card-' + i);
-            if (c) {
-              c.style.removeProperty('display');
-              const v = c.querySelector('video');
-              if (v) { v.muted = true; v.loop = true; v.play().catch(() => {}); }
-            }
-          }
-        });
-      }
-
-      if (/Estilos HyperFrames/i.test(txt) && txt.length < 35 && !btn.dataset.hfReady) {
-        btn.dataset.hfReady = '1';
-        btn.addEventListener('click', function() {
-          if (typeof window.filtrarSubsAutoCaptions === 'function') {
-            window.filtrarSubsAutoCaptions(false);
-          }
-        });
-      }
-    });
-
     // 3. Asegurar botones Guardar Combinación cálidos
     document.querySelectorAll('button').forEach(b => {
       if (/Guardar Combinaci/i.test(b.textContent || '')) {
@@ -6729,6 +6685,79 @@ body.light-mode .lm-subtext { color: #475569 !important; }
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') getAbiertos().forEach(cerrarModalForzado);
   });
+})();
+</script>
+
+
+<style id="fix-autocaptions-real-css">
+  #ac-overlay.open {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 2147483645 !important;
+    background: rgba(2, 6, 23, 0.72) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    padding: 20px !important;
+    overflow-y: auto !important;
+  }
+  #ac-overlay.open #prompt-modal {
+    display: flex !important;
+    position: relative !important;
+    inset: auto !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    z-index: 2147483646 !important;
+    max-width: 1240px !important;
+    width: 100% !important;
+    max-height: 90vh !important;
+    overflow-y: auto !important;
+  }
+  body.light-mode #ac-overlay.open {
+    background: rgba(15, 23, 42, 0.42) !important;
+  }
+</style>
+<script id="fix-autocaptions-real-js">
+(function() {
+  // Envolver showTab original para garantizar que #ac-overlay y #prompt-modal se abran y cierren siempre
+  function hookShowTab() {
+    if (typeof window.showTab === 'function' && !window.showTab._wrapped) {
+      const origShowTab = window.showTab;
+      window.showTab = function(tab) {
+        origShowTab.apply(this, arguments);
+        const overlay = document.getElementById('ac-overlay');
+        const pm = document.getElementById('prompt-modal');
+        if (tab === 'autocaptions') {
+          if (overlay) {
+            overlay.classList.add('open');
+            overlay.style.setProperty('display', 'flex', 'important');
+          }
+          if (pm) {
+            pm.style.setProperty('display', 'flex', 'important');
+            pm.querySelectorAll('video').forEach(v => {
+              v.muted = true;
+              v.loop = true;
+              v.play().catch(() => {});
+            });
+          }
+        } else {
+          if (overlay) {
+            overlay.classList.remove('open');
+            overlay.style.setProperty('display', 'none', 'important');
+          }
+          if (pm) {
+            pm.style.setProperty('display', 'none', 'important');
+          }
+        }
+      };
+      window.showTab._wrapped = true;
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hookShowTab);
+  else hookShowTab();
+  setTimeout(hookShowTab, 150);
 })();
 </script>
 
