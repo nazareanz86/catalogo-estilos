@@ -4797,5 +4797,39 @@ window.limpiarVideoReferencia = limpiarVideoReferencia;
   pointer-events: auto !important;
 }
 </script>
+
+<script id="fix-quitar-video-clean">
+(function() {
+  window.limpiarVideoReferencia = function(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    var btn = document.getElementById('ref-video-close');
+    var card = btn ? (btn.closest('.card') || btn.parentElement.parentElement) : document;
+    card.querySelectorAll('input[type="file"]').forEach(function(inp) { inp.value = ''; });
+    card.querySelectorAll('img, video, canvas').forEach(function(el) {
+      if (el.id && el.id.toLowerCase().includes('logo')) return;
+      try { if (el.tagName === 'VIDEO') { el.pause(); el.removeAttribute('src'); el.load(); } } catch(_) {}
+      if (el.tagName === 'IMG') el.removeAttribute('src');
+      el.style.display = 'none';
+    });
+    card.querySelectorAll('div, p, span, strong, h4').forEach(function(el) {
+      var t = (el.textContent || '').trim();
+      if (t.startsWith('Duración:') || t.includes('data-duration')) {
+        el.textContent = 'Sube un video para detectar duración exacta (+1.5s margen) y enlazar tu tipografía.';
+      }
+      if (el.previousElementSibling === null && el.parentElement && el.parentElement.textContent.includes('data-duration') && t.length > 3 && !t.includes('Sube un video')) {
+        el.textContent = 'Listo para escanear referencia';
+      }
+    });
+    window.refVideoData = null;
+    window.scannedVideoData = null;
+    if (btn) btn.style.display = 'none';
+  };
+  document.addEventListener('click', function(e) {
+    var b = e.target && e.target.closest('#ref-video-close');
+    if (b) { window.limpiarVideoReferencia(e); }
+  }, true);
+})();
+</script>
+
 </body>
 </html>
