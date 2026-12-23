@@ -6030,5 +6030,60 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 })();
 </script>
 
+
+<style id="fix-pill-subtitulos-azul">
+  body.light-mode .pill-subtitulos-azul {
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 55%, #6366f1 100%) !important;
+    background-color: #2563eb !important;
+    border: 1px solid rgba(255, 255, 255, 0.45) !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.45) !important;
+    border-radius: 12px !important;
+    padding: 10px 18px !important;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+  body.light-mode .pill-subtitulos-azul * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: transparent !important;
+  }
+</style>
+<script id="fix-pill-subtitulos-azul-js">
+(function() {
+  function pintarPillSubtitulos() {
+    const esLight = document.body.classList.contains('light-mode');
+    document.querySelectorAll('h1, h2, h3, div, span').forEach(el => {
+      if (el.closest('[id*="modal"], [class*="modal"]')) return;
+      const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (/^SUBT[IÍ]TULOS PARA V[IÍ]DEO \(DAVINCI RESOLVE\)$/i.test(txt) && el.offsetHeight >= 24 && el.offsetHeight <= 95 && el.children.length <= 2) {
+        el.classList.remove('lm-section-heading');
+        el.classList.add('pill-subtitulos-azul');
+        if (esLight) {
+          el.style.setProperty('background', 'linear-gradient(135deg, #2563eb 0%, #3b82f6 55%, #6366f1 100%)', 'important');
+          el.style.setProperty('border', '1px solid rgba(255, 255, 255, 0.45)', 'important');
+          el.style.setProperty('border-radius', '12px', 'important');
+          el.style.setProperty('color', '#ffffff', 'important');
+          el.style.setProperty('-webkit-text-fill-color', '#ffffff', 'important');
+        } else {
+          el.style.removeProperty('background');
+          el.style.removeProperty('border');
+          el.style.removeProperty('border-radius');
+          el.style.removeProperty('color');
+          el.style.removeProperty('-webkit-text-fill-color');
+        }
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pintarPillSubtitulos);
+  else pintarPillSubtitulos();
+  setTimeout(pintarPillSubtitulos, 250);
+  setTimeout(pintarPillSubtitulos, 600);
+  document.addEventListener('click', e => {
+    if (e.target && e.target.id === 'theme-toggle-btn') setTimeout(pintarPillSubtitulos, 20);
+  });
+})();
+</script>
+
 </body>
 </html>
