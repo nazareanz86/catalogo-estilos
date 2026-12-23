@@ -7495,31 +7495,45 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
 </script>
 
 
+
 <script id="mover-btn-ac-header">
 (function() {
   function ponerBotonNaranjaDerecha() {
     const btnAC = document.getElementById('btn-tab-autocaptions');
     if (!btnAC) return;
 
-    // Buscar el encabezado "SUBTÍTULOS HYPERFRAMES Y DAVINCI" y su caja padre
     const heading = Array.from(document.querySelectorAll('h2, h3, div')).find(el =>
       el.children.length === 0 && /SUBT[IÍ]TULOS HYPERFRAMES Y DAVINCI/i.test(el.textContent || '')
     );
+    const subdesc = Array.from(document.querySelectorAll('p, div, span')).find(el =>
+      el.children.length === 0 && /Estilos tipogr[aá]ficos y skills autom[aá]ticas/i.test(el.textContent || '')
+    );
     if (!heading) return;
 
-    // Subir a la fila del encabezado (donde estaba "+ Añadir estilo de subtítulos")
+    // Subir hasta el contenedor padre directo de esta sección
     let headerRow = heading.parentElement;
     while (headerRow && headerRow.parentElement && !headerRow.parentElement.querySelector('.card, .style-card, [onclick]')) {
       headerRow = headerRow.parentElement;
     }
     if (!headerRow) headerRow = heading.parentElement;
 
+    // Agrupar título + descripción en un bloque vertical a la izquierda
+    let textCol = document.getElementById('subtitulos-title-col');
+    if (!textCol) {
+      textCol = document.createElement('div');
+      textCol.id = 'subtitulos-title-col';
+      textCol.style.cssText = 'display:flex; flex-direction:column; gap:4px; align-items:flex-start;';
+      headerRow.insertBefore(textCol, headerRow.firstChild);
+    }
+    if (heading.parentElement !== textCol) textCol.appendChild(heading);
+    if (subdesc && subdesc.parentElement !== textCol) textCol.appendChild(subdesc);
+
     headerRow.style.setProperty('display', 'flex', 'important');
     headerRow.style.setProperty('flex-wrap', 'wrap', 'important');
     headerRow.style.setProperty('justify-content', 'space-between', 'important');
     headerRow.style.setProperty('align-items', 'center', 'important');
     headerRow.style.setProperty('width', '100%', 'important');
-    headerRow.style.setProperty('gap', '12px', 'important');
+    headerRow.style.setProperty('gap', '14px', 'important');
 
     const oldParent = btnAC.parentElement;
     btnAC.textContent = '🎙️ AutoCaptions DaVinci →';
@@ -7528,10 +7542,8 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
     btnAC.style.setProperty('font-size', '13.5px', 'important');
     btnAC.style.setProperty('border-radius', '11px', 'important');
 
-    if (btnAC.parentElement !== headerRow) {
-      headerRow.appendChild(btnAC);
-    }
-    if (oldParent && oldParent !== headerRow && oldParent.children.length === 0) {
+    if (btnAC.parentElement !== headerRow) headerRow.appendChild(btnAC);
+    if (oldParent && oldParent !== headerRow && oldParent !== textCol && oldParent.children.length === 0) {
       oldParent.style.setProperty('display', 'none', 'important');
     }
   }
