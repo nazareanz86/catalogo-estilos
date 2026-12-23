@@ -7389,60 +7389,75 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
 </script>
 
 
+
 <style id="fix-boton-alterno-azul-naranja">
-  /* En HyperFrames (vista principal): visible el naranja "🎙️ AutoCaptions DaVinci →", oculto el azul */
-  body:not(.en-autocaptions) #btn-tab-autocaptions {
-    display: inline-flex !important;
-  }
-  body:not(.en-autocaptions) #btn-tab-hyperframes {
-    display: none !important;
-  }
+  /* Vista principal (HyperFrames): solo visible el boton naranja "🎙️ AutoCaptions DaVinci →" */
+  body:not(.en-autocaptions) #btn-tab-autocaptions { display: inline-flex !important; }
+  body:not(.en-autocaptions) #btn-tab-hyperframes,
+  body:not(.en-autocaptions) #btn-flotante-volver-hf { display: none !important; }
 
-  /* Dentro de AutoCaptions DaVinci: oculto el naranja, visible el azul "← Subtítulos HyperFrames" */
-  body.en-autocaptions #btn-tab-autocaptions {
-    display: none !important;
-  }
-  body.en-autocaptions #btn-tab-hyperframes {
+  /* Dentro de AutoCaptions DaVinci: oculto el naranja, visible el boton azul "← Subtítulos HyperFrames" */
+  body.en-autocaptions #btn-tab-autocaptions { display: none !important; }
+  body.en-autocaptions #btn-flotante-volver-hf {
+    position: fixed !important;
+    top: 14px !important;
+    left: 24px !important;
+    z-index: 2147483647 !important;
     display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 10px 20px !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
     background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%) !important;
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
-    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35) !important;
-  }
-
-  /* Estilo azul tambien para el boton interno de regreso dentro de AutoCaptions */
-  #tab-autocaptions button[data-volver-hf="1"] {
-    background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%) !important;
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-    border: none !important;
+    font-size: 13.5px !important;
+    font-weight: 800 !important;
+    cursor: pointer !important;
+    box-shadow: 0 8px 22px rgba(37, 99, 235, 0.42) !important;
   }
 </style>
 <script id="fix-boton-alterno-azul-naranja-js">
 (function() {
-  function syncBotonesNavegacion() {
+  function asegurarBotonVolverAzul() {
     const btnAC = document.getElementById('btn-tab-autocaptions');
-    const btnHF = document.getElementById('btn-tab-hyperframes');
     if (btnAC) btnAC.textContent = '🎙️ AutoCaptions DaVinci →';
-    if (btnHF) btnHF.textContent = '← Subtítulos HyperFrames';
 
-    // Marcar tambien el boton interno de regreso dentro de #tab-autocaptions en azul
-    const ta = document.getElementById('tab-autocaptions');
-    if (ta) {
-      ta.querySelectorAll('button').forEach(b => {
-        if (/Subtítulos HyperFrames|Volver a/i.test(b.textContent || '')) {
-          b.textContent = '← Subtítulos HyperFrames';
-          b.setAttribute('data-volver-hf', '1');
-        }
+    let btnVolver = document.getElementById('btn-flotante-volver-hf');
+    if (!btnVolver) {
+      btnVolver = document.createElement('button');
+      btnVolver.id = 'btn-flotante-volver-hf';
+      btnVolver.type = 'button';
+      btnVolver.textContent = '← Subtítulos HyperFrames';
+      btnVolver.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        document.body.classList.remove('en-autocaptions');
+        ['tab-autocaptions', 'modal-sub', 'prompt-modal', 'modal-preview', 'modal-preview-modo'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) { el.classList.remove('ac-visible'); el.style.setProperty('display', 'none', 'important'); }
+        });
+        const th = document.getElementById('tab-hyperframes');
+        if (th) th.style.setProperty('display', 'block', 'important');
+        document.documentElement.style.removeProperty('overflow');
+        document.body.style.removeProperty('overflow');
+        const dest = document.getElementById('btn-tab-autocaptions') || th;
+        if (dest) dest.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
+      document.body.appendChild(btnVolver);
     }
+
+    // Sincronizar estado: si #tab-autocaptions esta visible, activar modo azul en la barra superior
+    const ta = document.getElementById('tab-autocaptions');
+    const abierto = ta && window.getComputedStyle(ta).display !== 'none';
+    document.body.classList.toggle('en-autocaptions', !!abierto);
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncBotonesNavegacion);
-  else syncBotonesNavegacion();
-  setTimeout(syncBotonesNavegacion, 200);
-  setTimeout(syncBotonesNavegacion, 600);
-  document.addEventListener('click', () => setTimeout(syncBotonesNavegacion, 30), true);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', asegurarBotonVolverAzul);
+  else asegurarBotonVolverAzul();
+  setTimeout(asegurarBotonVolverAzul, 200);
+  document.addEventListener('click', () => setTimeout(asegurarBotonVolverAzul, 30), false);
 })();
 </script>
 
