@@ -7603,47 +7603,50 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
 </style>
 
 
+
 <script id="filtrar-solo-editables-davinci">
 (function() {
-  function dejarSoloEditablesDaVinci() {
-    const ta = document.getElementById('tab-autocaptions');
-    const ms = document.getElementById('modal-sub');
+  function actualizarModoVistaSubtitulos() {
+    const enAC = document.body.classList.contains('en-autocaptions');
 
-    // 1. En AutoCaptions, ocultar cualquier tarjeta o opcion de Kelsie y Subtitulos Virales Dinamicos (HyperFrames)
-    [ta, ms].forEach(root => {
-      if (!root) return;
-      root.querySelectorAll('option').forEach(opt => {
-        if (/kelsie|virales din[aá]micos/i.test(opt.textContent || '')) {
-          opt.remove();
-        }
-      });
-      root.querySelectorAll('div, article, label').forEach(card => {
-        if (card.contains(ta)) return;
-        const txt = card.textContent || '';
-        if (/Subt[ií]tulos Virales Kelsie|Subt[ií]tulos Virales Din[aá]micos/i.test(txt) && card.offsetWidth < 460 && card.offsetHeight < 420) {
+    // 1. Cambiar título de sección: "SUBTÍTULOS DAVINCI" dentro de AutoCaptions vs "SUBTÍTULOS HYPERFRAMES Y DAVINCI" en principal
+    const hSub = document.querySelector('#subtitulos-title-col h2, #subtitulos-title-col h3, #subtitulos-title-col div');
+    if (hSub) {
+      hSub.textContent = enAC ? 'SUBTÍTULOS DAVINCI' : 'SUBTÍTULOS HYPERFRAMES Y DAVINCI';
+    }
+
+    // 2. Ocultar Kelsie (#0) y Virales Dinámicos (#01) en TODA la página cuando estamos en modo AutoCaptions DaVinci
+    document.querySelectorAll('.card, .style-card, [onclick]').forEach(card => {
+      if (card.offsetWidth > 460 || card.offsetWidth < 120) return;
+      const txt = card.textContent || '';
+      if (/Subt[ií]tulos Virales Kelsie|Subt[ií]tulos Virales Din[aá]micos/i.test(txt)) {
+        if (enAC) {
           card.style.setProperty('display', 'none', 'important');
+        } else {
+          card.style.removeProperty('display');
         }
-      });
+      }
     });
 
-    // 2. Si el modal izquierdo abrio con Kelsie o Virales Dinamicos al entrar a AutoCaptions, cambiarlo automatico a BigDeal Estate (Base Editable DaVinci)
-    if (document.body.classList.contains('en-autocaptions') && ms) {
-      const hTitle = Array.from(ms.querySelectorAll('h2, h3, div')).find(el =>
-        el.children.length === 0 && /Kelsie|Virales Din[aá]micos/i.test(el.textContent || '')
-      );
-      if (hTitle) {
-        const cardBigDeal = Array.from(document.querySelectorAll('div, article')).find(c =>
-          !c.closest('#modal-sub') && /BigDeal Estate/i.test(c.textContent || '') && c.offsetWidth < 460
-        );
-        if (cardBigDeal) cardBigDeal.click();
-      }
-    }
+    // 3. Filtrar también en selectores <option> de AutoCaptions
+    document.querySelectorAll('#tab-autocaptions option, #modal-sub option').forEach(opt => {
+      if (/kelsie|virales din[aá]micos/i.test(opt.textContent || '')) opt.remove();
+    });
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', dejarSoloEditablesDaVinci);
-  else dejarSoloEditablesDaVinci();
-  setTimeout(dejarSoloEditablesDaVinci, 200);
-  document.addEventListener('click', () => setTimeout(dejarSoloEditablesDaVinci, 30), true);
+  document.addEventListener('click', function(e) {
+    if (e.target.closest('#btn-tab-autocaptions')) {
+      document.body.classList.add('en-autocaptions');
+      setTimeout(actualizarModoVistaSubtitulos, 20);
+      setTimeout(actualizarModoVistaSubtitulos, 180);
+    } else if (e.target.closest('#btn-flotante-volver-hf') || (e.target.closest('button') && /Subt[ií]tulos HyperFrames/i.test(e.target.closest('button').textContent || ''))) {
+      document.body.classList.remove('en-autocaptions');
+      setTimeout(actualizarModoVistaSubtitulos, 20);
+    }
+  }, true);
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', actualizarModoVistaSubtitulos);
+  else actualizarModoVistaSubtitulos();
 })();
 </script>
 
