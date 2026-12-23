@@ -5292,5 +5292,94 @@ body.light-mode .lm-subtext { color: #475569 !important; }
   setTimeout(aplicarUI, 250);
 })();
 </script>
+
+<script id="fix-headers-y-cajas-claros">
+(function() {
+  function pintarCabecerasYCajas() {
+    const esLight = document.body.classList.contains('light-mode');
+
+    document.querySelectorAll('div, header, h2, button').forEach(el => {
+      if (el.closest('[id*="modal"], [class*="modal"]')) return;
+      const txt = (el.textContent || '').trim();
+
+      // 1. Cabecera Escaner de Video de Referencia (degradado azul-indigo)
+      if (/Escaner de Video de Referencia/i.test(txt) && el.offsetHeight > 32 && el.offsetHeight < 95 && el.children.length <= 4) {
+        if (esLight) {
+          el.style.setProperty('background', 'linear-gradient(135deg, #2563eb 0%, #3b82f6 52%, #6366f1 100%)', 'important');
+          el.style.setProperty('border-radius', '14px', 'important');
+          el.style.setProperty('padding', '12px 16px', 'important');
+          el.style.setProperty('border', '1px solid rgba(255,255,255,0.45)', 'important');
+          el.style.setProperty('color', '#ffffff', 'important');
+          el.querySelectorAll('*').forEach(c => c.style.setProperty('color', '#ffffff', 'important'));
+        } else {
+          el.style.removeProperty('background');
+          el.style.removeProperty('color');
+          el.querySelectorAll('*').forEach(c => c.style.removeProperty('color'));
+        }
+      }
+
+      // 2. Cabecera Combinador de Fuentes y Subtitulos (degradado rojito-naranjita)
+      if (/Combinador de Fuentes y Subt/i.test(txt) && el.offsetHeight > 32 && el.offsetHeight < 95 && el.children.length <= 5) {
+        if (esLight) {
+          el.style.setProperty('background', 'linear-gradient(135deg, #f43f5e 0%, #fb7185 48%, #f97316 100%)', 'important');
+          el.style.setProperty('border-radius', '14px', 'important');
+          el.style.setProperty('padding', '12px 16px', 'important');
+          el.style.setProperty('border', '1px solid rgba(255,255,255,0.45)', 'important');
+          el.style.setProperty('color', '#ffffff', 'important');
+          el.querySelectorAll('*').forEach(c => c.style.setProperty('color', '#ffffff', 'important'));
+        } else {
+          el.style.removeProperty('background');
+          el.style.removeProperty('color');
+          el.querySelectorAll('*').forEach(c => c.style.removeProperty('color'));
+        }
+      }
+
+      // 3. Cajas internas oscuras del Combinador (Fuente 1/2, Barra de herramientas y O escribe nombres)
+      if ((/Fuente 1 \(Principal/i.test(txt) || /O escribe nombres personalizados/i.test(txt) || (txt.includes('Tamaño') && txt.includes('Interlineado') && txt.includes('Trazo'))) && el.offsetHeight > 35 && el.offsetHeight < 175 && el.offsetWidth < 740) {
+        if (esLight) {
+          el.style.setProperty('background', '#e7edf6', 'important');
+          el.style.setProperty('border', '1px solid #cbd5e1', 'important');
+          el.style.setProperty('border-radius', '12px', 'important');
+        } else {
+          el.style.removeProperty('background');
+          el.style.removeProperty('border');
+        }
+      }
+
+      // 4. Botones de formato oscuros (Tamaño, Interlineado, Espaciado, Trazo) y + Nueva Combinacion
+      if (/(Tamaño|Interlineado|Espaciado|Trazo)/i.test(txt) && el.offsetHeight > 20 && el.offsetHeight < 50 && txt.length <= 18) {
+        if (esLight) {
+          el.style.setProperty('background', '#dbeafe', 'important');
+          el.style.setProperty('color', '#1e3a8a', 'important');
+          el.style.setProperty('border', '1px solid #bfdbfe', 'important');
+        } else {
+          el.style.removeProperty('background');
+          el.style.removeProperty('color');
+          el.style.removeProperty('border');
+        }
+      }
+      if (txt.includes('Nueva') && txt.includes('Combinaci') && !txt.includes('Playfair') && el.offsetHeight > 45 && el.offsetHeight < 140 && el.children.length <= 4) {
+        if (esLight) {
+          el.style.setProperty('background', '#e0ecff', 'important');
+          el.style.setProperty('color', '#1e3a8a', 'important');
+          el.style.setProperty('border', '1.5px dashed #93c5fd', 'important');
+        } else {
+          el.style.removeProperty('background');
+          el.style.removeProperty('color');
+          el.style.removeProperty('border');
+        }
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pintarCabecerasYCajas);
+  else pintarCabecerasYCajas();
+  setTimeout(pintarCabecerasYCajas, 250);
+  document.addEventListener('click', e => {
+    if (e.target && e.target.id === 'theme-toggle-btn') setTimeout(pintarCabecerasYCajas, 20);
+  });
+})();
+</script>
+
 </body>
 </html>
