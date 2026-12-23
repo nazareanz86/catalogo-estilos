@@ -7266,5 +7266,35 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
 })();
 </script>
 
+
+<script id="hook-volver-hyperframes">
+(function() {
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const txt = (btn.textContent || '').trim();
+    if (/Volver a HyperFrames/i.test(txt)) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      // Cerrar por completo el modal y la vista AutoCaptions
+      ['tab-autocaptions', 'modal-sub', 'prompt-modal', 'modal-preview', 'modal-preview-modo'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.remove('ac-visible');
+          el.style.setProperty('display', 'none', 'important');
+        }
+      });
+      // Mostrar de nuevo la pagina principal con todos los estilos HyperFrames
+      const th = document.getElementById('tab-hyperframes');
+      if (th) th.style.setProperty('display', 'block', 'important');
+      document.documentElement.style.removeProperty('overflow');
+      document.body.style.removeProperty('overflow');
+      const destino = document.getElementById('btn-tab-hyperframes') || th;
+      if (destino) destino.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }, true);
+})();
+</script>
+
 </body>
 </html>
