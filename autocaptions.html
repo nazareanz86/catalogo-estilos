@@ -13,6 +13,12 @@
       <div class="fav-acc-head" onclick="document.getElementById('fav-acc').classList.toggle('open')"><span id="fav-count-lbl">❤️ FAVORITOS AUTOCAPTIONS (0)</span><span>▼ Ver / Ocultar</span></div>
       <div class="fav-acc-body" id="fav-acc-body"></div>
     </div>
+    
+    <label class="fld">🎵 AUDIO O VIDEO DE REFERENCIA (OPCIONAL — O USA PISTA A1 DE DAVINCI)</label>
+    <div style="display:flex;align-items:center;gap:8px;background:var(--sub);border:1px solid var(--border);border-radius:10px;padding:7px 10px;">
+      <input type="file" id="inp-audio-file" accept="audio/*,video/*" onchange="updatePrompt()" style="font-size:11.5px;color:var(--text);width:100%;">
+    </div>
+
     <label class="fld">GUION / TEXTO EXACTO (OPCIONAL — O TRANSCRIBE A1)</label>
     <textarea id="inp-guion" rows="2" placeholder="Deja vacío para transcribir automáticamente el audio A1 con whisper-cli..." oninput="updatePrompt()"></textarea>
     <label class="fld">👁️ VISTA PREVIA DEL PROMPT GENERADO</label>
