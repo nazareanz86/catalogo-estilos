@@ -6689,103 +6689,75 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 </script>
 
 
-<style id="fix-autocaptions-real-css">
-  #ac-overlay.open {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    position: fixed !important;
-    inset: 0 !important;
-    z-index: 2147483645 !important;
-    background: rgba(2, 6, 23, 0.72) !important;
-    backdrop-filter: blur(10px) !important;
-    -webkit-backdrop-filter: blur(10px) !important;
-    padding: 20px !important;
-    overflow-y: auto !important;
-  }
-  #ac-overlay.open #prompt-modal {
-    display: flex !important;
-    position: relative !important;
-    inset: auto !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    z-index: 2147483646 !important;
-    max-width: 1240px !important;
-    width: 100% !important;
-    max-height: 90vh !important;
-    overflow-y: auto !important;
-  }
-  body.light-mode #ac-overlay.open {
-    background: rgba(15, 23, 42, 0.42) !important;
-  }
-</style>
+
 <script id="fix-autocaptions-real-js">
 (function() {
-  function abrirAutoCaptionsDirecto() {
-    const pm = document.getElementById('prompt-modal');
-    if (!pm) return;
-    let overlay = document.getElementById('ac-overlay');
-    if (!overlay) {
-      overlay = document.createElement('div');
-      overlay.id = 'ac-overlay';
-      overlay.className = 'ac-overlay';
-      document.body.appendChild(overlay);
-      overlay.addEventListener('click', function(e) {
-        if (e.target === overlay) cerrarAutoCaptionsDirecto();
-      });
-    }
-    if (pm.parentNode !== overlay) {
-      overlay.appendChild(pm);
-    }
-    overlay.classList.add('open');
-    overlay.style.setProperty('display', 'flex', 'important');
-    pm.style.setProperty('display', 'flex', 'important');
-    document.documentElement.style.setProperty('overflow', 'hidden', 'important');
-    document.body.style.setProperty('overflow', 'hidden', 'important');
-
-    pm.querySelectorAll('video').forEach(v => {
-      v.muted = true;
-      v.loop = true;
-      v.playsInline = true;
-      v.play().catch(() => {});
+  function obtenerContenedorSuperior() {
+    let topBox = null;
+    document.querySelectorAll('div, section').forEach(el => {
+      if (topBox) return;
+      const txt = el.textContent || '';
+      if (/Escaner de Video de Referencia/i.test(txt) && /Combinador de Fuentes y Subt/i.test(txt) && !/SUBT[IÍ]TULOS PARA V[IÍ]DEO/i.test(txt)) {
+        topBox = el;
+      }
     });
+    return topBox;
   }
 
-  function cerrarAutoCaptionsDirecto() {
-    const overlay = document.getElementById('ac-overlay');
+  function mostrarAutoCaptions(activar) {
+    const th = document.getElementById('tab-hyperframes');
+    const ta = document.getElementById('tab-autocaptions');
+    const btnHF = document.getElementById('btn-tab-hyperframes');
+    const btnAC = document.getElementById('btn-tab-autocaptions');
+    const topBox = obtenerContenedorSuperior();
+
+    // Asegurar que prompt-modal NO se abra vacío por encima
     const pm = document.getElementById('prompt-modal');
-    if (overlay) {
-      overlay.classList.remove('open');
-      overlay.style.setProperty('display', 'none', 'important');
+    if (pm && !activar) pm.style.setProperty('display', 'none', 'important');
+
+    if (activar) {
+      if (topBox) topBox.style.setProperty('display', 'none', 'important');
+      if (th) th.style.setProperty('display', 'none', 'important');
+      if (ta) {
+        ta.style.setProperty('display', 'block', 'important');
+        ta.querySelectorAll('video').forEach(v => {
+          v.muted = true;
+          v.loop = true;
+          v.playsInline = true;
+          v.play().catch(() => {});
+        });
+      }
+      if (btnAC) btnAC.style.opacity = '1';
+      if (btnHF) btnHF.style.opacity = '0.65';
+      if (typeof window.filtrarSubsAutoCaptions === 'function') {
+        try { window.filtrarSubsAutoCaptions(true); } catch (e) {}
+      }
+    } else {
+      if (topBox) topBox.style.removeProperty('display');
+      if (ta) ta.style.setProperty('display', 'none', 'important');
+      if (th) th.style.removeProperty('display');
+      if (btnHF) btnHF.style.opacity = '1';
+      if (btnAC) btnAC.style.opacity = '0.65';
+      if (typeof window.filtrarSubsAutoCaptions === 'function') {
+        try { window.filtrarSubsAutoCaptions(false); } catch (e) {}
+      }
     }
-    if (pm) {
-      pm.style.setProperty('display', 'none', 'important');
-    }
-    document.documentElement.style.removeProperty('overflow');
-    document.body.style.removeProperty('overflow');
   }
 
-  // Interceptar clic directo en #btn-tab-autocaptions y #btn-tab-hyperframes
   document.addEventListener('click', function(e) {
-    const btnAC = e.target.closest('#btn-tab-autocaptions');
-    if (btnAC) {
+    if (e.target.closest('#btn-tab-autocaptions')) {
       e.preventDefault();
       e.stopImmediatePropagation();
-      abrirAutoCaptionsDirecto();
+      mostrarAutoCaptions(true);
       return;
     }
-    const btnHF = e.target.closest('#btn-tab-hyperframes');
-    if (btnHF) {
+    if (e.target.closest('#btn-tab-hyperframes')) {
       e.preventDefault();
       e.stopImmediatePropagation();
-      cerrarAutoCaptionsDirecto();
+      mostrarAutoCaptions(false);
       return;
     }
   }, true);
-
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') cerrarAutoCaptionsDirecto();
-  });
 })();
 </script>
 
