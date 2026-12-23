@@ -5523,5 +5523,43 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 })();
 </script>
 
+
+<script id="fix-combinador-header-directo">
+(function() {
+  function pintarHeaderCombinador() {
+    document.querySelectorAll('div, span, p').forEach(el => {
+      if (el.closest('[id*="modal"], [class*="modal"]')) return;
+      const t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (/^Vista previa en vivo \+ guardado en localStorage$/i.test(t) && el.children.length === 0) {
+        let headerBox = el.parentElement;
+        while (headerBox && headerBox.parentElement && !/Combinador de Fuentes/i.test(headerBox.textContent || '')) {
+          headerBox = headerBox.parentElement;
+        }
+        if (headerBox && headerBox.offsetHeight < 140) {
+          headerBox.style.setProperty('background', 'linear-gradient(135deg, #e11d48 0%, #f43f5e 48%, #f97316 100%)', 'important');
+          headerBox.style.setProperty('border-radius', '14px', 'important');
+          headerBox.style.setProperty('padding', '14px 18px', 'important');
+          headerBox.style.setProperty('margin-bottom', '14px', 'important');
+          headerBox.style.setProperty('box-shadow', '0 8px 20px rgba(244, 63, 94, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.45)', 'important');
+          headerBox.style.setProperty('color', '#ffffff', 'important');
+          headerBox.querySelectorAll('*').forEach(c => {
+            c.style.setProperty('color', '#ffffff', 'important');
+            c.style.setProperty('-webkit-text-fill-color', '#ffffff', 'important');
+            c.style.setProperty('background', 'transparent', 'important');
+          });
+        }
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pintarHeaderCombinador);
+  else pintarHeaderCombinador();
+  setTimeout(pintarHeaderCombinador, 200);
+  setTimeout(pintarHeaderCombinador, 500);
+  document.addEventListener('click', e => {
+    if (e.target && e.target.id === 'theme-toggle-btn') setTimeout(pintarHeaderCombinador, 20);
+  });
+})();
+</script>
+
 </body>
 </html>
