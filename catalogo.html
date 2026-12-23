@@ -576,6 +576,26 @@ body {
   box-shadow: 0 0 14px rgba(56,189,248,0.25);
 }
 </style>
+
+<style id="fix-escaner-rows">
+  #ref-video-input {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    margin-bottom: 12px !important;
+  }
+  #ref-video-input + * {
+    clear: both !important;
+    flex-basis: 100% !important;
+    width: 100% !important;
+    margin-top: 8px !important;
+  }
+</style>
+
 </head>
 <body>
 <div id="tab-hyperframes">
