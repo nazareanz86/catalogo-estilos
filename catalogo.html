@@ -6132,10 +6132,11 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 <script id="fix-botones-claves-subtitulos-js">
 (function() {
   function agrandarYSepararTabs() {
-    document.querySelectorAll('button, [role="tab"], [role="button"]').forEach(btn => {
+    document.querySelectorAll('button').forEach(btn => {
       if (btn.closest('[id*="modal"], [class*="modal"]')) return;
       const txt = (btn.textContent || '').replace(/\s+/g, ' ').trim();
-      if ((/Estilos HyperFrames/i.test(txt) || /AutoCaptions DaVinci/i.test(txt)) && btn.offsetHeight >= 24 && btn.offsetHeight <= 85 && btn.children.length <= 3) {
+      const esSoloUno = (/Estilos HyperFrames/i.test(txt) !== /AutoCaptions DaVinci/i.test(txt));
+      if (esSoloUno && btn.offsetHeight >= 24 && btn.offsetHeight <= 85 && txt.length <= 35) {
         btn.classList.add('tab-clave-grande');
         if (btn.parentElement) {
           btn.parentElement.classList.add('fila-tabs-claves-separada');
