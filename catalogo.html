@@ -5402,10 +5402,11 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 
 
 
+
 <style id="fix-dos-degradados-css">
-  /* 1. Asegurar que la tarjeta del Escaner vuelva a su cristal claro limpio en Modo Claro */
+  /* 1. Tarjeta del Escaner limpia en cristal claro en Modo Claro */
   body.light-mode .lm-panel:has(input[type="file"]) {
-    background: rgba(248, 250, 253, 0.88) !important;
+    background: rgba(248, 250, 253, 0.90) !important;
     border: 1px solid rgba(255, 255, 255, 0.95) !important;
     border-radius: 18px !important;
   }
@@ -5414,62 +5415,70 @@ body.light-mode .lm-subtext { color: #475569 !important; }
     border: none !important;
     box-shadow: none !important;
     padding: 0 !important;
-    margin: 0 0 4px 0 !important;
+    margin: 0 !important;
   }
 
-  /* 2. Degradados SOLO en las cabeceras/titulos en Modo Claro (Modo Oscuro intacto) */
-  body.light-mode .titulo-gradiente-azul {
+  /* 2. Píldoras de cabecera con degradado SOLO en Modo Claro */
+  body.light-mode .pill-header-azul {
     background: linear-gradient(135deg, #2563eb 0%, #3b82f6 55%, #6366f1 100%) !important;
-    border-radius: 12px !important;
-    padding: 10px 14px !important;
-    margin-bottom: 10px !important;
-    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+    border-radius: 14px !important;
+    padding: 12px 16px !important;
+    margin-bottom: 14px !important;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
     color: #ffffff !important;
   }
-  body.light-mode .titulo-gradiente-azul * {
+  body.light-mode .pill-header-azul * {
     color: #ffffff !important;
     background: transparent !important;
+    -webkit-text-fill-color: #ffffff !important;
   }
 
-  body.light-mode .titulo-gradiente-calido {
+  body.light-mode .pill-header-calido {
     background: linear-gradient(135deg, #e11d48 0%, #f43f5e 48%, #f97316 100%) !important;
-    border-radius: 12px !important;
-    padding: 10px 14px !important;
-    margin-bottom: 10px !important;
-    box-shadow: 0 6px 16px rgba(244, 63, 94, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+    border-radius: 14px !important;
+    padding: 12px 16px !important;
+    margin-bottom: 14px !important;
+    box-shadow: 0 8px 20px rgba(244, 63, 94, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
     color: #ffffff !important;
   }
-  body.light-mode .titulo-gradiente-calido * {
+  body.light-mode .pill-header-calido * {
     color: #ffffff !important;
     background: transparent !important;
+    -webkit-text-fill-color: #ffffff !important;
   }
 </style>
 <script id="fix-dos-degradados-js">
 (function() {
-  function aplicarSoloTitulos() {
+  function aplicarCabecerasExactas() {
     const esLight = document.body.classList.contains('light-mode');
 
-    // Buscar el titulo exacto de cada panel y etiquetar SOLO su fila de cabecera
+    // Localizar el bloque de cabecera de cada panel subiendo desde el texto del título
     document.querySelectorAll('h1, h2, h3, div, span').forEach(el => {
       if (el.closest('[id*="modal"], [class*="modal"]')) return;
       const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
 
       if (/^Escaner de Video de Referencia$/i.test(txt) && el.children.length <= 1) {
-        const headerRow = el.closest('div[style*="flex"]') || el.parentElement;
-        if (headerRow && headerRow.offsetHeight < 120) {
-          headerRow.classList.add('titulo-gradiente-azul');
+        let box = el.parentElement;
+        while (box && box.parentElement && box.offsetHeight < 95 && !/ELEGIR VIDEO/i.test(box.parentElement.textContent || '')) {
+          box = box.parentElement;
+        }
+        if (box && box.offsetHeight >= 45 && box.offsetHeight <= 130) {
+          box.classList.add('pill-header-azul');
         }
       }
 
       if (/^Combinador de Fuentes y Subt/i.test(txt) && el.children.length <= 1) {
-        const headerRow = el.closest('div[style*="flex"]') || el.parentElement;
-        if (headerRow && headerRow.offsetHeight < 120) {
-          headerRow.classList.add('titulo-gradiente-calido');
+        let box = el.parentElement;
+        while (box && box.parentElement && box.offsetHeight < 85 && !/Fuente 1/i.test(box.parentElement.textContent || '')) {
+          box = box.parentElement;
+        }
+        if (box && box.offsetHeight >= 38 && box.offsetHeight <= 120) {
+          box.classList.add('pill-header-calido');
         }
       }
     });
 
-    // Aclarar selects "- Seleccionar -" solo en Modo Claro
+    // Selects "- Seleccionar -" claros solo en Modo Claro
     document.querySelectorAll('select').forEach(sel => {
       if (esLight) {
         sel.style.setProperty('background', '#ffffff', 'important');
@@ -5485,11 +5494,11 @@ body.light-mode .lm-subtext { color: #475569 !important; }
     });
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aplicarSoloTitulos);
-  else aplicarSoloTitulos();
-  setTimeout(aplicarSoloTitulos, 250);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aplicarCabecerasExactas);
+  else aplicarCabecerasExactas();
+  setTimeout(aplicarCabecerasExactas, 250);
   document.addEventListener('click', e => {
-    if (e.target && e.target.id === 'theme-toggle-btn') setTimeout(aplicarSoloTitulos, 20);
+    if (e.target && e.target.id === 'theme-toggle-btn') setTimeout(aplicarCabecerasExactas, 20);
   });
 })();
 </script>
