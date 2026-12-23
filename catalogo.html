@@ -441,6 +441,16 @@
     }
     window.limpiarVideoReferencia = limpiarVideoReferencia;
 
+    // Handler for "Quitar vídeo" button
+    const refCloseBtn = document.getElementById("ref-video-close");
+    if (refCloseBtn) {
+      refCloseBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        limpiarVideoReferencia();
+      });
+    }
+
     /* Default: overlay hidden, no pointer events (clicks pass through page) */
     .ac-overlay{
       display: none !important;
