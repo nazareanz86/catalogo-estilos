@@ -5594,5 +5594,49 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 })();
 </script>
 
+
+<style id="fix-limpieza-contornos-css">
+  /* 1. Quitar el borde blanco interior dentro de la cabecera azul del Escaner */
+  body.light-mode .pill-header-azul *,
+  body.light-mode .pill-header-azul h2,
+  body.light-mode .pill-header-azul .lm-section-heading,
+  body.light-mode .pill-header-calido * {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+
+  /* 2. Eliminar cualquier contorno o caja en Fuente 1 y Fuente 2 (padre e hijos) */
+  body.light-mode .sin-contorno-fuentes,
+  body.light-mode .sin-contorno-fuentes > div {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+</style>
+<script id="fix-limpieza-contornos-js">
+(function() {
+  function limpiarContornos() {
+    document.querySelectorAll('div, section').forEach(el => {
+      if (el.closest('[id*="modal"], [class*="modal"]')) return;
+      const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (/Fuente 1 \(Principal \/ Display\)/i.test(txt) && /Fuente 2 \(Secundaria \/ Impacto\)/i.test(txt) && el.offsetHeight > 20 && el.offsetHeight < 180 && el.offsetWidth < 760) {
+        el.classList.remove('lm-subbox');
+        el.classList.add('sin-contorno-fuentes');
+        el.querySelectorAll('div').forEach(sub => sub.classList.remove('lm-subbox'));
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', limpiarContornos);
+  else limpiarContornos();
+  setTimeout(limpiarContornos, 250);
+  setTimeout(limpiarContornos, 600);
+})();
+</script>
+
 </body>
 </html>
