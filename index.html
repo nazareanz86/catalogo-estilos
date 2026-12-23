@@ -5100,5 +5100,95 @@ window.limpiarVideoReferencia = limpiarVideoReferencia;
 })();
 </script>
 
+
+<style id="theme-claro-armonia-total">
+  /* 1. Igualar ambos paneles principales (Escaner y Combinador) en gris claro suave */
+  body.light-mode .panel-claro-unificado {
+    background: #eaedf3 !important;
+    background-color: #eaedf3 !important;
+    color: #1e293b !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06) !important;
+  }
+
+  /* 2. Sub-cajas internas (Listo para escanear, contenedor de selects y sliders) en gris perla suave */
+  body.light-mode .subcaja-clara-unificada {
+    background: #dfe5ef !important;
+    background-color: #dfe5ef !important;
+    color: #1e293b !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+  body.light-mode .subcaja-clara-unificada * {
+    color: #1e293b !important;
+  }
+
+  /* 3. Botones secundarios del Combinador (B, I, AA, Tamano, etc.) y + Nueva Combinacion en tono claro armonico */
+  body.light-mode .btn-claro-suave {
+    background: #e2e8f0 !important;
+    background-color: #e2e8f0 !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+  body.light-mode .btn-claro-suave:hover {
+    background: #cbd5e1 !important;
+  }
+
+  /* 4. Mantener oscura UNICAMENTE la ventana de Vista Previa en Vivo (Amazing GRACE) */
+  body.light-mode .preview-oscuro-protegido {
+    background: #0b0f19 !important;
+    background-color: #0b0f19 !important;
+    color: #ffffff !important;
+  }
+  body.light-mode .preview-oscuro-protegido * {
+    color: inherit !important;
+  }
+</style>
+
+<script id="theme-claro-armonia-js">
+(function() {
+  function etiquetarPanelesClaros() {
+    // Panel Combinador de Fuentes (buscar por su encabezado)
+    const headerComb = Array.from(document.querySelectorAll('div, header, section')).find(el =>
+      el.children.length <= 4 && /Combinador de Fuentes y Subt/i.test(el.textContent || '') && el.offsetHeight < 80
+    );
+    if (headerComb && headerComb.parentElement) {
+      const cardComb = headerComb.parentElement;
+      cardComb.classList.add('panel-claro-unificado');
+      // Sub-cajas oscuras dentro del Combinador (excepto la caja de Vista Previa Amazing GRACE y las 4 plantillas)
+      cardComb.querySelectorAll('div').forEach(div => {
+        const txt = (div.textContent || '').trim();
+        if (txt.includes('Amazing GRACE') && div.offsetHeight >= 90 && div.offsetHeight <= 220 && div.querySelectorAll('div').length <= 6) {
+          div.classList.add('preview-oscuro-protegido');
+        } else if (div.querySelector('select') && div.offsetHeight < 180) {
+          div.classList.add('subcaja-clara-unificada');
+        }
+      });
+      // Botones de formato (B, I, AA, Tamano, Interlineado, Espaciado, Trazo) y + Nueva Combinacion
+      cardComb.querySelectorAll('button, div[role="button"]').forEach(btn => {
+        const t = (btn.textContent || '').trim();
+        if (/^(B|I|AA|Tamaño|Interlineado|Espaciado|Trazo|\+\s*Nueva\s*Combinaci)/i.test(t) || btn.id.startsWith('rt-')) {
+          if (!btn.classList.contains('active')) btn.classList.add('btn-claro-suave');
+        }
+      });
+    }
+
+    // Caja "Listo para escanear referencia" en el Escaner izquierdo
+    const listoEl = Array.from(document.querySelectorAll('div')).find(el =>
+      /Listo para escanear referencia/i.test(el.textContent || '') && el.offsetHeight > 30 && el.offsetHeight < 130 && el.children.length <= 5
+    );
+    if (listoEl) {
+      listoEl.classList.add('subcaja-clara-unificada');
+      if (listoEl.parentElement && listoEl.parentElement.offsetHeight < 140) {
+        listoEl.parentElement.classList.add('subcaja-clara-unificada');
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', etiquetarPanelesClaros);
+  else etiquetarPanelesClaros();
+  setTimeout(etiquetarPanelesClaros, 300);
+})();
+</script>
+
 </body>
 </html>
