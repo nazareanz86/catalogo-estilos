@@ -4744,6 +4744,8 @@ function aplicarAutoCaptions(){
 }
 
 function limpiarVideoReferencia() {
+  function limpiarVideoReferencia(e) {
+  if (e) { e.preventDefault(); e.stopPropagation(); }
   const input = document.getElementById('ref-video-input');
   const nameSpan = document.getElementById('ref-video-name');
   const closeBtn = document.getElementById('ref-video-close');
@@ -4753,21 +4755,24 @@ function limpiarVideoReferencia() {
   const statusMeta = document.getElementById('scanner-status-meta');
 
   // Vaciar el input de archivo
-  input.value = '';
+  if (input) input.value = '';
 
   // Ocultar nombre de archivo
-  nameSpan.style.display = 'none !important';
+  if (nameSpan) nameSpan.style.display = 'none !important';
 
   // Ocultar botón de quitar
-  closeBtn.style.display = 'none';
+  if (closeBtn) closeBtn.style.display = 'none';
 
   // Limpiar miniatura de video
-  thumb.style.display = 'none';
-  placeholder.style.display = 'flex';
+  if (thumb) thumb.style.display = 'none';
+  if (placeholder) placeholder.style.display = 'flex';
 
   // Restablecer texto y meta de estado
-  statusTitle.textContent = 'Listo para escanear referencia';
-  statusMeta.textContent = 'Sube un video y/o audio para detectar duración exacta (+1.5s margen) y enlazar tu tipografía.';
+  if (statusTitle) statusTitle.textContent = 'Listo para escanear referencia';
+  if (statusMeta) statusMeta.textContent = 'Sube un video y/o audio para detectar duración exacta (+1.5s margen) y enlazar tu tipografía.';
+
+  // Reset video data reference
+  window.refVideoData = null;
 }
 window.limpiarVideoReferencia = limpiarVideoReferencia;
 
