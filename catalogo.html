@@ -5609,6 +5609,8 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 
   /* 2. Eliminar cualquier contorno o caja en Fuente 1 y Fuente 2 (padre e hijos) */
   body.light-mode .sin-contorno-fuentes,
+  body.light-mode .sin-contorno-orientacion,
+  body.light-mode .sin-contorno-orientacion > div,
   body.light-mode .sin-contorno-fuentes > div {
     background: transparent !important;
     background-color: transparent !important;
@@ -5627,6 +5629,11 @@ body.light-mode .lm-subtext { color: #475569 !important; }
       if (/Fuente 1 \(Principal \/ Display\)/i.test(txt) && /Fuente 2 \(Secundaria \/ Impacto\)/i.test(txt) && el.offsetHeight > 20 && el.offsetHeight < 180 && el.offsetWidth < 760) {
         el.classList.remove('lm-subbox');
         el.classList.add('sin-contorno-fuentes');
+        el.querySelectorAll('div').forEach(sub => sub.classList.remove('lm-subbox'));
+      }
+      if (/ORIENTACIÓN:/i.test(txt) && /Fondo Transparente/i.test(txt) && el.offsetHeight > 30 && el.offsetHeight < 180 && el.offsetWidth < 760) {
+        el.classList.remove('lm-subbox');
+        el.classList.add('sin-contorno-orientacion');
         el.querySelectorAll('div').forEach(sub => sub.classList.remove('lm-subbox'));
       }
     });
