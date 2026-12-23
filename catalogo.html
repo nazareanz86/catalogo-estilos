@@ -6843,33 +6843,35 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 
 
 
+
 <style id="fix-stack-autocaptions">
-  /* Alinear las 2 columnas de #tab-autocaptions con la misma altura superior/inferior y gap limpio */
+  /* Flujo limpio en 1 sola columna vertical para que nunca se apriete ni desalinee a media ventana */
   #tab-autocaptions.ac-visible {
-    display: block !important;
-    width: 100% !important;
-    max-width: 1360px !important;
-    margin: 20px auto 0 auto !important;
-    padding: 0 12px !important;
-    box-sizing: border-box !important;
-  }
-  #tab-autocaptions.ac-visible > div {
-    display: grid !important;
-    grid-template-columns: 350px minmax(0, 1fr) !important;
+    display: flex !important;
+    flex-direction: column !important;
     align-items: stretch !important;
     gap: 20px !important;
     width: 100% !important;
+    max-width: 1180px !important;
+    margin: 20px auto 0 auto !important;
+    padding: 0 10px !important;
     box-sizing: border-box !important;
   }
+  #tab-autocaptions.ac-visible > div,
   #tab-autocaptions.ac-visible > div > div {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
     margin: 0 !important;
-    height: auto !important;
     box-sizing: border-box !important;
   }
-  @media (max-width: 960px) {
-    #tab-autocaptions.ac-visible > div {
-      grid-template-columns: 1fr !important;
-    }
+  /* Mantener en cuadrícula responsiva únicamente las tarjetas de templates (#01..#14) */
+  #tab-autocaptions.ac-visible [id*="grid"],
+  #tab-autocaptions.ac-visible [class*="grid"] {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)) !important;
+    gap: 14px !important;
   }
 </style>
 
