@@ -4882,5 +4882,53 @@ window.limpiarVideoReferencia = limpiarVideoReferencia;
 })();
 </script>
 
+
+<script id="combinaciones-circulo-cromatico">
+(function() {
+  const PALETA_CROMATICA = [
+    'linear-gradient(135deg, #be123c 0%, #881337 100%)', // Rojo Carmesí
+    'linear-gradient(135deg, #c2410c 0%, #7c2d12 100%)', // Naranja Terracota
+    'linear-gradient(135deg, #b45309 0%, #78350f 100%)', // Ámbar Dorado
+    'linear-gradient(135deg, #4d7c0f 0%, #365314 100%)', // Verde Lima Profundo
+    'linear-gradient(135deg, #047857 0%, #064e3b 100%)', // Esmeralda
+    'linear-gradient(135deg, #0f766e 0%, #115e59 100%)', // Turquesa / Teal
+    'linear-gradient(135deg, #0369a1 0%, #0c4a6e 100%)', // Azul Cielo Intenso
+    'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)', // Azul Cobalto
+    'linear-gradient(135deg, #4338ca 0%, #312e81 100%)', // Índigo
+    'linear-gradient(135deg, #6d28d9 0%, #4c1d95 100%)', // Violeta Real
+    'linear-gradient(135deg, #a21caf 0%, #701a75 100%)', // Púrpura Fucsia
+    'linear-gradient(135deg, #be185d 0%, #831843 100%)'  // Magenta
+  ];
+
+  function colorearCombinaciones() {
+    // Buscar tarjetas de plantillas/combinaciones guardadas (excluyendo las 4 base si ya tienen color)
+    const grids = document.querySelectorAll('[id*="preset"], [id*="combo"], [id*="combinacion"], [class*="preset-grid"]');
+    grids.forEach(grid => {
+      const cards = Array.from(grid.children).filter(el => el.tagName === 'DIV' || el.tagName === 'BUTTON');
+      cards.forEach((card, idx) => {
+        if (idx >= 4 || !card.dataset.cromaticoApplied) {
+          // Si es una combinación nueva (índice >= 4) o no tiene degradado vibrante aún
+          if (idx >= 4) {
+            const bg = PALETA_CROMATICA[(idx - 4) % PALETA_CROMATICA.length];
+            card.style.setProperty('background', bg, 'important');
+            card.style.setProperty('border-color', 'rgba(255,255,255,0.22)', 'important');
+            card.dataset.cromaticoApplied = '1';
+          }
+        }
+      });
+    });
+  }
+
+  // Observar automáticamente cuando se agregue o guarde una nueva combinación
+  const obs = new MutationObserver(() => colorearCombinaciones());
+  function init() {
+    colorearCombinaciones();
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
 </body>
 </html>
