@@ -7298,8 +7298,11 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
 
 
 <style id="fix-subtitulos-header-badges">
-  #btn-tab-hyperframes {
+  body:not(.en-autocaptions) #btn-tab-hyperframes {
     display: none !important;
+  }
+  body.en-autocaptions #btn-tab-hyperframes {
+    display: inline-flex !important;
   }
   .badge-hf-subtitulo {
     display: inline-block;
@@ -7363,6 +7366,27 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
     background: rgba(15, 23, 42, 0.28) !important;
   }
 </style>
+
+
+<script id="toggle-body-en-autocaptions">
+(function() {
+  document.addEventListener('click', function(e) {
+    if (e.target.closest('#btn-tab-autocaptions')) {
+      document.body.classList.add('en-autocaptions');
+    } else if (e.target.closest('#btn-tab-hyperframes') || (e.target.closest('button') && /Volver a HyperFrames/i.test(e.target.closest('button').textContent || ''))) {
+      document.body.classList.remove('en-autocaptions');
+      ['tab-autocaptions', 'modal-sub', 'prompt-modal'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.classList.remove('ac-visible'); el.style.setProperty('display', 'none', 'important'); }
+      });
+      const th = document.getElementById('tab-hyperframes');
+      if (th) th.style.setProperty('display', 'block', 'important');
+      document.documentElement.style.removeProperty('overflow');
+      document.body.style.removeProperty('overflow');
+    }
+  }, true);
+})();
+</script>
 
 </body>
 </html>
