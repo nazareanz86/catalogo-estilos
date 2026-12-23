@@ -7116,5 +7116,40 @@ document.addEventListener('click', function(e) {
   }
 </style>
 
+
+<script id="guard-btn-calido-observer">
+(function() {
+  const GRAD = 'linear-gradient(135deg, #e11d48 0%, #f43f5e 48%, #f97316 100%)';
+  function forzarCalido(btn) {
+    if (!btn) return;
+    if (btn.style.backgroundImage !== GRAD) {
+      btn.style.setProperty('background', GRAD, 'important');
+      btn.style.setProperty('background-image', GRAD, 'important');
+      btn.style.setProperty('background-color', '#f43f5e', 'important');
+      btn.style.setProperty('color', '#ffffff', 'important');
+      btn.style.setProperty('-webkit-text-fill-color', '#ffffff', 'important');
+      btn.style.setProperty('border', '1px solid rgba(255, 255, 255, 0.35)', 'important');
+      btn.style.setProperty('border-radius', '10px', 'important');
+      btn.style.setProperty('box-shadow', '0 6px 16px rgba(244, 63, 94, 0.28)', 'important');
+    }
+  }
+  function vigilarBotonGuardar() {
+    document.querySelectorAll('button').forEach(btn => {
+      if (/Guardar Combinaci/i.test(btn.textContent || '')) {
+        forzarCalido(btn);
+        if (!btn.dataset.calidoGuarded) {
+          btn.dataset.calidoGuarded = '1';
+          new MutationObserver(() => forzarCalido(btn)).observe(btn, { attributes: true, attributeFilter: ['style', 'class'] });
+        }
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', vigilarBotonGuardar);
+  else vigilarBotonGuardar();
+  setTimeout(vigilarBotonGuardar, 150);
+  setTimeout(vigilarBotonGuardar, 500);
+})();
+</script>
+
 </body>
 </html>
