@@ -7587,5 +7587,28 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
 })();
 </script>
 
+
+<script id="universal-bridge-exec">
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  const txt = (btn.textContent || '').trim();
+  if (/Abrir Claude Code|Abrir Claude Chat/i.test(txt)) {
+    const isChat = /Chat/i.test(txt);
+    const modal = btn.closest('#modal-sub, #prompt-modal');
+    const pre = modal ? modal.querySelector('pre, textarea') : document.querySelector('#prompt-preview, #prompt-text, pre, textarea');
+    const prompt = pre ? (pre.value || pre.textContent || '').trim() : '';
+    if (prompt) {
+      if (navigator.clipboard) navigator.clipboard.writeText(prompt).catch(() => {});
+      fetch(isChat ? '/open-claude-chat' : '/run-claude-code', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt })
+      }).catch(() => {});
+    }
+  }
+}, true);
+</script>
+
 </body>
 </html>
