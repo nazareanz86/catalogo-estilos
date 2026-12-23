@@ -5562,35 +5562,34 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 </script>
 
 
+
 <script id="fix-contorno-fuentes-claro">
 (function() {
-  function marcarContornoFuentes() {
+  function quitarContornoFuentes() {
     const esLight = document.body.classList.contains('light-mode');
     document.querySelectorAll('div').forEach(el => {
       if (el.closest('[id*="modal"], [class*="modal"]')) return;
       const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
-      if (/Fuente 1 \(Principal \/ Display\)/i.test(txt) && /Fuente 2 \(Secundaria \/ Impacto\)/i.test(txt) && el.offsetHeight > 22 && el.offsetHeight < 160 && el.offsetWidth < 740) {
+      if (/Fuente 1 \(Principal \/ Display\)/i.test(txt) && /Fuente 2 \(Secundaria \/ Impacto\)/i.test(txt) && el.offsetHeight > 20 && el.offsetHeight < 170 && el.offsetWidth < 760) {
         if (esLight) {
-          el.style.setProperty('background', '#e9eff8', 'important');
-          el.style.setProperty('border', '1.5px solid #b6c4d8', 'important');
-          el.style.setProperty('border-radius', '12px', 'important');
-          el.style.setProperty('padding', '8px 12px', 'important');
-          el.style.setProperty('box-shadow', '0 2px 8px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.85)', 'important');
+          el.style.setProperty('background', 'transparent', 'important');
+          el.style.setProperty('border', 'none', 'important');
+          el.style.setProperty('box-shadow', 'none', 'important');
+          el.style.setProperty('padding', '0', 'important');
         } else {
           el.style.removeProperty('background');
           el.style.removeProperty('border');
-          el.style.removeProperty('border-radius');
-          el.style.removeProperty('padding');
           el.style.removeProperty('box-shadow');
+          el.style.removeProperty('padding');
         }
       }
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', marcarContornoFuentes);
-  else marcarContornoFuentes();
-  setTimeout(marcarContornoFuentes, 250);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', quitarContornoFuentes);
+  else quitarContornoFuentes();
+  setTimeout(quitarContornoFuentes, 250);
   document.addEventListener('click', e => {
-    if (e.target && e.target.id === 'theme-toggle-btn') setTimeout(marcarContornoFuentes, 20);
+    if (e.target && e.target.id === 'theme-toggle-btn') setTimeout(quitarContornoFuentes, 20);
   });
 })();
 </script>
