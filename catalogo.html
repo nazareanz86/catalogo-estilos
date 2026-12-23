@@ -7574,5 +7574,32 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
   }
 </style>
 
+
+<style id="fix-clean-headings-light">
+  /* Eliminar recuadros y bordes extra alrededor de los encabezados y descripciones en Modo Claro */
+  body.light-mode [data-sub-header="1"],
+  body.light-mode #subtitulos-title-col,
+  body.light-mode #subtitulos-title-col > *,
+  body.light-mode h2 + p,
+  body.light-mode h2 + div,
+  body.light-mode .lm-section-heading + p,
+  body.light-mode .lm-section-heading + div {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+  /* Mantener solo el degradado azul limpio del titulo H2 sin bordes ni sombras raras */
+  body.light-mode .lm-section-heading,
+  body.light-mode #subtitulos-title-col .lm-section-heading {
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 55%, #6366f1 100%) !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 10px 18px !important;
+    border-radius: 12px !important;
+    margin: 0 0 8px 0 !important;
+  }
+</style>
+
 </body>
 </html>
