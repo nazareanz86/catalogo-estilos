@@ -6550,12 +6550,23 @@ body.light-mode .lm-subtext { color: #475569 !important; }
   }
 
   function aplicarTemaModalClaro(m) {
-    if (!m || !esModoClaro()) return;
-    m.style.setProperty('background', 'rgba(15, 23, 42, 0.38)', 'important');
+    if (!m) return;
+    m.style.setProperty('position', 'fixed', 'important');
+    m.style.setProperty('inset', '0', 'important');
+    m.style.setProperty('z-index', '2147483646', 'important');
+    m.style.setProperty('opacity', '1', 'important');
+    m.style.setProperty('visibility', 'visible', 'important');
+    if (!esModoClaro()) return;
+    m.style.setProperty('background', 'rgba(15, 23, 42, 0.45)', 'important');
     m.style.setProperty('backdrop-filter', 'blur(8px)', 'important');
     const card = m.firstElementChild;
     if (card) {
-      card.style.setProperty('background', 'linear-gradient(155deg, rgba(255,255,255,0.97) 0%, rgba(241,245,252,0.94) 100%)', 'important');
+      card.style.setProperty('display', 'block', 'important');
+      card.style.setProperty('opacity', '1', 'important');
+      card.style.setProperty('visibility', 'visible', 'important');
+      card.style.setProperty('position', 'relative', 'important');
+      card.style.setProperty('z-index', '2147483647', 'important');
+      card.style.setProperty('background', 'linear-gradient(155deg, rgba(255,255,255,0.98) 0%, rgba(241,245,252,0.96) 100%)', 'important');
       card.style.setProperty('border', '1px solid #ffffff', 'important');
       card.style.setProperty('color', '#0f172a', 'important');
       card.querySelectorAll('h2, h3, label, span, p, div').forEach(el => {
