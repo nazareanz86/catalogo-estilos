@@ -6153,42 +6153,5 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 })();
 </script>
 
-
-<style id="fix-sin-encuadre-cine">
-  .seccion-cine-sin-marco {
-    background: transparent !important;
-    background-color: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
-</style>
-<script id="fix-sin-encuadre-cine-js">
-(function() {
-  function quitarEncuadreCine() {
-    document.querySelectorAll('section, div').forEach(el => {
-      if (el.closest('[id*="modal"], [class*="modal"]')) return;
-      const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
-      // Detectar el contenedor exterior que envuelve la seccion de Cine / Arte (sin tocar la de Subtitulos ni las tarjetas individuales)
-      const esCine = /(Estilos de Cine|Cine y Arte|Cinematogr[aá]fico|Wes Anderson|Tarantino|Cyberpunk)/i.test(txt);
-      const noEsSubtitulos = !/SUBT[IÍ]TULOS PARA V[IÍ]DEO/i.test(txt);
-      const noEsRoot = !/Escaner de Video de Referencia/i.test(txt);
-
-      if (esCine && noEsSubtitulos && noEsRoot && el.offsetHeight > 250 && el.offsetWidth > 600) {
-        el.classList.remove('lm-panel');
-        el.classList.add('seccion-cine-sin-marco');
-      }
-    });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', quitarEncuadreCine);
-  else quitarEncuadreCine();
-  setTimeout(quitarEncuadreCine, 250);
-  setTimeout(quitarEncuadreCine, 600);
-})();
-</script>
-
 </body>
 </html>
