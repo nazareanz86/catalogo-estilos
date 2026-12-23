@@ -6085,5 +6085,46 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 })();
 </script>
 
+
+<style id="fix-botones-claves-subtitulos">
+  .tab-clave-grande {
+    padding: 13px 26px !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    border-radius: 14px !important;
+    letter-spacing: 0.2px !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+  }
+  .tab-clave-grande:hover {
+    transform: translateY(-2px) !important;
+  }
+  .fila-tabs-claves-separada {
+    margin-top: 12px !important;
+    margin-bottom: 26px !important;
+    gap: 14px !important;
+  }
+</style>
+<script id="fix-botones-claves-subtitulos-js">
+(function() {
+  function agrandarYSepararTabs() {
+    document.querySelectorAll('button, [role="tab"], [role="button"]').forEach(btn => {
+      if (btn.closest('[id*="modal"], [class*="modal"]')) return;
+      const txt = (btn.textContent || '').replace(/\s+/g, ' ').trim();
+      if ((/Estilos HyperFrames/i.test(txt) || /AutoCaptions DaVinci/i.test(txt)) && btn.offsetHeight >= 24 && btn.offsetHeight <= 85 && btn.children.length <= 3) {
+        btn.classList.add('tab-clave-grande');
+        if (btn.parentElement) {
+          btn.parentElement.classList.add('fila-tabs-claves-separada');
+        }
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', agrandarYSepararTabs);
+  else agrandarYSepararTabs();
+  setTimeout(agrandarYSepararTabs, 250);
+  setTimeout(agrandarYSepararTabs, 600);
+})();
+</script>
+
 </body>
 </html>
