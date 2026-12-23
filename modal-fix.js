@@ -110,4 +110,20 @@
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') getAbiertos().forEach(cerrarModalForzado);
   });
+
+  function pintarGuardarCalido() {
+    document.querySelectorAll('button').forEach(b => {
+      if (/Guardar Combinaci/i.test(b.textContent || '')) {
+        b.classList.add('btn-guardar-calido-ambos');
+        b.style.setProperty('background', 'linear-gradient(135deg, #e11d48 0%, #f43f5e 48%, #f97316 100%)', 'important');
+        b.style.setProperty('color', '#ffffff', 'important');
+        b.style.setProperty('-webkit-text-fill-color', '#ffffff', 'important');
+        b.style.setProperty('border', '1px solid rgba(255, 255, 255, 0.35)', 'important');
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pintarGuardarCalido);
+  else pintarGuardarCalido();
+  setTimeout(pintarGuardarCalido, 300);
+
 })();
