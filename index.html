@@ -766,8 +766,8 @@ body {
     <button id="btn-abrir-modal-sub" type="button" style="background:#2563eb;color:#fff;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;">+ Añadir estilo de subtítulos</button>
   </div>
   <div id="tab-selector-bar" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px auto 4px;max-width:1280px;">
-    <button id="btn-tab-hyperframes" type="button" onclick="event.stopPropagation(); showTab('hyperframes')" style="background:linear-gradient(135deg,#0284c7 0%,#0ea5e9 100%);color:#fff;border:none;border-radius:10px;padding:10px 22px;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 4px 14px rgba(2,132,199,0.45);">🎬 Estilos HyperFrames</button>
-    <button id="btn-tab-autocaptions" type="button" onclick="event.stopPropagation(); showTab('autocaptions')" style="background:linear-gradient(135deg,#c2410c 0%,#ea580c 100%);color:#fff;border:none;border-radius:10px;padding:10px 22px;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 4px 14px rgba(194,65,12,0.45);">🎙️ AutoCaptions DaVinci</button>
+    <button id="btn-tab-hyperframes" type="button" onclick="event.stopPropagation(); showTab('hyperframes')" style="background:linear-gradient(135deg,#0284c7 0%,#0ea5e9 100%);color:#fff;border:none;border-radius:10px;padding:10px 22px;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 4px 14px rgba(2,132,199,0.45);">← Subtítulos HyperFrames</button>
+    <button id="btn-tab-autocaptions" type="button" onclick="event.stopPropagation(); showTab('autocaptions')" style="background:linear-gradient(135deg,#c2410c 0%,#ea580c 100%);color:#fff;border:none;border-radius:10px;padding:10px 22px;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 4px 14px rgba(194,65,12,0.45);">🎙️ AutoCaptions DaVinci →</button>
   </div>
 
 
@@ -3735,7 +3735,7 @@ document.addEventListener("click", function(e) {
       <p id="tab-autocaptions-contador" style="margin:4px 0 0;font-size:12px;color:#94a3b8;">Plantillas cargadas · Desliza para ver más</p>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
-      <button type="button" onclick="showTab('hyperframes')" style="background:#2563eb;color:#fff;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;">← Volver a HyperFrames</button>
+      <button type="button" onclick="showTab('hyperframes')" style="background:#2563eb;color:#fff;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;">← Subtítulos HyperFrames</button>
     </div>
   </div>
 
@@ -7240,7 +7240,7 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
     }
   }
 
-  // C) Hacer funcionar el boton "← Volver a HyperFrames" dentro de AutoCaptions
+  // C) Hacer funcionar el boton "← Subtítulos HyperFrames" dentro de AutoCaptions
   document.addEventListener('click', function(e) {
     const btn = e.target.closest('button');
     if (btn && /Volver a HyperFrames/i.test(btn.textContent || '')) {
