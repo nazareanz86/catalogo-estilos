@@ -6429,29 +6429,6 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 </style>
 
 
-<style id="fix-modal-layer-claro">
-  /* 1. Asegurar que todos los modales floten SIEMPRE por encima de las tarjetas Liquid Glass en Modo Claro */
-  body.light-mode #modal-sub,
-  body.light-mode #prompt-modal,
-  body.light-mode #modal-preview,
-  body.light-mode #modal-preview-modo {
-    z-index: 2147483646 !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-  }
-
-  /* 2. Garantizar que las tarjetas y sus hijos reciban el clic limpio en Modo Claro */
-  body.light-mode .card,
-  body.light-mode .style-card,
-  body.light-mode [onclick] {
-    position: relative;
-    z-index: 2 !important;
-    pointer-events: auto !important;
-    cursor: pointer !important;
-  }
-</style>
-
-
 <style id="fix-modal-tema-claro">
   /* === MODAL EN MODO CLARO (SIN TOCAR MODO OSCURO) === */
   body.light-mode #modal-sub,
@@ -6527,6 +6504,34 @@ body.light-mode .lm-subtext { color: #475569 !important; }
     border: 1px solid #cbd5e1 !important;
   }
 </style>
+
+
+<style id="fix-scroll-garantizado">
+  html:not(.modal-abierto-lock),
+  body:not(.modal-abierto-lock) {
+    overflow-y: auto !important;
+    height: auto !important;
+  }
+</style>
+<script id="fix-scroll-garantizado-js">
+(function() {
+  function liberarScrollSiNoHayModal() {
+    const ids = ['modal-sub', 'prompt-modal', 'modal-preview', 'modal-preview-modo'];
+    const algunoAbierto = ids.some(id => {
+      const el = document.getElementById(id);
+      return el && el.style.display !== 'none' && window.getComputedStyle(el).display !== 'none';
+    });
+    if (!algunoAbierto) {
+      document.documentElement.classList.remove('modal-abierto-lock');
+      document.body.classList.remove('modal-abierto-lock');
+      document.documentElement.style.removeProperty('overflow');
+      document.body.style.removeProperty('overflow');
+    }
+  }
+  liberarScrollSiNoHayModal();
+  setInterval(liberarScrollSiNoHayModal, 300);
+})();
+</script>
 
 </body>
 </html>
