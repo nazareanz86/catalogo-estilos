@@ -7028,189 +7028,169 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 
 
 
-<style id="fix-panel-izq-y-audio-ac">
-  #modal-sub, #modal-sub > div, #modal-sub > div > div {
-    max-height: none !important;
-    height: auto !important;
-    overflow: visible !important;
-  }
-  #tab-autocaptions video {
-    cursor: pointer !important;
-  }
+<style id="fix-favoritos-y-corazon-unico">.btn-corazon-unico {
+  border: 1.5px solid #38bdf8 !important;
+  background: rgba(56, 189, 248, 0.14) !important;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.25) !important;
+  border-radius: 999px !important;
+}
+.btn-corazon-unico.is-liked {
+  border-color: #f43f5e !important;
+  background: rgba(244, 63, 94, 0.18) !important;
+  box-shadow: 0 0 12px rgba(244, 63, 94, 0.35) !important;
+}
+.btn-corazon-unico * {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#ac-favoritos-section {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.40);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin: 14px 0 18px 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+#ac-favoritos-section .ac-fav-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+#ac-favoritos-section .ac-fav-title { font-size: 12.5px; font-weight: 800; color: #38bdf8; }
+#ac-favoritos-section .ac-fav-list { display: flex; flex-wrap: wrap; gap: 8px; }
+#ac-favoritos-section .ac-fav-chip {
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid #38bdf8;
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+body.light-mode #ac-favoritos-section { background: #e0f2fe !important; border-color: #7dd3fc !important; }
+body.light-mode #ac-favoritos-section .ac-fav-title { color: #0369a1 !important; }
+body.light-mode #ac-favoritos-section .ac-fav-chip { background: #ffffff !important; color: #0f172a !important; }
+#modal-sub, #modal-sub > div, #modal-sub > div > div { max-height: none !important; height: auto !important; overflow: visible !important; }
 </style>
-<script id="fix-panel-izq-y-audio-ac-js">
+<script id="fix-favoritos-y-corazon-unico-js">
 (function() {
-  function limpiarBotonesAudioYAltura() {
-    const ms = document.getElementById('modal-sub');
-    if (ms && ms.firstElementChild) {
-      ms.firstElementChild.style.setProperty('max-height', 'none', 'important');
-      ms.firstElementChild.style.setProperty('height', 'auto', 'important');
-      ms.firstElementChild.style.setProperty('overflow', 'visible', 'important');
+  const AC_KEY = 'ac_davinci_favoritos_exclusivos';
+  const getFavs = () => { try { return JSON.parse(localStorage.getItem(AC_KEY) || '[]'); } catch (e) { return []; } };
+  const saveFavs = arr => localStorage.setItem(AC_KEY, JSON.stringify(arr));
+
+  function purgarPrincipales() {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || k === AC_KEY || !/fav|estilo|bookmark/i.test(k)) continue;
+      try {
+        const val = JSON.parse(localStorage.getItem(k));
+        if (Array.isArray(val)) {
+          const fil = val.filter(it => !/AutoCaptions|ac-card-|template_\d+/i.test(JSON.stringify(it || '')));
+          if (fil.length !== val.length) localStorage.setItem(k, JSON.stringify(fil));
+        }
+      } catch (e) {}
     }
+    document.querySelectorAll('section, div').forEach(sec => {
+      if (sec.closest('#tab-autocaptions') || !/MIS ESTILOS FAVORITOS/i.test(sec.textContent || '') || sec.offsetHeight > 450) return;
+      sec.querySelectorAll('div, article').forEach(c => {
+        if (/AutoCaptions Template/i.test(c.textContent || '') && c.offsetWidth < 360) c.style.setProperty('display', 'none', 'important');
+      });
+    });
+  }
+
+  function renderFavsAC() {
     const ta = document.getElementById('tab-autocaptions');
     if (!ta) return;
-    // Ocultar botones de sonido/silencio dentro de las tarjetas de AutoCaptions
+    const c01 = Array.from(ta.querySelectorAll('div')).find(d => d.querySelector('video') && /AutoCaptions Template 01|#01/.test(d.textContent || ''));
+    const grid = c01 ? c01.parentElement : null;
+    if (!grid) return;
+
+    let sec = document.getElementById('ac-favoritos-section');
+    if (!sec) { sec = document.createElement('div'); sec.id = 'ac-favoritos-section'; grid.parentNode.insertBefore(sec, grid); }
+
+    const favs = getFavs();
     ta.querySelectorAll('button, span').forEach(el => {
-      const t = (el.textContent || '').trim();
-      if (/^[🔊🔇🔈🔉]$/.test(t) || el.className?.toString().includes('mute')) {
-        el.style.setProperty('display', 'none', 'important');
+      if (el.children.length > 0 || !/^[★☆♥♡]$/.test((el.textContent || '').trim())) return;
+      const card = el.closest('[id^="ac-card-"], div');
+      const m = (card?.textContent || '').match(/#(0?\d+|1[0-4])/);
+      const num = m ? m[1].padStart(2, '0') : null;
+      if (num) {
+        const liked = favs.some(f => f.num === num);
+        el.textContent = liked ? '♥' : '♡';
+        el.style.setProperty('color', liked ? '#f43f5e' : '#38bdf8', 'important');
+        const btn = el.closest('button') || el;
+        btn.classList.add('btn-corazon-unico');
+        btn.classList.toggle('is-liked', liked);
       }
     });
-    // Pausar videos al inicio para que solo suenen al hacer clic
-    ta.querySelectorAll('video').forEach(v => {
-      if (!v.dataset.userPlaying) {
-        v.pause();
-        v.muted = true;
-      }
-    });
+
+    sec.innerHTML = `<div class="ac-fav-header"><span class="ac-fav-title">❤️ FAVORITOS AUTOCAPTIONS DAVINCI (${favs.length})</span><span style="font-size:11px;color:#94a3b8;">Exclusivos de esta sección</span></div><div class="ac-fav-list">${favs.length === 0 ? '<span style="font-size:12px;color:#94a3b8;">Pulsa el corazón ♡ en cualquier template de abajo para guardarlo aquí.</span>' : favs.map(f => `<span class="ac-fav-chip" data-ac-jump="${f.num}">♥ #${f.num} · ${f.title} <b data-ac-del="${f.num}" style="color:#f43f5e;margin-left:4px;">✕</b></span>`).join('')}</div>`;
   }
 
-  // Clic directo en el video: 1er clic reproduce con sonido, 2do clic pausa y silencia (sin tocar la estrella ★)
-  document.addEventListener('click', function(e) {
-    const ta = document.getElementById('tab-autocaptions');
-    if (!ta || !ta.contains(e.target)) return;
-
-    // Ignorar si hizo clic en la estrella de favoritos/selección o botones de control
-    if (e.target.closest('button, select, input, label')) return;
-
-    const vid = e.target.closest('video') || e.target.closest('[id^="ac-card-"], .card')?.querySelector('video');
-    if (!vid) return;
-
-    e.preventDefault();
-    e.stopImmediatePropagation();
-
-    if (!vid.paused && !vid.muted) {
-      // Ya estaba sonando -> detener y silenciar
-      vid.pause();
-      vid.muted = true;
-      delete vid.dataset.userPlaying;
-    } else {
-      // Silenciar y pausar los demás videos primero
-      ta.querySelectorAll('video').forEach(other => {
-        if (other !== vid) {
-          other.pause();
-          other.muted = true;
-          delete other.dataset.userPlaying;
-        }
-      });
-      vid.dataset.userPlaying = '1';
-      vid.muted = false;
-      vid.volume = 0.95;
-      vid.loop = true;
-      vid.play().catch(() => {});
-    }
-  }, true);
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', limpiarBotonesAudioYAltura);
-  else limpiarBotonesAudioYAltura();
-  setTimeout(limpiarBotonesAudioYAltura, 200);
-  document.addEventListener('click', e => {
-    if (e.target.closest('#btn-tab-autocaptions')) setTimeout(limpiarBotonesAudioYAltura, 40);
-  }, true);
-})();
-</script>
-
-
-<script id="fix-corazones-redes-globales">
-(function() {
-  function convertirEstrellasACorazones() {
-    document.querySelectorAll('button, span, h2, h3, div').forEach(el => {
+  function refreshAll() {
+    purgarPrincipales();
+    document.querySelectorAll('button, span').forEach(el => {
       if (el.children.length > 0) return;
       const t = (el.textContent || '').trim();
-      if (t === '★') {
-        el.textContent = '♥';
-        el.style.setProperty('color', '#f43f5e', 'important');
-        el.style.setProperty('font-size', '18px', 'important');
-      } else if (t === '☆') {
-        el.textContent = '♡';
-        el.style.setProperty('color', '#94a3b8', 'important');
-        el.style.setProperty('font-size', '18px', 'important');
+      if (t === '★' || t === '♥') {
+        el.textContent = '♥'; el.style.setProperty('color', '#f43f5e', 'important');
+        const btn = el.closest('button') || el; btn.classList.add('btn-corazon-unico', 'is-liked');
+      } else if (t === '☆' || t === '♡') {
+        el.textContent = '♡'; el.style.setProperty('color', '#38bdf8', 'important');
+        const btn = el.closest('button') || el; btn.classList.add('btn-corazon-unico'); btn.classList.remove('is-liked');
       } else if (t.includes('⭐') && /Favoritos/i.test(t)) {
         el.textContent = t.replace(/⭐/g, '❤️');
       }
     });
+    renderFavsAC();
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', convertirEstrellasACorazones);
-  else convertirEstrellasACorazones();
-  setTimeout(convertirEstrellasACorazones, 200);
-  setTimeout(convertirEstrellasACorazones, 600);
-  document.addEventListener('click', () => setTimeout(convertirEstrellasACorazones, 30), true);
+  document.addEventListener('click', function(e) {
+    const ta = document.getElementById('tab-autocaptions');
+    if (!ta || !ta.contains(e.target)) return;
+
+    const delNum = e.target.getAttribute('data-ac-del');
+    if (delNum) { e.preventDefault(); e.stopImmediatePropagation(); saveFavs(getFavs().filter(f => f.num !== delNum)); renderFavsAC(); return; }
+
+    const jump = e.target.closest('[data-ac-jump]');
+    if (jump) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      const c = Array.from(ta.querySelectorAll('div')).find(d => d.querySelector('video') && (d.textContent || '').includes('#' + jump.getAttribute('data-ac-jump')));
+      if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.style.outline = '2.5px solid #38bdf8'; }
+      return;
+    }
+
+    const heart = e.target.closest('.btn-corazon-unico, button, span');
+    if (heart && /^[★☆♥♡]$/.test((heart.textContent || '').trim())) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      const card = heart.closest('[id^="ac-card-"], div');
+      const m = (card?.textContent || '').match(/#(0?\d+|1[0-4])/);
+      const num = m ? m[1].padStart(2, '0') : '01';
+      const tm = (card?.textContent || '').match(/AutoCaptions Template \d+|Template \d+[^
+]*/i);
+      const title = tm ? tm[0].trim() : ('Template ' + num);
+      let favs = getFavs();
+      favs = favs.some(f => f.num === num) ? favs.filter(f => f.num !== num) : [...favs, { num, title }];
+      saveFavs(favs); renderFavsAC(); return;
+    }
+
+    if (e.target.closest('button, select, input, label')) return;
+    const vid = e.target.closest('video') || e.target.closest('[id^="ac-card-"], div')?.querySelector('video');
+    if (!vid) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (!vid.paused && !vid.muted) { vid.pause(); vid.muted = true; }
+    else {
+      ta.querySelectorAll('video').forEach(o => { if (o !== vid) { o.pause(); o.muted = true; } });
+      vid.removeAttribute('muted'); vid.muted = false; vid.volume = 1.0; vid.loop = true; vid.play().catch(() => {});
+    }
+  }, true);
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', refreshAll); else refreshAll();
+  setTimeout(refreshAll, 250); setTimeout(refreshAll, 650);
+  document.addEventListener('click', () => setTimeout(refreshAll, 40), false);
 })();
 </script>
-
-
-<style id="fix-circulo-azul-corazon">
-  .corazon-circulo-azul {
-    border: 1.5px solid #38bdf8 !important;
-    background: rgba(56, 189, 248, 0.14) !important;
-    box-shadow: 0 0 10px rgba(56, 189, 248, 0.25) !important;
-    border-radius: 999px !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-  }
-  .corazon-circulo-azul.is-liked {
-    border-color: #f43f5e !important;
-    background: rgba(244, 63, 94, 0.18) !important;
-    box-shadow: 0 0 12px rgba(244, 63, 94, 0.35) !important;
-  }
-  #ac-favoritos-bar {
-    background: rgba(14, 165, 233, 0.10) !important;
-    border: 1px solid rgba(56, 189, 248, 0.40) !important;
-    border-radius: 12px !important;
-    padding: 10px 14px !important;
-    margin: 12px 0 16px 0 !important;
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    gap: 8px !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-  }
-  #ac-favoritos-bar .ac-fav-title {
-    color: #38bdf8 !important;
-    font-size: 12px !important;
-    font-weight: 800 !important;
-  }
-  #ac-favoritos-bar .ac-fav-chip {
-    background: rgba(15, 23, 42, 0.9) !important;
-    border: 1px solid #38bdf8 !important;
-    color: #f8fafc !important;
-  }
-  body.light-mode #ac-favoritos-bar {
-    background: #e0f2fe !important;
-    border-color: #7dd3fc !important;
-  }
-  body.light-mode #ac-favoritos-bar .ac-fav-title {
-    color: #0369a1 !important;
-  }
-  body.light-mode #ac-favoritos-bar .ac-fav-chip {
-    background: #ffffff !important;
-    color: #0f172a !important;
-    border-color: #38bdf8 !important;
-  }
-</style>
-<script id="fix-circulo-azul-corazon-js">
-(function() {
-  function estilizarCirculosAzules() {
-    document.querySelectorAll('button, span').forEach(el => {
-      if (el.children.length > 0) return;
-      const t = (el.textContent || '').trim();
-      if (t === '♡' || t === '♥') {
-        const target = (el.parentElement && el.parentElement.tagName === 'BUTTON') ? el.parentElement : el;
-        target.classList.add('corazon-circulo-azul');
-        target.classList.toggle('is-liked', t === '♥');
-      }
-    });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', estilizarCirculosAzules);
-  else estilizarCirculosAzules();
-  setTimeout(estilizarCirculosAzules, 250);
-  setTimeout(estilizarCirculosAzules, 650);
-  document.addEventListener('click', () => setTimeout(estilizarCirculosAzules, 40), true);
-})();
-</script>
-
 </body>
 </html>
