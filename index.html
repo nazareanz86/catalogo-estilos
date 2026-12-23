@@ -7176,27 +7176,45 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
 </style>
 
 
+
 <style id="fix-layout-final-ac">
-  #modal-sub {
-    padding-top: 54px !important;
-    align-items: flex-start !important;
-  }
-  #modal-sub > div {
-    margin-top: 0 !important;
-  }
-  #tab-autocaptions,
-  #tab-autocaptions.ac-visible {
-    margin-top: 0 !important;
-    padding-top: 0 !important;
-  }
-  #ac-favoritos-section {
-    margin: 12px 0 14px 0 !important;
-    width: 100% !important;
-    background: rgba(15, 23, 42, 0.95) !important;
-    border: 1.5px solid #38bdf8 !important;
-    border-radius: 12px !important;
-  }
+  #modal-sub { padding-top: 56px !important; align-items: flex-start !important; }
+  #modal-sub > div { margin-top: 0 !important; }
+  #ac-favoritos-section { margin: 12px 0 14px 0 !important; width: 100% !important; background: rgba(15,23,42,0.95) !important; border: 1.5px solid #38bdf8 !important; border-radius: 12px !important; }
 </style>
+<script id="fix-layout-final-ac-js">
+(function(){
+  const GH = "https://nazzreon286.github.io/catalogo-estilos/previews_captions/";
+  function fixAllNow() {
+    const box = document.getElementById('ac-favoritos-section');
+    const ms = document.getElementById('modal-sub');
+    if (box && ms) {
+      const pLbl = Array.from(ms.querySelectorAll('*')).find(x => x.children.length === 0 && /Vista previa del Prompt generado/i.test(x.textContent || ''));
+      const pHdr = pLbl ? (pLbl.closest('div') || pLbl) : null;
+      if (pHdr && box.nextElementSibling !== pHdr) pHdr.insertAdjacentElement('beforebegin', box);
+    }
+    const ta = document.getElementById('tab-autocaptions');
+    if (ta) {
+      let der = ta;
+      while (der.parentElement && der.parentElement !== document.body && !der.parentElement.querySelector('#modal-sub')) der = der.parentElement;
+      if (der && der !== document.body) { der.style.setProperty('margin-top', '56px', 'important'); der.style.setProperty('padding-top', '16px', 'important'); }
+      ta.querySelectorAll('video').forEach((v, idx) => {
+        const card = v.closest('div');
+        const m = (card?.textContent || '').match(/#(0?\d+|1[0-4])\b/);
+        const num = m ? m[1].padStart(2, '0') : String(idx + 1).padStart(2, '0');
+        const wanted = GH + 'template_' + num + '.mp4';
+        if (!v.src || !v.src.includes('template_' + num + '.mp4')) {
+          v.src = wanted;
+          v.onerror = function() { if (!this.dataset.fb) { this.dataset.fb = '1'; this.src = './previews_captions/template_' + num + '.mp4'; } };
+          v.preload = 'metadata';
+          try { v.load(); } catch (e) {}
+        }
+      });
+    }
+  }
+  setInterval(fixAllNow, 600);
+})();
+</script>
 
 </body>
 </html>
