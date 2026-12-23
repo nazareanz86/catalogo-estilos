@@ -5190,5 +5190,51 @@ window.limpiarVideoReferencia = limpiarVideoReferencia;
 })();
 </script>
 
+
+<style id="theme-botones-claros-css">
+  body.light-mode .btn-secundario-claro {
+    background: #e2e8f0 !important;
+    background-color: #e2e8f0 !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06) !important;
+  }
+  body.light-mode .btn-secundario-claro * {
+    color: #0f172a !important;
+  }
+  body.light-mode .btn-secundario-claro:hover {
+    background: #cbd5e1 !important;
+    background-color: #cbd5e1 !important;
+  }
+</style>
+<script id="theme-botones-claros-js">
+(function() {
+  function aclararBotonesOscuros() {
+    document.querySelectorAll('button, [role="button"], .preset-card, div').forEach(el => {
+      const txt = (el.textContent || '').trim();
+      const esSecundario =
+        /^Copiar a Claude (Code|Chat)$/i.test(txt) ||
+        (/^(B|I|AA|Tamaño|Interlineado|Espaciado|Trazo)$/i.test(txt) && el.offsetHeight < 48) ||
+        (/^\+\s*Nueva\s*Combinaci/i.test(txt) && el.offsetHeight < 140 && el.children.length <= 4);
+
+      if (esSecundario) {
+        // Respetar el boton "B" si esta activo en azul (#0ea5e9 / #2563eb / #0284c7)
+        const bg = window.getComputedStyle(el).backgroundColor || '';
+        const esAzulActivo = bg.includes('2, 132') || bg.includes('14, 165') || bg.includes('37, 99') || bg.includes('59, 130');
+        if (!esAzulActivo) {
+          el.classList.add('btn-secundario-claro');
+        } else {
+          el.classList.remove('btn-secundario-claro');
+        }
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aclararBotonesOscuros);
+  else aclararBotonesOscuros();
+  setTimeout(aclararBotonesOscuros, 300);
+  document.addEventListener('click', () => setTimeout(aclararBotonesOscuros, 30), true);
+})();
+</script>
+
 </body>
 </html>
