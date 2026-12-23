@@ -5319,7 +5319,16 @@ body.light-mode .lm-subtext { color: #475569 !important; }
           el.style.setProperty('background', 'radial-gradient(circle at 18% 25%, #60a5fa 0%, #3b82f6 58%, #6366f1 100%)', 'important');
           el.style.setProperty('border-radius', '12px', 'important');
           el.style.setProperty('padding', '8px 16px', 'important');
-          el.style.setProperty('display', 'inline-block', 'important');
+          el.style.setProperty('display', 'inline-flex', 'important');
+          el.style.setProperty('align-items', 'center', 'important');
+          el.style.setProperty('vertical-align', 'middle', 'important');
+          el.style.setProperty('margin', '0', 'important');
+          if (el.parentElement && el.parentElement.parentElement) {
+            const filaIcono = el.parentElement.parentElement;
+            filaIcono.style.setProperty('display', 'flex', 'important');
+            filaIcono.style.setProperty('align-items', 'center', 'important');
+            filaIcono.style.setProperty('gap', '12px', 'important');
+          }
           el.style.setProperty('box-shadow', '0 6px 16px rgba(59, 130, 246, 0.24), inset 0 1px 0 rgba(255,255,255,0.45)', 'important');
           el.style.setProperty('color', '#ffffff', 'important');
         } else {
