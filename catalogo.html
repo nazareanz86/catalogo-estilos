@@ -5196,6 +5196,15 @@ body.light-mode .lm-panel {
   border: 1px solid rgba(255,255,255,0.92) !important; border-radius: 18px !important;
   box-shadow: 0 12px 30px rgba(15,23,42,0.07), inset 0 1px 0 #ffffff !important; color: #0f172a !important;
 }
+body.light-mode .lm-panel:has(input[type="file"]),
+body.light-mode .escaner-contenedor-blanco {
+  background:
+    radial-gradient(circle at 14% 12%, rgba(59, 130, 246, 0.16) 0%, rgba(99, 102, 241, 0.06) 38%, transparent 72%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.94) 0%, rgba(241, 245, 251, 0.88) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08), inset 0 1.5px 1px #ffffff !important;
+}
 body.light-mode .lm-subbox {
   background: #e7edf6 !important; border: 1px solid #d2dce9 !important; border-radius: 12px !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.75) !important; color: #0f172a !important;
@@ -5313,22 +5322,18 @@ body.light-mode .lm-subtext { color: #475569 !important; }
         el.querySelectorAll('*').forEach(c => c.style.setProperty('color', '#ffffff', 'important'));
       }
 
-      // 2. Solo el recuadro compacto del titulo "Escaner de Video de Referencia" con radial-gradient suave en Modo Claro
+      // 2. Título limpio con degradado sutil azul-índigo en Modo Claro (sin píldora encima)
       if (/^Escaner de Video de Referencia$/i.test(txt) && el.offsetHeight > 18 && el.offsetHeight < 75 && el.children.length <= 1) {
         if (esLight) {
-          el.style.setProperty('background', 'radial-gradient(circle at 18% 25%, #60a5fa 0%, #3b82f6 58%, #6366f1 100%)', 'important');
-          el.style.setProperty('border-radius', '12px', 'important');
-          el.style.setProperty('padding', '8px 16px', 'important');
-          el.style.setProperty('display', 'inline-flex', 'important');
-          el.style.setProperty('align-items', 'center', 'important');
-          el.style.setProperty('vertical-align', 'middle', 'important');
-          el.style.setProperty('margin', '0', 'important');
-          if (el.parentElement && el.parentElement.parentElement) {
-            const filaIcono = el.parentElement.parentElement;
-            filaIcono.style.setProperty('display', 'flex', 'important');
-            filaIcono.style.setProperty('align-items', 'center', 'important');
-            filaIcono.style.setProperty('gap', '12px', 'important');
-          }
+          el.style.setProperty('background', 'linear-gradient(90deg, #1d4ed8 0%, #3b82f6 65%, #6366f1 100%)', 'important');
+          el.style.setProperty('-webkit-background-clip', 'text', 'important');
+          el.style.setProperty('-webkit-text-fill-color', 'transparent', 'important');
+        } else {
+          el.style.removeProperty('background');
+          el.style.removeProperty('-webkit-background-clip');
+          el.style.removeProperty('-webkit-text-fill-color');
+        }
+      }
           el.style.setProperty('box-shadow', '0 6px 16px rgba(59, 130, 246, 0.24), inset 0 1px 0 rgba(255,255,255,0.45)', 'important');
           el.style.setProperty('color', '#ffffff', 'important');
         } else {
