@@ -7027,69 +7027,86 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 </script>
 
 
+
 <style id="fix-panel-izq-y-audio-ac">
-  #modal-sub > div,
-  #modal-sub > div > div {
+  #modal-sub, #modal-sub > div, #modal-sub > div > div {
     max-height: none !important;
     height: auto !important;
     overflow: visible !important;
   }
+  #tab-autocaptions video {
+    cursor: pointer !important;
+  }
 </style>
 <script id="fix-panel-izq-y-audio-ac-js">
 (function() {
-  function liberarPanelIzquierdo() {
+  function limpiarBotonesAudioYAltura() {
     const ms = document.getElementById('modal-sub');
     if (ms && ms.firstElementChild) {
       ms.firstElementChild.style.setProperty('max-height', 'none', 'important');
       ms.firstElementChild.style.setProperty('height', 'auto', 'important');
       ms.firstElementChild.style.setProperty('overflow', 'visible', 'important');
     }
+    const ta = document.getElementById('tab-autocaptions');
+    if (!ta) return;
+    // Ocultar botones de sonido/silencio dentro de las tarjetas de AutoCaptions
+    ta.querySelectorAll('button, span').forEach(el => {
+      const t = (el.textContent || '').trim();
+      if (/^[🔊🔇🔈🔉]$/.test(t) || el.className?.toString().includes('mute')) {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+    // Pausar videos al inicio para que solo suenen al hacer clic
+    ta.querySelectorAll('video').forEach(v => {
+      if (!v.dataset.userPlaying) {
+        v.pause();
+        v.muted = true;
+      }
+    });
   }
 
-  // Control real de audio en los videos preview y en sus botones de altavoz
+  // Clic directo en el video: 1er clic reproduce con sonido, 2do clic pausa y silencia (sin tocar la estrella ★)
   document.addEventListener('click', function(e) {
     const ta = document.getElementById('tab-autocaptions');
     if (!ta || !ta.contains(e.target)) return;
 
-    // Si pulsa el boton de sonido/mute dentro de una tarjeta
-    const muteBtn = e.target.closest('button');
-    if (muteBtn && /[🔊🔇🔈🔉]/.test(muteBtn.textContent || '')) {
-      e.preventDefault();
-      e.stopPropagation();
-      const card = muteBtn.closest('[id^="ac-card-"], .card, div');
-      const vid = card ? card.querySelector('video') : null;
-      if (vid) {
-        const activarAudio = vid.muted || vid.paused;
-        document.querySelectorAll('#tab-autocaptions video').forEach(v => {
-          if (v !== vid) { v.muted = true; v.pause(); }
-        });
-        vid.muted = !activarAudio;
-        vid.volume = 0.95;
-        if (activarAudio) vid.play().catch(() => {});
-        muteBtn.textContent = vid.muted ? '🔇' : '🔊';
-      }
-      return;
-    }
+    // Ignorar si hizo clic en la estrella de favoritos/selección o botones de control
+    if (e.target.closest('button, select, input, label')) return;
 
-    // Si hace clic directamente sobre la tarjeta o el video preview, reproducir con sonido
-    const card = e.target.closest('[id^="ac-card-"], [onclick*="AutoCaptions"], .card');
-    const vid = card ? card.querySelector('video') : e.target.closest('video');
-    if (vid) {
-      document.querySelectorAll('#tab-autocaptions video').forEach(v => {
-        if (v !== vid) { v.muted = true; }
+    const vid = e.target.closest('video') || e.target.closest('[id^="ac-card-"], .card')?.querySelector('video');
+    if (!vid) return;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    if (!vid.paused && !vid.muted) {
+      // Ya estaba sonando -> detener y silenciar
+      vid.pause();
+      vid.muted = true;
+      delete vid.dataset.userPlaying;
+    } else {
+      // Silenciar y pausar los demás videos primero
+      ta.querySelectorAll('video').forEach(other => {
+        if (other !== vid) {
+          other.pause();
+          other.muted = true;
+          delete other.dataset.userPlaying;
+        }
       });
+      vid.dataset.userPlaying = '1';
       vid.muted = false;
       vid.volume = 0.95;
+      vid.loop = true;
       vid.play().catch(() => {});
-      const b = card ? Array.from(card.querySelectorAll('button')).find(x => /[🔊🔇🔈🔉]/.test(x.textContent || '')) : null;
-      if (b) b.textContent = '🔊';
     }
   }, true);
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', liberarPanelIzquierdo);
-  else liberarPanelIzquierdo();
-  setTimeout(liberarPanelIzquierdo, 200);
-  document.addEventListener('click', () => setTimeout(liberarPanelIzquierdo, 30), true);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', limpiarBotonesAudioYAltura);
+  else limpiarBotonesAudioYAltura();
+  setTimeout(limpiarBotonesAudioYAltura, 200);
+  document.addEventListener('click', e => {
+    if (e.target.closest('#btn-tab-autocaptions')) setTimeout(limpiarBotonesAudioYAltura, 40);
+  }, true);
 })();
 </script>
 
