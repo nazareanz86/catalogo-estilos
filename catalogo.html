@@ -6875,5 +6875,52 @@ body.light-mode .lm-subtext { color: #475569 !important; }
   }
 </style>
 
+
+<style id="fix-stack-autocaptions">
+  /* Cuando AutoCaptions está activo, hacer que su contenedor padre sea 1 sola columna 100% ancha */
+  body.ac-mode-active #modal-sub {
+    display: none !important;
+  }
+  body.ac-mode-active #tab-autocaptions.ac-visible {
+    display: block !important;
+    width: 100% !important;
+    max-width: 1180px !important;
+    margin: 20px auto 0 auto !important;
+    padding: 0 12px !important;
+    box-sizing: border-box !important;
+  }
+</style>
+<script id="fix-stack-autocaptions-js">
+(function() {
+  document.addEventListener('click', function(e) {
+    if (e.target.closest('#btn-tab-autocaptions')) {
+      document.body.classList.add('ac-mode-active');
+      const ta = document.getElementById('tab-autocaptions');
+      if (ta && ta.parentElement) {
+        ta.parentElement.style.setProperty('display', 'block', 'important');
+        Array.from(ta.parentElement.children).forEach(ch => {
+          if (ch !== ta && !ch.contains(ta)) {
+            ch.dataset.hiddenByAc = '1';
+            ch.style.setProperty('display', 'none', 'important');
+          }
+        });
+      }
+    } else if (e.target.closest('#btn-tab-hyperframes')) {
+      document.body.classList.remove('ac-mode-active');
+      const ta = document.getElementById('tab-autocaptions');
+      if (ta && ta.parentElement) {
+        ta.parentElement.style.removeProperty('display');
+        Array.from(ta.parentElement.children).forEach(ch => {
+          if (ch.dataset.hiddenByAc === '1') {
+            delete ch.dataset.hiddenByAc;
+            ch.style.removeProperty('display');
+          }
+        });
+      }
+    }
+  }, true);
+})();
+</script>
+
 </body>
 </html>
