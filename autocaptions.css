@@ -41,3 +41,32 @@ pre.prompt-box { margin: 6px 0 14px 0; padding: 12px; border-radius: 10px; borde
 .tpl-title { font-size: 13.5px; font-weight: 800; margin-bottom: 4px; }
 .tpl-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
 .btn-slot { padding: 6px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer; }
+
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(37, 99, 235, 0.28), transparent 42%),
+    radial-gradient(circle at 82% 18%, rgba(249, 115, 22, 0.16), transparent 40%),
+    radial-gradient(circle at 55% 85%, rgba(14, 165, 233, 0.22), transparent 45%);
+  filter: blur(45px);
+}
+body.light-mode::before {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(59, 130, 246, 0.22), transparent 45%),
+    radial-gradient(circle at 82% 18%, rgba(249, 115, 22, 0.14), transparent 42%),
+    radial-gradient(circle at 55% 85%, rgba(99, 102, 241, 0.18), transparent 48%);
+  filter: blur(50px);
+}
+.panel-box {
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  background: rgba(15, 23, 42, 0.76) !important;
+}
+body.light-mode .panel-box {
+  background: rgba(248, 250, 253, 0.80) !important;
+}
