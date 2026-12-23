@@ -7530,6 +7530,7 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
     if (heading.parentElement !== textCol) textCol.appendChild(heading);
     if (subdesc && subdesc.parentElement !== textCol) textCol.appendChild(subdesc);
 
+    headerRow.setAttribute('data-sub-header', '1');
     headerRow.style.setProperty('display', 'flex', 'important');
     headerRow.style.setProperty('flex-wrap', 'wrap', 'important');
     headerRow.style.setProperty('justify-content', 'space-between', 'important');
@@ -7558,19 +7559,23 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
 </script>
 
 
+
 <style id="fix-left-align-subtitulos">
-  #subtitulos-title-col {
+  [data-sub-header="1"] {
     display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    align-self: flex-start !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
     text-align: left !important;
-    margin-right: auto !important;
-    margin-left: 0 !important;
+    width: 100% !important;
   }
-  #subtitulos-title-col * {
+  [data-sub-header="1"] #subtitulos-title-col,
+  [data-sub-header="1"] #subtitulos-title-col * {
+    display: block !important;
     text-align: left !important;
     margin-left: 0 !important;
+    margin-right: auto !important;
   }
 </style>
 
