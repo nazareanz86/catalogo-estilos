@@ -751,7 +751,7 @@ body {
       </div>
 
       <div style="display:flex;gap:10px;justify-content:flex-end;">
-        <button id="save-font-combo" style="background: linear-gradient(135deg, #e11d48 0%, #f43f5e 48%, #f97316 100%) !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; border: 1px solid rgba(255,255,255,0.35) !important; border-radius: 10px !important; padding: 10px 18px; font-weight: 800; cursor: pointer;">💾 Guardar Combinación</button>
+        <button id="save-font-combo" style="background:linear-gradient(135deg,#ff1e7a 0%,#f97316 100%);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-weight:900;font-size:13px;cursor:pointer;">💾 Guardar Combinación</button>
       </div>
     </div></div>
 </div>
@@ -3728,8 +3728,16 @@ document.addEventListener("click", function(e) {
 </script></div>
 
 
-<div id="tab-autocaptions" style="display:none;"><div class="ac-studio-shell"><div class="ac-top-header"><div><span class="ac-base-pill">PLANTILLA BASE: #02 BIGDEAL ESTATE · NATIVO DAVINCI</span><h3>Estudio de Subtítulos Dinámicos (EBM_Captions_V2)</h3></div><span class="ac-hint-badge">Clic para previsualizar con audio y asignar</span></div><div class="ac-dual-selectors"><div class="ac-slot-card ac-slot-active" id="ac-slot-box-normal" onclick="acSetTarget('normal')"><div class="ac-slot-label">1. PALABRA NORMAL (80 % · BASE)</div><select id="ac-sel-normal"><option value="bigdeal">#02 · BigDeal Estate (Base Limpia)</option><option value="1">#01 · Template 01</option><option value="2">#02 · Template 02</option><option value="3">#03 · Template 03</option><option value="4">#04 · Template 04</option><option value="5">#05 · Template 05</option><option value="6">#06 · Template 06</option><option value="7">#07 · Template 07</option><option value="8">#08 · Template 08</option><option value="9">#09 · Template 09</option><option value="10">#10 · Template 10</option><option value="11">#11 · Template 11</option><option value="12">#12 · Template 12</option><option value="13">#13 · Template 13</option><option value="14">#14 · Template 14</option></select></div><div class="ac-slot-card" id="ac-slot-box-destacada" onclick="acSetTarget('destacada')"><div class="ac-slot-label">2. PALABRA DESTACADA (+15 % · 3 CAPAS)</div><select id="ac-sel-destacada"><option value="bigdeal">#02 · BigDeal Estate (Base Limpia)</option><option value="1">#01 · Template 01</option><option value="2">#02 · Template 02</option><option value="3">#03 · Template 03</option><option value="4">#04 · Template 04</option><option value="5">#05 · Template 05</option><option value="6">#06 · Template 06</option><option value="7">#07 · Template 07</option><option value="8">#08 · Template 08</option><option value="9">#09 · Template 09</option><option value="10">#10 · Template 10</option><option value="11">#11 · Template 11</option><option value="12">#12 · Template 12</option><option value="13">#13 · Template 13</option><option value="14">#14 · Template 14</option></select></div></div><div class="ac-options-bar"><div class="ac-opt-group"><label>MODO DE APLICACIÓN</label><select id="ac-sel-modo"><option value="enfasis">Modo Énfasis (Solo palabras clave)</option><option value="completo">Modo Completo (Todo el texto)</option></select></div><div class="ac-opt-group ac-sfx-group"><label class="ac-sfx-check"><input type="checkbox" id="ac-chk-sfx" checked><span>Sonidos aleatorios (A2/A3 · -12 dB)</span></label><button type="button" class="ac-btn-sfx" onclick="acProbarSFX()">🔊 Probar SFX</button></div><div class="ac-actions-group"><button type="button" class="ac-btn-action ac-btn-transcribe" onclick="acRun('transcribe')">🎙️ Transcribir (whisper-cli)</button><button type="button" class="ac-btn-action ac-btn-insert" onclick="acRun('insert')">🎬 Insertar en DaVinci Resolve</button></div></div><div id="ac-gallery-grid"><div class="ac-card-item" id="ac-card-1" data-idx="1" onclick="acSelectCard(1,true)"><div class="ac-vid-box"><video src="https://github.iotemplate_01.mp4" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='/previews_captions/template_01.mp4';}" preload="none" loop playsinline></video><span class="ac-num-badge">#01</span><span class="ac-capas-badge">3 capas</span></div><div class="ac-card-footer"><div class="ac-card-title">Template 01</div><div class="ac-quick-btns"><button type="button" class="ac-qbtn" onclick="event.stopPropagation();acAssignSlot('normal',1)">Normal</button><button type="button" class="ac-qbtn" onclick="event.stopPropagation();acAssignSlot('destacada',1)">Destacada +15%</button></div></div></div><div class="ac-card-item" id="ac-card-2" data-idx="2" onclick="acSelectCard(2,true)"><div class="ac-vid-box"><video src="https://github.iotemplate_02.mp4" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='/previews_captions/template_02.mp4';}" preload="none" loop playsinline></video><span class="ac-num-badge">#02</span><span class="ac-capas-badge">3 capas</span></div><div class="ac-card-footer"><div class="ac-card-title">Template 02</div><div class="ac-quick-btns"><button type="button" class="ac-qbtn" onclick="event.stopPropagation();acAssignSlot('normal',2)">Normal</button><button type="button" class="ac-qbtn" onclick="event.stopPropagation();acAssignSlot('destacada',2)">Destacada +15%</button></div></div></div><div class="ac-card-item" id="ac-card-3" data-idx="3" onclick="acSelectCard(3,true)"><div class="ac-vid-box"><video src="https://github.iotemplate_03.mp4" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='/previews_captions/template_03.mp4';}" preload="none" loop playsinline></video><span class="ac-num-badge">#03</span><span class="ac-capas-badge">3 capas</span></div><div class="ac-card-footer"><div class="ac-card-title">Template 03</div><div class="ac-quick-btns"><button type="button" class="ac-qbtn" onclick="event.stopPropagation();acAssignSlot('normal',3)">Normal</button><button type="button" class="ac-qbtn" onclick="event.stopPropagation();acAssignSlot('destacada',3)">Destacada +15%</button></div></div></div><div class="ac-card-item" id="ac-card-4" data-idx="4" onclick="acSelectCard(4,true)"><div class="ac-vid-box"><video src="https://github.iotemplate_04.mp4" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='/previews_captions/template_04.mp4';}" preload="none" loop playsinline></video><span class="ac-num-badge">#04</span><span class="ac-capas-badge">3 capas</span></div><div class="ac-card-footer"><div class="ac-card-title">Template 04</div><div class="ac-quick-btns"><button type="button" class="ac-qbtn" onclick="event.stopPropagation();acAssignSlot('normal',4)">Normal</button><button type="button" class="ac-qbtn" onclick="event.stopPropagation();acAssignSlot('destacada',4)">Destacada +15%</button></div></div></div><div class="ac-card-item" id="ac-card-5" data-idx="5" onclick="acSelectCard(5,true)"><div class="ac-vid-box"><video src="https://github.iotemplate_05.mp4" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='/previews_captions/template_05.mp4';}" preload="none" loop playsinline></video><span class="ac-num-badge">#05</span><span class="ac-capas-badge">3 capas</span></div><div class="ac-card-footer"><div class="ac-card-title">Template 05</div><div class="ac-quick-btns"><button type="button" class="ac-qbtn" onclick="event.stopPropagation();acAssignSlot('normal',5)">Normal</button><button type="button" class="ac-qbtn" onclick="event.stopPropagation();acAssignSlot('destacada',5)">Destacada +15%</button></div></div></div><div class="ac-card-item" id="ac-card-6" data-idx="6" onclick="acSelectCard(6,true)"><div class="ac-vid-box"><video src="https://github.iotemplate_06.mp4" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='/previews_captions/template_06.mp4';}" preload="none" loop playsinline></video><span class="ac-num-badge">#06</span><span class="ac-capas-badge">3 capas</span></div><div class="ac-card-footer"><div class="ac-card-title">Template 06</div><div class="ac-quick-btns"><button type="button" class="ac-qbtn" onclick="event.stopPropagation();acAssignSlot('normal',6)">Normal</button><button type="button" class="ac-qbtn" onclick="event.stopPropagation();acAssignSlot('destacada',6)">Destacada +15%</button></div></div></div><div class="ac-card-item" id="ac-card-7" data-idx="7" onclick="acSelectCard(7,true)"><div class="ac-vid-box"><video src="https://github.iotemplate_07.mp4" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='/previews_captions/template_07.mp4';}" preload="none" loop playsinline></video><span class="ac-num-badge">#07</span><span class="ac-capas-badge">3 capas</span></div><div class="ac-card-footer"><div class="ac-card-title">Template 07</div><div class="ac-quick-btns"><button type="button" class="ac-qbtn" onclick="event.stopPropagation();acAssignSlot('normal',7)">Normal</button><button type="button" class="ac-qbtn" onclick="event.stopPropagation();acAssignSlot('destacada',7)">Destacada +15%</button></div></div></div><div class="ac-card-item" id="ac-card-8" data-idx="8" onclick="acSelectCard(8,true)"><div class="ac-vid-box"><video src="https://github.iotemplate_08.mp4" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='/previews_captions/template_08.mp4';}" preload="none" loop playsinline></video><span class="ac-num-badge">#08</span><span class="ac-capas-badge">3 capas</span></div><div class="ac-card-footer"><div class="ac-card-title">Template 08</div><div class="ac-quick-btns"><button type="button" class="ac-qbtn" onclick="event.stopPropagation();acAssignSlot('normal',8)">Normal</button><button type="button" class="ac-qbtn" onclick="event.stopPropagation();acAssignSlot('destacada',8)">Destacada +15%</button></div></div></div><div class="ac-card-item" id="ac-card-9" data-idx="9" onclick="acSelectCard(9,true)"><div class="ac-vid-box"><video src="https://github.iotemplate_09.mp4" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='/previews_captions/template_09.mp4';}" preload="none" loop playsinline></video><span class="ac-num-badge">#09</span><span class="ac-capas-badge">3 capas</span></div><div class="ac-card-footer"><div class="ac-card-title">Template 09</div><div class="ac-quick-btns"><button type="button" class="ac-qbtn" onclick="event.stopPropagation();acAssignSlot('normal',9)">Normal</button><button type="button" class="ac-qbtn" onclick="event.stopPropagation();acAssignSlot('destacada',9)">Destacada +15%</button></div></div></div><div class="ac-card-item" id="ac-card-10" data-idx="10" onclick="acSelectCard(10,true)"><div class="ac-vid-box"><video src="https://github.iotemplate_10.mp4" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='/previews_captions/template_10.mp4';}" preload="none" loop playsinline></video><span class="ac-num-badge">#10</span><span class="ac-capas-badge">3 capas</span></div><div class="ac-card-footer"><div class="ac-card-title">Template 10</div><div class="ac-quick-btns"><button type="button" class="ac-qbtn" onclick="event.stopPropagation();acAssignSlot('normal',10)">Normal</button><button type="button" class="ac-qbtn" onclick="event.stopPropagation();acAssignSlot('destacada',10)">Destacada +15%</button></div></div></div><div class="ac-card-item" id="ac-card-11" data-idx="11" onclick="acSelectCard(11,true)"><div class="ac-vid-box"><video src="https://github.iotemplate_11.mp4" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='/previews_captions/template_11.mp4';}" preload="none" loop playsinline></video><span class="ac-num-badge">#11</span><span class="ac-capas-badge">3 capas</span></div><div class="ac-card-footer"><div class="ac-card-title">Template 11</div><div class="ac-quick-btns"><button type="button" class="ac-qbtn" onclick="event.stopPropagation();acAssignSlot('normal',11)">Normal</button><button type="button" class="ac-qbtn" onclick="event.stopPropagation();acAssignSlot('destacada',11)">Destacada +15%</button></div></div></div><div class="ac-card-item" id="ac-card-12" data-idx="12" onclick="acSelectCard(12,true)"><div class="ac-vid-box"><video src="https://github.iotemplate_12.mp4" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='/previews_captions/template_12.mp4';}" preload="none" loop playsinline></video><span class="ac-num-badge">#12</span><span class="ac-capas-badge">3 capas</span></div><div class="ac-card-footer"><div class="ac-card-title">Template 12</div><div class="ac-quick-btns"><button type="button" class="ac-qbtn" onclick="event.stopPropagation();acAssignSlot('normal',12)">Normal</button><button type="button" class="ac-qbtn" onclick="event.stopPropagation();acAssignSlot('destacada',12)">Destacada +15%</button></div></div></div><div class="ac-card-item" id="ac-card-13" data-idx="13" onclick="acSelectCard(13,true)"><div class="ac-vid-box"><video src="https://github.iotemplate_13.mp4" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='/previews_captions/template_13.mp4';}" preload="none" loop playsinline></video><span class="ac-num-badge">#13</span><span class="ac-capas-badge">3 capas</span></div><div class="ac-card-footer"><div class="ac-card-title">Template 13</div><div class="ac-quick-btns"><button type="button" class="ac-qbtn" onclick="event.stopPropagation();acAssignSlot('normal',13)">Normal</button><button type="button" class="ac-qbtn" onclick="event.stopPropagation();acAssignSlot('destacada',13)">Destacada +15%</button></div></div></div><div class="ac-card-item" id="ac-card-14" data-idx="14" onclick="acSelectCard(14,true)"><div class="ac-vid-box"><video src="https://github.iotemplate_14.mp4" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='/previews_captions/template_14.mp4';}" preload="none" loop playsinline></video><span class="ac-num-badge">#14</span><span class="ac-capas-badge">3 capas</span></div><div class="ac-card-footer"><div class="ac-card-title">Template 14</div><div class="ac-quick-btns"><button type="button" class="ac-qbtn" onclick="event.stopPropagation();acAssignSlot('normal',14)">Normal</button><button type="button" class="ac-qbtn" onclick="event.stopPropagation();acAssignSlot('destacada',14)">Destacada +15%</button></div></div></div></div></div></div>
-
+<div id="tab-autocaptions" style="display:none;max-width:1280px;margin:20px auto;padding:22px;border-radius:16px;background:#0b1120;border:1px solid #1e293b;">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
+    <div id="tab-autocaptions-header" style="min-width:0;">
+      <h2 style="padding:20px 24px;margin:0;color:#f8fafc;font-size:15px;letter-spacing:1px;">AUTO CAPTIONS DA VINCI — PREVIEWS</h2>
+      <p id="tab-autocaptions-contador" style="margin:4px 0 0;font-size:12px;color:#94a3b8;">14 plantillas cargadas · Desliza para ver más</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button type="button" onclick="showTab('hyperframes')" style="background:#2563eb;color:#fff;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;">← Volver a Estilos</button>
+    </div>
+  </div>
 
   <!-- RECUADRO DE SELECCIÓN Y COMBINACIÓN -->
   <div id="autocaptions-combinador" style="background:#0f172a;border:1px solid #334155;border-radius:12px;padding:18px;margin-bottom:18px;">
@@ -6692,117 +6700,17 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 </script>
 
 
-<style id="ac-light-mode-css">
-  body.light-mode #ac-panel-wrapper { background: rgba(248,250,253,0.92) !important; border: 1px solid #cbd5e1 !important; }
-  body.light-mode #ac-panel-wrapper > div:first-child { background: #e7edf6 !important; border: 1px solid #cbd5e1 !important; }
-  body.light-mode #ac-panel-wrapper label { color: #0f172a !important; -webkit-text-fill-color: #0f172a !important; }
-  body.light-mode .ac-template-card { background: linear-gradient(180deg,#fff 0%,#e9eff8 100%) !important; border: 1px solid #cbd5e1 !important; }
-  body.light-mode .ac-template-card div { color: #0f172a !important; }
-</style>
-<script id="ac-tab-switch-js">
-function seleccionarTemplateAC(idx) {
-  const s = document.getElementById('ac-sel-destacada');
-  if (s) s.value = String(idx);
-  document.querySelectorAll('.ac-template-card').forEach(c => c.style.outline = (c.dataset.idx === String(idx)) ? '2.5px solid #f97316' : 'none');
-}
-function ejecutarAutoCaptionsPrompt() {
-  const norm = document.getElementById('ac-sel-normal')?.selectedOptions[0]?.text || 'Texto Limpio';
-  const dest = document.getElementById('ac-sel-destacada')?.selectedOptions[0]?.text || 'Template 01';
-  const modo = document.getElementById('ac-sel-modo')?.value || 'enfasis';
-  const sfx = document.getElementById('ac-chk-sfx')?.checked;
-  const prompt = `Aplica AutoCaptions nativos en mi línea de tiempo activa de DaVinci Resolve usando ~/Documents/catalogo-estilos/davinci_captions_index.json:\n- Palabra Normal: ${norm}\n- Palabra Destacada (+15% escala): ${dest}\n- Modo: ${modo === 'enfasis' ? 'Modo Énfasis (80% limpio + clonación de las 3 capas nativas V1-V3 solo en palabras clave)' : 'Modo Completo (clonación de las 3 capas nativas en todos los bloques)'}\n- Adaptación automática 9:16 / 16:9 (-15% Size y ajuste Center Y en horizontal)\n- Audio SFX: ${sfx ? 'Activado (escanear /Volumes/Generadores/Generadores/Sonidos/SFX/Sonidos para textos/ sin repetir e insertar en A2/A3 a -12 dB sin tocar A1)' : 'Desactivado'}`;
-  if (navigator.clipboard) navigator.clipboard.writeText(prompt).catch(() => {});
-  alert('✅ Instrucción de AutoCaptions DaVinci copiada al portapapeles.');
-}
-document.addEventListener('click', function(e) {
-  if (e.target.closest('#btn-tab-autocaptions')) {
-    e.preventDefault(); e.stopImmediatePropagation();
-    const th = document.getElementById('tab-hyperframes'), ta = document.getElementById('tab-autocaptions');
-    if (th) th.style.display = 'none';
-    if (ta) ta.style.display = 'block';
-  } else if (e.target.closest('#btn-tab-hyperframes')) {
-    e.preventDefault(); e.stopImmediatePropagation();
-    const th = document.getElementById('tab-hyperframes'), ta = document.getElementById('tab-autocaptions');
-    if (ta) ta.style.display = 'none';
-    if (th) th.style.display = '';
-  }
-}, true);
-</script>
-
-
-<style id="fix-guardar-permanente">
-  #btn-guardar-combinacion-fijo,
-  button#btn-guardar-combinacion-fijo,
-  .btn-guardar-calido-ambos {
-    background: linear-gradient(135deg, #e11d48 0%, #f43f5e 48%, #f97316 100%) !important;
-    background-color: #f43f5e !important;
-    background-image: linear-gradient(135deg, #e11d48 0%, #f43f5e 48%, #f97316 100%) !important;
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-    border: 1px solid rgba(255, 255, 255, 0.35) !important;
-    border-radius: 10px !important;
-    box-shadow: 0 6px 16px rgba(244, 63, 94, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
-    appearance: none !important;
-    -webkit-appearance: none !important;
-  }
-  #btn-guardar-combinacion-fijo *,
-  .btn-guardar-calido-ambos * {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-  }
-</style>
-
-
-
-
-<style id="css-guardar-definitivo">
-  button[data-es-guardar="1"],
-  html body button[data-es-guardar="1"],
-  html body.light-mode button[data-es-guardar="1"] {
-    background: linear-gradient(135deg, #e11d48 0%, #f43f5e 48%, #f97316 100%) !important;
-    background-image: linear-gradient(135deg, #e11d48 0%, #f43f5e 48%, #f97316 100%) !important;
-    background-color: #f43f5e !important;
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-    border: 1px solid rgba(255, 255, 255, 0.35) !important;
-    border-radius: 10px !important;
-    box-shadow: 0 6px 16px rgba(244, 63, 94, 0.28) !important;
-    appearance: none !important;
-    -webkit-appearance: none !important;
-  }
-  button[data-es-guardar="1"] * {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-  }
-</style>
-<script id="js-guardar-definitivo">
+<script id="fix-ac-clean-toggle">
 (function() {
-  function marcarGuardar() {
-    document.querySelectorAll('button').forEach(b => {
-      if (/Guardar Combinaci/i.test(b.textContent || '')) {
-        b.setAttribute('data-es-guardar', '1');
-      }
+  function ensureModalsOnBody() {
+    ['modal-sub', 'prompt-modal', 'modal-preview', 'modal-preview-modo'].forEach(id => {
+      const m = document.getElementById(id);
+      if (m && m.parentElement !== document.body) document.body.appendChild(m);
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', marcarGuardar);
-  else marcarGuardar();
-  setTimeout(marcarGuardar, 400);
-})();
-</script>
-
-
-<link rel="stylesheet" href="ac-studio.css">
-<script id="ac-studio-js">
-(function(){
-  let tgt='destacada';
-  window.acSetTarget=t=>{tgt=t;document.getElementById('ac-slot-box-normal')?.classList.toggle('ac-slot-active',t==='normal');document.getElementById('ac-slot-box-destacada')?.classList.toggle('ac-slot-active',t==='destacada');};
-  window.acAssignSlot=(s,i)=>{const el=document.getElementById(s==='normal'?'ac-sel-normal':'ac-sel-destacada');if(el)el.value=String(i);acSetTarget(s);document.querySelectorAll('#tab-autocaptions .ac-card-item').forEach(c=>c.classList.toggle('ac-selected',c.dataset.idx===String(i)));};
-  window.acSelectCard=(i,aud)=>{acAssignSlot(tgt,i);const v=document.querySelector('#ac-card-'+i+' video');if(v&&aud){document.querySelectorAll('#tab-autocaptions video').forEach(x=>{if(x!==v){x.pause();x.currentTime=0;}});v.muted=false;v.volume=0.9;v.currentTime=0;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});});}};
-  window.acProbarSFX=()=>{const v=document.querySelector('#tab-autocaptions video');if(v){v.muted=false;v.volume=0.85;v.currentTime=0;v.play().then(()=>setTimeout(()=>{v.pause();v.currentTime=0;},1400)).catch(()=>{});}};
-  window.acRun=t=>{const n=document.getElementById('ac-sel-normal')?.selectedOptions[0]?.text||'#02 BigDeal',d=document.getElementById('ac-sel-destacada')?.selectedOptions[0]?.text||'#01',m=document.getElementById('ac-sel-modo')?.value||'enfasis',s=document.getElementById('ac-chk-sfx')?.checked;const txt=t==='transcribe'?'Transcribe el audio A1 de mi timeline activo en DaVinci Resolve usando whisper-cli.':'Inserta AutoCaptions nativos en mi timeline de DaVinci (davinci_captions_index.json): Base #02 BigDeal | Normal: '+n+' | Destacada (+15%): '+d+' | Modo: '+m+' | SFX: '+(s?'Sí (A2/A3 -12 dB)':'No');if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});alert('✅ Instrucción copiada. Pégalo en Claude Code.');};
-  document.addEventListener('mouseover',e=>{const c=e.target.closest('#tab-autocaptions .ac-card-item');if(!c||c.dataset.hp)return;c.dataset.hp='1';const v=c.querySelector('video');if(v&&v.paused){v.muted=true;v.play().catch(()=>{});}});
-  document.addEventListener('mouseout',e=>{const c=e.target.closest('#tab-autocaptions .ac-card-item');if(!c||c.contains(e.relatedTarget))return;delete c.dataset.hp;const v=c.querySelector('video');if(v){v.pause();v.currentTime=0;}});
-  document.addEventListener('click',e=>{if(e.target.closest('#btn-tab-autocaptions')){e.preventDefault();e.stopImmediatePropagation();const th=document.getElementById('tab-hyperframes'),ta=document.getElementById('tab-autocaptions');if(th)th.style.setProperty('display','none','important');if(ta)ta.style.setProperty('display','block','important');}else if(e.target.closest('#btn-tab-hyperframes')){e.preventDefault();e.stopImmediatePropagation();const th=document.getElementById('tab-hyperframes'),ta=document.getElementById('tab-autocaptions');if(ta)ta.style.setProperty('display','none','important');if(th)th.style.setProperty('display','block','important');}},true);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureModalsOnBody);
+  else ensureModalsOnBody();
+  setTimeout(ensureModalsOnBody, 200);
 })();
 </script>
 
