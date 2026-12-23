@@ -2710,7 +2710,7 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
       sec.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
           <div>
-            <h2 style="margin:0;color:#fbbf24;font-size:16px;letter-spacing:0.8px;">⭐ MIS ESTILOS FAVORITOS</h2>
+            <h2 style="margin:0;color:#fbbf24;font-size:16px;letter-spacing:0.8px;">❤️ MIS ESTILOS FAVORITOS</h2>
             <p style="margin:4px 0 0;color:#cbd5e1;font-size:12px;">Tus estilos visuales, subtítulos y películas guardadas para acceso directo.</p>
           </div>
           <span id="fav-count-badge" style="background:rgba(251,191,36,0.18);color:#fde68a;border:1px solid rgba(251,191,36,0.4);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;">0 guardados</span>
@@ -7029,170 +7029,86 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 
 
 
-<style id="fix-favoritos-y-corazon-unico">
-  .btn-corazon-unico {
-    border: 1.5px solid #38bdf8 !important;
-    background: rgba(56, 189, 248, 0.14) !important;
-    box-shadow: 0 0 10px rgba(56, 189, 248, 0.25) !important;
-    border-radius: 999px !important;
-  }
-  .btn-corazon-unico.is-liked {
-    border-color: #f43f5e !important;
-    background: rgba(244, 63, 94, 0.18) !important;
-    box-shadow: 0 0 12px rgba(244, 63, 94, 0.35) !important;
-  }
-  .btn-corazon-unico * { border: none !important; background: transparent !important; box-shadow: none !important; }
-
-  .fav-box-separado {
-    background: rgba(15, 23, 42, 0.85);
-    border: 1px solid rgba(56, 189, 248, 0.42);
-    border-radius: 14px;
-    padding: 12px 16px;
-    margin: 14px 0 18px 0;
-    width: 100%;
-    box-sizing: border-box;
-  }
-  .fav-box-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-  .fav-box-title { font-size: 12.5px; font-weight: 800; color: #38bdf8; }
-  .fav-box-list { display: flex; flex-wrap: wrap; gap: 8px; }
-  .fav-box-chip {
-    background: rgba(30, 41, 59, 0.95);
-    border: 1px solid #38bdf8;
-    color: #f8fafc;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 5px 12px;
-    border-radius: 999px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  body.light-mode .fav-box-separado { background: #e0f2fe !important; border-color: #7dd3fc !important; }
-  body.light-mode .fav-box-title { color: #0369a1 !important; }
-  body.light-mode .fav-box-chip { background: #ffffff !important; color: #0f172a !important; }
-  #modal-sub, #modal-sub > div, #modal-sub > div > div { max-height: none !important; height: auto !important; overflow: visible !important; }
+<style id="fix-favoritos-y-corazon-unico">.btn-corazon-unico { border: 1.5px solid #38bdf8 !important; background: rgba(56,189,248,0.14) !important; box-shadow: 0 0 10px rgba(56,189,248,0.25) !important; border-radius: 999px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; }
+.btn-corazon-unico.is-liked { border-color: #f43f5e !important; background: rgba(244,63,94,0.18) !important; box-shadow: 0 0 12px rgba(244,63,94,0.35) !important; }
+.btn-corazon-unico * { border: none !important; background: transparent !important; box-shadow: none !important; }
+.corazon-duplicado-oculto { display: none !important; }
+#ac-favoritos-section { background: rgba(15,23,42,0.88); border: 1px solid rgba(56,189,248,0.45); border-radius: 14px; padding: 12px 16px; margin: 14px 0 18px 0; width: 100%; box-sizing: border-box; }
+#ac-favoritos-section .ac-fav-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+#ac-favoritos-section .ac-fav-title { font-size: 12.5px; font-weight: 800; color: #38bdf8; }
+#ac-favoritos-section .ac-fav-list { display: flex; flex-wrap: wrap; gap: 8px; }
+#ac-favoritos-section .ac-fav-chip { background: rgba(30,41,59,0.95); border: 1px solid #38bdf8; color: #f8fafc; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+body.light-mode #ac-favoritos-section { background: #e0f2fe !important; border-color: #7dd3fc !important; }
+body.light-mode #ac-favoritos-section .ac-fav-title { color: #0369a1 !important; }
+body.light-mode #ac-favoritos-section .ac-fav-chip { background: #ffffff !important; color: #0f172a !important; }
+#modal-sub, #modal-sub > div, #modal-sub > div > div { max-height: none !important; height: auto !important; overflow: visible !important; }
 </style>
-
-
 <script id="fix-favoritos-y-corazon-unico-js">
-(function() {
-  const AC_KEY = 'ac_davinci_favs_v2';
-  const HF_KEY = 'hf_hyperframes_favs_v2';
-  const load = k => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) { return []; } };
-  const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+(function(){
+  const AC_KEY='ac_davinci_favs_v3';
+  const load=()=>JSON.parse(localStorage.getItem(AC_KEY)||'[]');
+  const save=v=>localStorage.setItem(AC_KEY,JSON.stringify(v));
 
-  function renderSeccion(container, boxId, titulo, key, selectorCard) {
-    if (!container) return;
-    const cards = Array.from(container.querySelectorAll(selectorCard));
-    if (!cards.length) return;
-    const grid = cards[0].parentElement;
-    if (!grid) return;
-
-    let box = document.getElementById(boxId);
-    if (!box) {
-      box = document.createElement('div');
-      box.id = boxId;
-      box.className = 'fav-box-separado';
-      grid.parentNode.insertBefore(box, grid);
-    }
-
-    const favs = load(key);
-    cards.forEach((card, idx) => {
-      const id = card.id || ('item-' + idx);
-      const heart = Array.from(card.querySelectorAll('button, span')).find(el => el.children.length === 0 && /^[★☆♥♡]$/.test((el.textContent || '').trim()));
-      if (heart) {
-        const liked = favs.some(f => f.id === id);
-        heart.textContent = liked ? '♥' : '♡';
-        heart.style.setProperty('color', liked ? '#f43f5e' : '#38bdf8', 'important');
-        const btn = heart.closest('button') || heart;
-        btn.classList.add('btn-corazon-unico');
-        btn.classList.toggle('is-liked', liked);
-        btn.dataset.favId = id;
-        btn.dataset.favKey = key;
+  function purgarHF(){
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i);if(!k||k===AC_KEY)continue;
+      const raw=localStorage.getItem(k)||'';
+      if(/AutoCaptions|ac-card-|template_\d+/i.test(raw)){
+        try{const p=JSON.parse(raw);if(Array.isArray(p))localStorage.setItem(k,JSON.stringify(p.filter(x=>!/AutoCaptions|ac-card-|template_\d+/i.test(JSON.stringify(x)))));}catch(e){}
       }
+    }
+    document.querySelectorAll('section,div').forEach(sec=>{
+      if(sec.closest('#tab-autocaptions')||!/MIS ESTILOS FAVORITOS/i.test(sec.textContent||'')||sec.offsetHeight>500)return;
+      sec.querySelectorAll('h2,h3,span,div').forEach(el=>{if(el.children.length===0&&/MIS ESTILOS FAVORITOS/i.test(el.textContent||''))el.textContent='❤️ '+el.textContent.replace(/[⭐★☆❤️]/g,'').trim();});
+      sec.querySelectorAll('div,article').forEach(c=>{if(/AutoCaptions Template/i.test(c.textContent||'')&&c.offsetWidth<360)c.style.setProperty('display','none','important');});
+      const vis=Array.from(sec.querySelectorAll('div,article')).filter(c=>c.offsetWidth>120&&c.offsetWidth<360&&window.getComputedStyle(c).display!=='none'&&!/MIS ESTILOS FAVORITOS/i.test(c.textContent||''));
+      sec.querySelectorAll('span,div').forEach(b=>{if(b.children.length===0&&/^\d+\s+guardado/i.test((b.textContent||'').trim()))b.textContent=vis.length+(vis.length===1?' guardado':' guardados');});
     });
-
-    box.innerHTML = `<div class="fav-box-header"><span class="fav-box-title">❤️ ${titulo} (${favs.length})</span><span style="font-size:11px;color:#94a3b8;">Exclusivos de esta pestaña</span></div><div class="fav-box-list">${favs.length === 0 ? '<span style="font-size:12px;color:#94a3b8;">Pulsa el corazón ♡ en cualquier tarjeta de abajo para guardarlo aquí.</span>' : favs.map(f => `<span class="fav-box-chip" data-jump-id="${f.id}">♥ ${f.title} <b data-del-key="${key}" data-del-id="${f.id}" style="color:#f43f5e;margin-left:4px;">✕</b></span>`).join('')}</div>`;
   }
 
-  function actualizarTodo() {
-    // 1. Convertir cualquier estrella suelta restante en corazón con círculo azul único
-    document.querySelectorAll('button, span').forEach(el => {
-      if (el.children.length > 0) return;
-      const t = (el.textContent || '').trim();
-      if (t === '★' || t === '♥') {
-        el.textContent = '♥'; el.style.setProperty('color', '#f43f5e', 'important');
-        const b = el.closest('button') || el; b.classList.add('btn-corazon-unico', 'is-liked');
-      } else if (t === '☆' || t === '♡') {
-        el.textContent = '♡'; el.style.setProperty('color', '#38bdf8', 'important');
-        const b = el.closest('button') || el; b.classList.add('btn-corazon-unico'); b.classList.remove('is-liked');
-      } else if (t.includes('⭐') && /Favoritos/i.test(t)) {
-        el.textContent = t.replace(/⭐/g, '❤️');
-      }
+  function renderAC(){
+    const ta=document.getElementById('tab-autocaptions');if(!ta)return;
+    const c01=Array.from(ta.querySelectorAll('div')).find(d=>d.querySelector('video')&&/AutoCaptions Template 01|#01\b/.test(d.textContent||''));
+    const grid=c01?c01.parentElement:null;if(!grid)return;
+    let box=document.getElementById('ac-favoritos-section');
+    if(!box){box=document.createElement('div');box.id='ac-favoritos-section';grid.parentNode.insertBefore(box,grid);}
+    const favs=load();
+    ta.querySelectorAll('div').forEach(card=>{
+      if(!card.querySelector('video'))return;
+      const m=(card.textContent||'').match(/#(0?\d+|1[0-4])\b/);if(!m)return;
+      const num=m[1].padStart(2,'0'),liked=favs.some(f=>f.num===num);
+      const hs=Array.from(card.querySelectorAll('button,span')).filter(el=>el.children.length===0&&/^[★☆♥♡]$/.test((el.textContent||'').trim()));
+      hs.forEach((el,i)=>{if(i>0){(el.closest('button')||el).classList.add('corazon-duplicado-oculto');return;}el.textContent=liked?'♥':'♡';el.style.setProperty('color',liked?'#f43f5e':'#38bdf8','important');const b=el.closest('button')||el;b.classList.add('btn-corazon-unico');b.classList.toggle('is-liked',liked);});
     });
-
-    // 2. Renderizar las 2 secciones de Favoritos independientes (HyperFrames y AutoCaptions DaVinci)
-    renderSeccion(document.getElementById('tab-hyperframes'), 'hf-favoritos-section', 'FAVORITOS HYPERFRAMES', HF_KEY, '.card, .style-card, [onclick]');
-    renderSeccion(document.getElementById('tab-autocaptions'), 'ac-favoritos-section', 'FAVORITOS AUTOCAPTIONS DAVINCI', AC_KEY, '[id^="ac-card-"], div:has(> video), div:has(video)');
+    box.innerHTML=`<div class="ac-fav-header"><span class="ac-fav-title">❤️ FAVORITOS AUTOCAPTIONS DAVINCI (${favs.length})</span><span style="font-size:11px;color:#94a3b8;">Exclusivos de AutoCaptions</span></div><div class="ac-fav-list">${favs.length===0?'<span style="font-size:12px;color:#94a3b8;">Pulsa el corazón ♡ en cualquier template de abajo para guardarlo aquí.</span>':favs.map(f=>`<span class="ac-fav-chip" data-ac-jump="${f.num}">♥ #${f.num} · ${f.title} <b data-ac-del="${f.num}" style="color:#f43f5e;margin-left:4px;">✕</b></span>`).join('')}</div>`;
   }
 
-  document.addEventListener('click', function(e) {
-    // Eliminar chip favorito
-    const delKey = e.target.getAttribute('data-del-key');
-    const delId = e.target.getAttribute('data-del-id');
-    if (delKey && delId) {
-      e.preventDefault(); e.stopImmediatePropagation();
-      save(delKey, load(delKey).filter(f => f.id !== delId));
-      actualizarTodo();
-      return;
-    }
+  function cleanHFHearts(){
+    document.querySelectorAll('.card,.style-card,[onclick]').forEach(card=>{
+      if(card.closest('#tab-autocaptions')||card.offsetWidth>450)return;
+      const hs=Array.from(card.querySelectorAll('button,span')).filter(el=>el.children.length===0&&/^[★☆♥♡]$/.test((el.textContent||'').trim()));
+      hs.forEach((el,i)=>{if(i>0){(el.closest('button')||el).classList.add('corazon-duplicado-oculto');return;}const lk=(el.textContent.trim()==='★'||el.textContent.trim()==='♥');el.textContent=lk?'♥':'♡';el.style.setProperty('color',lk?'#f43f5e':'#38bdf8','important');const b=el.closest('button')||el;b.classList.add('btn-corazon-unico');b.classList.toggle('is-liked',lk);});
+    });
+  }
 
-    // Saltar a tarjeta favorita
-    const jump = e.target.closest('[data-jump-id]');
-    if (jump) {
-      e.preventDefault(); e.stopImmediatePropagation();
-      const target = document.getElementById(jump.getAttribute('data-jump-id'));
-      if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); target.style.outline = '2.5px solid #38bdf8'; }
-      return;
+  const refresh=()=>{purgarHF();cleanHFHearts();renderAC();};
+  document.addEventListener('click',e=>{
+    const ta=document.getElementById('tab-autocaptions');
+    if(ta&&ta.contains(e.target)){
+      const del=e.target.getAttribute('data-ac-del');
+      if(del){e.preventDefault();e.stopImmediatePropagation();save(load().filter(f=>f.num!==del));renderAC();return;}
+      const jmp=e.target.closest('[data-ac-jump]');
+      if(jmp){e.preventDefault();e.stopImmediatePropagation();const c=Array.from(ta.querySelectorAll('div')).find(d=>d.querySelector('video')&&(d.textContent||'').includes('#'+jmp.getAttribute('data-ac-jump')));if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.style.outline='2.5px solid #38bdf8';}return;}
+      const hb=e.target.closest('.btn-corazon-unico,button,span');
+      if(hb&&/^[★☆♥♡]$/.test((hb.textContent||'').trim())){e.preventDefault();e.stopImmediatePropagation();const card=hb.closest('div'),m=(card?.textContent||'').match(/#(0?\d+|1[0-4])\b/),num=m?m[1].padStart(2,'0'):'01',tm=(card?.textContent||'').match(/AutoCaptions Template \d+|Template \d+[^\n]*/i),title=tm?tm[0].trim():('Template '+num);let favs=load();favs=favs.some(f=>f.num===num)?favs.filter(f=>f.num!==num):[...favs,{num,title}];save(favs);renderAC();return;}
+      if(!e.target.closest('button,select,input,label')){const vid=e.target.closest('video')||e.target.closest('div')?.querySelector('video');if(vid){e.preventDefault();e.stopImmediatePropagation();if(!vid.paused&&!vid.muted){vid.pause();vid.muted=true;}else{ta.querySelectorAll('video').forEach(o=>{if(o!==vid){o.pause();o.muted=true;}});vid.removeAttribute('muted');vid.muted=false;vid.volume=1.0;vid.loop=true;vid.play().catch(()=>{});}return;}}
     }
+    setTimeout(refresh,50);
+  },true);
 
-    // Clic en corazón de cualquier tarjeta (HyperFrames o AutoCaptions)
-    const heartBtn = e.target.closest('.btn-corazon-unico');
-    if (heartBtn && heartBtn.dataset.favKey) {
-      e.preventDefault(); e.stopImmediatePropagation();
-      const key = heartBtn.dataset.favKey;
-      const id = heartBtn.dataset.favId;
-      const card = document.getElementById(id) || heartBtn.closest('div');
-      const hTitle = card?.querySelector('h3, h4, .ac-card-title, strong')?.textContent?.trim() || id;
-      let favs = load(key);
-      favs = favs.some(f => f.id === id) ? favs.filter(f => f.id !== id) : [...favs, { id, title: hTitle }];
-      save(key, favs);
-      actualizarTodo();
-      return;
-    }
-
-    // 1 clic en video dentro de AutoCaptions = Play con sonido | 2do clic = Pause + Silencio
-    const ta = document.getElementById('tab-autocaptions');
-    if (ta && ta.contains(e.target) && !e.target.closest('button, select, input, label')) {
-      const vid = e.target.closest('video') || e.target.closest('div')?.querySelector('video');
-      if (vid) {
-        e.preventDefault(); e.stopImmediatePropagation();
-        if (!vid.paused && !vid.muted) { vid.pause(); vid.muted = true; }
-        else {
-          ta.querySelectorAll('video').forEach(o => { if (o !== vid) { o.pause(); o.muted = true; } });
-          vid.removeAttribute('muted'); vid.muted = false; vid.volume = 1.0; vid.loop = true; vid.play().catch(() => {});
-        }
-      }
-    }
-  }, true);
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', actualizarTodo);
-  else actualizarTodo();
-  setTimeout(actualizarTodo, 250);
-  setTimeout(actualizarTodo, 650);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh);else refresh();
+  setTimeout(refresh,200);setTimeout(refresh,600);
 })();
 </script>
-
 </body>
 </html>
