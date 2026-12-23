@@ -54,6 +54,7 @@ function toggleFav(n, t) {
   }
   setF(f);
   renderCards();
+renderDestPills();
   renderFavs();
 }
 
@@ -67,8 +68,77 @@ function toggleVid(v) {
   }
 }
 
+
+let DEST_LIST = ['#01 · Template 01'];
+
+function renderDestPills() {
+  const mode = document.getElementById('sel-dest-mode')?.value || 'single';
+  const box = document.getElementById('dest-pills-box');
+  const lbl = document.getElementById('lbl-dest-count');
+  const sel = document.getElementById('sel-destacada');
+  if (!box || !lbl || !sel) return;
+
+  if (mode === 'random') {
+    sel.style.display = 'none';
+    lbl.textContent = `🎲 Todos (${window.TPLS.length})`;
+    box.innerHTML = `<span style="font-size:11px;color:#fb923c;font-weight:700;">Rotación aleatoria sin repetir entre los ${window.TPLS.length} presets.</span>`;
+  } else if (mode === 'single') {
+    sel.style.display = 'block';
+    lbl.textContent = '1 estilo';
+    box.innerHTML = '';
+  } else {
+    sel.style.display = 'block';
+    lbl.textContent = `${DEST_LIST.length}/5 estilos`;
+    box.innerHTML = DEST_LIST.map(item => `
+      <span style="background:rgba(249,115,22,0.18);border:1px solid #f97316;color:#fff;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;">
+        ${item.split(' · ')[0]} <b onclick="removeDestItem('${item.replace(/'/g, '')}')" style="cursor:pointer;color:#fb923c;">✕</b>
+      </span>
+    `).join('');
+  }
+}
+
+function removeDestItem(lbl) {
+  if (DEST_LIST.length > 1) {
+    DEST_LIST = DEST_LIST.filter(x => x !== lbl);
+    renderDestPills();
+    updatePrompt();
+  }
+}
+
+function onDestModeChange() {
+  const mode = document.getElementById('sel-dest-mode')?.value || 'single';
+  if (mode === 'single' && DEST_LIST.length) {
+    document.getElementById('sel-destacada').value = DEST_LIST[0];
+  }
+  renderDestPills();
+  updatePrompt();
+}
+
+function onDestSelectChange() {
+  const val = document.getElementById('sel-destacada').value;
+  const mode = document.getElementById('sel-dest-mode')?.value || 'single';
+  if (mode === 'single') {
+    DEST_LIST = [val];
+  } else if (mode === 'multi') {
+    if (!DEST_LIST.includes(val)) {
+      if (DEST_LIST.length >= 5) DEST_LIST.shift();
+      DEST_LIST.push(val);
+    }
+  }
+  renderDestPills();
+  updatePrompt();
+}
+
 function setSlot(s, l) {
-  document.getElementById(s === 'normal' ? 'sel-normal' : 'sel-destacada').value = l;
+  if (s === 'normal') {
+    document.getElementById('sel-normal').value = l;
+  } else {
+    const modeSel = document.getElementById('sel-dest-mode');
+    if (modeSel && modeSel.value === 'random') modeSel.value = 'multi';
+    document.getElementById('sel-destacada').value = l;
+    onDestSelectChange();
+    return;
+  }
   updatePrompt();
 }
 
@@ -87,7 +157,8 @@ function updatePrompt() {
   const lblPct = document.getElementById('lbl-pct-base');
   if (lblPct) lblPct.textContent = `${pctBase} % Base · ${pctDest} % Dest.`;
   const n = document.getElementById('sel-normal').value;
-  const d = document.getElementById('sel-destacada').value;
+  const dMode = document.getElementById('sel-dest-mode')?.value || 'single';
+  const d = dMode === 'random' ? `🎲 MODO ALEATORIO (rotar sin repetir entre todos los ${window.TPLS.length} presets disponibles)` : (dMode === 'multi' ? `Combinación de ${DEST_LIST.length} estilos (${DEST_LIST.join(' + ')})` : document.getElementById('sel-destacada').value);
   const m = document.getElementById('sel-modo').value;
   const o = document.getElementById('sel-orient').value;
   const s = document.getElementById('chk-sfx').checked;
@@ -111,5 +182,6 @@ window.TPLS.forEach(t => {
   document.getElementById('sel-destacada').add(new Option(l, l));
 });
 renderCards();
+renderDestPills();
 renderFavs();
 updatePrompt();
