@@ -6721,43 +6721,71 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 </style>
 <script id="fix-autocaptions-real-js">
 (function() {
-  // Envolver showTab original para garantizar que #ac-overlay y #prompt-modal se abran y cierren siempre
-  function hookShowTab() {
-    if (typeof window.showTab === 'function' && !window.showTab._wrapped) {
-      const origShowTab = window.showTab;
-      window.showTab = function(tab) {
-        origShowTab.apply(this, arguments);
-        const overlay = document.getElementById('ac-overlay');
-        const pm = document.getElementById('prompt-modal');
-        if (tab === 'autocaptions') {
-          if (overlay) {
-            overlay.classList.add('open');
-            overlay.style.setProperty('display', 'flex', 'important');
-          }
-          if (pm) {
-            pm.style.setProperty('display', 'flex', 'important');
-            pm.querySelectorAll('video').forEach(v => {
-              v.muted = true;
-              v.loop = true;
-              v.play().catch(() => {});
-            });
-          }
-        } else {
-          if (overlay) {
-            overlay.classList.remove('open');
-            overlay.style.setProperty('display', 'none', 'important');
-          }
-          if (pm) {
-            pm.style.setProperty('display', 'none', 'important');
-          }
-        }
-      };
-      window.showTab._wrapped = true;
+  function abrirAutoCaptionsDirecto() {
+    const pm = document.getElementById('prompt-modal');
+    if (!pm) return;
+    let overlay = document.getElementById('ac-overlay');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'ac-overlay';
+      overlay.className = 'ac-overlay';
+      document.body.appendChild(overlay);
+      overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) cerrarAutoCaptionsDirecto();
+      });
     }
+    if (pm.parentNode !== overlay) {
+      overlay.appendChild(pm);
+    }
+    overlay.classList.add('open');
+    overlay.style.setProperty('display', 'flex', 'important');
+    pm.style.setProperty('display', 'flex', 'important');
+    document.documentElement.style.setProperty('overflow', 'hidden', 'important');
+    document.body.style.setProperty('overflow', 'hidden', 'important');
+
+    pm.querySelectorAll('video').forEach(v => {
+      v.muted = true;
+      v.loop = true;
+      v.playsInline = true;
+      v.play().catch(() => {});
+    });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hookShowTab);
-  else hookShowTab();
-  setTimeout(hookShowTab, 150);
+
+  function cerrarAutoCaptionsDirecto() {
+    const overlay = document.getElementById('ac-overlay');
+    const pm = document.getElementById('prompt-modal');
+    if (overlay) {
+      overlay.classList.remove('open');
+      overlay.style.setProperty('display', 'none', 'important');
+    }
+    if (pm) {
+      pm.style.setProperty('display', 'none', 'important');
+    }
+    document.documentElement.style.removeProperty('overflow');
+    document.body.style.removeProperty('overflow');
+  }
+
+  // Interceptar clic directo en #btn-tab-autocaptions y #btn-tab-hyperframes
+  document.addEventListener('click', function(e) {
+    const btnAC = e.target.closest('#btn-tab-autocaptions');
+    if (btnAC) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      abrirAutoCaptionsDirecto();
+      return;
+    }
+    const btnHF = e.target.closest('#btn-tab-hyperframes');
+    if (btnHF) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      cerrarAutoCaptionsDirecto();
+      return;
+    }
+  }, true);
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') cerrarAutoCaptionsDirecto();
+  });
 })();
 </script>
 
