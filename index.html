@@ -7554,29 +7554,10 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
 </script>
 
 
-<style id="fix-light-box-subtitulos">
-  body.light-mode [data-sub-header="1"],
-  body.light-mode section:has([data-sub-header="1"]),
-  body.light-mode div:has(> [data-sub-header="1"]) {
-    background: rgba(248, 250, 253, 0.92) !important;
-    border: 1px solid #cbd5e1 !important;
-    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.07) !important;
-  }
-  body.light-mode #subtitulos-title-col p,
-  body.light-mode #subtitulos-title-col span,
-  body.light-mode #subtitulos-title-col div:not(.lm-section-heading) {
-    color: #334155 !important;
-    -webkit-text-fill-color: #334155 !important;
-  }
-  body.light-mode #subtitulos-title-col .lm-section-heading {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-  }
-</style>
-
-
 <style id="fix-clean-headings-light">
   /* Eliminar recuadros y bordes extra alrededor de los encabezados y descripciones en Modo Claro */
+  body.light-mode section:has([data-sub-header="1"]),
+  body.light-mode div:has(> [data-sub-header="1"]),
   body.light-mode [data-sub-header="1"],
   body.light-mode #subtitulos-title-col,
   body.light-mode #subtitulos-title-col > *,
