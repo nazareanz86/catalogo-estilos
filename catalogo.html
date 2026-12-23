@@ -5822,5 +5822,57 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 })();
 </script>
 
+
+<style id="fix-sin-globos-presets">
+  /* Eliminar globos blancos en las tarjetas de Plantillas predefinidas y mantener letras limpias */
+  body.light-mode .lm-preset-card *,
+  body.light-mode .preset-sin-globos * {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+  }
+  body.light-mode .preset-sin-globos .etiqueta-preset-limpia {
+    color: rgba(255, 255, 255, 0.88) !important;
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.88) !important;
+    font-size: 10.5px !important;
+  }
+</style>
+<script id="fix-sin-globos-presets-js">
+(function() {
+  function quitarGlobosPresets() {
+    document.querySelectorAll('div').forEach(card => {
+      if (card.closest('[id*="modal"], [class*="modal"]')) return;
+      const txt = (card.textContent || '').trim();
+      if (/Playfair Display|Impact \+|Montserrat \+|Georgia \+/i.test(txt) && card.offsetHeight >= 60 && card.offsetHeight <= 165 && card.offsetWidth < 220) {
+        card.classList.add('preset-sin-globos');
+        card.querySelectorAll('div, span, p').forEach(sub => {
+          sub.style.setProperty('background', 'transparent', 'important');
+          sub.style.setProperty('background-color', 'transparent', 'important');
+          sub.style.setProperty('box-shadow', 'none', 'important');
+          sub.style.setProperty('border', 'none', 'important');
+          const stxt = (sub.textContent || '').trim();
+          if (/\+/.test(stxt) && stxt.length < 30) {
+            sub.classList.add('etiqueta-preset-limpia');
+            sub.style.setProperty('color', 'rgba(255, 255, 255, 0.9)', 'important');
+            sub.style.setProperty('-webkit-text-fill-color', 'rgba(255, 255, 255, 0.9)', 'important');
+          }
+          if (/^TECH$/i.test(stxt) || /^27$/i.test(stxt) || /^TECH 27$/i.test(stxt)) {
+            sub.style.setProperty('color', '#38bdf8', 'important');
+            sub.style.setProperty('-webkit-text-fill-color', '#38bdf8', 'important');
+          }
+        });
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', quitarGlobosPresets);
+  else quitarGlobosPresets();
+  setTimeout(quitarGlobosPresets, 250);
+  setTimeout(quitarGlobosPresets, 600);
+})();
+</script>
+
 </body>
 </html>
