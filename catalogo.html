@@ -7605,42 +7605,40 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
 
 
 
+
 <script id="filtrar-solo-editables-davinci">
 (function() {
-  function aplicarModoAutoCaptions(activar) {
-    document.body.classList.toggle('en-autocaptions', activar);
+  function syncVistaDaVinci(enAC) {
+    document.body.classList.toggle('en-autocaptions', enAC);
 
-    // 1. Actualizar el titulo de la seccion ("SUBTÍTULOS DAVINCI" vs "SUBTÍTULOS HYPERFRAMES Y DAVINCI")
-    const colIzq = document.getElementById('subtitulos-title-col');
-    if (colIzq && colIzq.firstElementChild) {
-      colIzq.firstElementChild.textContent = activar ? 'SUBTÍTULOS DAVINCI' : 'SUBTÍTULOS HYPERFRAMES Y DAVINCI';
-    }
+    // 1. Cambiar el titulo de la seccion a SUBTITULOS DAVINCI al entrar en AutoCaptions
+    document.querySelectorAll('#subtitulos-title-col > *').forEach((el, i) => {
+      if (i === 0) el.textContent = enAC ? 'SUBTÍTULOS DAVINCI' : 'SUBTÍTULOS HYPERFRAMES Y DAVINCI';
+    });
 
-    // 2. Ocultar Kelsie y Subtitulos Virales Dinamicos en tarjetas y modales cuando estamos en AutoCaptions
-    document.querySelectorAll('.card, .style-card, [onclick], #modal-sub div, #tab-autocaptions div').forEach(el => {
-      if (el.offsetWidth > 460 || el.offsetWidth < 100) return;
-      const t = el.textContent || '';
-      if (/Subt[ií]tulos Virales Kelsie|Subt[ií]tulos Virales Din[aá]micos/i.test(t) && !/Template/i.test(t)) {
-        if (activar) el.style.setProperty('display', 'none', 'important');
+    // 2. Ocultar tarjetas y botones de Kelsie (#0) y Virales Dinamicos (#01) en AutoCaptions
+    document.querySelectorAll('.card, .style-card, [onclick], #tab-autocaptions button, #tab-autocaptions label, #tab-autocaptions div').forEach(el => {
+      if (el.offsetWidth > 460 || el.offsetWidth < 60) return;
+      const t = (el.textContent || '').trim();
+      if (/Subt[ií]tulos Virales Kelsie|Subt[ií]tulos Virales Din[aá]micos|^Kelsie|^Din[aá]micos/i.test(t) && !/Template/i.test(t)) {
+        if (enAC) el.style.setProperty('display', 'none', 'important');
         else el.style.removeProperty('display');
       }
     });
 
     // 3. Eliminar opciones Kelsie y Virales Dinamicos de cualquier <select>
     document.querySelectorAll('option').forEach(opt => {
-      if (/kelsie|virales din[aá]micos/i.test(opt.textContent || '') && !/Template/i.test(opt.textContent || '')) {
-        opt.remove();
-      }
+      if (/kelsie|virales din[aá]micos/i.test(opt.textContent || '') && !/Template/i.test(opt.textContent || '')) opt.remove();
     });
   }
 
   document.addEventListener('click', function(e) {
     if (e.target.closest('#btn-tab-autocaptions')) {
-      aplicarModoAutoCaptions(true);
-      setTimeout(() => aplicarModoAutoCaptions(true), 60);
-      setTimeout(() => aplicarModoAutoCaptions(true), 250);
+      syncVistaDaVinci(true);
+      setTimeout(() => syncVistaDaVinci(true), 50);
+      setTimeout(() => syncVistaDaVinci(true), 220);
     } else if (e.target.closest('#btn-flotante-volver-hf') || (e.target.closest('button') && /Subt[ií]tulos HyperFrames/i.test(e.target.closest('button').textContent || ''))) {
-      aplicarModoAutoCaptions(false);
+      syncVistaDaVinci(false);
     }
   }, true);
 })();
