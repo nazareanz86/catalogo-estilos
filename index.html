@@ -7068,10 +7068,8 @@ body.light-mode #ac-favoritos-section .ac-fav-chip { background: #ffffff !import
 
   function renderAC(){
     const ta=document.getElementById('tab-autocaptions');if(!ta)return;
-    const c01=Array.from(ta.querySelectorAll('div')).find(d=>d.querySelector('video')&&/AutoCaptions Template 01|#01\b/.test(d.textContent||''));
-    const grid=c01?c01.parentElement:null;if(!grid)return;
     let box=document.getElementById('ac-favoritos-section');
-    if(!box){box=document.createElement('div');box.id='ac-favoritos-section';grid.parentNode.insertBefore(box,grid);}
+    if(!box){box=document.createElement('div');box.id='ac-favoritos-section';ta.appendChild(box);}
     const favs=load();
     ta.querySelectorAll('div').forEach(card=>{
       if(!card.querySelector('video'))return;
