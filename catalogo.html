@@ -6802,5 +6802,44 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 })();
 </script>
 
+
+<style id="fix-alineacion-autocaptions">
+  /* 1. Asegurar que todos los modales floten centrados en pantalla y nunca en columna lateral */
+  #modal-sub, #prompt-modal, #modal-preview, #modal-preview-modo {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 2147483646 !important;
+  }
+  /* 2. Asegurar que #tab-autocaptions ocupe el 100% del ancho centrado y alineado */
+  #tab-autocaptions.ac-visible {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 18px auto 0 auto !important;
+    float: none !important;
+    clear: both !important;
+    box-sizing: border-box !important;
+  }
+</style>
+<script id="fix-alineacion-autocaptions-js">
+(function() {
+  // Al pulsar AutoCaptions DaVinci, cerrar cualquier modal abierto de HyperFrames para dejar la vista 100% limpia y alineada
+  document.addEventListener('click', function(e) {
+    if (e.target.closest('#btn-tab-autocaptions')) {
+      ['modal-sub', 'prompt-modal', 'modal-preview', 'modal-preview-modo'].forEach(id => {
+        const m = document.getElementById(id);
+        if (m) m.style.setProperty('display', 'none', 'important');
+      });
+      document.documentElement.style.removeProperty('overflow');
+      document.body.style.removeProperty('overflow');
+    }
+  }, true);
+})();
+</script>
+
 </body>
 </html>
