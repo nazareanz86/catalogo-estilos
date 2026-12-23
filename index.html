@@ -6171,5 +6171,34 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 })();
 </script>
 
+
+<style id="fix-padding-cine-claro">
+  body.light-mode .seccion-cine-aireada {
+    padding: 24px 28px !important;
+    box-sizing: border-box !important;
+  }
+  body.light-mode .seccion-cine-aireada input[type="text"],
+  body.light-mode .seccion-cine-aireada input[type="search"] {
+    margin-bottom: 20px !important;
+  }
+</style>
+<script id="fix-padding-cine-claro-js">
+(function() {
+  function darAireSeccionCine() {
+    document.querySelectorAll('section, div').forEach(el => {
+      if (el.closest('[id*="modal"], [class*="modal"]')) return;
+      const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (/98 ESTILOS DE CINE/i.test(txt) && /CINE #1/i.test(txt) && el.offsetHeight > 300 && el.offsetWidth > 500 && el.offsetWidth < 1600) {
+        el.classList.add('seccion-cine-aireada');
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', darAireSeccionCine);
+  else darAireSeccionCine();
+  setTimeout(darAireSeccionCine, 250);
+  setTimeout(darAireSeccionCine, 600);
+})();
+</script>
+
 </body>
 </html>
