@@ -6258,158 +6258,6 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 
 
 
-<style id="fix-autocaptions-y-modal">
-  html.modal-abierto-lock,
-  body.modal-abierto-lock {
-    overflow: hidden !important;
-    overscroll-behavior: none !important;
-    height: 100% !important;
-  }
-</style>
-<script id="fix-autocaptions-y-modal-js">
-(function() {
-  // Detecta UNICAMENTE los modales reales cuando estan abiertos (display !== 'none')
-  function obtenerModalesVisibles() {
-    const ids = ['modal-sub', 'prompt-modal', 'modal-preview', 'modal-preview-modo'];
-    const visibles = [];
-    ids.forEach(id => {
-      const el = document.getElementById(id);
-      if (el) {
-        const st = window.getComputedStyle(el);
-        if (st.display !== 'none' && st.visibility !== 'hidden' && el.offsetHeight > 100) {
-          visibles.push(el);
-        }
-      }
-    });
-    return visibles;
-  }
-
-  function cerrarModalElement(ov) {
-    if (!ov) return;
-    // Ejecutar cualquier handler original de cierre si existe en X o en el overlay
-    const xBtn = Array.from(ov.querySelectorAll('button, [role="button"], span')).find(b => /^[✕✖×xX]$/.test((b.textContent || '').trim()));
-    if (xBtn && typeof xBtn.onclick === 'function') {
-      try { xBtn.onclick.call(xBtn); } catch (e) {}
-    }
-    if (typeof ov.onclick === 'function') {
-      try { ov.onclick.call(ov, { target: ov }); } catch (e) {}
-    }
-    ov.style.setProperty('display', 'none', 'important');
-    actualizarEstadoModales();
-  }
-
-  function actualizarEstadoModales() {
-    const abiertos = obtenerModalesVisibles();
-    if (abiertos.length > 0) {
-      document.documentElement.classList.add('modal-abierto-lock');
-      document.body.classList.add('modal-abierto-lock');
-      abiertos.forEach(ov => {
-        if (!ov.dataset.universalHooked) {
-          ov.dataset.universalHooked = '1';
-          // 1. Cerrar al hacer clic fuera de la tarjeta interior
-          ov.addEventListener('mousedown', function(e) {
-            if (e.target === ov) {
-              e.preventDefault();
-              e.stopPropagation();
-              cerrarModalElement(ov);
-            }
-          }, true);
-
-          // 2. Asegurar que la X siempre cierre aunque el handler original falle
-          ov.querySelectorAll('button, [role="button"], span').forEach(b => {
-            if (/^[✕✖×xX]$/.test((b.textContent || '').trim())) {
-              b.addEventListener('click', function(e) {
-                e.stopPropagation();
-                cerrarModalElement(ov);
-              }, true);
-            }
-          });
-        }
-      });
-    } else {
-      document.documentElement.classList.remove('modal-abierto-lock');
-      document.body.classList.remove('modal-abierto-lock');
-    }
-  }
-
-  // 3. Evitar que la rueda del raton / trackpad haga scroll en la pagina desenfocada de atras
-  window.addEventListener('wheel', function(e) {
-    const abiertos = obtenerModalesVisibles();
-    if (abiertos.length === 0) return;
-    const modalActivo = abiertos[abiertos.length - 1];
-    const cajaInterior = modalActivo.firstElementChild;
-
-    // Si el puntero esta fuera de la caja interior, bloquear scroll por completo
-    if (!cajaInterior || !cajaInterior.contains(e.target)) {
-      e.preventDefault();
-      return;
-    }
-
-    // Buscar el contenedor con scroll dentro del modal
-    let scroller = e.target;
-    while (scroller && scroller !== modalActivo) {
-      const st = window.getComputedStyle(scroller);
-      if ((st.overflowY === 'auto' || st.overflowY === 'scroll') && scroller.scrollHeight > scroller.clientHeight) {
-        break;
-      }
-      scroller = scroller.parentElement;
-    }
-
-    if (!scroller || scroller === modalActivo) {
-      e.preventDefault();
-      return;
-    }
-
-    // Si ya llego arriba del todo o abajo del todo en el modal, frenar el evento para que no pase al fondo
-    const arriba = scroller.scrollTop <= 0 && e.deltaY < 0;
-    const abajo = Math.ceil(scroller.scrollTop + scroller.clientHeight) >= scroller.scrollHeight && e.deltaY > 0;
-    if (arriba || abajo) {
-      e.preventDefault();
-    }
-  }, { passive: false, capture: true });
-
-  // 4. Conectar pestanas AutoCaptions DaVinci (14 tarjetas) y Estilos HyperFrames
-  function conectarPestanas() {
-    document.querySelectorAll('button').forEach(btn => {
-      if (btn.closest('[id*="modal"], [class*="modal"]')) return;
-      const txt = (btn.textContent || '').replace(/\s+/g, ' ').trim();
-      if (/AutoCaptions DaVinci/i.test(txt) && txt.length < 35 && !btn.dataset.ac14Ready) {
-        btn.dataset.ac14Ready = '1';
-        btn.addEventListener('click', function() {
-          if (typeof window.filtrarSubsAutoCaptions === 'function') window.filtrarSubsAutoCaptions(true);
-          for (let i = 1; i <= 14; i++) {
-            const c = document.getElementById('ac-card-' + i);
-            if (c) c.style.removeProperty('display');
-          }
-        });
-      }
-      if (/Estilos HyperFrames/i.test(txt) && txt.length < 35 && !btn.dataset.hf14Ready) {
-        btn.dataset.hf14Ready = '1';
-        btn.addEventListener('click', function() {
-          if (typeof window.filtrarSubsAutoCaptions === 'function') window.filtrarSubsAutoCaptions(false);
-        });
-      }
-    });
-  }
-
-  function init() {
-    conectarPestanas();
-    actualizarEstadoModales();
-  }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
-  setTimeout(init, 250);
-  document.addEventListener('click', () => setTimeout(actualizarEstadoModales, 20), true);
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') {
-      obtenerModalesVisibles().forEach(cerrarModalElement);
-    }
-  });
-})();
-</script>
-
-
 <style id="fix-click-subtitulos-claro">
   body.light-mode .tarjeta-estilo-clara,
   body.light-mode .tarjeta-estilo-clara *,
@@ -6506,30 +6354,96 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 </style>
 
 
-<style id="fix-scroll-garantizado">
-  html:not(.modal-abierto-lock),
-  body:not(.modal-abierto-lock) {
+
+<style id="fix-modal-y-scroll-limpio">
+  html, body {
     overflow-y: auto !important;
-    height: auto !important;
+  }
+  html.modal-lock, body.modal-lock {
+    overflow: hidden !important;
   }
 </style>
-<script id="fix-scroll-garantizado-js">
+<script id="fix-modal-y-scroll-limpio-js">
 (function() {
-  function liberarScrollSiNoHayModal() {
-    const ids = ['modal-sub', 'prompt-modal', 'modal-preview', 'modal-preview-modo'];
-    const algunoAbierto = ids.some(id => {
-      const el = document.getElementById(id);
-      return el && el.style.display !== 'none' && window.getComputedStyle(el).display !== 'none';
-    });
-    if (!algunoAbierto) {
-      document.documentElement.classList.remove('modal-abierto-lock');
-      document.body.classList.remove('modal-abierto-lock');
-      document.documentElement.style.removeProperty('overflow');
-      document.body.style.removeProperty('overflow');
-    }
+  const IDS = ['modal-sub', 'prompt-modal', 'modal-preview', 'modal-preview-modo'];
+
+  function estaRealmenteAbierto(el) {
+    if (!el) return false;
+    const inlineDisp = (el.style.display || '').trim().toLowerCase();
+    if (inlineDisp === 'none' || inlineDisp === '') return false;
+    return true;
   }
-  liberarScrollSiNoHayModal();
-  setInterval(liberarScrollSiNoHayModal, 300);
+
+  function refrescarScrollLock() {
+    const abierto = IDS.some(id => estaRealmenteAbierto(document.getElementById(id)));
+    document.documentElement.classList.toggle('modal-lock', abierto);
+    document.body.classList.toggle('modal-lock', abierto);
+  }
+
+  function prepararModales() {
+    IDS.forEach(id => {
+      const m = document.getElementById(id);
+      if (!m || m.dataset.cleanModalHook) return;
+      m.dataset.cleanModalHook = '1';
+
+      // Cerrar al hacer clic en el fondo oscuro fuera de la tarjeta
+      m.addEventListener('click', function(e) {
+        if (e.target === m) {
+          m.style.display = 'none';
+          refrescarScrollLock();
+        }
+      });
+
+      // Cerrar con la X
+      m.querySelectorAll('button').forEach(btn => {
+        const t = (btn.textContent || '').trim();
+        if (/^[✕✖×xX]$/.test(t) || /^Cerrar$/i.test(t)) {
+          btn.addEventListener('click', function() {
+            setTimeout(() => {
+              m.style.display = 'none';
+              refrescarScrollLock();
+            }, 15);
+          });
+        }
+      });
+
+      const obs = new MutationObserver(refrescarScrollLock);
+      obs.observe(m, { attributes: true, attributeFilter: ['style'] });
+    });
+
+    // Conectar botones AutoCaptions DaVinci y Estilos HyperFrames
+    document.querySelectorAll('button').forEach(btn => {
+      if (btn.closest('[id*="modal"], [class*="modal"]')) return;
+      const txt = (btn.textContent || '').replace(/\s+/g, ' ').trim();
+      if (/AutoCaptions DaVinci/i.test(txt) && txt.length < 35 && !btn.dataset.acHook) {
+        btn.dataset.acHook = '1';
+        btn.addEventListener('click', function() {
+          if (typeof window.filtrarSubsAutoCaptions === 'function') window.filtrarSubsAutoCaptions(true);
+        });
+      }
+      if (/Estilos HyperFrames/i.test(txt) && txt.length < 35 && !btn.dataset.hfHook) {
+        btn.dataset.hfHook = '1';
+        btn.addEventListener('click', function() {
+          if (typeof window.filtrarSubsAutoCaptions === 'function') window.filtrarSubsAutoCaptions(false);
+        });
+      }
+    });
+
+    refrescarScrollLock();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', prepararModales);
+  else prepararModales();
+  setTimeout(prepararModales, 250);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      IDS.forEach(id => {
+        const m = document.getElementById(id);
+        if (m) m.style.display = 'none';
+      });
+      refrescarScrollLock();
+    }
+  });
 })();
 </script>
 
