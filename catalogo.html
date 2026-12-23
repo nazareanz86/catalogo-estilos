@@ -5724,5 +5724,49 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 })();
 </script>
 
+
+<style id="fix-curvos-y-sin-marco">
+  /* 1. Quitar contornos cuadrados alrededor de las etiquetas Fuente 1/2 y alrededor de los selects en Modo Claro */
+  body.light-mode .sin-contorno-fuentes,
+  body.light-mode .sin-contorno-fuentes div,
+  body.light-mode .wrapper-select-limpio {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  /* 2. Hacer bien curvos y limpios los botones "— Seleccionar —" en Modo Claro */
+  body.light-mode .btn-seleccionar-claro,
+  body.light-mode select {
+    border-radius: 12px !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05) !important;
+  }
+</style>
+<script id="fix-curvos-y-sin-marco-js">
+(function() {
+  function pulirSelectsYEtiquetas() {
+    document.querySelectorAll('select, .btn-seleccionar-claro').forEach(sel => {
+      if (sel.closest('[id*="modal"], [class*="modal"]')) return;
+      // Limpiar cualquier contenedor padre inmediato que haga marco cuadrado alrededor del select
+      let p = sel.parentElement;
+      if (p && p.offsetHeight < 85 && p.offsetWidth < 450) {
+        p.classList.add('wrapper-select-limpio');
+        if (p.parentElement && p.parentElement.offsetHeight < 120) {
+          p.parentElement.classList.add('wrapper-select-limpio');
+        }
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pulirSelectsYEtiquetas);
+  else pulirSelectsYEtiquetas();
+  setTimeout(pulirSelectsYEtiquetas, 250);
+  setTimeout(pulirSelectsYEtiquetas, 600);
+})();
+</script>
+
 </body>
 </html>
