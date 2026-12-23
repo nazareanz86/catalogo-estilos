@@ -5281,6 +5281,38 @@ body.light-mode .header-combinador-coral * {
   font-size: 11px !important;
 }
 
+
+
+/* 1. Devolver fondo blanco/cristal claro limpio al contenedor exterior e interior del Escaner */
+body.light-mode .escaner-contenedor-blanco,
+body.light-mode .escaner-contenedor-blanco > div {
+  background: linear-gradient(155deg, rgba(255,255,255,0.88) 0%, rgba(244,247,252,0.78) 100%) !important;
+  background-color: #f4f7fc !important;
+  border-color: rgba(255,255,255,0.92) !important;
+  color: #0f172a !important;
+}
+body.light-mode .escaner-contenedor-blanco label,
+body.light-mode .escaner-contenedor-blanco span,
+body.light-mode .escaner-contenedor-blanco p,
+body.light-mode .escaner-contenedor-blanco div {
+  color: #1e293b !important;
+}
+body.light-mode .escaner-contenedor-blanco button:not(.btn-azul-suave-claro) {
+  color: #ffffff !important;
+}
+
+/* 2. Aclarar las cajas oscuras restantes del Combinador (Fuente 1/2 y O escribe nombres) */
+body.light-mode .caja-clara-extra {
+  background: rgba(255,255,255,0.68) !important;
+  background-color: rgba(255,255,255,0.68) !important;
+  border: 1px solid rgba(255,255,255,0.9) !important;
+  color: #0f172a !important;
+}
+body.light-mode .caja-clara-extra label,
+body.light-mode .caja-clara-extra span {
+  color: #0f172a !important;
+}
+
 </style>
 <script id="theme-claro-oscuro-js">
 (function() {
@@ -5333,6 +5365,22 @@ body.light-mode .header-combinador-coral * {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initLiquidGlass);
   else initLiquidGlass();
   setTimeout(function(){ initLiquidGlass(); 
+    document.querySelectorAll('div, section').forEach(el => {
+      if (el.closest('[id*="modal"], [class*="modal"]')) return;
+      const txt = (el.textContent || '').trim();
+      // Contenedor principal y exterior del Escaner de Video de Referencia
+      if (/Escaner de Video de Referencia/i.test(txt) && el.offsetHeight > 250 && el.offsetWidth < 750) {
+        el.classList.add('escaner-contenedor-blanco');
+        if (el.parentElement && el.parentElement.offsetWidth < 780) {
+          el.parentElement.classList.add('escaner-contenedor-blanco');
+        }
+      }
+      // Cajas oscuras internas del Combinador (Fuente 1/2 y O escribe nombres)
+      if ((/Fuente 1 \(Principal/i.test(txt) || /O escribe nombres personalizados/i.test(txt)) && el.offsetHeight < 175 && el.offsetWidth < 750) {
+        el.classList.add('caja-clara-extra');
+      }
+    });
+ 
     document.querySelectorAll('div, header').forEach(el => {
       if (el.closest('[id*="modal"], [class*="modal"]')) return;
       const txt = (el.textContent || '').trim();
