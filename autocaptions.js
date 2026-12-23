@@ -88,7 +88,7 @@ function renderDestPills() {
     box.innerHTML = '';
   } else {
     sel.style.display = 'block';
-    lbl.textContent = `${DEST_LIST.length}/5 estilos`;
+    lbl.textContent = `${DEST_LIST.length}/10 estilos`;
     box.innerHTML = DEST_LIST.map(item => `
       <span style="background:rgba(249,115,22,0.18);border:1px solid #f97316;color:#fff;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;">
         ${item.split(' · ')[0]} <b onclick="removeDestItem('${item.replace(/'/g, '')}')" style="cursor:pointer;color:#fb923c;">✕</b>
@@ -121,7 +121,7 @@ function onDestSelectChange() {
     DEST_LIST = [val];
   } else if (mode === 'multi') {
     if (!DEST_LIST.includes(val)) {
-      if (DEST_LIST.length >= 5) DEST_LIST.shift();
+      if (DEST_LIST.length >= 10) DEST_LIST.shift();
       DEST_LIST.push(val);
     }
   }
