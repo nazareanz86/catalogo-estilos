@@ -7580,5 +7580,23 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
   }
 </style>
 
+
+<style id="fix-panel-cristal-subtitulos">
+  body.light-mode section:has([data-sub-header="1"]),
+  body.light-mode div:has(> [data-sub-header="1"]) {
+    background: rgba(248, 250, 253, 0.92) !important;
+    border: 1px solid #ffffff !important;
+    border-radius: 18px !important;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.07) !important;
+    padding: 20px 22px !important;
+  }
+  body.light-mode #subtitulos-title-col p,
+  body.light-mode #subtitulos-title-col span,
+  body.light-mode #subtitulos-title-col div:not(.lm-section-heading) {
+    color: #334155 !important;
+    -webkit-text-fill-color: #334155 !important;
+  }
+</style>
+
 </body>
 </html>
