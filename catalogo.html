@@ -3732,7 +3732,7 @@ document.addEventListener("click", function(e) {
   <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
     <div id="tab-autocaptions-header" style="min-width:0;">
       <h2 style="padding:20px 24px;margin:0;color:#f8fafc;font-size:15px;letter-spacing:1px;">AUTO CAPTIONS DA VINCI — PREVIEWS</h2>
-      <p id="tab-autocaptions-contador" style="margin:4px 0 0;font-size:12px;color:#94a3b8;">14 plantillas cargadas · Desliza para ver más</p>
+      <p id="tab-autocaptions-contador" style="margin:4px 0 0;font-size:12px;color:#94a3b8;">Plantillas cargadas · Desliza para ver más</p>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
       <button type="button" onclick="showTab('hyperframes')" style="background:#2563eb;color:#fff;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;">← Volver a Estilos</button>
@@ -7102,7 +7102,7 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
     const favs=load(), abierto=box.classList.contains('is-open');
     ta.querySelectorAll('div').forEach(card=>{
       if(!card.querySelector('video')||card.closest('#ac-favoritos-section'))return;
-      const m=(card.textContent||'').match(/#(0?\d+|1[0-4])\b/);if(!m)return;
+      const m=(card.textContent||'').match(/#(\d+)\b/);if(!m)return;
       const num=m[1].padStart(2,'0'),liked=favs.some(f=>f.num===num);
       const hs=Array.from(card.querySelectorAll('button,span')).filter(el=>el.children.length===0&&/^[★☆♥♡]$/.test((el.textContent||'').trim()));
       hs.forEach((el,i)=>{if(i>0){(el.closest('button')||el).classList.add('corazon-duplicado-oculto');return;}el.textContent=liked?'♥':'♡';el.style.setProperty('color',liked?'#f43f5e':'#38bdf8','important');const b=el.closest('button')||el;b.classList.add('btn-corazon-unico');b.classList.toggle('is-liked',liked);});
@@ -7132,7 +7132,7 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
       const jmp=e.target.closest('[data-ac-jump]');
       if(jmp){e.preventDefault();e.stopImmediatePropagation();const c=Array.from(ta.querySelectorAll('div')).find(d=>d.querySelector('video')&&(d.textContent||'').includes('#'+jmp.getAttribute('data-ac-jump')));if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.style.outline='2.5px solid #38bdf8';}return;}
       const hb=e.target.closest('.btn-corazon-unico,button,span');
-      if(hb&&/^[★☆♥♡]$/.test((hb.textContent||'').trim())){e.preventDefault();e.stopImmediatePropagation();const card=hb.closest('div'),m=(card?.textContent||'').match(/#(0?\d+|1[0-4])\b/),num=m?m[1].padStart(2,'0'):'01',tm=(card?.textContent||'').match(/AutoCaptions Template \d+|Template \d+[^\n]*/i),title=tm?tm[0].trim():('Template '+num);let favs=load();favs=favs.some(f=>f.num===num)?favs.filter(f=>f.num!==num):[...favs,{num,title}];save(favs);renderAC();return;}
+      if(hb&&/^[★☆♥♡]$/.test((hb.textContent||'').trim())){e.preventDefault();e.stopImmediatePropagation();const card=hb.closest('div'),m=(card?.textContent||'').match(/#(\d+)\b/),num=m?m[1].padStart(2,'0'):'01',tm=(card?.textContent||'').match(/AutoCaptions Template \d+|Template \d+[^\n]*/i),title=tm?tm[0].trim():('Template '+num);let favs=load();favs=favs.some(f=>f.num===num)?favs.filter(f=>f.num!==num):[...favs,{num,title}];save(favs);renderAC();return;}
       if(!e.target.closest('button,select,input,label')){const vid=e.target.closest('video')||e.target.closest('div')?.querySelector('video');if(vid){e.preventDefault();e.stopImmediatePropagation();if(!vid.paused&&!vid.muted){vid.pause();vid.muted=true;}else{ta.querySelectorAll('video').forEach(o=>{if(o!==vid){o.pause();o.muted=true;}});vid.removeAttribute('muted');vid.muted=false;vid.volume=1.0;vid.loop=true;vid.play().catch(()=>{});}return;}}
     }
     setTimeout(refresh,50);
@@ -7177,15 +7177,17 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
 
 
 
+
 <style id="fix-layout-final-ac">
-  #modal-sub { padding-top: 56px !important; align-items: flex-start !important; }
+  #modal-sub { padding-top: 52px !important; align-items: flex-start !important; }
   #modal-sub > div { margin-top: 0 !important; }
-  #ac-favoritos-section { margin: 12px 0 14px 0 !important; width: 100% !important; background: rgba(15,23,42,0.95) !important; border: 1.5px solid #38bdf8 !important; border-radius: 12px !important; }
+  .ac-der-nivelada { margin-top: 52px !important; padding-top: 16px !important; align-self: flex-start !important; }
+  #ac-favoritos-section { margin: 10px 0 14px 0 !important; width: 100% !important; background: rgba(15,23,42,0.95) !important; border: 1.5px solid #38bdf8 !important; border-radius: 12px !important; }
 </style>
 <script id="fix-layout-final-ac-js">
 (function(){
-  const GH = "https://nazzreon286.github.io/catalogo-estilos/previews_captions/";
-  function fixAllNow() {
+  const GH = 'https://' + 'nazzreon286.github.io/catalogo-estilos/previews_captions/';
+  function acomodar() {
     const box = document.getElementById('ac-favoritos-section');
     const ms = document.getElementById('modal-sub');
     if (box && ms) {
@@ -7197,22 +7199,21 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
     if (ta) {
       let der = ta;
       while (der.parentElement && der.parentElement !== document.body && !der.parentElement.querySelector('#modal-sub')) der = der.parentElement;
-      if (der && der !== document.body) { der.style.setProperty('margin-top', '56px', 'important'); der.style.setProperty('padding-top', '16px', 'important'); }
-      ta.querySelectorAll('video').forEach((v, idx) => {
-        const card = v.closest('div');
-        const m = (card?.textContent || '').match(/#(0?\d+|1[0-4])\b/);
-        const num = m ? m[1].padStart(2, '0') : String(idx + 1).padStart(2, '0');
-        const wanted = GH + 'template_' + num + '.mp4';
-        if (!v.src || !v.src.includes('template_' + num + '.mp4')) {
-          v.src = wanted;
-          v.onerror = function() { if (!this.dataset.fb) { this.dataset.fb = '1'; this.src = './previews_captions/template_' + num + '.mp4'; } };
-          v.preload = 'metadata';
-          try { v.load(); } catch (e) {}
+      if (der && der !== document.body) der.classList.add('ac-der-nivelada');
+      ta.querySelectorAll('video').forEach((v, i) => {
+        const num = String(i + 1).padStart(2, '0');
+        const fn = 'template_' + num + '.mp4';
+        if (!v.getAttribute('src') || v.getAttribute('src').endsWith('github.io')) {
+          v.setAttribute('src', '/previews_captions/' + fn);
+          v.onerror = function() { if (!this.dataset.fb) { this.dataset.fb = '1'; this.src = GH + fn; } };
+          v.load();
         }
       });
     }
   }
-  setInterval(fixAllNow, 600);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', acomodar); else acomodar();
+  setTimeout(acomodar, 250);
+  document.addEventListener('click', () => setTimeout(acomodar, 50), true);
 })();
 </script>
 
