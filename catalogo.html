@@ -5276,5 +5276,71 @@ window.limpiarVideoReferencia = limpiarVideoReferencia;
 })();
 </script>
 
+
+<style id="theme-combinador-detalles-css">
+  body.light-mode .caja-clara-combinador {
+    background: #e6ecf5 !important;
+    background-color: #e6ecf5 !important;
+    background-image: none !important;
+    color: #1e293b !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+  body.light-mode .caja-clara-combinador label,
+  body.light-mode .caja-clara-combinador span,
+  body.light-mode .caja-clara-combinador p {
+    color: #1e293b !important;
+  }
+  body.light-mode .btn-nueva-comb-clara {
+    background: #e0ecff !important;
+    background-color: #e0ecff !important;
+    background-image: none !important;
+    color: #1e3a8a !important;
+    border: 2px dashed #93c5fd !important;
+  }
+  body.light-mode .btn-nueva-comb-clara * {
+    color: #1e3a8a !important;
+  }
+</style>
+<script id="theme-combinador-detalles-js">
+(function() {
+  function limpiarOscurosCombinador() {
+    const esLight = document.body.classList.contains('light-mode');
+    document.querySelectorAll('div, button').forEach(el => {
+      if (el.closest('[id*="modal"], [class*="modal"]')) return;
+      const txt = (el.textContent || '').trim();
+
+      // 1. Caja de Fuente 1 y Fuente 2
+      if (/Fuente 1 \(Principal/i.test(txt) && /Fuente 2 \(Secundaria/i.test(txt) && el.offsetHeight < 180) {
+        el.classList.add('caja-clara-combinador');
+      }
+
+      // 2. Caja del input "O escribe nombres personalizados"
+      if (/O escribe nombres personalizados/i.test(txt) && el.offsetHeight < 140) {
+        el.classList.add('caja-clara-combinador');
+      }
+
+      // 3. Boton "+ Nueva Combinacion"
+      if (/Nueva\s*Combinaci/i.test(txt) && el.offsetHeight > 45 && el.offsetHeight < 140 && el.children.length <= 4) {
+        el.classList.add('btn-nueva-comb-clara');
+        if (esLight) {
+          el.style.setProperty('background', '#e0ecff', 'important');
+          el.style.setProperty('color', '#1e3a8a', 'important');
+          el.style.setProperty('border', '2px dashed #93c5fd', 'important');
+        } else {
+          el.style.removeProperty('background');
+          el.style.removeProperty('color');
+          el.style.removeProperty('border');
+        }
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', limpiarOscurosCombinador);
+  else limpiarOscurosCombinador();
+  setTimeout(limpiarOscurosCombinador, 250);
+  document.addEventListener('click', () => setTimeout(limpiarOscurosCombinador, 40), true);
+})();
+</script>
+
 </body>
 </html>
