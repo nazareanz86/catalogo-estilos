@@ -5343,15 +5343,22 @@ window.limpiarVideoReferencia = limpiarVideoReferencia;
 </script>
 
 
+
 <style id="theme-selects-toolbar-css">
-  body.light-mode select {
+  body.light-mode select,
+  body.light-mode .choices__inner,
+  body.light-mode .ts-control,
+  body.light-mode [class*="select"],
+  body.light-mode [id*="font-select"] {
     background: #f8fafc !important;
     background-color: #f8fafc !important;
     color: #0f172a !important;
     border: 1px solid #cbd5e1 !important;
   }
-  body.light-mode select option {
-    background: #ffffff !important;
+  body.light-mode select *,
+  body.light-mode .choices__inner *,
+  body.light-mode .ts-control *,
+  body.light-mode [class*="select"] * {
     color: #0f172a !important;
   }
   body.light-mode .barra-herramientas-clara {
@@ -5363,47 +5370,74 @@ window.limpiarVideoReferencia = limpiarVideoReferencia;
 </style>
 <script id="theme-selects-toolbar-js">
 (function() {
+  let bloqueado = false;
   function aclararSelectsYBarra() {
-    const esLight = document.body.classList.contains('light-mode');
-    // 1. Forzar fondo claro y texto oscuro en todos los <select> en Modo Claro
-    document.querySelectorAll('select').forEach(sel => {
-      if (sel.closest('[id*="modal"], [class*="modal"]')) return;
-      if (esLight) {
-        sel.style.setProperty('background', '#f8fafc', 'important');
-        sel.style.setProperty('background-color', '#f8fafc', 'important');
-        sel.style.setProperty('color', '#0f172a', 'important');
-        sel.style.setProperty('border', '1px solid #cbd5e1', 'important');
-      } else {
-        sel.style.removeProperty('background');
-        sel.style.removeProperty('background-color');
-        sel.style.removeProperty('color');
-        sel.style.removeProperty('border');
-      }
-    });
-
-    // 2. Aclarar el contenedor oscuro que envuelve B, I, AA, Tamano, Interlineado, Espaciado, Trazo
-    document.querySelectorAll('div').forEach(div => {
-      if (div.closest('[id*="modal"], [class*="modal"]')) return;
-      const txt = (div.textContent || '');
-      if (txt.includes('Tamaño') && txt.includes('Interlineado') && txt.includes('Trazo') && div.offsetHeight > 35 && div.offsetHeight < 130) {
-        div.classList.add('barra-herramientas-clara');
+    if (bloqueado) return;
+    bloqueado = true;
+    try {
+      const esLight = document.body.classList.contains('light-mode');
+      // 1. Selects nativos y wrappers personalizados bajo Fuente 1 y Fuente 2
+      document.querySelectorAll('select, .choices__inner, .ts-control, [id*="select"]').forEach(el => {
+        if (el.closest('[id*="modal"], [class*="modal"]')) return;
         if (esLight) {
-          div.style.setProperty('background', '#e6ecf5', 'important');
-          div.style.setProperty('background-color', '#e6ecf5', 'important');
-          div.style.setProperty('border', '1px solid #cbd5e1', 'important');
+          el.style.setProperty('background', '#f8fafc', 'important');
+          el.style.setProperty('background-color', '#f8fafc', 'important');
+          el.style.setProperty('color', '#0f172a', 'important');
+          el.style.setProperty('border', '1px solid #cbd5e1', 'important');
         } else {
-          div.style.removeProperty('background');
-          div.style.removeProperty('background-color');
-          div.style.removeProperty('border');
+          el.style.removeProperty('background');
+          el.style.removeProperty('background-color');
+          el.style.removeProperty('color');
+          el.style.removeProperty('border');
         }
-      }
-    });
+      });
+
+      // 2. Caja que envuelve directamente cada <select> de Fuente 1 y Fuente 2
+      document.querySelectorAll('select').forEach(sel => {
+        const box = sel.parentElement;
+        if (box && box.offsetHeight < 75 && esLight) {
+          box.style.setProperty('background', '#f8fafc', 'important');
+          box.style.setProperty('color', '#0f172a', 'important');
+        }
+      });
+
+      // 3. Barra de herramientas y boton + Nueva Combinacion
+      document.querySelectorAll('div, button').forEach(el => {
+        if (el.closest('[id*="modal"], [class*="modal"]')) return;
+        const txt = (el.textContent || '').trim();
+        if (txt.includes('Tamaño') && txt.includes('Interlineado') && txt.includes('Trazo') && el.offsetHeight > 35 && el.offsetHeight < 130) {
+          if (esLight) {
+            el.style.setProperty('background', '#e6ecf5', 'important');
+            el.style.setProperty('border', '1px solid #cbd5e1', 'important');
+          } else {
+            el.style.removeProperty('background');
+            el.style.removeProperty('border');
+          }
+        }
+        if (/Nueva\s*Combinaci/i.test(txt) && el.offsetHeight > 45 && el.offsetHeight < 140 && el.children.length <= 4) {
+          if (esLight) {
+            el.style.setProperty('background', '#e0ecff', 'important');
+            el.style.setProperty('color', '#1e3a8a', 'important');
+            el.style.setProperty('border', '2px dashed #93c5fd', 'important');
+          } else {
+            el.style.removeProperty('background');
+            el.style.removeProperty('color');
+            el.style.removeProperty('border');
+          }
+        }
+      });
+    } finally {
+      bloqueado = false;
+    }
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aclararSelectsYBarra);
-  else aclararSelectsYBarra();
-  setTimeout(aclararSelectsYBarra, 250);
-  document.addEventListener('click', () => setTimeout(aclararSelectsYBarra, 40), true);
+  const obs = new MutationObserver(() => aclararSelectsYBarra());
+  function init() {
+    aclararSelectsYBarra();
+    obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
 </script>
 
