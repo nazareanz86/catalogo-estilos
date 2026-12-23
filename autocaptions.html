@@ -33,9 +33,11 @@
   <div class="panel-box">
     <span class="pill-davinci" id="tpl-counter">CARGANDO PLANTILLAS...</span>
     <h2>SUBTÍTULOS DAVINCI — PRESETS NATIVOS</h2>
-    <p class="muted">Haz <strong>1 clic en el vídeo</strong> para reproducirlo con sonido y <strong>otro clic</strong> para pausar. Usa ♡ para guardar en favoritos.</p>
+    <p class="muted">Haz <strong>1 clic en el vídeo</strong> para reproducirlo con sonido y <strong>otro clic</strong> para silenciar. Usa ♡ para guardar en favoritos.</p>
     <div class="controls-grid">
-      <div><label class="fld">1. PALABRA NORMAL (80 %)</label><select id="sel-normal" onchange="updatePrompt()"><option value="#02 · BigDeal Estate (Base Limpia)">#02 · BigDeal Estate (Base Limpia)</option></select></div>
+      <div><div style="display:flex;justify-content:space-between;align-items:center;"><label class="fld" style="margin:0;">1. PALABRA NORMAL / BASE</label><span id="lbl-pct-base" style="font-size:11.5px;font-weight:800;color:#38bdf8;">80 % Base · 20 % Dest.</span></div>
+      <input type="range" id="rng-pct-base" min="10" max="100" step="5" value="80" oninput="updatePrompt()" style="width:100%;margin:6px 0 8px 0;accent-color:#38bdf8;cursor:pointer;">
+      <select id="sel-normal" onchange="updatePrompt()"><option value="#02 · BigDeal Estate (Base Limpia)">#02 · BigDeal Estate (Base Limpia)</option></select></div>
       <div><label class="fld">2. PALABRA DESTACADA (+15 %)</label><select id="sel-destacada" onchange="updatePrompt()"></select></div>
       <div><label class="fld">3. MODO DE APLICACIÓN</label><select id="sel-modo" onchange="updatePrompt()"><option value="Modo Énfasis (Solo palabras clave)">Modo Énfasis (Solo palabras clave)</option><option value="Modo Completo (Todo el texto)">Modo Completo (Todo el texto)</option></select></div>
       <div><label class="fld">4. ORIENTACIÓN Y AUDIO SFX</label><select id="sel-orient" onchange="updatePrompt()"><option value="9:16 Vertical (Reels / Shorts)">9:16 Vertical (Reels / Shorts)</option><option value="16:9 Horizontal (YouTube)">16:9 Horizontal (YouTube)</option></select><label style="display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;font-weight:700;"><input type="checkbox" id="chk-sfx" checked onchange="updatePrompt()"> 🔊 Sonidos SFX (-12 dB)</label></div>
