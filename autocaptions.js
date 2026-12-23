@@ -49,10 +49,12 @@ function toggleFav(n, t) {
 }
 
 function toggleVid(v) {
-  if (!v.paused && !v.muted) { v.pause(); v.muted = true; }
-  else {
-    document.querySelectorAll('#cards-grid video').forEach(o => { if (o !== v) { o.pause(); o.muted = true; } });
-    v.muted = false; v.volume = 1; v.loop = true; v.play().catch(() => {});
+  const activarAudio = v.muted;
+  document.querySelectorAll('#cards-grid video').forEach(o => { o.muted = true; });
+  if (activarAudio) {
+    v.muted = false;
+    v.volume = 1.0;
+    v.play().catch(() => {});
   }
 }
 
@@ -66,7 +68,7 @@ function renderCards() {
   document.getElementById('tpl-counter').textContent = `${window.TPLS.length} PLANTILLAS NATIVAS DAVINCI CARGADAS`;
   document.getElementById('cards-grid').innerHTML = window.TPLS.map(t => {
     const lk = f.some(x => x.num === t.num), lbl = `#${t.num} · ${t.title}`;
-    return `<div class="tpl-card" id="tpl-${t.num}"><div class="vid-wrap" onclick="toggleVid(this.querySelector('video'))"><video src="${GH}${t.file}#t=1.2" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='./previews_captions/${t.file}#t=1.2';}" preload="metadata" loop playsinline></video><span class="badge-num">#${t.num}</span><button class="btn-heart ${lk ? 'liked' : ''}" onclick="event.stopPropagation();toggleFav('${t.num}','${t.title.replace(/'/g, '')}')">${lk ? '♥' : '♡'}</button></div><div class="tpl-body"><div class="tpl-title">${t.title}</div><div class="muted">${t.desc}</div><div class="tpl-btns"><button class="btn-slot" onclick="setSlot('normal','${lbl.replace(/'/g, '')}')">Palabra Normal</button><button class="btn-slot" onclick="setSlot('destacada','${lbl.replace(/'/g, '')}')">Destacada +15%</button></div></div></div>`;
+    return `<div class="tpl-card" id="tpl-${t.num}"><div class="vid-wrap" onclick="toggleVid(this.querySelector('video'))"><video src="${GH}${t.file}#t=1.2" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='./previews_captions/${t.file}#t=1.2';}" autoplay muted loop playsinline></video><span class="badge-num">#${t.num}</span><button class="btn-heart ${lk ? 'liked' : ''}" onclick="event.stopPropagation();toggleFav('${t.num}','${t.title.replace(/'/g, '')}')">${lk ? '♥' : '♡'}</button></div><div class="tpl-body"><div class="tpl-title">${t.title}</div><div class="muted">${t.desc}</div><div class="tpl-btns"><button class="btn-slot" onclick="setSlot('normal','${lbl.replace(/'/g, '')}')">Palabra Normal</button><button class="btn-slot" onclick="setSlot('destacada','${lbl.replace(/'/g, '')}')">Destacada +15%</button></div></div></div>`;
   }).join('');
 }
 
