@@ -7461,5 +7461,49 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
 })();
 </script>
 
+
+<script id="mover-btn-ac-header">
+(function() {
+  function ubicarBotonEnHeaderSubtitulos() {
+    const btnAC = document.getElementById('btn-tab-autocaptions');
+    if (!btnAC) return;
+
+    // Localizar el boton azul "+ Añadir estilo de subtítulos"
+    const btnAdd = Array.from(document.querySelectorAll('button')).find(b =>
+      /Añadir estilo de subt[ií]tulos/i.test(b.textContent || '')
+    );
+
+    if (btnAdd && btnAdd.parentElement) {
+      // Crear contenedor flex en linea para poner "🎙️ AutoCaptions DaVinci →" justo a la izquierda de "+ Añadir estilo de subtítulos"
+      let group = document.getElementById('subtitulos-header-btn-group');
+      if (!group) {
+        group = document.createElement('div');
+        group.id = 'subtitulos-header-btn-group';
+        group.style.cssText = 'display:inline-flex; flex-wrap:wrap; align-items:center; gap:10px;';
+        btnAdd.parentElement.insertBefore(group, btnAdd);
+        group.appendChild(btnAdd);
+      }
+      if (btnAC.parentElement !== group) {
+        const oldWrapper = btnAC.parentElement;
+        btnAC.textContent = '🎙️ AutoCaptions DaVinci →';
+        btnAC.style.setProperty('padding', '10px 18px', 'important');
+        btnAC.style.setProperty('font-size', '13.5px', 'important');
+        btnAC.style.setProperty('border-radius', '10px', 'important');
+        group.insertBefore(btnAC, btnAdd);
+        // Ocultar la barra intermedia vacia donde estaba antes
+        if (oldWrapper && oldWrapper.children.length === 0) {
+          oldWrapper.style.setProperty('display', 'none', 'important');
+        }
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ubicarBotonEnHeaderSubtitulos);
+  else ubicarBotonEnHeaderSubtitulos();
+  setTimeout(ubicarBotonEnHeaderSubtitulos, 200);
+  setTimeout(ubicarBotonEnHeaderSubtitulos, 600);
+})();
+</script>
+
 </body>
 </html>
