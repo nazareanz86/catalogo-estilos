@@ -6255,109 +6255,104 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 })();
 </script>
 
-<style id="fix-autocaptions-funcional">
-.tab-subtitulo-inactiva { opacity: 0.65 !important; filter: saturate(0.65) !important; }
-.tab-subtitulo-activa { opacity: 1 !important; filter: brightness(1.08) !important; outline: 2px solid rgba(255,255,255,0.85) !important; outline-offset: 2px !important; }
-#panel-autocaptions-davinci { display: none; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; margin-top: 8px; width: 100%; }
-#panel-autocaptions-davinci.visible { display: grid !important; }
-.ac-card { border-radius: 16px; overflow: hidden; border: 1px solid rgba(148,163,184,0.25); background: rgba(15,23,42,0.88); color: #f8fafc; display: flex; flex-direction: column; transition: transform 0.18s ease, box-shadow 0.18s ease; cursor: pointer; }
-.ac-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(234,88,12,0.28); }
-body.light-mode .ac-card { background: linear-gradient(180deg, #ffffff 0%, #e9eff8 100%) !important; border: 1px solid #cbd5e1 !important; color: #0f172a !important; }
-.ac-preview { height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px; text-align: center; position: relative; }
-.ac-badge { position: absolute; top: 10px; left: 10px; background: rgba(15,23,42,0.82); color: #fb923c; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 8px; border: 1px solid rgba(251,146,60,0.4); }
-.ac-body { padding: 14px 16px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-.ac-title { font-size: 15px; font-weight: 800; }
-body.light-mode .ac-title { color: #0f172a !important; }
-.ac-desc { font-size: 12.5px; line-height: 1.45; opacity: 0.85; }
-body.light-mode .ac-desc { color: #334155 !important; opacity: 1 !important; }
-.ac-tag { align-self: flex-start; margin-top: 6px; background: #10b981; color: #ffffff !important; font-size: 10.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+
+<style id="fix-autocaptions-y-modal">
+  /* Bloquear scroll del fondo cuando haya un modal abierto */
+  html.modal-abierto-lock,
+  body.modal-abierto-lock {
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+  }
 </style>
-<script id="fix-autocaptions-funcional-js">
+<script id="fix-autocaptions-y-modal-js">
 (function() {
-  const PRESETS_AC = [
-    { id: 'AC-01', title: 'Pop Hormozi Bold · Alto Impacto', desc: 'Subtítulo nativo Text+ en DaVinci Resolve, palabra activa resaltada en amarillo neón, Montserrat Black y contorno negro.', bg: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)', top: 'ESTO CAMBIA', bot: 'TODO EL JUEGO', ts: 'font-family:Impact,sans-serif;font-size:22px;color:#fff;text-shadow:0 2px 6px #000;', bs: 'font-family:Impact,sans-serif;font-size:24px;color:#facc15;text-shadow:0 2px 8px rgba(250,204,21,0.5);', prompt: 'Aplica en DaVinci Resolve el estilo AutoCaptions AC-01 (Pop Hormozi Bold): pistas Text+ sincronizadas al audio con Montserrat Black, texto blanco y palabra clave resaltada en amarillo #FACC15, contorno negro 4px y animación pop-in.' },
-    { id: 'AC-02', title: 'Editorial Clean · Documental / Podcast', desc: 'Subtítulo limpio tipo Apple / Netflix en Text+ con Inter SemiBold, caja translúcida redondeada y aparición suave.', bg: 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)', top: 'La clave está en', bot: 'simplificar el proceso', ts: 'font-family:-apple-system,sans-serif;font-size:15px;color:#e2e8f0;font-weight:500;', bs: 'font-family:-apple-system,sans-serif;font-size:16px;color:#fff;font-weight:700;background:rgba(15,23,42,0.75);padding:3px 10px;border-radius:6px;margin-top:4px;', prompt: 'Aplica en DaVinci Resolve el estilo AutoCaptions AC-02 (Editorial Clean): subtítulos Text+ centrados en tercio inferior, tipografía Inter SemiBold blanca sobre pastilla oscura translúcida al 70%, fade rápido de 3 frames.' },
-    { id: 'AC-03', title: 'Duo Serif + Sans · Estilo Kelsie Nativo', desc: 'Combina fuente serif itálica elegante arriba con sans gruesa en mayúsculas abajo en nodos Text+ editables en DaVinci.', bg: 'linear-gradient(135deg, #3b0764 0%, #831843 100%)', top: 'Domina tu', bot: 'EDICIÓN PRO', ts: 'font-family:Georgia,serif;font-style:italic;font-size:20px;color:#fbcfe8;', bs: 'font-family:-apple-system,sans-serif;font-weight:900;font-size:22px;color:#fff;letter-spacing:1px;', prompt: 'Aplica en DaVinci Resolve el estilo AutoCaptions AC-03 (Duo Serif + Sans Nativo): línea superior en serif itálica pastel (#FBCFE8) y línea inferior en sans bold mayúsculas blanca con sombra suave en Text+.' },
-    { id: 'AC-04', title: 'Karaoke Cian · Tech & IA', desc: 'Ideal para tutoriales de IA y tecnología: palabras iluminadas en cian eléctrico (#38BDF8) sobre fondo limpio.', bg: 'linear-gradient(135deg, #082f49 0%, #0f172a 100%)', top: 'Automatiza tus', bot: 'FLUJOS CON IA', ts: 'font-family:-apple-system,sans-serif;font-size:16px;color:#bae6fd;font-weight:600;', bs: 'font-family:-apple-system,sans-serif;font-size:21px;color:#38bdf8;font-weight:900;text-shadow:0 0 12px rgba(56,189,248,0.55);', prompt: 'Aplica en DaVinci Resolve el estilo AutoCaptions AC-04 (Karaoke Cian Tech): Text+ en gris claro con palabra activa iluminada en cian #38BDF8 y resplandor sutil, optimizado para 16:9 y 9:16.' }
-  ];
+  // 1. Conectar botones "Estilos HyperFrames" y "AutoCaptions DaVinci" a su funcion original filtrarSubsAutoCaptions
+  function conectarPestanasOriginales() {
+    document.querySelectorAll('button').forEach(btn => {
+      if (btn.closest('[id*="modal"], [class*="modal"]')) return;
+      const txt = (btn.textContent || '').replace(/\s+/g, ' ').trim();
 
-  function initAC() {
-    let oldHF = null, oldAC = null;
-    document.querySelectorAll('button').forEach(b => {
-      const t = (b.textContent || '').replace(/\s+/g, ' ').trim();
-      if (/Estilos HyperFrames/i.test(t) && t.length < 35) oldHF = b;
-      if (/AutoCaptions DaVinci/i.test(t) && t.length < 35) oldAC = b;
-    });
-    if (!oldHF || !oldAC) return;
-
-    // Clonar ambos botones para limpiar cualquier evento previo bloqueado
-    const btnHF = oldHF.cloneNode(true);
-    const btnAC = oldAC.cloneNode(true);
-    oldHF.parentNode.replaceChild(btnHF, oldHF);
-    oldAC.parentNode.replaceChild(btnAC, oldAC);
-
-    // Localizar la rejilla de tarjetas subiendo desde "Subtítulos Virales Kelsie"
-    let gridHF = null;
-    document.querySelectorAll('div, h3, h4').forEach(el => {
-      if (!gridHF && /Subtítulos Virales Kelsie/i.test(el.textContent || '') && el.children.length <= 1) {
-        let p = el.parentElement;
-        while (p && p.parentElement) {
-          if (/BigDeal Estate/i.test(p.textContent || '') && !/AutoCaptions DaVinci/i.test(p.textContent || '')) {
-            gridHF = p;
-            break;
+      if (/AutoCaptions DaVinci/i.test(txt) && txt.length < 35 && !btn.dataset.acHooked) {
+        btn.dataset.acHooked = '1';
+        btn.addEventListener('click', function() {
+          if (typeof window.filtrarSubsAutoCaptions === 'function') {
+            window.filtrarSubsAutoCaptions(true);
           }
-          p = p.parentElement;
+        });
+      }
+
+      if (/Estilos HyperFrames/i.test(txt) && txt.length < 35 && !btn.dataset.hfHooked) {
+        btn.dataset.hfHooked = '1';
+        btn.addEventListener('click', function() {
+          if (typeof window.filtrarSubsAutoCaptions === 'function') {
+            window.filtrarSubsAutoCaptions(false);
+          }
+        });
+      }
+    });
+  }
+
+  // 2. Vigilar apertura/cierre de cualquier modal para bloquear scroll del fondo y permitir cerrar haciendo clic fuera
+  function sincronizarModales() {
+    let hayModalAbierto = false;
+
+    document.querySelectorAll('[id*="modal"], [class*="modal"], .fixed.inset-0').forEach(ov => {
+      // Ignorar el boton flotante del tema
+      if (ov.id === 'theme-toggle-btn') return;
+      const st = window.getComputedStyle(ov);
+      const esOverlay = (st.position === 'fixed') && ov.offsetWidth > window.innerWidth * 0.7 && ov.offsetHeight > window.innerHeight * 0.7;
+      const visible = st.display !== 'none' && st.visibility !== 'hidden' && st.opacity !== '0';
+
+      if (esOverlay && visible) {
+        hayModalAbierto = true;
+        // Permitir scroll interno fluido dentro del modal
+        ov.style.setProperty('overscroll-behavior', 'contain', 'important');
+
+        if (!ov.dataset.outsideCloseHooked) {
+          ov.dataset.outsideCloseHooked = '1';
+          ov.addEventListener('mousedown', function(e) {
+            // Si el clic fue directamente en el fondo oscuro (overlay) fuera de la tarjeta interior
+            if (e.target === ov) {
+              const btnCerrar = ov.querySelector('button[onclick*="close"], button[onclick*="cerrar"], button[onclick*="none"], [aria-label*="Cerrar"], [aria-label*="Close"]');
+              if (btnCerrar) {
+                btnCerrar.click();
+              } else {
+                // Buscar el boton "X" / "✕" / "✖" dentro del modal
+                const xBtn = Array.from(ov.querySelectorAll('button')).find(b => /^[✕✖×xX]$/.test((b.textContent || '').trim()));
+                if (xBtn) xBtn.click();
+                else ov.style.display = 'none';
+              }
+              setTimeout(sincronizarModales, 30);
+            }
+          });
         }
       }
     });
-    if (!gridHF) return;
 
-    let panelAC = document.getElementById('panel-autocaptions-davinci');
-    if (!panelAC) {
-      panelAC = document.createElement('div');
-      panelAC.id = 'panel-autocaptions-davinci';
-      panelAC.innerHTML = PRESETS_AC.map(x => '<div class="ac-card" title="Haz clic para copiar la instrucción"><div class="ac-preview" style="background:' + x.bg + ';"><span class="ac-badge">' + x.id + '</span><div style="' + x.ts + '">' + x.top + '</div><div style="' + x.bs + '">' + x.bot + '</div></div><div class="ac-body"><div class="ac-title">' + x.title + '</div><div class="ac-desc">' + x.desc + '</div><span class="ac-tag">BASE EDITABLE DAVINCI · COPIAR</span></div></div>').join('');
-      gridHF.parentNode.insertBefore(panelAC, gridHF.nextSibling);
-
-      panelAC.querySelectorAll('.ac-card').forEach((card, i) => {
-        card.addEventListener('click', () => {
-          if (navigator.clipboard) navigator.clipboard.writeText(PRESETS_AC[i].prompt).catch(() => {});
-          const tag = card.querySelector('.ac-tag');
-          if (tag) {
-            const orig = tag.textContent;
-            tag.textContent = '✓ INSTRUCCIÓN COPIADA PARA CLAUDE';
-            tag.style.background = '#2563eb';
-            setTimeout(() => { tag.textContent = orig; tag.style.background = '#10b981'; }, 2200);
-          }
-        });
-      });
+    if (hayModalAbierto) {
+      document.documentElement.classList.add('modal-abierto-lock');
+      document.body.classList.add('modal-abierto-lock');
+    } else {
+      document.documentElement.classList.remove('modal-abierto-lock');
+      document.body.classList.remove('modal-abierto-lock');
     }
-
-    const origDisp = window.getComputedStyle(gridHF).display || 'grid';
-    function setTab(m) {
-      if (m === 'ac') {
-        gridHF.style.setProperty('display', 'none', 'important');
-        panelAC.classList.add('visible');
-        btnAC.classList.add('tab-subtitulo-activa'); btnAC.classList.remove('tab-subtitulo-inactiva');
-        btnHF.classList.add('tab-subtitulo-inactiva'); btnHF.classList.remove('tab-subtitulo-activa');
-      } else {
-        panelAC.classList.remove('visible');
-        gridHF.style.setProperty('display', origDisp, 'important');
-        btnHF.classList.add('tab-subtitulo-activa'); btnHF.classList.remove('tab-subtitulo-inactiva');
-        btnAC.classList.add('tab-subtitulo-inactiva'); btnAC.classList.remove('tab-subtitulo-activa');
-      }
-    }
-
-    btnHF.classList.add('tab-subtitulo-activa');
-    btnAC.classList.add('tab-subtitulo-inactiva');
-    btnAC.addEventListener('click', () => setTab('ac'));
-    btnHF.addEventListener('click', () => setTab('hf'));
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAC);
-  else initAC();
-  setTimeout(initAC, 350);
+  function iniciar() {
+    conectarPestanasOriginales();
+    sincronizarModales();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
+  else iniciar();
+  setTimeout(iniciar, 250);
+  setTimeout(iniciar, 600);
+  document.addEventListener('click', () => setTimeout(sincronizarModales, 25), true);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') setTimeout(sincronizarModales, 30);
+  });
 })();
 </script>
+
 </body>
 </html>
