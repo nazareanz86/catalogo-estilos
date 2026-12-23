@@ -5403,24 +5403,13 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 
 
 
-<style id="fix-dos-degradados-css">
-  /* 1. Tarjeta del Escaner limpia en cristal claro en Modo Claro */
-  body.light-mode .lm-panel:has(input[type="file"]) {
-    background: rgba(248, 250, 253, 0.90) !important;
-    border: 1px solid rgba(255, 255, 255, 0.95) !important;
-    border-radius: 18px !important;
-  }
-  body.light-mode .lm-panel:has(input[type="file"]) .lm-section-heading {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
 
-  /* 2. Píldoras de cabecera con degradado SOLO en Modo Claro */
-  body.light-mode .pill-header-azul {
+<style id="fix-dos-degradados-css">
+  /* 1. Asegurar que las cabeceras ganen especificidad sobre cualquier regla transparente */
+  body.light-mode .lm-panel > div.pill-header-azul,
+  body.light-mode div.pill-header-azul {
     background: linear-gradient(135deg, #2563eb 0%, #3b82f6 55%, #6366f1 100%) !important;
+    background-color: #2563eb !important;
     border-radius: 14px !important;
     padding: 12px 16px !important;
     margin-bottom: 14px !important;
@@ -5429,12 +5418,14 @@ body.light-mode .lm-subtext { color: #475569 !important; }
   }
   body.light-mode .pill-header-azul * {
     color: #ffffff !important;
-    background: transparent !important;
     -webkit-text-fill-color: #ffffff !important;
+    background: transparent !important;
   }
 
-  body.light-mode .pill-header-calido {
+  body.light-mode .lm-panel > div.pill-header-calido,
+  body.light-mode div.pill-header-calido {
     background: linear-gradient(135deg, #e11d48 0%, #f43f5e 48%, #f97316 100%) !important;
+    background-color: #f43f5e !important;
     border-radius: 14px !important;
     padding: 12px 16px !important;
     margin-bottom: 14px !important;
@@ -5443,16 +5434,32 @@ body.light-mode .lm-subtext { color: #475569 !important; }
   }
   body.light-mode .pill-header-calido * {
     color: #ffffff !important;
-    background: transparent !important;
     -webkit-text-fill-color: #ffffff !important;
+    background: transparent !important;
+  }
+
+  /* 2. Forzar texto oscuro legible y fondo blanco en desplegables Fuente 1/2 en Modo Claro */
+  body.light-mode select,
+  body.light-mode .lm-select {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06) !important;
+  }
+  body.light-mode select option {
+    background: #ffffff !important;
+    color: #0f172a !important;
   }
 </style>
 <script id="fix-dos-degradados-js">
 (function() {
-  function aplicarCabecerasExactas() {
+  function aplicarCabecerasYSelects() {
     const esLight = document.body.classList.contains('light-mode');
 
-    // Localizar el bloque de cabecera de cada panel subiendo desde el texto del título
+    // Localizar cabeceras de Escaner y Combinador
     document.querySelectorAll('h1, h2, h3, div, span').forEach(el => {
       if (el.closest('[id*="modal"], [class*="modal"]')) return;
       const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
@@ -5462,8 +5469,13 @@ body.light-mode .lm-subtext { color: #475569 !important; }
         while (box && box.parentElement && box.offsetHeight < 95 && !/ELEGIR VIDEO/i.test(box.parentElement.textContent || '')) {
           box = box.parentElement;
         }
-        if (box && box.offsetHeight >= 45 && box.offsetHeight <= 130) {
+        if (box && box.offsetHeight >= 40 && box.offsetHeight <= 135) {
           box.classList.add('pill-header-azul');
+          if (esLight) {
+            box.style.setProperty('background', 'linear-gradient(135deg, #2563eb 0%, #3b82f6 55%, #6366f1 100%)', 'important');
+          } else {
+            box.style.removeProperty('background');
+          }
         }
       }
 
@@ -5472,33 +5484,41 @@ body.light-mode .lm-subtext { color: #475569 !important; }
         while (box && box.parentElement && box.offsetHeight < 85 && !/Fuente 1/i.test(box.parentElement.textContent || '')) {
           box = box.parentElement;
         }
-        if (box && box.offsetHeight >= 38 && box.offsetHeight <= 120) {
+        if (box && box.offsetHeight >= 35 && box.offsetHeight <= 125) {
           box.classList.add('pill-header-calido');
+          if (esLight) {
+            box.style.setProperty('background', 'linear-gradient(135deg, #e11d48 0%, #f43f5e 48%, #f97316 100%)', 'important');
+          } else {
+            box.style.removeProperty('background');
+          }
         }
       }
     });
 
-    // Selects "- Seleccionar -" claros solo en Modo Claro
+    // Asegurar contraste total en selects
     document.querySelectorAll('select').forEach(sel => {
       if (esLight) {
         sel.style.setProperty('background', '#ffffff', 'important');
         sel.style.setProperty('background-image', 'none', 'important');
         sel.style.setProperty('color', '#0f172a', 'important');
+        sel.style.setProperty('-webkit-text-fill-color', '#0f172a', 'important');
         sel.style.setProperty('border', '1px solid #cbd5e1', 'important');
       } else {
         sel.style.removeProperty('background');
         sel.style.removeProperty('background-image');
         sel.style.removeProperty('color');
+        sel.style.removeProperty('-webkit-text-fill-color');
         sel.style.removeProperty('border');
       }
     });
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aplicarCabecerasExactas);
-  else aplicarCabecerasExactas();
-  setTimeout(aplicarCabecerasExactas, 250);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aplicarCabecerasYSelects);
+  else aplicarCabecerasYSelects();
+  setTimeout(aplicarCabecerasYSelects, 250);
+  setTimeout(aplicarCabecerasYSelects, 600);
   document.addEventListener('click', e => {
-    if (e.target && e.target.id === 'theme-toggle-btn') setTimeout(aplicarCabecerasExactas, 20);
+    if (e.target && e.target.id === 'theme-toggle-btn') setTimeout(aplicarCabecerasYSelects, 20);
   });
 })();
 </script>
