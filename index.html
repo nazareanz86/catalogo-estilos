@@ -6268,17 +6268,17 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 </style>
 <script id="fix-autocaptions-y-modal-js">
 (function() {
-  // Detecta CUALQUIER overlay/modal visible en pantalla (por ID o por posición fixed + blur/z-index alto)
+  // Detecta UNICAMENTE los modales reales cuando estan abiertos (display !== 'none')
   function obtenerModalesVisibles() {
+    const ids = ['modal-sub', 'prompt-modal', 'modal-preview', 'modal-preview-modo'];
     const visibles = [];
-    document.querySelectorAll('div, section, dialog').forEach(el => {
-      if (el.id === 'theme-toggle-btn') return;
-      const st = window.getComputedStyle(el);
-      if (st.display === 'none' || st.visibility === 'hidden' || parseFloat(st.opacity || '1') === 0) return;
-      const esFixedPantalla = (st.position === 'fixed') && el.offsetWidth >= window.innerWidth * 0.75 && el.offsetHeight >= window.innerHeight * 0.75;
-      const z = parseInt(st.zIndex || '0', 10);
-      if (esFixedPantalla && z >= 50) {
-        visibles.push(el);
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        const st = window.getComputedStyle(el);
+        if (st.display !== 'none' && st.visibility !== 'hidden' && el.offsetHeight > 100) {
+          visibles.push(el);
+        }
       }
     });
     return visibles;
