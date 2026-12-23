@@ -4928,179 +4928,6 @@ window.limpiarVideoReferencia = limpiarVideoReferencia;
 
 
 
-<!-- THEME-SWITCHER-CLARO-OSCURO -->
-<style id="theme-claro-oscuro-css">
-  #theme-toggle-btn {
-    position: fixed !important;
-    top: 14px !important;
-    right: 18px !important;
-    z-index: 2147483647 !important;
-    display: inline-flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 15px;
-    border-radius: 999px;
-    border: 1px solid rgba(148, 163, 184, 0.35);
-    background: rgba(15, 23, 42, 0.9);
-    color: #f8fafc;
-    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-    transition: all 0.2s ease;
-  }
-  #theme-toggle-btn:hover { transform: translateY(-1px); }
-
-  /* === MODO CLARO EN GRISES SUAVES (SIN BLANCO PURO) === */
-  body.light-mode {
-    background: #dde3ec !important;
-    background-image: none !important;
-    color: #1e293b !important;
-  }
-  body.light-mode #theme-toggle-btn {
-    background: #ebeff5 !important;
-    color: #1e293b !important;
-    border: 1px solid #cbd5e1 !important;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08) !important;
-  }
-
-  /* Contenedores principales en gris claro suave */
-  body.light-mode .card,
-  body.light-mode .style-card,
-  body.light-mode [class*="card"],
-  body.light-mode [class*="panel"],
-  body.light-mode section {
-    background: #eaedf3 !important;
-    background-color: #eaedf3 !important;
-    color: #1e293b !important;
-    border: 1px solid #cfd7e3 !important;
-    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06) !important;
-  }
-
-  /* Sub-bloques internos (incluyendo Listo para escanear referencia y controles) en gris medio suave */
-  body.light-mode .rt-slider-group,
-  body.light-mode [id*="status"],
-  body.light-mode [id*="info"],
-  body.light-mode [id*="ref-"],
-  body.light-mode [class*="box"]:not([class*="preview"]):not([id*="preview"]) {
-    background-color: #e1e6ef !important;
-    border-color: #cbd5e1 !important;
-    color: #1e293b !important;
-  }
-
-  /* Inputs y desplegables en gris suave */
-  body.light-mode input[type="text"],
-  body.light-mode input[type="number"],
-  body.light-mode input[type="file"],
-  body.light-mode select,
-  body.light-mode textarea {
-    background-color: #f4f6fa !important;
-    color: #1e293b !important;
-    border: 1px solid #cbd5e1 !important;
-  }
-
-  /* Títulos, números de tarjetas de Cine y textos legibles en pizarra oscuro */
-  body.light-mode h1, body.light-mode h2, body.light-mode h3, body.light-mode h4,
-  body.light-mode .style-num, body.light-mode .style-title,
-  body.light-mode [class*="num"], body.light-mode [class*="title"],
-  body.light-mode strong, body.light-mode label {
-    color: #0f172a !important;
-  }
-  body.light-mode p, body.light-mode .style-desc, body.light-mode [class*="desc"],
-  body.light-mode small, body.light-mode span {
-    color: #334155 !important;
-  }
-
-  /* EXCEPCIONES: Preservar intactos los previews oscuros, miniaturas de cine y botones de acción */
-  body.light-mode [id*="preview"],
-  body.light-mode [class*="preview"],
-  body.light-mode .card-preview,
-  body.light-mode .thumb-stage,
-  body.light-mode [class*="thumb"],
-  body.light-mode [class*="stage"],
-  body.light-mode [class*="canvas"],
-  body.light-mode [data-cromatico-done="1"],
-  body.light-mode [data-cromatico-locked="1"] {
-    background-color: #0f172a !important;
-    color: #ffffff !important;
-  }
-  body.light-mode [id*="preview"] *,
-  body.light-mode [class*="preview"] *,
-  body.light-mode .card-preview *,
-  body.light-mode .thumb-stage *,
-  body.light-mode [class*="thumb"] *,
-  body.light-mode [class*="stage"] *,
-  body.light-mode [data-cromatico-done="1"] *,
-  body.light-mode [data-cromatico-locked="1"] * {
-    color: inherit !important;
-  }
-  body.light-mode button:not(#theme-toggle-btn) {
-    color: #ffffff !important;
-  }
-
-  /* Combinador de Fuentes y Subtitulos en gris suave (excepto la caja de Vista Previa en Vivo y las miniaturas) */
-  body.light-mode #font-combiner,
-  body.light-mode [id*="combiner"],
-  body.light-mode [id*="combinador"],
-  body.light-mode [class*="combiner"],
-  body.light-mode [class*="combinador"],
-  body.light-mode div:has(> #rt-titulo1),
-  body.light-mode div:has(> div > #rt-titulo1) {
-    background: #eaedf3 !important;
-    background-color: #eaedf3 !important;
-    color: #1e293b !important;
-    border-color: #cbd5e1 !important;
-  }
-  /* Barra superior roja/naranja del Combinador y barra azul del Escaner mantienen su acento limpio */
-  body.light-mode div[style*="linear-gradient"] {
-    color: #ffffff !important;
-  }
-  body.light-mode div[style*="linear-gradient"] * {
-    color: #ffffff !important;
-  }
-  /* Caja interior de Vista Previa en Vivo (Amazing GRACE) siempre oscura para contrastar tipografias */
-  body.light-mode #live-preview-box,
-  body.light-mode #rt-preview-box,
-  body.light-mode [id*="live-preview"],
-  body.light-mode [id*="preview-stage"] {
-    background: #0b0f19 !important;
-    background-color: #0b0f19 !important;
-    color: #ffffff !important;
-  }
-</style>
-<script id="theme-claro-oscuro-js">
-(function() {
-  function montarBoton() {
-    if (document.getElementById('theme-toggle-btn')) return;
-    const btn = document.createElement('button');
-    btn.id = 'theme-toggle-btn';
-    btn.type = 'button';
-    function aplicar(modo) {
-      if (modo === 'light') {
-        document.body.classList.add('light-mode');
-        btn.textContent = '🌙 Modo Oscuro';
-      } else {
-        document.body.classList.remove('light-mode');
-        btn.textContent = '☀️ Modo Claro';
-      }
-      localStorage.setItem('catalogo_theme_mode', modo);
-    }
-    btn.addEventListener('click', function() {
-      aplicar(document.body.classList.contains('light-mode') ? 'dark' : 'light');
-    });
-    document.body.appendChild(btn);
-    aplicar(localStorage.getItem('catalogo_theme_mode') || 'dark');
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montarBoton);
-  else montarBoton();
-})();
-</script>
-
-
 <style id="theme-claro-armonia-total">
   /* 1. Igualar ambos paneles principales (Escaner y Combinador) en gris claro suave */
   body.light-mode .panel-claro-unificado {
@@ -5347,119 +5174,123 @@ window.limpiarVideoReferencia = limpiarVideoReferencia;
 
 
 
-<style id="theme-selects-toolbar-css">
-  /* 1. Textos y etiquetas siempre oscuros y legibles en Modo Claro */
-  body.light-mode *:not(button):not(a) {
-    text-shadow: none !important;
-  }
-  body.light-mode h1, body.light-mode h2, body.light-mode h3, body.light-mode h4,
-  body.light-mode label, body.light-mode strong, body.light-mode b,
-  body.light-mode .style-num, body.light-mode .style-title {
-    color: #0f172a !important;
-  }
-  body.light-mode p, body.light-mode small, body.light-mode span, body.light-mode div {
-    color: #1e293b;
-  }
-
-  /* 2. Selects y cajas de entrada limpios */
-  body.light-mode select,
-  body.light-mode .select-custom-claro {
-    background: #ffffff !important;
-    background-color: #ffffff !important;
-    color: #0f172a !important;
-    border: 1px solid #cbd5e1 !important;
-  }
-  body.light-mode select *,
-  body.light-mode .select-custom-claro * {
-    color: #0f172a !important;
-  }
-  body.light-mode .barra-herramientas-clara {
-    background: #e6ecf5 !important;
-    background-color: #e6ecf5 !important;
-    border: 1px solid #cbd5e1 !important;
-  }
-
-  /* 3. Preservar texto blanco en encabezados con degradado, botones de color, Vista Previa y Tarjetas de Plantillas */
-  body.light-mode div[style*="linear-gradient"],
-  body.light-mode div[style*="linear-gradient"] *,
-  body.light-mode [id*="preview"],
-  body.light-mode [id*="preview"] *,
-  body.light-mode [class*="preview"],
-  body.light-mode [class*="preview"] *,
-  body.light-mode .tarjeta-preset-visual,
-  body.light-mode .tarjeta-preset-visual *,
-  body.light-mode button:not(#theme-toggle-btn):not(.btn-azul-suave-claro):not(.btn-nueva-comb-clara),
-  body.light-mode button:not(#theme-toggle-btn):not(.btn-azul-suave-claro):not(.btn-nueva-comb-clara) * {
-    color: #ffffff !important;
-  }
-
-  /* 4. Ordenar y dar aire limpio a las tarjetas de Plantillas predefinidas (en ambos modos) */
-  .tarjeta-preset-visual {
-    min-height: 92px !important;
-    padding: 10px 8px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 4px !important;
-    line-height: 1.2 !important;
-    overflow: hidden !important;
-    box-sizing: border-box !important;
-  }
-
-  /* 5. Boton + Nueva Combinacion en azul super suave en Modo Claro */
-  body.light-mode .btn-nueva-comb-claro {
-    background: #e0ecff !important;
-    background-color: #e0ecff !important;
-    background-image: none !important;
-    color: #1e3a8a !important;
-    border: 2px dashed #93c5fd !important;
-    min-height: 92px !important;
-  }
-  body.light-mode .btn-nueva-comb-claro * {
-    color: #1e3a8a !important;
-  }
+<!-- LIQUID-GLASS-MAC-3D -->
+<style id="theme-claro-oscuro-css">
+#theme-toggle-btn {
+  position: fixed !important; top: 14px !important; right: 18px !important; z-index: 2147483647 !important;
+  display: inline-flex !important; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.35); background: rgba(15,23,42,0.78); color: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif; font-size: 12px; font-weight: 700;
+  cursor: pointer; backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.3);
+}
+body.light-mode {
+  background:
+    radial-gradient(circle at 14% 12%, rgba(56,189,248,0.24) 0%, transparent 42%),
+    radial-gradient(circle at 86% 18%, rgba(244,114,182,0.18) 0%, transparent 45%),
+    radial-gradient(circle at 50% 88%, rgba(99,102,241,0.16) 0%, transparent 50%),
+    linear-gradient(145deg, #dce4f0 0%, #e7edf6 52%, #d5dfec 100%) !important;
+  background-attachment: fixed !important; color: #0f172a !important;
+}
+body.light-mode #theme-toggle-btn {
+  background: rgba(255,255,255,0.68) !important; color: #0f172a !important;
+  border: 1px solid rgba(255,255,255,0.9) !important;
+  box-shadow: 0 8px 24px rgba(15,23,42,0.12), inset 0 1.5px 1px #ffffff !important;
+}
+body.light-mode .glass-3d-panel {
+  background: linear-gradient(155deg, rgba(255,255,255,0.70) 0%, rgba(241,245,252,0.48) 100%) !important;
+  backdrop-filter: blur(24px) saturate(190%) !important; -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+  border: 1px solid rgba(255,255,255,0.85) !important;
+  box-shadow: 0 18px 40px -10px rgba(15,23,42,0.14), 0 4px 12px rgba(15,23,42,0.06), inset 0 1.5px 1px #ffffff, inset 0 -1px 1px rgba(148,163,184,0.25) !important;
+  color: #0f172a !important;
+}
+body.light-mode .glass-3d-subbox {
+  background: rgba(255,255,255,0.54) !important; backdrop-filter: blur(14px) saturate(160%) !important;
+  border: 1px solid rgba(255,255,255,0.8) !important;
+  box-shadow: 0 4px 14px rgba(15,23,42,0.05), inset 0 1px 0 #ffffff !important; color: #0f172a !important;
+}
+body.light-mode .glass-3d-subbox * { color: #1e293b !important; }
+body.light-mode .glass-select-claro, body.light-mode select {
+  background: rgba(255,255,255,0.86) !important; background-image: none !important; color: #0f172a !important;
+  border: 1px solid #ffffff !important; box-shadow: 0 2px 8px rgba(15,23,42,0.06), inset 0 1px 0 #ffffff !important;
+}
+body.light-mode .glass-select-claro *, body.light-mode select option { color: #0f172a !important; background: #ffffff !important; }
+body.light-mode .glass-btn-azul {
+  background: linear-gradient(180deg, rgba(235,244,255,0.9) 0%, rgba(214,230,255,0.75) 100%) !important;
+  color: #1e3a8a !important; border: 1px solid #ffffff !important;
+  box-shadow: 0 3px 10px rgba(30,58,138,0.1), inset 0 1px 0 #ffffff !important;
+}
+body.light-mode .glass-btn-azul * { color: #1e3a8a !important; }
+body.light-mode .glass-nueva-comb {
+  background: linear-gradient(155deg, rgba(235,244,255,0.8) 0%, rgba(214,230,255,0.58) 100%) !important;
+  color: #1e3a8a !important; border: 1.5px dashed rgba(59,130,246,0.48) !important;
+  box-shadow: 0 6px 16px rgba(30,58,138,0.08), inset 0 1px 0 #ffffff !important;
+}
+body.light-mode .glass-nueva-comb * { color: #1e3a8a !important; }
+body.light-mode .texto-oscuro-claro { color: #0f172a !important; }
+body.light-mode .subtexto-oscuro-claro { color: #334155 !important; }
+.preview-limpio-sin-cajas *, .preset-limpio-sin-cajas * {
+  background: transparent !important; background-color: transparent !important; box-shadow: none !important;
+}
+.preset-limpio-sin-cajas {
+  min-height: 92px !important; padding: 10px 8px !important; display: flex !important;
+  flex-direction: column !important; align-items: center !important; justify-content: center !important;
+  gap: 3px !important; overflow: hidden !important; border: 1px solid rgba(255,255,255,0.38) !important;
+  box-shadow: 0 8px 18px rgba(15,23,42,0.16), inset 0 1px 0 rgba(255,255,255,0.45) !important;
+}
 </style>
-<script id="theme-selects-toolbar-js">
+<script id="theme-claro-oscuro-js">
 (function() {
-  function organizarPresetsYClaro() {
-    document.querySelectorAll('label, div, span').forEach(lbl => {
-      if (lbl.closest('[id*="modal"], [class*="modal"]')) return;
-      const t = (lbl.textContent || '').trim();
-      if ((/^Fuente 1 \(Principal/i.test(t) || /^Fuente 2 \(Secundaria/i.test(t)) && lbl.children.length <= 2) {
-        const cont = lbl.parentElement;
-        if (cont) {
-          cont.querySelectorAll('select, button, [role="combobox"], [role="button"], div').forEach(el => {
-            if (el !== lbl && !el.contains(lbl) && el.offsetHeight >= 26 && el.offsetHeight <= 60) {
-              el.classList.add('select-custom-claro');
-            }
+  function initLiquidGlass() {
+    if (!document.getElementById('theme-toggle-btn')) {
+      const btn = document.createElement('button');
+      btn.id = 'theme-toggle-btn'; btn.type = 'button';
+      function aplicar(modo) {
+        if (modo === 'light') { document.body.classList.add('light-mode'); btn.textContent = '🌙 Modo Oscuro'; }
+        else { document.body.classList.remove('light-mode'); btn.textContent = '☀️ Cristal Claro'; }
+        localStorage.setItem('catalogo_theme_mode', modo);
+      }
+      btn.addEventListener('click', () => aplicar(document.body.classList.contains('light-mode') ? 'dark' : 'light'));
+      document.body.appendChild(btn);
+      aplicar(localStorage.getItem('catalogo_theme_mode') || 'dark');
+    }
+    document.querySelectorAll('section, .card, .style-card, div, label, span, p, h1, h2, h3, button').forEach(el => {
+      if (el.closest('[id*="modal"], [class*="modal"]')) return;
+      const txt = (el.textContent || '').trim();
+      const st = el.getAttribute('style') || '';
+      if (/linear-gradient/i.test(st)) return;
+      if (el.classList.contains('card') || el.classList.contains('style-card') || el.tagName === 'SECTION') el.classList.add('glass-3d-panel');
+      if (/Combinador de Fuentes y Subt/i.test(txt) && el.offsetHeight < 80 && el.parentElement) el.parentElement.classList.add('glass-3d-panel');
+      if ((/^Fuente 1 \(Principal/i.test(txt) || /^Fuente 2 \(Secundaria/i.test(txt)) && el.children.length <= 2) {
+        el.classList.add('texto-oscuro-claro');
+        if (el.parentElement) {
+          el.parentElement.querySelectorAll('select, button, [role="combobox"], [role="button"], div').forEach(sub => {
+            if (sub !== el && !sub.contains(el) && sub.offsetHeight >= 26 && sub.offsetHeight <= 60) sub.classList.add('glass-select-claro');
           });
         }
       }
-    });
-
-    document.querySelectorAll('div, button').forEach(el => {
-      if (el.closest('[id*="modal"], [class*="modal"]')) return;
-      const txt = (el.textContent || '').trim();
-      if (txt.includes('Tamaño') && txt.includes('Interlineado') && txt.includes('Trazo') && el.offsetHeight > 35 && el.offsetHeight < 130) {
-        el.classList.add('barra-herramientas-clara');
+      if (txt.includes('Tamaño') && txt.includes('Interlineado') && txt.includes('Trazo') && el.offsetHeight > 35 && el.offsetHeight < 130) el.classList.add('glass-3d-subbox');
+      const esCopiar = /Copiar a Claude (Code|Chat)/i.test(txt) && el.offsetHeight > 20 && el.offsetHeight < 65 && el.children.length <= 3;
+      const esToolFmt = /(Tamaño|Interlineado|Espaciado|Trazo|^B$|^I$|^AA$)/i.test(txt) && el.offsetHeight > 20 && el.offsetHeight < 52 && el.children.length <= 3 && txt.length <= 18;
+      if (esCopiar || esToolFmt) {
+        const bg = window.getComputedStyle(el).backgroundColor || '';
+        if (!/rgb\(\s*(2|14|37|59|3)\s*,/.test(bg)) el.classList.add('glass-btn-azul');
       }
-      // Identificar las 4+ tarjetas de Plantillas predefinidas (Playfair Display, Impact +, Montserrat +, Georgia +)
-      if ((/Playfair Display|Impact \+|Montserrat \+|Georgia \+/i.test(txt)) && el.offsetHeight >= 55 && el.offsetHeight <= 150 && el.offsetWidth < 220) {
-        el.classList.add('tarjeta-preset-visual');
+      if (/Listo para escanear referencia/i.test(txt) && el.offsetHeight < 160 && el.children.length <= 4) el.classList.add('glass-3d-subbox');
+      if (/Vista Previa en Vivo/i.test(txt) && el.offsetHeight < 45) {
+        el.classList.add('texto-oscuro-claro');
+        if (el.nextElementSibling) el.nextElementSibling.classList.add('preview-limpio-sin-cajas');
       }
-      // Boton + Nueva Combinacion
-      if (txt.includes('Nueva') && txt.includes('Combinaci') && !txt.includes('Playfair') && el.offsetHeight > 45 && el.offsetHeight < 150 && el.children.length <= 4) {
-        el.classList.add('btn-nueva-comb-claro');
-      }
+      if (/Playfair Display|Impact \+|Montserrat \+|Georgia \+/i.test(txt) && el.offsetHeight >= 55 && el.offsetHeight <= 155 && el.offsetWidth < 220) el.classList.add('preset-limpio-sin-cajas');
+      if (txt.includes('Nueva') && txt.includes('Combinaci') && !txt.includes('Playfair') && el.offsetHeight > 45 && el.offsetHeight < 140 && el.children.length <= 4) el.classList.add('glass-nueva-comb');
+      if ((el.tagName === 'H1' || el.tagName === 'H2' || el.tagName === 'H3' || el.classList.contains('style-num') || el.classList.contains('style-title')) && !el.closest('[style*="linear-gradient"]') && !el.closest('.preview-limpio-sin-cajas') && !el.closest('.preset-limpio-sin-cajas')) el.classList.add('texto-oscuro-claro');
+      if ((el.tagName === 'P' || el.classList.contains('style-desc')) && !el.closest('[style*="linear-gradient"]') && !el.closest('.glass-3d-subbox')) el.classList.add('subtexto-oscuro-claro');
     });
   }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', organizarPresetsYClaro);
-  else organizarPresetsYClaro();
-  setTimeout(organizarPresetsYClaro, 250);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initLiquidGlass);
+  else initLiquidGlass();
+  setTimeout(initLiquidGlass, 250);
 })();
 </script>
-
 </body>
 </html>
