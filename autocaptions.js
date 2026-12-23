@@ -24,9 +24,25 @@ function renderFavs() {
     : '<span class="muted" style="grid-column:1/-1;">Pulsa ♡ en cualquier plantilla para guardarla aquí.</span>';
 }
 
+function capturarFrameVideo(num) {
+  try {
+    const v = document.querySelector('#tpl-' + num + ' video');
+    if (!v || v.readyState < 2) return '';
+    const c = document.createElement('canvas');
+    c.width = 240; c.height = 150;
+    c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.82);
+  } catch (e) { return ''; }
+}
+
 function toggleFav(n, t) {
   let f = getF();
-  f = f.some(x => x.num === n) ? f.filter(x => x.num !== n) : [...f, { num: n, title: t }];
+  if (f.some(x => x.num === n)) {
+    f = f.filter(x => x.num !== n);
+  } else {
+    const thumb = capturarFrameVideo(n);
+    f = [...f, { num: n, title: t, thumb }];
+  }
   setF(f);
   renderCards();
   renderFavs();
