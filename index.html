@@ -6924,48 +6924,44 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 
 
 
-<script id="fix-ancestors-ac">
-(function() {
-  function limpiarYUnificarAutoCaptions() {
-    const ta = document.getElementById('tab-autocaptions');
-    if (!ta) return;
 
-    // 1. Ocultar los 4 botones duplicados dentro de #tab-autocaptions ("Aplicar en DaVinci Resolve" y sus hermanos)
-    ta.querySelectorAll('button').forEach(btn => {
-      const t = (btn.textContent || '').trim();
-      if (/Aplicar en DaVinci Resolve/i.test(t) && btn.parentElement) {
-        btn.parentElement.style.setProperty('display', 'none', 'important');
+<style id="fix-limpiar-botones-duplicados-ac">
+  .panel-derecho-oculto-btns {
+    display: none !important;
+  }
+</style>
+<script id="fix-limpiar-botones-duplicados-ac-js">
+(function() {
+  function separarRolesPaneles() {
+    // Buscar el botón único "Aplicar en DaVinci Resolve" del panel derecho y ocultar su bloque contenedor de 4 botones
+    document.querySelectorAll('button').forEach(btn => {
+      if (/Aplicar en DaVinci Resolve/i.test(btn.textContent || '')) {
+        let box = btn.parentElement;
+        while (box && box !== document.body && !/Abrir Claude Code/i.test(box.textContent || '')) {
+          box = box.parentElement;
+        }
+        if (box && box !== document.body && !box.querySelector('textarea')) {
+          box.classList.add('panel-derecho-oculto-btns');
+          box.style.setProperty('display', 'none', 'important');
+        }
       }
     });
 
-    // 2. Apilar en 1 sola columna vertical el contenedor padre que divide izquierda y derecha
-    let p = ta.parentElement;
-    for (let i = 0; i < 4 && p && p !== document.body; i++) {
-      const st = window.getComputedStyle(p);
-      if (st.display === 'grid' || st.display === 'flex') {
-        p.style.setProperty('display', 'flex', 'important');
-        p.style.setProperty('flex-direction', 'column', 'important');
-        p.style.setProperty('align-items', 'stretch', 'important');
-        p.style.setProperty('gap', '20px', 'important');
-        p.style.setProperty('width', '100%', 'important');
-        p.style.setProperty('max-width', '1280px', 'important');
-        p.style.setProperty('margin', '16px auto 0 auto', 'important');
-        Array.from(p.children).forEach(ch => {
-          ch.style.setProperty('width', '100%', 'important');
-          ch.style.setProperty('max-width', '100%', 'important');
-          ch.style.setProperty('position', 'static', 'important');
-        });
+    // Alinear arriba y abajo la columna izquierda (prompt/ejecución) con la derecha (combinaciones)
+    const ta = document.getElementById('tab-autocaptions');
+    if (ta && ta.parentElement) {
+      const cont = ta.parentElement.parentElement || ta.parentElement;
+      if (window.getComputedStyle(cont).display.includes('grid') || window.getComputedStyle(cont).display.includes('flex')) {
+        cont.style.setProperty('align-items', 'stretch', 'important');
       }
-      p = p.parentElement;
     }
   }
 
-  document.addEventListener('click', function(e) {
-    if (e.target.closest('#btn-tab-autocaptions')) {
-      setTimeout(limpiarYUnificarAutoCaptions, 15);
-      setTimeout(limpiarYUnificarAutoCaptions, 150);
-    }
-  }, true);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', separarRolesPaneles);
+  else separarRolesPaneles();
+  setTimeout(separarRolesPaneles, 150);
+  setTimeout(separarRolesPaneles, 500);
+  document.addEventListener('click', () => setTimeout(separarRolesPaneles, 30), true);
 })();
 </script>
 
