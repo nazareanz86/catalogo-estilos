@@ -7033,14 +7033,32 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 .btn-corazon-unico.is-liked { border-color: #f43f5e !important; background: rgba(244,63,94,0.18) !important; box-shadow: 0 0 12px rgba(244,63,94,0.35) !important; }
 .btn-corazon-unico * { border: none !important; background: transparent !important; box-shadow: none !important; }
 .corazon-duplicado-oculto { display: none !important; }
-#ac-favoritos-section { background: rgba(15,23,42,0.88); border: 1px solid rgba(56,189,248,0.45); border-radius: 14px; padding: 12px 16px; margin: 14px 0 18px 0; width: 100%; box-sizing: border-box; }
-#ac-favoritos-section .ac-fav-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-#ac-favoritos-section .ac-fav-title { font-size: 12.5px; font-weight: 800; color: #38bdf8; }
-#ac-favoritos-section .ac-fav-list { display: flex; flex-wrap: wrap; gap: 8px; }
-#ac-favoritos-section .ac-fav-chip { background: rgba(30,41,59,0.95); border: 1px solid #38bdf8; color: #f8fafc; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+#ac-favoritos-section {
+  background: rgba(15,23,42,0.92); border: 1px solid rgba(56,189,248,0.45);
+  border-radius: 12px; margin: 0 0 14px 0; width: 100%; box-sizing: border-box; overflow: hidden;
+}
+#ac-favoritos-section .ac-fav-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 9px 14px; cursor: pointer; user-select: none;
+}
+#ac-favoritos-section .ac-fav-header:hover { background: rgba(56,189,248,0.08); }
+#ac-favoritos-section .ac-fav-title { font-size: 12px; font-weight: 800; color: #38bdf8; display: flex; align-items: center; gap: 8px; }
+#ac-favoritos-section .ac-fav-body {
+  display: none; padding: 12px 14px; border-top: 1px solid rgba(56,189,248,0.22);
+  grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)); gap: 10px;
+}
+#ac-favoritos-section.is-open .ac-fav-body { display: grid !important; }
+#ac-favoritos-section .ac-mini-card {
+  position: relative; background: #090d16; border: 1px solid #38bdf8;
+  border-radius: 10px; overflow: hidden; cursor: pointer; transition: transform .15s;
+}
+#ac-favoritos-section .ac-mini-card:hover { transform: scale(1.03); }
+#ac-favoritos-section .ac-mini-card video { width: 100%; height: 76px; object-fit: cover; display: block; }
+#ac-favoritos-section .ac-mini-label { font-size: 10.5px; font-weight: 700; color: #f8fafc; padding: 4px 6px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: #1e293b; }
+#ac-favoritos-section .ac-mini-del { position: absolute; top: 4px; right: 4px; background: rgba(15,23,42,0.85); color: #f43f5e; border: none; border-radius: 999px; width: 18px; height: 18px; font-size: 10px; font-weight: 800; cursor: pointer; line-height: 18px; text-align: center; }
 body.light-mode #ac-favoritos-section { background: #e0f2fe !important; border-color: #7dd3fc !important; }
 body.light-mode #ac-favoritos-section .ac-fav-title { color: #0369a1 !important; }
-body.light-mode #ac-favoritos-section .ac-fav-chip { background: #ffffff !important; color: #0f172a !important; }
+body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !important; color: #0f172a !important; }
 #modal-sub, #modal-sub > div, #modal-sub > div > div { max-height: none !important; height: auto !important; overflow: visible !important; }
 </style>
 <script id="fix-favoritos-y-corazon-unico-js">
@@ -7069,16 +7087,20 @@ body.light-mode #ac-favoritos-section .ac-fav-chip { background: #ffffff !import
   function renderAC(){
     const ta=document.getElementById('tab-autocaptions');if(!ta)return;
     let box=document.getElementById('ac-favoritos-section');
-    if(!box){box=document.createElement('div');box.id='ac-favoritos-section';ta.appendChild(box);}
-    const favs=load();
+    if(!box){box=document.createElement('div');box.id='ac-favoritos-section';ta.insertBefore(box,ta.firstChild);}
+    const favs=load(), abierto=box.classList.contains('is-open');
     ta.querySelectorAll('div').forEach(card=>{
-      if(!card.querySelector('video'))return;
+      if(!card.querySelector('video')||card.closest('#ac-favoritos-section'))return;
       const m=(card.textContent||'').match(/#(0?\d+|1[0-4])\b/);if(!m)return;
       const num=m[1].padStart(2,'0'),liked=favs.some(f=>f.num===num);
       const hs=Array.from(card.querySelectorAll('button,span')).filter(el=>el.children.length===0&&/^[★☆♥♡]$/.test((el.textContent||'').trim()));
       hs.forEach((el,i)=>{if(i>0){(el.closest('button')||el).classList.add('corazon-duplicado-oculto');return;}el.textContent=liked?'♥':'♡';el.style.setProperty('color',liked?'#f43f5e':'#38bdf8','important');const b=el.closest('button')||el;b.classList.add('btn-corazon-unico');b.classList.toggle('is-liked',liked);});
     });
-    box.innerHTML=`<div class="ac-fav-header"><span class="ac-fav-title">❤️ FAVORITOS AUTOCAPTIONS DAVINCI (${favs.length})</span><span style="font-size:11px;color:#94a3b8;">Exclusivos de AutoCaptions</span></div><div class="ac-fav-list">${favs.length===0?'<span style="font-size:12px;color:#94a3b8;">Pulsa el corazón ♡ en cualquier template de abajo para guardarlo aquí.</span>':favs.map(f=>`<span class="ac-fav-chip" data-ac-jump="${f.num}">♥ #${f.num} · ${f.title} <b data-ac-del="${f.num}" style="color:#f43f5e;margin-left:4px;">✕</b></span>`).join('')}</div>`;
+    const gridHtml=favs.length===0
+      ?'<span style="grid-column:1/-1;font-size:12px;color:#94a3b8;">Pulsa el corazón ♡ en cualquier template de abajo para guardarlo aquí.</span>'
+      :favs.map(f=>`<div class="ac-mini-card" data-ac-jump="${f.num}"><button type="button" class="ac-mini-del" data-ac-del="${f.num}">✕</button><video src="./previews_captions/template_${f.num}.mp4" muted loop autoplay playsinline></video><div class="ac-mini-label">#${f.num} · ${f.title}</div></div>`).join('');
+    box.innerHTML=`<div class="ac-fav-header" data-ac-toggle="1"><span class="ac-fav-title">❤️ FAVORITOS AUTOCAPTIONS DAVINCI (${favs.length})</span><span style="font-size:11.5px;font-weight:700;color:#94a3b8;">${abierto?'▲ Ocultar':'▼ Ver mini-previews'}</span></div><div class="ac-fav-body">${gridHtml}</div>`;
+    if(abierto)box.querySelectorAll('video').forEach(v=>v.play().catch(()=>{}));
   }
 
   function cleanHFHearts(){
@@ -7093,6 +7115,7 @@ body.light-mode #ac-favoritos-section .ac-fav-chip { background: #ffffff !import
   document.addEventListener('click',e=>{
     const ta=document.getElementById('tab-autocaptions');
     if(ta&&ta.contains(e.target)){
+      if(e.target.closest('[data-ac-toggle]')){e.preventDefault();e.stopImmediatePropagation();const bx=document.getElementById('ac-favoritos-section');if(bx){bx.classList.toggle('is-open');renderAC();}return;}
       const del=e.target.getAttribute('data-ac-del');
       if(del){e.preventDefault();e.stopImmediatePropagation();save(load().filter(f=>f.num!==del));renderAC();return;}
       const jmp=e.target.closest('[data-ac-jump]');
