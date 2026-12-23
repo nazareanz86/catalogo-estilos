@@ -7388,5 +7388,63 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
 })();
 </script>
 
+
+<style id="fix-boton-alterno-azul-naranja">
+  /* En HyperFrames (vista principal): visible el naranja "🎙️ AutoCaptions DaVinci →", oculto el azul */
+  body:not(.en-autocaptions) #btn-tab-autocaptions {
+    display: inline-flex !important;
+  }
+  body:not(.en-autocaptions) #btn-tab-hyperframes {
+    display: none !important;
+  }
+
+  /* Dentro de AutoCaptions DaVinci: oculto el naranja, visible el azul "← Subtítulos HyperFrames" */
+  body.en-autocaptions #btn-tab-autocaptions {
+    display: none !important;
+  }
+  body.en-autocaptions #btn-tab-hyperframes {
+    display: inline-flex !important;
+    background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35) !important;
+  }
+
+  /* Estilo azul tambien para el boton interno de regreso dentro de AutoCaptions */
+  #tab-autocaptions button[data-volver-hf="1"] {
+    background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: none !important;
+  }
+</style>
+<script id="fix-boton-alterno-azul-naranja-js">
+(function() {
+  function syncBotonesNavegacion() {
+    const btnAC = document.getElementById('btn-tab-autocaptions');
+    const btnHF = document.getElementById('btn-tab-hyperframes');
+    if (btnAC) btnAC.textContent = '🎙️ AutoCaptions DaVinci →';
+    if (btnHF) btnHF.textContent = '← Subtítulos HyperFrames';
+
+    // Marcar tambien el boton interno de regreso dentro de #tab-autocaptions en azul
+    const ta = document.getElementById('tab-autocaptions');
+    if (ta) {
+      ta.querySelectorAll('button').forEach(b => {
+        if (/Subtítulos HyperFrames|Volver a/i.test(b.textContent || '')) {
+          b.textContent = '← Subtítulos HyperFrames';
+          b.setAttribute('data-volver-hf', '1');
+        }
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncBotonesNavegacion);
+  else syncBotonesNavegacion();
+  setTimeout(syncBotonesNavegacion, 200);
+  setTimeout(syncBotonesNavegacion, 600);
+  document.addEventListener('click', () => setTimeout(syncBotonesNavegacion, 30), true);
+})();
+</script>
+
 </body>
 </html>
