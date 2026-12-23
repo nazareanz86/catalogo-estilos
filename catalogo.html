@@ -7390,78 +7390,6 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
 
 
 
-<style id="fix-boton-alterno-azul-naranja">
-  /* Vista principal (HyperFrames): solo visible el boton naranja "🎙️ AutoCaptions DaVinci →" */
-  body:not(.en-autocaptions) #btn-tab-autocaptions { display: inline-flex !important; }
-  body:not(.en-autocaptions) #btn-tab-hyperframes,
-  body:not(.en-autocaptions) #btn-flotante-volver-hf { display: none !important; }
-
-  /* Dentro de AutoCaptions DaVinci: oculto el naranja, visible el boton azul "← Subtítulos HyperFrames" */
-  body.en-autocaptions #btn-tab-autocaptions { display: none !important; }
-  body.en-autocaptions #btn-flotante-volver-hf {
-    position: fixed !important;
-    top: 14px !important;
-    left: 24px !important;
-    z-index: 2147483647 !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    padding: 10px 20px !important;
-    border-radius: 12px !important;
-    border: 1px solid rgba(255, 255, 255, 0.35) !important;
-    background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%) !important;
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-    font-size: 13.5px !important;
-    font-weight: 800 !important;
-    cursor: pointer !important;
-    box-shadow: 0 8px 22px rgba(37, 99, 235, 0.42) !important;
-  }
-</style>
-<script id="fix-boton-alterno-azul-naranja-js">
-(function() {
-  function asegurarBotonVolverAzul() {
-    const btnAC = document.getElementById('btn-tab-autocaptions');
-    if (btnAC) btnAC.textContent = '🎙️ AutoCaptions DaVinci →';
-
-    let btnVolver = document.getElementById('btn-flotante-volver-hf');
-    if (!btnVolver) {
-      btnVolver = document.createElement('button');
-      btnVolver.id = 'btn-flotante-volver-hf';
-      btnVolver.type = 'button';
-      btnVolver.textContent = '← Subtítulos HyperFrames';
-      btnVolver.addEventListener('click', function(e) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        document.body.classList.remove('en-autocaptions');
-        ['tab-autocaptions', 'modal-sub', 'prompt-modal', 'modal-preview', 'modal-preview-modo'].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) { el.classList.remove('ac-visible'); el.style.setProperty('display', 'none', 'important'); }
-        });
-        const th = document.getElementById('tab-hyperframes');
-        if (th) th.style.setProperty('display', 'block', 'important');
-        document.documentElement.style.removeProperty('overflow');
-        document.body.style.removeProperty('overflow');
-        const dest = document.getElementById('btn-tab-autocaptions') || th;
-        if (dest) dest.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      });
-      document.body.appendChild(btnVolver);
-    }
-
-    // Sincronizar estado: si #tab-autocaptions esta visible, activar modo azul en la barra superior
-    const ta = document.getElementById('tab-autocaptions');
-    const abierto = ta && window.getComputedStyle(ta).display !== 'none';
-    document.body.classList.toggle('en-autocaptions', !!abierto);
-  }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', asegurarBotonVolverAzul);
-  else asegurarBotonVolverAzul();
-  setTimeout(asegurarBotonVolverAzul, 200);
-  document.addEventListener('click', () => setTimeout(asegurarBotonVolverAzul, 30), false);
-})();
-</script>
-
-
 <script id="mover-btn-ac-header">
 (function() {
   function ubicarBotonEnHeaderSubtitulos() {
@@ -7502,6 +7430,97 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
   else ubicarBotonEnHeaderSubtitulos();
   setTimeout(ubicarBotonEnHeaderSubtitulos, 200);
   setTimeout(ubicarBotonEnHeaderSubtitulos, 600);
+})();
+</script>
+
+
+<style id="fix-boton-alterno-azul-naranja">
+  /* Nunca mostrar el boton viejo centrado #btn-tab-hyperframes */
+  #btn-tab-hyperframes {
+    display: none !important;
+  }
+  /* En la vista principal (HyperFrames): visible el boton naranja junto a "+ Añadir estilo de subtítulos" */
+  body:not(.en-autocaptions) #btn-tab-autocaptions {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+  body:not(.en-autocaptions) #btn-flotante-volver-hf {
+    display: none !important;
+  }
+  /* Dentro de AutoCaptions DaVinci: oculto el naranja, visible el boton azul flotante arriba a la izquierda */
+  body.en-autocaptions #btn-tab-autocaptions {
+    display: none !important;
+  }
+  body.en-autocaptions #btn-flotante-volver-hf {
+    position: fixed !important;
+    top: 14px !important;
+    left: 24px !important;
+    z-index: 2147483647 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 9px 18px !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    cursor: pointer !important;
+    box-shadow: 0 8px 22px rgba(37, 99, 235, 0.42) !important;
+  }
+</style>
+<script id="fix-boton-alterno-azul-naranja-js">
+(function() {
+  function cerrarTodoYVolverAHome(e) {
+    if (e) { e.preventDefault(); e.stopImmediatePropagation(); }
+    document.body.classList.remove('en-autocaptions');
+    ['tab-autocaptions', 'modal-sub', 'prompt-modal', 'modal-preview', 'modal-preview-modo'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.remove('ac-visible');
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+    const th = document.getElementById('tab-hyperframes');
+    if (th) th.style.setProperty('display', 'block', 'important');
+    document.documentElement.style.removeProperty('overflow');
+    document.body.style.removeProperty('overflow');
+  }
+
+  function initNavLimpiar() {
+    const btnAC = document.getElementById('btn-tab-autocaptions');
+    if (btnAC) btnAC.textContent = '🎙️ AutoCaptions DaVinci →';
+
+    let btnVolver = document.getElementById('btn-flotante-volver-hf');
+    if (!btnVolver) {
+      btnVolver = document.createElement('button');
+      btnVolver.id = 'btn-flotante-volver-hf';
+      btnVolver.type = 'button';
+      btnVolver.textContent = '← Subtítulos HyperFrames';
+      document.body.appendChild(btnVolver);
+    }
+    btnVolver.onclick = cerrarTodoYVolverAHome;
+
+    // Estado inicial limpio: si #tab-autocaptions esta oculto, asegurar que en-autocaptions este quitado
+    const ta = document.getElementById('tab-autocaptions');
+    const visible = ta && window.getComputedStyle(ta).display !== 'none';
+    document.body.classList.toggle('en-autocaptions', !!visible);
+  }
+
+  document.addEventListener('click', function(e) {
+    if (e.target.closest('#btn-tab-autocaptions')) {
+      document.body.classList.add('en-autocaptions');
+    } else if (e.target.closest('#btn-flotante-volver-hf') || (e.target.closest('button') && /Subtítulos HyperFrames|Volver a/i.test(e.target.closest('button').textContent || ''))) {
+      cerrarTodoYVolverAHome(e);
+    }
+  }, true);
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initNavLimpiar);
+  else initNavLimpiar();
+  setTimeout(initNavLimpiar, 200);
 })();
 </script>
 
