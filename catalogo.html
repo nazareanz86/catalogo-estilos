@@ -760,7 +760,7 @@ body {
 <section id="sec-subtitulos" style="max-width:1280px;margin:28px auto 36px;padding:22px;border-radius:16px;background:linear-gradient(180deg,#0f172a 0%,#0b1120 100%);border:1px solid #1e293b;">
   <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
     <div>
-      <h2 style="margin:0;color:#f8fafc;font-size:15px;letter-spacing:1px;">SUBTÍTULOS PARA VÍDEO (DAVINCI RESOLVE)</h2>
+      <h2 style="margin:0;color:#f8fafc;font-size:15px;letter-spacing:1px;">SUBTÍTULOS HYPERFRAMES Y DAVINCI</h2>
       <p style="margin:4px 0 0;font-size:12px;color:#94a3b8;">Estilos tipográficos y skills automáticas listas para aplicar en tu línea de tiempo.</p>
     </div>
     <button id="btn-abrir-modal-sub" type="button" style="background:#2563eb;color:#fff;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;">+ Añadir estilo de subtítulos</button>
@@ -6008,7 +6008,7 @@ body.light-mode .lm-subtext { color: #475569 !important; }
       if (el.closest('[id*="modal"], [class*="modal"]')) return;
       const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
 
-      // 1. Seccion completa de Subtitulos para Video (DaVinci Resolve)
+      // 1. Seccion completa de SUBTÍTULOS HYPERFRAMES Y DAVINCI
       if (/SUBT[IÍ]TULOS PARA V[IÍ]DEO/i.test(txt) && /Subtítulos Virales Kelsie/i.test(txt) && el.offsetHeight > 250 && el.offsetWidth > 600) {
         el.classList.add('seccion-subtitulos-clara');
         if (esLight) {
@@ -7293,6 +7293,58 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
       if (destino) destino.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   }, true);
+})();
+</script>
+
+
+<style id="fix-subtitulos-header-badges">
+  #btn-tab-hyperframes {
+    display: none !important;
+  }
+  .badge-hf-subtitulo {
+    display: inline-block;
+    background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-top: 10px;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
+  }
+</style>
+<script id="fix-subtitulos-header-badges-js">
+(function() {
+  function actualizarEtiquetasSubtitulos() {
+    // Asegurar el título exacto si el DOM lo renderizó dinámicamente
+    document.querySelectorAll('h2, h3, div').forEach(el => {
+      if (el.children.length === 0 && /SUBT[IÍ]TULOS PARA V[IÍ]DEO/i.test(el.textContent || '')) {
+        el.textContent = 'SUBTÍTULOS HYPERFRAMES Y DAVINCI';
+      }
+    });
+
+    // Añadir etiqueta HYPERFRAMES a las tarjetas #0 Kelsie y #01 Dinámicos
+    document.querySelectorAll('.card, .style-card, [onclick]').forEach(card => {
+      if (card.closest('#tab-autocaptions') || card.offsetWidth > 460) return;
+      const txt = card.textContent || '';
+      if (/Subtítulos Virales Kelsie|Subtítulos Virales Dinámicos/i.test(txt)) {
+        if (!card.querySelector('.badge-hf-subtitulo')) {
+          const badge = document.createElement('span');
+          badge.className = 'badge-hf-subtitulo';
+          badge.textContent = 'HYPERFRAMES';
+          const bodyBox = card.lastElementChild || card;
+          bodyBox.appendChild(badge);
+        }
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', actualizarEtiquetasSubtitulos);
+  else actualizarEtiquetasSubtitulos();
+  setTimeout(actualizarEtiquetasSubtitulos, 250);
+  setTimeout(actualizarEtiquetasSubtitulos, 650);
 })();
 </script>
 
