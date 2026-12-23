@@ -26,6 +26,7 @@
       try { m.onclick.call(m, { target: m }); } catch (e) {}
     }
     m.style.setProperty('display', 'none', 'important');
+    document.querySelectorAll("button").forEach(b=>{if(/Guardar Combinaci/i.test(b.textContent||""))b.classList.add("btn-guardar-calido-ambos");});
     syncBodyLock();
   }
 

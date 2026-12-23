@@ -6489,5 +6489,26 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 </script>
 
 <script src="modal-fix.js"></script>
+
+<style id="fix-btn-guardar-calido-ambos">
+  button[onclick*="guardarCombo"],
+  button[onclick*="guardarCombinacion"],
+  .btn-guardar-calido-ambos {
+    background: linear-gradient(135deg, #e11d48 0%, #f43f5e 48%, #f97316 100%) !important;
+    background-color: #f43f5e !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 6px 16px rgba(244, 63, 94, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+  }
+  button[onclick*="guardarCombo"] *,
+  button[onclick*="guardarCombinacion"] *,
+  .btn-guardar-calido-ambos * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+</style>
+
 </body>
 </html>
