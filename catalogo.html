@@ -6409,5 +6409,24 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 })();
 </script>
 
+
+<style id="fix-click-subtitulos-claro">
+  body.light-mode .tarjeta-estilo-clara,
+  body.light-mode .tarjeta-estilo-clara *,
+  body.light-mode .ac-card,
+  body.light-mode .ac-card *,
+  body.light-mode [id^="ac-card-"],
+  body.light-mode [id^="ac-card-"] *,
+  body.light-mode .card[onclick],
+  body.light-mode .card[onclick] * {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+  }
+  /* Evitar que pseudoelementos ::after de brillo bloqueen clics */
+  .tab-clave-grande::after {
+    pointer-events: none !important;
+  }
+</style>
+
 </body>
 </html>
