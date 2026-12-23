@@ -6256,19 +6256,19 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 </script>
 
 <style id="fix-autocaptions-funcional">
-.tab-subtitulo-inactiva { opacity: 0.68 !important; filter: saturate(0.7) !important; }
-.tab-subtitulo-activa { opacity: 1 !important; filter: brightness(1.06) !important; outline: 2px solid rgba(255,255,255,0.75) !important; outline-offset: 2px !important; }
-#panel-autocaptions-davinci { display: none; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; margin-top: 8px; }
+.tab-subtitulo-inactiva { opacity: 0.65 !important; filter: saturate(0.65) !important; }
+.tab-subtitulo-activa { opacity: 1 !important; filter: brightness(1.08) !important; outline: 2px solid rgba(255,255,255,0.85) !important; outline-offset: 2px !important; }
+#panel-autocaptions-davinci { display: none; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; margin-top: 8px; width: 100%; }
 #panel-autocaptions-davinci.visible { display: grid !important; }
-.ac-card { border-radius: 16px; overflow: hidden; border: 1px solid rgba(148,163,184,0.25); background: rgba(15,23,42,0.85); color: #f8fafc; display: flex; flex-direction: column; transition: transform 0.18s ease, box-shadow 0.18s ease; cursor: pointer; }
-.ac-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(234,88,12,0.25); }
+.ac-card { border-radius: 16px; overflow: hidden; border: 1px solid rgba(148,163,184,0.25); background: rgba(15,23,42,0.88); color: #f8fafc; display: flex; flex-direction: column; transition: transform 0.18s ease, box-shadow 0.18s ease; cursor: pointer; }
+.ac-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(234,88,12,0.28); }
 body.light-mode .ac-card { background: linear-gradient(180deg, #ffffff 0%, #e9eff8 100%) !important; border: 1px solid #cbd5e1 !important; color: #0f172a !important; }
 .ac-preview { height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px; text-align: center; position: relative; }
-.ac-badge { position: absolute; top: 10px; left: 10px; background: rgba(15,23,42,0.78); color: #fb923c; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 8px; border: 1px solid rgba(251,146,60,0.35); }
+.ac-badge { position: absolute; top: 10px; left: 10px; background: rgba(15,23,42,0.82); color: #fb923c; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 8px; border: 1px solid rgba(251,146,60,0.4); }
 .ac-body { padding: 14px 16px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .ac-title { font-size: 15px; font-weight: 800; }
 body.light-mode .ac-title { color: #0f172a !important; }
-.ac-desc { font-size: 12.5px; line-height: 1.45; opacity: 0.82; }
+.ac-desc { font-size: 12.5px; line-height: 1.45; opacity: 0.85; }
 body.light-mode .ac-desc { color: #334155 !important; opacity: 1 !important; }
 .ac-tag { align-self: flex-start; margin-top: 6px; background: #10b981; color: #ffffff !important; font-size: 10.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
 </style>
@@ -6282,17 +6282,34 @@ body.light-mode .ac-desc { color: #334155 !important; opacity: 1 !important; }
   ];
 
   function initAC() {
-    let btnHF = null, btnAC = null;
+    let oldHF = null, oldAC = null;
     document.querySelectorAll('button').forEach(b => {
       const t = (b.textContent || '').replace(/\s+/g, ' ').trim();
-      if (/Estilos HyperFrames/i.test(t) && t.length < 35) btnHF = b;
-      if (/AutoCaptions DaVinci/i.test(t) && t.length < 35) btnAC = b;
+      if (/Estilos HyperFrames/i.test(t) && t.length < 35) oldHF = b;
+      if (/AutoCaptions DaVinci/i.test(t) && t.length < 35) oldAC = b;
     });
-    if (!btnHF || !btnAC) return;
+    if (!oldHF || !oldAC) return;
 
-    const fila = btnAC.parentElement;
-    let gridHF = fila ? fila.nextElementSibling : null;
-    while (gridHF && gridHF.offsetHeight < 120) gridHF = gridHF.nextElementSibling;
+    // Clonar ambos botones para limpiar cualquier evento previo bloqueado
+    const btnHF = oldHF.cloneNode(true);
+    const btnAC = oldAC.cloneNode(true);
+    oldHF.parentNode.replaceChild(btnHF, oldHF);
+    oldAC.parentNode.replaceChild(btnAC, oldAC);
+
+    // Localizar la rejilla de tarjetas subiendo desde "Subtítulos Virales Kelsie"
+    let gridHF = null;
+    document.querySelectorAll('div, h3, h4').forEach(el => {
+      if (!gridHF && /Subtítulos Virales Kelsie/i.test(el.textContent || '') && el.children.length <= 1) {
+        let p = el.parentElement;
+        while (p && p.parentElement) {
+          if (/BigDeal Estate/i.test(p.textContent || '') && !/AutoCaptions DaVinci/i.test(p.textContent || '')) {
+            gridHF = p;
+            break;
+          }
+          p = p.parentElement;
+        }
+      }
+    });
     if (!gridHF) return;
 
     let panelAC = document.getElementById('panel-autocaptions-davinci');
@@ -6333,13 +6350,13 @@ body.light-mode .ac-desc { color: #334155 !important; opacity: 1 !important; }
 
     btnHF.classList.add('tab-subtitulo-activa');
     btnAC.classList.add('tab-subtitulo-inactiva');
-    btnAC.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); setTab('ac'); }, true);
-    btnHF.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); setTab('hf'); }, true);
+    btnAC.addEventListener('click', () => setTab('ac'));
+    btnHF.addEventListener('click', () => setTab('hf'));
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAC);
   else initAC();
-  setTimeout(initAC, 300);
+  setTimeout(initAC, 350);
 })();
 </script>
 </body>
