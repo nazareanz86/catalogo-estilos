@@ -6678,6 +6678,39 @@ body.light-mode .lm-subtext { color: #475569 !important; }
       }).observe(m, { attributes: true, attributeFilter: ['style'] });
     });
 
+    // 2.5 Conectar pestañas AutoCaptions DaVinci (14 tarjetas + videos) y Estilos HyperFrames
+    document.querySelectorAll('button').forEach(btn => {
+      if (btn.closest('[id*="modal"], [class*="modal"]')) return;
+      const txt = (btn.textContent || '').replace(/\s+/g, ' ').trim();
+
+      if (/AutoCaptions DaVinci/i.test(txt) && txt.length < 35 && !btn.dataset.acReady) {
+        btn.dataset.acReady = '1';
+        btn.addEventListener('click', function() {
+          if (typeof window.filtrarSubsAutoCaptions === 'function') {
+            window.filtrarSubsAutoCaptions(true);
+          }
+          // Asegurar que las 14 tarjetas #ac-card-1..14 y sus videos preview queden visibles y reproducibles
+          for (let i = 1; i <= 14; i++) {
+            const c = document.getElementById('ac-card-' + i);
+            if (c) {
+              c.style.removeProperty('display');
+              const v = c.querySelector('video');
+              if (v) { v.muted = true; v.loop = true; v.play().catch(() => {}); }
+            }
+          }
+        });
+      }
+
+      if (/Estilos HyperFrames/i.test(txt) && txt.length < 35 && !btn.dataset.hfReady) {
+        btn.dataset.hfReady = '1';
+        btn.addEventListener('click', function() {
+          if (typeof window.filtrarSubsAutoCaptions === 'function') {
+            window.filtrarSubsAutoCaptions(false);
+          }
+        });
+      }
+    });
+
     // 3. Asegurar botones Guardar Combinación cálidos
     document.querySelectorAll('button').forEach(b => {
       if (/Guardar Combinaci/i.test(b.textContent || '')) {
