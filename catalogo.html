@@ -5174,246 +5174,122 @@ window.limpiarVideoReferencia = limpiarVideoReferencia;
 
 
 
-<!-- LIQUID-GLASS-MAC-3D -->
 <style id="theme-claro-oscuro-css">
 #theme-toggle-btn {
   position: fixed !important; top: 14px !important; right: 18px !important; z-index: 2147483647 !important;
   display: inline-flex !important; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.35); background: rgba(15,23,42,0.78); color: #f8fafc;
+  border: 1px solid rgba(255,255,255,0.35); background: rgba(15,23,42,0.82); color: #f8fafc;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif; font-size: 12px; font-weight: 700;
   cursor: pointer; backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.3);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.3);
 }
 body.light-mode {
-  background:
-    radial-gradient(circle at 14% 12%, rgba(56,189,248,0.24) 0%, transparent 42%),
-    radial-gradient(circle at 86% 18%, rgba(244,114,182,0.18) 0%, transparent 45%),
-    radial-gradient(circle at 50% 88%, rgba(99,102,241,0.16) 0%, transparent 50%),
-    linear-gradient(145deg, #dce4f0 0%, #e7edf6 52%, #d5dfec 100%) !important;
+  background: linear-gradient(160deg, #dfe6f0 0%, #e8edf5 50%, #dae2ee 100%) !important;
   background-attachment: fixed !important; color: #0f172a !important;
 }
 body.light-mode #theme-toggle-btn {
-  background: rgba(255,255,255,0.68) !important; color: #0f172a !important;
-  border: 1px solid rgba(255,255,255,0.9) !important;
-  box-shadow: 0 8px 24px rgba(15,23,42,0.12), inset 0 1.5px 1px #ffffff !important;
+  background: rgba(255,255,255,0.88) !important; color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important; box-shadow: 0 6px 18px rgba(15,23,42,0.10), inset 0 1px 0 #ffffff !important;
 }
-body.light-mode .glass-3d-panel {
-  background: linear-gradient(155deg, rgba(255,255,255,0.70) 0%, rgba(241,245,252,0.48) 100%) !important;
-  backdrop-filter: blur(24px) saturate(190%) !important; -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
-  border: 1px solid rgba(255,255,255,0.85) !important;
-  box-shadow: 0 18px 40px -10px rgba(15,23,42,0.14), 0 4px 12px rgba(15,23,42,0.06), inset 0 1.5px 1px #ffffff, inset 0 -1px 1px rgba(148,163,184,0.25) !important;
-  color: #0f172a !important;
+body.light-mode .lm-panel {
+  background: rgba(248,250,253,0.84) !important; backdrop-filter: blur(20px) saturate(170%) !important;
+  border: 1px solid rgba(255,255,255,0.92) !important; border-radius: 18px !important;
+  box-shadow: 0 12px 30px rgba(15,23,42,0.07), inset 0 1px 0 #ffffff !important; color: #0f172a !important;
 }
-body.light-mode .glass-3d-subbox {
-  background: rgba(255,255,255,0.54) !important; backdrop-filter: blur(14px) saturate(160%) !important;
-  border: 1px solid rgba(255,255,255,0.8) !important;
-  box-shadow: 0 4px 14px rgba(15,23,42,0.05), inset 0 1px 0 #ffffff !important; color: #0f172a !important;
+body.light-mode .lm-subbox {
+  background: #e7edf6 !important; border: 1px solid #d2dce9 !important; border-radius: 12px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.75) !important; color: #0f172a !important;
 }
-body.light-mode .glass-3d-subbox * { color: #1e293b !important; }
-body.light-mode .glass-select-claro, body.light-mode select {
-  background: rgba(255,255,255,0.86) !important; background-image: none !important; color: #0f172a !important;
-  border: 1px solid #ffffff !important; box-shadow: 0 2px 8px rgba(15,23,42,0.06), inset 0 1px 0 #ffffff !important;
-}
-body.light-mode .glass-select-claro *, body.light-mode select option { color: #0f172a !important; background: #ffffff !important; }
-body.light-mode .glass-btn-azul {
-  background: linear-gradient(180deg, rgba(235,244,255,0.9) 0%, rgba(214,230,255,0.75) 100%) !important;
-  color: #1e3a8a !important; border: 1px solid #ffffff !important;
-  box-shadow: 0 3px 10px rgba(30,58,138,0.1), inset 0 1px 0 #ffffff !important;
-}
-body.light-mode .glass-btn-azul * { color: #1e3a8a !important; }
-body.light-mode .glass-nueva-comb {
-  background: linear-gradient(155deg, rgba(235,244,255,0.8) 0%, rgba(214,230,255,0.58) 100%) !important;
-  color: #1e3a8a !important; border: 1.5px dashed rgba(59,130,246,0.48) !important;
-  box-shadow: 0 6px 16px rgba(30,58,138,0.08), inset 0 1px 0 #ffffff !important;
-}
-body.light-mode .glass-nueva-comb * { color: #1e3a8a !important; }
-body.light-mode .texto-oscuro-claro { color: #0f172a !important; }
-body.light-mode .subtexto-oscuro-claro { color: #334155 !important; }
-.preview-limpio-sin-cajas *, .preset-limpio-sin-cajas * {
-  background: transparent !important; background-color: transparent !important; box-shadow: none !important;
-}
-.preset-limpio-sin-cajas {
-  min-height: 92px !important; padding: 10px 8px !important; display: flex !important;
-  flex-direction: column !important; align-items: center !important; justify-content: center !important;
-  gap: 3px !important; overflow: hidden !important; border: 1px solid rgba(255,255,255,0.38) !important;
-  box-shadow: 0 8px 18px rgba(15,23,42,0.16), inset 0 1px 0 rgba(255,255,255,0.45) !important;
-}
-
-
-/* 1. Forzar cristal 3D claro sobre cajas con estilos inline oscuros dentro de las tarjetas */
-body.light-mode .glass-3d-panel,
-body.light-mode .glass-3d-panel > div:not([style*="linear-gradient"]):not(.preview-limpio-sin-cajas),
-body.light-mode .glass-subbox-3d {
-  background: linear-gradient(155deg, rgba(255,255,255,0.72) 0%, rgba(241,245,252,0.52) 100%) !important;
-  background-color: rgba(255,255,255,0.62) !important;
-  backdrop-filter: blur(22px) saturate(185%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
-  border-color: rgba(255,255,255,0.85) !important;
-  color: #0f172a !important;
-}
-
-/* 2. Inputs de texto en cristal blanco nítido */
-body.light-mode input[type="text"],
-body.light-mode input[type="number"],
-body.light-mode input[type="file"],
-body.light-mode textarea {
-  background: rgba(255,255,255,0.86) !important;
-  background-color: rgba(255,255,255,0.86) !important;
-  color: #0f172a !important;
-  border: 1px solid rgba(255,255,255,0.95) !important;
-  box-shadow: 0 2px 6px rgba(15,23,42,0.05), inset 0 1px 0 #ffffff !important;
-}
-
-/* 3. Cabecera del Combinador de Fuentes conserva su degradado coral con texto blanco */
-body.light-mode .header-combinador-coral {
-  background: linear-gradient(135deg, #f43f5e 0%, #fb7185 50%, #f97316 100%) !important;
-  color: #ffffff !important;
-  box-shadow: 0 8px 20px rgba(244,63,94,0.22), inset 0 1px 0 rgba(255,255,255,0.45) !important;
-}
-body.light-mode .header-combinador-coral * {
-  color: #ffffff !important;
-}
-
-/* 4. Ajustar escala y padding de las 4 tarjetas de Plantillas predefinidas para que no se corte ni Viral ni FUTURO */
-.preset-limpio-sin-cajas {
-  min-height: 104px !important;
-  padding: 22px 6px 8px 6px !important;
-  font-size: 11px !important;
-}
-
-
-
-/* 1. Contenedor principal del Escaner con esquinas redondeadas y cristal suave */
-body.light-mode .escaner-contenedor-blanco {
-  background: linear-gradient(155deg, rgba(255,255,255,0.84) 0%, rgba(244,247,252,0.72) 100%) !important;
-  backdrop-filter: blur(22px) saturate(185%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
-  border: 1px solid rgba(255,255,255,0.95) !important;
-  border-radius: 18px !important;
-  box-shadow: 0 16px 36px rgba(15,23,42,0.10), inset 0 1.5px 1px #ffffff !important;
-  color: #0f172a !important;
-  overflow: hidden !important;
-}
-
-/* 2. Sub-bloques interiores con tono gris-azulado suave (#e6ecf5) y bordes redondeados (12px) para diferenciar espacios */
-body.light-mode .escaner-contenedor-blanco > div {
-  background: rgba(230, 236, 245, 0.78) !important;
-  border: 1px solid rgba(203, 213, 225, 0.85) !important;
-  border-radius: 12px !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.8) !important;
-  color: #0f172a !important;
-}
-
-/* El contenedor de los 4 botones inferiores (Abrir/Copiar Claude) queda transparente para no duplicar caja */
-body.light-mode .escaner-contenedor-blanco > div:last-child {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-}
-body.light-mode .escaner-contenedor-blanco label,
-body.light-mode .escaner-contenedor-blanco span,
-body.light-mode .escaner-contenedor-blanco p,
-body.light-mode .escaner-contenedor-blanco div {
+body.light-mode .lm-subbox label, body.light-mode .lm-subbox span, body.light-mode .lm-subbox p, body.light-mode .lm-subbox div:not(button) {
   color: #1e293b !important;
 }
-body.light-mode .escaner-contenedor-blanco button:not(.btn-azul-suave-claro) {
-  color: #ffffff !important;
+body.light-mode select, body.light-mode .lm-select, body.light-mode input[type="text"], body.light-mode input[type="number"], body.light-mode input[type="file"], body.light-mode textarea {
+  background: #ffffff !important; background-image: none !important; color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important; border-radius: 9px !important;
 }
-
-/* 2. Aclarar las cajas oscuras restantes del Combinador (Fuente 1/2 y O escribe nombres) */
-body.light-mode .caja-clara-extra {
-  background: rgba(255,255,255,0.68) !important;
-  background-color: rgba(255,255,255,0.68) !important;
-  border: 1px solid rgba(255,255,255,0.9) !important;
-  color: #0f172a !important;
+body.light-mode select option { background: #ffffff !important; color: #0f172a !important; }
+body.light-mode .lm-btn-soft {
+  background: #e1ecfe !important; background-image: none !important; color: #1e3a8a !important;
+  border: 1px solid #c3d8fd !important; border-radius: 9px !important;
 }
-body.light-mode .caja-clara-extra label,
-body.light-mode .caja-clara-extra span {
-  color: #0f172a !important;
+body.light-mode .lm-btn-soft * { color: #1e3a8a !important; }
+body.light-mode .lm-nueva-comb {
+  background: #e6effe !important; background-image: none !important; color: #1e3a8a !important;
+  border: 1.5px dashed #93c5fd !important; border-radius: 12px !important;
 }
-
+body.light-mode .lm-nueva-comb * { color: #1e3a8a !important; }
+body.light-mode .lm-section-heading {
+  color: #0f172a !important; background: rgba(255,255,255,0.68) !important;
+  border: 1px solid rgba(255,255,255,0.92) !important; border-left: 4px solid #3b82f6 !important;
+  padding: 10px 16px !important; border-radius: 12px !important; margin: 22px 0 14px 0 !important;
+}
+body.light-mode .lm-text { color: #0f172a !important; }
+body.light-mode .lm-subtext { color: #475569 !important; }
+.lm-clean-stage *, .lm-preset-card * {
+  background: transparent !important; background-color: transparent !important; box-shadow: none !important; border-color: transparent !important;
+}
+.lm-clean-stage { border-radius: 14px !important; overflow: hidden !important; }
+.lm-preset-card {
+  min-height: 98px !important; padding: 20px 6px 8px 6px !important; border-radius: 12px !important;
+  display: flex !important; flex-direction: column !important; align-items: center !important;
+  justify-content: center !important; gap: 3px !important; overflow: hidden !important;
+}
 </style>
 <script id="theme-claro-oscuro-js">
 (function() {
-  function initLiquidGlass() {
+  function aplicarUI() {
     if (!document.getElementById('theme-toggle-btn')) {
       const btn = document.createElement('button');
       btn.id = 'theme-toggle-btn'; btn.type = 'button';
-      function aplicar(modo) {
-        if (modo === 'light') { document.body.classList.add('light-mode'); btn.textContent = '🌙 Modo Oscuro'; }
+      function setModo(m) {
+        if (m === 'light') { document.body.classList.add('light-mode'); btn.textContent = '🌙 Modo Oscuro'; }
         else { document.body.classList.remove('light-mode'); btn.textContent = '☀️ Cristal Claro'; }
-        localStorage.setItem('catalogo_theme_mode', modo);
+        localStorage.setItem('catalogo_theme_mode', m);
       }
-      btn.addEventListener('click', () => aplicar(document.body.classList.contains('light-mode') ? 'dark' : 'light'));
+      btn.addEventListener('click', () => setModo(document.body.classList.contains('light-mode') ? 'dark' : 'light'));
       document.body.appendChild(btn);
-      aplicar(localStorage.getItem('catalogo_theme_mode') || 'dark');
+      setModo(localStorage.getItem('catalogo_theme_mode') || 'dark');
     }
-    document.querySelectorAll('section, .card, .style-card, div, label, span, p, h1, h2, h3, button').forEach(el => {
+    document.querySelectorAll('section, .card, .style-card, div, h1, h2, h3, label, span, p, button').forEach(el => {
       if (el.closest('[id*="modal"], [class*="modal"]')) return;
       const txt = (el.textContent || '').trim();
       const st = el.getAttribute('style') || '';
-      if (/linear-gradient/i.test(st)) return;
-      if (el.classList.contains('card') || el.classList.contains('style-card') || el.tagName === 'SECTION') el.classList.add('glass-3d-panel');
-      if (/Combinador de Fuentes y Subt/i.test(txt) && el.offsetHeight < 80 && el.parentElement) el.parentElement.classList.add('glass-3d-panel');
-      if ((/^Fuente 1 \(Principal/i.test(txt) || /^Fuente 2 \(Secundaria/i.test(txt)) && el.children.length <= 2) {
-        el.classList.add('texto-oscuro-claro');
-        if (el.parentElement) {
-          el.parentElement.querySelectorAll('select, button, [role="combobox"], [role="button"], div').forEach(sub => {
-            if (sub !== el && !sub.contains(el) && sub.offsetHeight >= 26 && sub.offsetHeight <= 60) sub.classList.add('glass-select-claro');
-          });
-        }
+      if ((el.classList.contains('card') || el.classList.contains('style-card') || el.tagName === 'SECTION') && !/linear-gradient/i.test(st)) el.classList.add('lm-panel');
+      if ((/Escaner de Video de Referencia/i.test(txt) || /Combinador de Fuentes y Subt/i.test(txt)) && el.offsetHeight > 250 && el.offsetWidth < 780) {
+        el.classList.add('lm-panel');
+        if (el.parentElement && el.parentElement.offsetWidth < 800) el.parentElement.classList.add('lm-panel');
       }
-      if (txt.includes('Tamaño') && txt.includes('Interlineado') && txt.includes('Trazo') && el.offsetHeight > 35 && el.offsetHeight < 130) el.classList.add('glass-3d-subbox');
+      if (el.tagName === 'DIV' && el.offsetWidth > 850 && el.offsetHeight > 120 && el.offsetHeight < 360 && /1\.|2\.|3\.|Cómo usar|Paso/i.test(txt)) {
+        el.classList.add('lm-panel');
+        el.querySelectorAll(':scope > div > div').forEach(sub => { if (sub.offsetHeight > 80 && sub.offsetHeight < 280) sub.classList.add('lm-subbox'); });
+      }
+      if ((/ELEGIR VIDEO DE REFERENCIA/i.test(txt) || /ORIENTACIÓN:/i.test(txt) || /Listo para escanear referencia/i.test(txt) || /Fuente 1 \(Principal/i.test(txt) || /O escribe nombres personalizados/i.test(txt)) && el.offsetHeight > 35 && el.offsetHeight < 185 && el.offsetWidth < 740) el.classList.add('lm-subbox');
+      if (txt.includes('Tamaño') && txt.includes('Interlineado') && txt.includes('Trazo') && el.offsetHeight > 35 && el.offsetHeight < 130) el.classList.add('lm-subbox');
+      if ((/^Fuente 1 \(Principal/i.test(txt) || /^Fuente 2 \(Secundaria/i.test(txt)) && el.children.length <= 2 && el.parentElement) {
+        el.parentElement.querySelectorAll('select, button, [role="combobox"], [role="button"], div').forEach(sub => {
+          if (sub !== el && !sub.contains(el) && sub.offsetHeight >= 26 && sub.offsetHeight <= 60) sub.classList.add('lm-select');
+        });
+      }
       const esCopiar = /Copiar a Claude (Code|Chat)/i.test(txt) && el.offsetHeight > 20 && el.offsetHeight < 65 && el.children.length <= 3;
       const esToolFmt = /(Tamaño|Interlineado|Espaciado|Trazo|^B$|^I$|^AA$)/i.test(txt) && el.offsetHeight > 20 && el.offsetHeight < 52 && el.children.length <= 3 && txt.length <= 18;
       if (esCopiar || esToolFmt) {
         const bg = window.getComputedStyle(el).backgroundColor || '';
-        if (!/rgb\(\s*(2|14|37|59|3)\s*,/.test(bg)) el.classList.add('glass-btn-azul');
+        if (!/rgb\(\s*(2|14|37|59|3)\s*,/.test(bg)) el.classList.add('lm-btn-soft');
       }
-      if (/Listo para escanear referencia/i.test(txt) && el.offsetHeight < 160 && el.children.length <= 4) el.classList.add('glass-3d-subbox');
       if (/Vista Previa en Vivo/i.test(txt) && el.offsetHeight < 45) {
-        el.classList.add('texto-oscuro-claro');
-        if (el.nextElementSibling) el.nextElementSibling.classList.add('preview-limpio-sin-cajas');
+        el.classList.add('lm-text');
+        if (el.nextElementSibling) el.nextElementSibling.classList.add('lm-clean-stage');
       }
-      if (/Playfair Display|Impact \+|Montserrat \+|Georgia \+/i.test(txt) && el.offsetHeight >= 55 && el.offsetHeight <= 155 && el.offsetWidth < 220) el.classList.add('preset-limpio-sin-cajas');
-      if (txt.includes('Nueva') && txt.includes('Combinaci') && !txt.includes('Playfair') && el.offsetHeight > 45 && el.offsetHeight < 140 && el.children.length <= 4) el.classList.add('glass-nueva-comb');
-      if ((el.tagName === 'H1' || el.tagName === 'H2' || el.tagName === 'H3' || el.classList.contains('style-num') || el.classList.contains('style-title')) && !el.closest('[style*="linear-gradient"]') && !el.closest('.preview-limpio-sin-cajas') && !el.closest('.preset-limpio-sin-cajas')) el.classList.add('texto-oscuro-claro');
-      if ((el.tagName === 'P' || el.classList.contains('style-desc')) && !el.closest('[style*="linear-gradient"]') && !el.closest('.glass-3d-subbox')) el.classList.add('subtexto-oscuro-claro');
+      if (/Playfair Display|Impact \+|Montserrat \+|Georgia \+/i.test(txt) && el.offsetHeight >= 55 && el.offsetHeight <= 155 && el.offsetWidth < 220) el.classList.add('lm-preset-card');
+      if (txt.includes('Nueva') && txt.includes('Combinaci') && !txt.includes('Playfair') && el.offsetHeight > 45 && el.offsetHeight < 140 && el.children.length <= 4) el.classList.add('lm-nueva-comb');
+      if ((el.tagName === 'H2' || el.classList.contains('section-title')) && el.offsetWidth > 300) el.classList.add('lm-section-heading');
+      if ((el.tagName === 'H1' || el.tagName === 'H3' || el.classList.contains('style-num') || el.classList.contains('style-title')) && !el.closest('[style*="linear-gradient"]') && !el.closest('.lm-clean-stage') && !el.closest('.lm-preset-card')) el.classList.add('lm-text');
+      if ((el.tagName === 'P' || el.classList.contains('style-desc')) && !el.closest('[style*="linear-gradient"]') && !el.closest('.lm-subbox') && !el.closest('.lm-clean-stage')) el.classList.add('lm-subtext');
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initLiquidGlass);
-  else initLiquidGlass();
-  setTimeout(function(){ initLiquidGlass(); 
-    document.querySelectorAll('div, section').forEach(el => {
-      if (el.closest('[id*="modal"], [class*="modal"]')) return;
-      const txt = (el.textContent || '').trim();
-      // Contenedor principal y exterior del Escaner de Video de Referencia
-      if (/Escaner de Video de Referencia/i.test(txt) && el.offsetHeight > 250 && el.offsetWidth < 750) {
-        el.classList.add('escaner-contenedor-blanco');
-        if (el.parentElement && el.parentElement.offsetWidth < 780) {
-          el.parentElement.classList.add('escaner-contenedor-blanco');
-        }
-      }
-      // Cajas oscuras internas del Combinador (Fuente 1/2 y O escribe nombres)
-      if ((/Fuente 1 \(Principal/i.test(txt) || /O escribe nombres personalizados/i.test(txt)) && el.offsetHeight < 175 && el.offsetWidth < 750) {
-        el.classList.add('caja-clara-extra');
-      }
-    });
- 
-    document.querySelectorAll('div, header').forEach(el => {
-      if (el.closest('[id*="modal"], [class*="modal"]')) return;
-      const txt = (el.textContent || '').trim();
-      if (/Escaner de Video de Referencia/i.test(txt) && el.offsetHeight < 90 && el.parentElement) {
-        el.parentElement.classList.add('glass-3d-panel');
-      }
-      if (/Combinador de Fuentes y Subt/i.test(txt) && el.offsetHeight < 85 && el.children.length <= 4) {
-        el.classList.add('header-combinador-coral');
-      }
-      if ((/Fuente 1 \(Principal/i.test(txt) || /O escribe nombres personalizados/i.test(txt)) && el.offsetHeight < 170) {
-        el.classList.add('glass-subbox-3d');
-      }
-    });
- }, 250);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aplicarUI);
+  else aplicarUI();
+  setTimeout(aplicarUI, 250);
 })();
 </script>
 </body>
