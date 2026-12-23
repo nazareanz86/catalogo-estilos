@@ -7607,6 +7607,17 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
 
 
 
-<script id="nav-to-autocaptions">document.addEventListener("click",e=>{if(e.target.closest("#btn-tab-autocaptions")){e.preventDefault();e.stopImmediatePropagation();window.location.href="autocaptions.html";}},true);</script>
+
+<script id="nav-to-autocaptions">
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('button, a');
+  if (btn && /AutoCaptions DaVinci/i.test(btn.textContent || '')) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    window.location.assign('autocaptions.html');
+  }
+}, true);
+</script>
+
 </body>
 </html>
