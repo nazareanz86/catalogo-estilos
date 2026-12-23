@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoCaptions DaVinci Resolve</title><link rel="stylesheet" href="autocaptions.css"></head>
+<body>
+<div class="top-nav"><a href="catalogo.html" class="btn-volver">← Subtítulos HyperFrames</a><button type="button" class="btn-theme" id="btn-theme-ac">☀️ Cristal Claro</button></div>
+<div class="studio-layout">
+  <div class="panel-box">
+    <span class="pill-davinci">BASE EDITABLE DAVINCI · TEXT+ NATIVO</span>
+    <h2>BigDeal Estate · Base Jerárquica</h2>
+    <p class="muted">Estudio 100 % nativo para DaVinci Resolve. Clona capas Text+ editables directamente en tu timeline.</p>
+    <div class="fav-accordion" id="fav-acc">
+      <div class="fav-acc-head" onclick="document.getElementById('fav-acc').classList.toggle('open')"><span id="fav-count-lbl">❤️ FAVORITOS AUTOCAPTIONS (0)</span><span>▼ Ver / Ocultar</span></div>
+      <div class="fav-acc-body" id="fav-acc-body"></div>
+    </div>
+    <label class="fld">GUION / TEXTO EXACTO (OPCIONAL — O TRANSCRIBE A1)</label>
+    <textarea id="inp-guion" rows="2" placeholder="Deja vacío para transcribir automáticamente el audio A1 con whisper-cli..." oninput="updatePrompt()"></textarea>
+    <label class="fld">👁️ VISTA PREVIA DEL PROMPT GENERADO</label>
+    <pre class="prompt-box" id="prompt-out"></pre>
+    <div class="exec-grid">
+      <button type="button" class="btn-exec btn-code" onclick="runCmd('code')">⚡ Abrir Claude Code</button>
+      <button type="button" class="btn-exec btn-chat" onclick="runCmd('chat')">🟠 Abrir Claude Chat</button>
+      <button type="button" class="btn-exec btn-copy" onclick="runCmd('copy')">📋 Copiar a Claude Code</button>
+      <button type="button" class="btn-exec btn-copy" onclick="runCmd('copy')">📋 Copiar a Claude Chat</button>
+    </div>
+  </div>
+  <div class="panel-box">
+    <span class="pill-davinci" id="tpl-counter">CARGANDO PLANTILLAS...</span>
+    <h2>SUBTÍTULOS DAVINCI — PRESETS NATIVOS</h2>
+    <p class="muted">Haz <strong>1 clic en el vídeo</strong> para reproducirlo con sonido y <strong>otro clic</strong> para pausar. Usa ♡ para guardar en favoritos.</p>
+    <div class="controls-grid">
+      <div><label class="fld">1. PALABRA NORMAL (80 %)</label><select id="sel-normal" onchange="updatePrompt()"><option value="#02 · BigDeal Estate (Base Limpia)">#02 · BigDeal Estate (Base Limpia)</option></select></div>
+      <div><label class="fld">2. PALABRA DESTACADA (+15 %)</label><select id="sel-destacada" onchange="updatePrompt()"></select></div>
+      <div><label class="fld">3. MODO DE APLICACIÓN</label><select id="sel-modo" onchange="updatePrompt()"><option value="Modo Énfasis (Solo palabras clave)">Modo Énfasis (Solo palabras clave)</option><option value="Modo Completo (Todo el texto)">Modo Completo (Todo el texto)</option></select></div>
+      <div><label class="fld">4. ORIENTACIÓN Y AUDIO SFX</label><select id="sel-orient" onchange="updatePrompt()"><option value="9:16 Vertical (Reels / Shorts)">9:16 Vertical (Reels / Shorts)</option><option value="16:9 Horizontal (YouTube)">16:9 Horizontal (YouTube)</option></select><label style="display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;font-weight:700;"><input type="checkbox" id="chk-sfx" checked onchange="updatePrompt()"> 🔊 Sonidos SFX (-12 dB)</label></div>
+    </div>
+    <div class="cards-grid" id="cards-grid"></div>
+  </div>
+</div>
+<script>window.TPLS=[{"num": "01", "title": "Template 01", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_01.mp4"}, {"num": "02", "title": "Template 02", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_02.mp4"}, {"num": "03", "title": "Template 03", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_03.mp4"}, {"num": "04", "title": "Template 04", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_04.mp4"}, {"num": "05", "title": "Template 05", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_05.mp4"}, {"num": "06", "title": "Template 06", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_06.mp4"}, {"num": "07", "title": "Template 07", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_07.mp4"}, {"num": "08", "title": "Template 08", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_08.mp4"}, {"num": "09", "title": "Template 09", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_09.mp4"}, {"num": "10", "title": "Template 10", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_10.mp4"}, {"num": "11", "title": "Template 11", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_11.mp4"}, {"num": "12", "title": "Template 12", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_12.mp4"}, {"num": "13", "title": "Template 13", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_13.mp4"}, {"num": "14", "title": "Template 14", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_14.mp4"}];</script>
+<script src="autocaptions.js"></script>
+</body></html>

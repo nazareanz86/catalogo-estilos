@@ -1,0 +1,81 @@
+const GH = 'https://nazzreon286.github.io/catalogo-estilos/previews_captions/';
+const FKEY = 'ac_davinci_favs_v3';
+
+if ((localStorage.getItem('catalogo_theme_mode') || 'dark') === 'light') {
+  document.body.classList.add('light-mode');
+}
+
+const bt = document.getElementById('btn-theme-ac');
+bt.textContent = document.body.classList.contains('light-mode') ? '🌙 Modo Oscuro' : '☀️ Cristal Claro';
+bt.onclick = () => {
+  localStorage.setItem('catalogo_theme_mode', document.body.classList.contains('light-mode') ? 'dark' : 'light');
+  location.reload();
+};
+
+const getF = () => { try { return JSON.parse(localStorage.getItem(FKEY) || '[]'); } catch (e) { return []; } };
+const setF = v => localStorage.setItem(FKEY, JSON.stringify(v));
+
+function renderFavs() {
+  const f = getF();
+  document.getElementById('fav-count-lbl').textContent = `❤️ FAVORITOS AUTOCAPTIONS (${f.length})`;
+  const b = document.getElementById('fav-acc-body');
+  b.innerHTML = f.length
+    ? f.map(x => `<div class="mini-fav" onclick="document.getElementById('tpl-${x.num}')?.scrollIntoView({behavior:'smooth',block:'center'})"><button onclick="event.stopPropagation();toggleFav('${x.num}','')">✕</button><video src="${GH}template_${x.num}.mp4" muted loop autoplay playsinline></video><span>#${x.num}</span></div>`).join('')
+    : '<span class="muted" style="grid-column:1/-1;">Pulsa ♡ en cualquier plantilla para guardarla aquí.</span>';
+}
+
+function toggleFav(n, t) {
+  let f = getF();
+  f = f.some(x => x.num === n) ? f.filter(x => x.num !== n) : [...f, { num: n, title: t }];
+  setF(f);
+  renderCards();
+  renderFavs();
+}
+
+function toggleVid(v) {
+  if (!v.paused && !v.muted) { v.pause(); v.muted = true; }
+  else {
+    document.querySelectorAll('#cards-grid video').forEach(o => { if (o !== v) { o.pause(); o.muted = true; } });
+    v.muted = false; v.volume = 1; v.loop = true; v.play().catch(() => {});
+  }
+}
+
+function setSlot(s, l) {
+  document.getElementById(s === 'normal' ? 'sel-normal' : 'sel-destacada').value = l;
+  updatePrompt();
+}
+
+function renderCards() {
+  const f = getF();
+  document.getElementById('tpl-counter').textContent = `${window.TPLS.length} PLANTILLAS NATIVAS DAVINCI CARGADAS`;
+  document.getElementById('cards-grid').innerHTML = window.TPLS.map(t => {
+    const lk = f.some(x => x.num === t.num), lbl = `#${t.num} · ${t.title}`;
+    return `<div class="tpl-card" id="tpl-${t.num}"><div class="vid-wrap" onclick="toggleVid(this.querySelector('video'))"><video src="${GH}${t.file}" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='./previews_captions/${t.file}';}" preload="metadata" loop playsinline></video><span class="badge-num">#${t.num}</span><button class="btn-heart ${lk ? 'liked' : ''}" onclick="event.stopPropagation();toggleFav('${t.num}','${t.title.replace(/'/g, '')}')">${lk ? '♥' : '♡'}</button></div><div class="tpl-body"><div class="tpl-title">${t.title}</div><div class="muted">${t.desc}</div><div class="tpl-btns"><button class="btn-slot" onclick="setSlot('normal','${lbl.replace(/'/g, '')}')">Palabra Normal</button><button class="btn-slot" onclick="setSlot('destacada','${lbl.replace(/'/g, '')}')">Destacada +15%</button></div></div></div>`;
+  }).join('');
+}
+
+function updatePrompt() {
+  const n = document.getElementById('sel-normal').value;
+  const d = document.getElementById('sel-destacada').value;
+  const m = document.getElementById('sel-modo').value;
+  const o = document.getElementById('sel-orient').value;
+  const s = document.getElementById('chk-sfx').checked;
+  const g = document.getElementById('inp-guion').value.trim();
+  document.getElementById('prompt-out').textContent = `Aplica AutoCaptions nativos en mi timeline activo de DaVinci Resolve (~/Documents/catalogo-estilos/davinci_captions_index.json):\n- Base Editable: #02 BigDeal Estate (Text+ nativo)\n- Palabra Normal (80%): ${n}\n- Palabra Destacada (+15% · 3 capas): ${d}\n- Modo: ${m}\n- Orientación: ${o}\n- Guion: ${g || 'Transcribir automáticamente pista A1 con whisper-cli'}\n- Audio SFX: ${s ? 'Activado (/Volumes/Generadores/Generadores/Sonidos/SFX/Sonidos para textos/ en A2/A3 a -12 dB sin tocar A1)' : 'Desactivado'}`;
+}
+
+function runCmd(md) {
+  const txt = document.getElementById('prompt-out').textContent;
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+  if (md === 'code') fetch('/run-claude-code', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt: txt }) }).catch(() => {});
+  alert('✅ Instrucción lista y copiada.');
+}
+
+window.TPLS.forEach(t => {
+  const l = `#${t.num} · ${t.title}`;
+  document.getElementById('sel-normal').add(new Option(l, l));
+  document.getElementById('sel-destacada').add(new Option(l, l));
+});
+renderCards();
+renderFavs();
+updatePrompt();
