@@ -6581,6 +6581,21 @@ body.light-mode .lm-subtext { color: #475569 !important; }
         inp.style.setProperty('-webkit-text-fill-color', '#0f172a', 'important');
         inp.style.setProperty('border', '1px solid #cbd5e1', 'important');
       });
+      card.querySelectorAll('button, label').forEach(btn => {
+        const btxt = (btn.textContent || '').trim();
+        if (/Copiar a Claude (Code|Chat)|Fondo Transparente/i.test(btxt)) {
+          btn.style.setProperty('background', '#e0ecff', 'important');
+          btn.style.setProperty('background-image', 'none', 'important');
+          btn.style.setProperty('color', '#1e3a8a', 'important');
+          btn.style.setProperty('-webkit-text-fill-color', '#1e3a8a', 'important');
+          btn.style.setProperty('border', '1px solid #bfd6ff', 'important');
+          btn.style.setProperty('border-radius', '10px', 'important');
+          btn.querySelectorAll('*').forEach(c => {
+            c.style.setProperty('color', '#1e3a8a', 'important');
+            c.style.setProperty('-webkit-text-fill-color', '#1e3a8a', 'important');
+          });
+        }
+      });
     }
   }
 
