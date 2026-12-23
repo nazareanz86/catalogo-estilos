@@ -5768,5 +5768,59 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 })();
 </script>
 
+
+<script id="fix-barra-formato-clara">
+(function() {
+  function aclararBarraYBotones() {
+    const esLight = document.body.classList.contains('light-mode');
+    document.querySelectorAll('div, button').forEach(el => {
+      if (el.closest('[id*="modal"], [class*="modal"]')) return;
+      const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+
+      // 1. Contenedor de la barra (B I AA Tamaño Interlineado Espaciado Trazo)
+      if (txt.includes('Tamaño') && txt.includes('Interlineado') && txt.includes('Trazo') && el.offsetHeight >= 36 && el.offsetHeight <= 145 && el.offsetWidth <= 740) {
+        if (esLight) {
+          el.style.setProperty('background', '#eef3fb', 'important');
+          el.style.setProperty('background-color', '#eef3fb', 'important');
+          el.style.setProperty('border', '1px solid #cbd5e1', 'important');
+          el.style.setProperty('border-radius', '12px', 'important');
+        } else {
+          el.style.removeProperty('background');
+          el.style.removeProperty('background-color');
+          el.style.removeProperty('border');
+          el.style.removeProperty('border-radius');
+        }
+      }
+
+      // 2. Los 4 botones de formato con emoji (Tamaño, Interlineado, Espaciado, Trazo)
+      if (/(Tamaño|Interlineado|Espaciado|Trazo)/i.test(txt) && el.offsetHeight >= 22 && el.offsetHeight <= 52 && txt.length <= 20 && el.children.length <= 3) {
+        if (esLight) {
+          el.style.setProperty('background', '#e0ecff', 'important');
+          el.style.setProperty('background-color', '#e0ecff', 'important');
+          el.style.setProperty('color', '#1e3a8a', 'important');
+          el.style.setProperty('-webkit-text-fill-color', '#1e3a8a', 'important');
+          el.style.setProperty('border', '1px solid #bfd6ff', 'important');
+          el.style.setProperty('border-radius', '9px', 'important');
+        } else {
+          el.style.removeProperty('background');
+          el.style.removeProperty('background-color');
+          el.style.removeProperty('color');
+          el.style.removeProperty('-webkit-text-fill-color');
+          el.style.removeProperty('border');
+          el.style.removeProperty('border-radius');
+        }
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aclararBarraYBotones);
+  else aclararBarraYBotones();
+  setTimeout(aclararBarraYBotones, 250);
+  setTimeout(aclararBarraYBotones, 600);
+  document.addEventListener('click', e => {
+    if (e.target && e.target.id === 'theme-toggle-btn') setTimeout(aclararBarraYBotones, 20);
+  });
+})();
+</script>
+
 </body>
 </html>
