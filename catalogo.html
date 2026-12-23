@@ -5283,13 +5283,32 @@ body.light-mode .header-combinador-coral * {
 
 
 
-/* 1. Devolver fondo blanco/cristal claro limpio al contenedor exterior e interior del Escaner */
-body.light-mode .escaner-contenedor-blanco,
-body.light-mode .escaner-contenedor-blanco > div {
-  background: linear-gradient(155deg, rgba(255,255,255,0.88) 0%, rgba(244,247,252,0.78) 100%) !important;
-  background-color: #f4f7fc !important;
-  border-color: rgba(255,255,255,0.92) !important;
+/* 1. Contenedor principal del Escaner con esquinas redondeadas y cristal suave */
+body.light-mode .escaner-contenedor-blanco {
+  background: linear-gradient(155deg, rgba(255,255,255,0.84) 0%, rgba(244,247,252,0.72) 100%) !important;
+  backdrop-filter: blur(22px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+  border: 1px solid rgba(255,255,255,0.95) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 16px 36px rgba(15,23,42,0.10), inset 0 1.5px 1px #ffffff !important;
   color: #0f172a !important;
+  overflow: hidden !important;
+}
+
+/* 2. Sub-bloques interiores con tono gris-azulado suave (#e6ecf5) y bordes redondeados (12px) para diferenciar espacios */
+body.light-mode .escaner-contenedor-blanco > div {
+  background: rgba(230, 236, 245, 0.78) !important;
+  border: 1px solid rgba(203, 213, 225, 0.85) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.8) !important;
+  color: #0f172a !important;
+}
+
+/* El contenedor de los 4 botones inferiores (Abrir/Copiar Claude) queda transparente para no duplicar caja */
+body.light-mode .escaner-contenedor-blanco > div:last-child {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 body.light-mode .escaner-contenedor-blanco label,
 body.light-mode .escaner-contenedor-blanco span,
