@@ -5616,6 +5616,23 @@ body.light-mode .lm-subtext { color: #475569 !important; }
     color: #1e293b !important;
     -webkit-text-fill-color: #1e293b !important;
   }
+  /* Input file ("No se ha seleccionado ningun archivo") con letra oscura legible */
+  body.light-mode input[type="file"],
+  body.light-mode input[type="file"] + *,
+  body.light-mode .lm-panel:has(input[type="file"]) input[type="file"] {
+    color: #1e293b !important;
+    -webkit-text-fill-color: #1e293b !important;
+  }
+  /* Boton rojo ("Quitar video") en rojo nitido con letra blanca */
+  body.light-mode .lm-panel:has(input[type="file"]) button[style*="239, 68, 68"],
+  body.light-mode .lm-panel:has(input[type="file"]) button[style*="#ef4444"],
+  body.light-mode .lm-panel:has(input[type="file"]) button[style*="rgba(239"] {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+    border: 1px solid #dc2626 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    opacity: 1 !important;
+  }
   body.light-mode .sin-contorno-fuentes > div {
     background: transparent !important;
     background-color: transparent !important;
