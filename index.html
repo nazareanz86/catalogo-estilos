@@ -6447,5 +6447,46 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 })();
 </script>
 
+
+<style id="fix-clics-tarjetas-claro">
+  /* En Modo Claro, evitar que capas decorativas bloqueen clics sobre las tarjetas */
+  body.light-mode .lm-panel::before,
+  body.light-mode .lm-panel::after,
+  body.light-mode .glass-3d-panel::before,
+  body.light-mode .glass-3d-panel::after {
+    pointer-events: none !important;
+  }
+  body.light-mode .card,
+  body.light-mode .style-card,
+  body.light-mode [onclick] {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+  }
+</style>
+<script id="fix-clics-tarjetas-claro-js">
+(function() {
+  // Delegación de respaldo SOLO en Modo Claro por si algún hijo de la tarjeta absorbe el clic
+  document.addEventListener('click', function(e) {
+    if (!document.body.classList.contains('light-mode')) return;
+    if (e.target.closest('button, a, input, select, textarea, [id*="modal"]')) return;
+
+    const card = e.target.closest('.card, .style-card, [onclick]');
+    if (card && typeof card.onclick === 'function' && e.target !== card) {
+      // Si el clic fue en un hijo interno que no disparó el onclick padre, asegurar su ejecución
+      setTimeout(() => {
+        const ids = ['modal-sub', 'prompt-modal', 'modal-preview', 'modal-preview-modo'];
+        const algunoAbierto = ids.some(id => {
+          const m = document.getElementById(id);
+          return m && m.style.display && m.style.display !== 'none';
+        });
+        if (!algunoAbierto) {
+          try { card.onclick.call(card, e); } catch (err) {}
+        }
+      }, 20);
+    }
+  }, false);
+})();
+</script>
+
 </body>
 </html>
