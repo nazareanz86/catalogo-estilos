@@ -7390,50 +7390,6 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
 
 
 
-<script id="mover-btn-ac-header">
-(function() {
-  function ubicarBotonEnHeaderSubtitulos() {
-    const btnAC = document.getElementById('btn-tab-autocaptions');
-    if (!btnAC) return;
-
-    // Localizar el boton azul "+ Añadir estilo de subtítulos"
-    const btnAdd = Array.from(document.querySelectorAll('button')).find(b =>
-      /Añadir estilo de subt[ií]tulos/i.test(b.textContent || '')
-    );
-
-    if (btnAdd && btnAdd.parentElement) {
-      // Crear contenedor flex en linea para poner "🎙️ AutoCaptions DaVinci →" justo a la izquierda de "+ Añadir estilo de subtítulos"
-      let group = document.getElementById('subtitulos-header-btn-group');
-      if (!group) {
-        group = document.createElement('div');
-        group.id = 'subtitulos-header-btn-group';
-        group.style.cssText = 'display:inline-flex; flex-wrap:wrap; align-items:center; gap:10px;';
-        btnAdd.parentElement.insertBefore(group, btnAdd);
-        group.appendChild(btnAdd);
-      }
-      if (btnAC.parentElement !== group) {
-        const oldWrapper = btnAC.parentElement;
-        btnAC.textContent = '🎙️ AutoCaptions DaVinci →';
-        btnAC.style.setProperty('padding', '10px 18px', 'important');
-        btnAC.style.setProperty('font-size', '13.5px', 'important');
-        btnAC.style.setProperty('border-radius', '10px', 'important');
-        group.insertBefore(btnAC, btnAdd);
-        // Ocultar la barra intermedia vacia donde estaba antes
-        if (oldWrapper && oldWrapper.children.length === 0) {
-          oldWrapper.style.setProperty('display', 'none', 'important');
-        }
-      }
-    }
-  }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ubicarBotonEnHeaderSubtitulos);
-  else ubicarBotonEnHeaderSubtitulos();
-  setTimeout(ubicarBotonEnHeaderSubtitulos, 200);
-  setTimeout(ubicarBotonEnHeaderSubtitulos, 600);
-})();
-</script>
-
-
 <style id="fix-boton-alterno-azul-naranja">
   /* Nunca mostrar el boton viejo centrado #btn-tab-hyperframes */
   #btn-tab-hyperframes {
@@ -7535,6 +7491,55 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', quitarBtnAdd);
   else quitarBtnAdd();
   setTimeout(quitarBtnAdd, 200);
+})();
+</script>
+
+
+<script id="mover-btn-ac-header">
+(function() {
+  function ponerBotonNaranjaDerecha() {
+    const btnAC = document.getElementById('btn-tab-autocaptions');
+    if (!btnAC) return;
+
+    // Buscar el encabezado "SUBTÍTULOS HYPERFRAMES Y DAVINCI" y su caja padre
+    const heading = Array.from(document.querySelectorAll('h2, h3, div')).find(el =>
+      el.children.length === 0 && /SUBT[IÍ]TULOS HYPERFRAMES Y DAVINCI/i.test(el.textContent || '')
+    );
+    if (!heading) return;
+
+    // Subir a la fila del encabezado (donde estaba "+ Añadir estilo de subtítulos")
+    let headerRow = heading.parentElement;
+    while (headerRow && headerRow.parentElement && !headerRow.parentElement.querySelector('.card, .style-card, [onclick]')) {
+      headerRow = headerRow.parentElement;
+    }
+    if (!headerRow) headerRow = heading.parentElement;
+
+    headerRow.style.setProperty('display', 'flex', 'important');
+    headerRow.style.setProperty('flex-wrap', 'wrap', 'important');
+    headerRow.style.setProperty('justify-content', 'space-between', 'important');
+    headerRow.style.setProperty('align-items', 'center', 'important');
+    headerRow.style.setProperty('width', '100%', 'important');
+    headerRow.style.setProperty('gap', '12px', 'important');
+
+    const oldParent = btnAC.parentElement;
+    btnAC.textContent = '🎙️ AutoCaptions DaVinci →';
+    btnAC.style.setProperty('margin-left', 'auto', 'important');
+    btnAC.style.setProperty('padding', '10px 20px', 'important');
+    btnAC.style.setProperty('font-size', '13.5px', 'important');
+    btnAC.style.setProperty('border-radius', '11px', 'important');
+
+    if (btnAC.parentElement !== headerRow) {
+      headerRow.appendChild(btnAC);
+    }
+    if (oldParent && oldParent !== headerRow && oldParent.children.length === 0) {
+      oldParent.style.setProperty('display', 'none', 'important');
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ponerBotonNaranjaDerecha);
+  else ponerBotonNaranjaDerecha();
+  setTimeout(ponerBotonNaranjaDerecha, 200);
+  setTimeout(ponerBotonNaranjaDerecha, 600);
 })();
 </script>
 
