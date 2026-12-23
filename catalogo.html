@@ -6598,11 +6598,14 @@ body.light-mode .lm-subtext { color: #475569 !important; }
       }, true);
     }
 
-    // 2. Configurar modales (scroll interno fluido + cierre en X y clic fuera)
+    // 2. Mover modales como hijos directos de document.body para escapar del stacking context de backdrop-filter
     IDS.forEach(id => {
       const m = document.getElementById(id);
       if (!m || m.dataset.modalFixOk) return;
       m.dataset.modalFixOk = '1';
+      if (m.parentElement !== document.body) {
+        document.body.appendChild(m);
+      }
 
       m.style.setProperty('overflow-y', 'auto', 'important');
       m.style.setProperty('overscroll-behavior', 'contain', 'important');
