@@ -7602,5 +7602,50 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
   }
 </style>
 
+
+<script id="filtrar-solo-editables-davinci">
+(function() {
+  function dejarSoloEditablesDaVinci() {
+    const ta = document.getElementById('tab-autocaptions');
+    const ms = document.getElementById('modal-sub');
+
+    // 1. En AutoCaptions, ocultar cualquier tarjeta o opcion de Kelsie y Subtitulos Virales Dinamicos (HyperFrames)
+    [ta, ms].forEach(root => {
+      if (!root) return;
+      root.querySelectorAll('option').forEach(opt => {
+        if (/kelsie|virales din[aá]micos/i.test(opt.textContent || '')) {
+          opt.remove();
+        }
+      });
+      root.querySelectorAll('div, article, label').forEach(card => {
+        if (card.contains(ta)) return;
+        const txt = card.textContent || '';
+        if (/Subt[ií]tulos Virales Kelsie|Subt[ií]tulos Virales Din[aá]micos/i.test(txt) && card.offsetWidth < 460 && card.offsetHeight < 420) {
+          card.style.setProperty('display', 'none', 'important');
+        }
+      });
+    });
+
+    // 2. Si el modal izquierdo abrio con Kelsie o Virales Dinamicos al entrar a AutoCaptions, cambiarlo automatico a BigDeal Estate (Base Editable DaVinci)
+    if (document.body.classList.contains('en-autocaptions') && ms) {
+      const hTitle = Array.from(ms.querySelectorAll('h2, h3, div')).find(el =>
+        el.children.length === 0 && /Kelsie|Virales Din[aá]micos/i.test(el.textContent || '')
+      );
+      if (hTitle) {
+        const cardBigDeal = Array.from(document.querySelectorAll('div, article')).find(c =>
+          !c.closest('#modal-sub') && /BigDeal Estate/i.test(c.textContent || '') && c.offsetWidth < 460
+        );
+        if (cardBigDeal) cardBigDeal.click();
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', dejarSoloEditablesDaVinci);
+  else dejarSoloEditablesDaVinci();
+  setTimeout(dejarSoloEditablesDaVinci, 200);
+  document.addEventListener('click', () => setTimeout(dejarSoloEditablesDaVinci, 30), true);
+})();
+</script>
+
 </body>
 </html>
