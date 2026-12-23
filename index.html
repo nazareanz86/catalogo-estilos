@@ -6842,23 +6842,34 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 </script>
 
 
+
 <style id="fix-stack-autocaptions">
-  /* Apilar las dos columnas de #tab-autocaptions en 1 sola columna ancha y perfectamente alineada */
-  #tab-autocaptions.ac-visible,
-  #tab-autocaptions.ac-visible > div {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 18px !important;
+  /* Alinear las 2 columnas de #tab-autocaptions con la misma altura superior/inferior y gap limpio */
+  #tab-autocaptions.ac-visible {
+    display: block !important;
     width: 100% !important;
-    max-width: 100% !important;
+    max-width: 1360px !important;
+    margin: 20px auto 0 auto !important;
+    padding: 0 12px !important;
+    box-sizing: border-box !important;
+  }
+  #tab-autocaptions.ac-visible > div {
+    display: grid !important;
+    grid-template-columns: 350px minmax(0, 1fr) !important;
+    align-items: stretch !important;
+    gap: 20px !important;
+    width: 100% !important;
     box-sizing: border-box !important;
   }
   #tab-autocaptions.ac-visible > div > div {
-    width: 100% !important;
-    max-width: 100% !important;
-    position: static !important;
+    margin: 0 !important;
+    height: auto !important;
     box-sizing: border-box !important;
+  }
+  @media (max-width: 960px) {
+    #tab-autocaptions.ac-visible > div {
+      grid-template-columns: 1fr !important;
+    }
   }
 </style>
 
