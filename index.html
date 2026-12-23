@@ -7139,5 +7139,78 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 })();
 </script>
 
+
+<style id="fix-circulo-azul-corazon">
+  .corazon-circulo-azul {
+    border: 1.5px solid #38bdf8 !important;
+    background: rgba(56, 189, 248, 0.14) !important;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.25) !important;
+    border-radius: 999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .corazon-circulo-azul.is-liked {
+    border-color: #f43f5e !important;
+    background: rgba(244, 63, 94, 0.18) !important;
+    box-shadow: 0 0 12px rgba(244, 63, 94, 0.35) !important;
+  }
+  #ac-favoritos-bar {
+    background: rgba(14, 165, 233, 0.10) !important;
+    border: 1px solid rgba(56, 189, 248, 0.40) !important;
+    border-radius: 12px !important;
+    padding: 10px 14px !important;
+    margin: 12px 0 16px 0 !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #ac-favoritos-bar .ac-fav-title {
+    color: #38bdf8 !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+  }
+  #ac-favoritos-bar .ac-fav-chip {
+    background: rgba(15, 23, 42, 0.9) !important;
+    border: 1px solid #38bdf8 !important;
+    color: #f8fafc !important;
+  }
+  body.light-mode #ac-favoritos-bar {
+    background: #e0f2fe !important;
+    border-color: #7dd3fc !important;
+  }
+  body.light-mode #ac-favoritos-bar .ac-fav-title {
+    color: #0369a1 !important;
+  }
+  body.light-mode #ac-favoritos-bar .ac-fav-chip {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #38bdf8 !important;
+  }
+</style>
+<script id="fix-circulo-azul-corazon-js">
+(function() {
+  function estilizarCirculosAzules() {
+    document.querySelectorAll('button, span').forEach(el => {
+      if (el.children.length > 0) return;
+      const t = (el.textContent || '').trim();
+      if (t === '♡' || t === '♥') {
+        const target = (el.parentElement && el.parentElement.tagName === 'BUTTON') ? el.parentElement : el;
+        target.classList.add('corazon-circulo-azul');
+        target.classList.toggle('is-liked', t === '♥');
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', estilizarCirculosAzules);
+  else estilizarCirculosAzules();
+  setTimeout(estilizarCirculosAzules, 250);
+  setTimeout(estilizarCirculosAzules, 650);
+  document.addEventListener('click', () => setTimeout(estilizarCirculosAzules, 40), true);
+})();
+</script>
+
 </body>
 </html>
