@@ -5947,5 +5947,88 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 })();
 </script>
 
+
+<style id="fix-seccion-subtitulos-claro">
+  /* 1. Contenedor de la seccion Subtitulos para Video en degradado claro suave en Modo Claro */
+  body.light-mode .seccion-subtitulos-clara {
+    background: linear-gradient(155deg, rgba(248, 250, 253, 0.94) 0%, rgba(226, 236, 249, 0.86) 100%) !important;
+    background-color: #eef3fa !important;
+    border: 1px solid rgba(255, 255, 255, 0.95) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.07), inset 0 1px 0 #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  /* 2. Tarjetas de estilos (#0, #01, #02, etc.) en degradado claro con letras oscuras en Modo Claro */
+  body.light-mode .tarjeta-estilo-clara {
+    background: linear-gradient(180deg, #ffffff 0%, #e9eff8 100%) !important;
+    background-color: #f4f7fc !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06) !important;
+    color: #0f172a !important;
+  }
+  body.light-mode .tarjeta-estilo-clara .cuerpo-tarjeta-claro,
+  body.light-mode .tarjeta-estilo-clara > div:last-child {
+    background: linear-gradient(180deg, #ffffff 0%, #e9eff8 100%) !important;
+    color: #0f172a !important;
+  }
+  body.light-mode .tarjeta-estilo-clara h3,
+  body.light-mode .tarjeta-estilo-clara h4,
+  body.light-mode .tarjeta-estilo-clara strong,
+  body.light-mode .tarjeta-estilo-clara .titulo-tarjeta-claro {
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+  }
+  body.light-mode .tarjeta-estilo-clara p,
+  body.light-mode .tarjeta-estilo-clara .desc-tarjeta-claro {
+    color: #334155 !important;
+    -webkit-text-fill-color: #334155 !important;
+  }
+</style>
+<script id="fix-seccion-subtitulos-claro-js">
+(function() {
+  function aclararSeccionSubtitulos() {
+    const esLight = document.body.classList.contains('light-mode');
+    document.querySelectorAll('section, div').forEach(el => {
+      if (el.closest('[id*="modal"], [class*="modal"]')) return;
+      const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+
+      // 1. Seccion completa de Subtitulos para Video (DaVinci Resolve)
+      if (/SUBT[IÍ]TULOS PARA V[IÍ]DEO/i.test(txt) && /Subtítulos Virales Kelsie/i.test(txt) && el.offsetHeight > 250 && el.offsetWidth > 600) {
+        el.classList.add('seccion-subtitulos-clara');
+        if (esLight) {
+          el.style.setProperty('background', 'linear-gradient(155deg, rgba(248, 250, 253, 0.94) 0%, rgba(226, 236, 249, 0.86) 100%)', 'important');
+          el.style.setProperty('border-radius', '18px', 'important');
+          el.style.setProperty('border', '1px solid rgba(255, 255, 255, 0.95)', 'important');
+        } else {
+          el.style.removeProperty('background');
+          el.style.removeProperty('border-radius');
+          el.style.removeProperty('border');
+        }
+      }
+
+      // 2. Cada tarjeta individual de estilo (#0, #01, #02, etc.)
+      if (/^#(0|01|02|03|04|05|06|07|08|09|10|11|12)\b/.test(txt) && el.offsetHeight >= 220 && el.offsetHeight <= 480 && el.offsetWidth >= 180 && el.offsetWidth <= 420) {
+        el.classList.add('tarjeta-estilo-clara');
+        if (esLight) {
+          el.style.setProperty('background', 'linear-gradient(180deg, #ffffff 0%, #e9eff8 100%)', 'important');
+          el.style.setProperty('border', '1px solid #cbd5e1', 'important');
+        } else {
+          el.style.removeProperty('background');
+          el.style.removeProperty('border');
+        }
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aclararSeccionSubtitulos);
+  else aclararSeccionSubtitulos();
+  setTimeout(aclararSeccionSubtitulos, 250);
+  setTimeout(aclararSeccionSubtitulos, 600);
+  document.addEventListener('click', e => {
+    if (e.target && e.target.id === 'theme-toggle-btn') setTimeout(aclararSeccionSubtitulos, 20);
+  });
+})();
+</script>
+
 </body>
 </html>
