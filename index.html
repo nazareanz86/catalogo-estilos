@@ -7522,7 +7522,9 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
     if (!textCol) {
       textCol = document.createElement('div');
       textCol.id = 'subtitulos-title-col';
-      textCol.style.cssText = 'display:flex; flex-direction:column; gap:4px; align-items:flex-start;';
+      textCol.style.cssText = 'display:flex; flex-direction:column; gap:4px; align-items:flex-start; text-align:left; margin-right:auto;';
+      heading.style.setProperty('text-align', 'left', 'important');
+      if (subdesc) subdesc.style.setProperty('text-align', 'left', 'important');
       headerRow.insertBefore(textCol, headerRow.firstChild);
     }
     if (heading.parentElement !== textCol) textCol.appendChild(heading);
