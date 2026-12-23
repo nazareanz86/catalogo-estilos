@@ -20,7 +20,7 @@ function renderFavs() {
   document.getElementById('fav-count-lbl').textContent = `❤️ FAVORITOS AUTOCAPTIONS (${f.length})`;
   const b = document.getElementById('fav-acc-body');
   b.innerHTML = f.length
-    ? f.map(x => `<div class="mini-fav" onclick="document.getElementById('tpl-${x.num}')?.scrollIntoView({behavior:'smooth',block:'center'})"><button onclick="event.stopPropagation();toggleFav('${x.num}','')">✕</button><video src="${GH}template_${x.num}.mp4" muted loop autoplay playsinline></video><span>#${x.num}</span></div>`).join('')
+    ? f.map(x => `<div class="mini-fav" onclick="document.getElementById('tpl-${x.num}')?.scrollIntoView({behavior:'smooth',block:'center'})"><button onclick="event.stopPropagation();toggleFav('${x.num}','')">✕</button><video src="${GH}template_${x.num}.mp4#t=1.2" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='./previews_captions/template_${x.num}.mp4#t=1.2';}" preload="metadata" muted loop playsinline></video><span>#${x.num}</span></div>`).join('')
     : '<span class="muted" style="grid-column:1/-1;">Pulsa ♡ en cualquier plantilla para guardarla aquí.</span>';
 }
 
