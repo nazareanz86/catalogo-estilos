@@ -6428,5 +6428,28 @@ body.light-mode .lm-subtext { color: #475569 !important; }
   }
 </style>
 
+
+<style id="fix-modal-layer-claro">
+  /* 1. Asegurar que todos los modales floten SIEMPRE por encima de las tarjetas Liquid Glass en Modo Claro */
+  body.light-mode #modal-sub,
+  body.light-mode #prompt-modal,
+  body.light-mode #modal-preview,
+  body.light-mode #modal-preview-modo {
+    z-index: 2147483646 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  /* 2. Garantizar que las tarjetas y sus hijos reciban el clic limpio en Modo Claro */
+  body.light-mode .card,
+  body.light-mode .style-card,
+  body.light-mode [onclick] {
+    position: relative;
+    z-index: 2 !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+  }
+</style>
+
 </body>
 </html>
