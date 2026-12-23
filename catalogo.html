@@ -7087,7 +7087,14 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
   function renderAC(){
     const ta=document.getElementById('tab-autocaptions');if(!ta)return;
     let box=document.getElementById('ac-favoritos-section');
-    if(!box){box=document.createElement('div');box.id='ac-favoritos-section';ta.insertBefore(box,ta.firstChild);}
+    if(!box){box=document.createElement('div');box.id='ac-favoritos-section';}
+    const ms=document.getElementById('modal-sub');
+    const promptLbl=ms?Array.from(ms.querySelectorAll('div,span,p,label,h3,h4')).find(el=>el.children.length<=1&&/Vista previa del Prompt generado/i.test(el.textContent||'')):null;
+    if(promptLbl&&promptLbl.parentElement&&box.parentElement!==promptLbl.parentElement){
+      promptLbl.parentElement.insertBefore(box,promptLbl);
+    }else if(!box.parentElement){
+      ta.insertBefore(box,ta.firstChild);
+    }
     const favs=load(), abierto=box.classList.contains('is-open');
     ta.querySelectorAll('div').forEach(card=>{
       if(!card.querySelector('video')||card.closest('#ac-favoritos-section'))return;
@@ -7131,5 +7138,39 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
   setTimeout(refresh,200);setTimeout(refresh,600);
 })();
 </script>
+
+<style id="fix-nivelar-ambas-columnas-ac">
+  /* Bajar de forma pareja tanto el panel izquierdo como el derecho en AutoCaptions */
+  #modal-sub {
+    padding-top: 48px !important;
+    align-items: flex-start !important;
+  }
+  #modal-sub > div {
+    margin-top: 0 !important;
+  }
+  #tab-autocaptions.ac-visible {
+    padding-top: 42px !important;
+    margin-top: 0 !important;
+  }
+  /* Estilo limpio del acordeón retráctil en la columna izquierda */
+  #ac-favoritos-section {
+    margin: 12px 0 14px 0 !important;
+    background: rgba(15, 23, 42, 0.94) !important;
+    border: 1.5px solid #38bdf8 !important;
+    border-radius: 12px !important;
+    z-index: 50 !important;
+    position: relative !important;
+  }
+  #ac-favoritos-section .ac-fav-body {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)) !important;
+    gap: 8px !important;
+    max-height: 260px !important;
+    overflow-y: auto !important;
+  }
+  #ac-favoritos-section .ac-mini-card video {
+    height: 64px !important;
+  }
+</style>
+
 </body>
 </html>
