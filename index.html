@@ -5238,6 +5238,49 @@ body.light-mode .subtexto-oscuro-claro { color: #334155 !important; }
   gap: 3px !important; overflow: hidden !important; border: 1px solid rgba(255,255,255,0.38) !important;
   box-shadow: 0 8px 18px rgba(15,23,42,0.16), inset 0 1px 0 rgba(255,255,255,0.45) !important;
 }
+
+
+/* 1. Forzar cristal 3D claro sobre cajas con estilos inline oscuros dentro de las tarjetas */
+body.light-mode .glass-3d-panel,
+body.light-mode .glass-3d-panel > div:not([style*="linear-gradient"]):not(.preview-limpio-sin-cajas),
+body.light-mode .glass-subbox-3d {
+  background: linear-gradient(155deg, rgba(255,255,255,0.72) 0%, rgba(241,245,252,0.52) 100%) !important;
+  background-color: rgba(255,255,255,0.62) !important;
+  backdrop-filter: blur(22px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+  border-color: rgba(255,255,255,0.85) !important;
+  color: #0f172a !important;
+}
+
+/* 2. Inputs de texto en cristal blanco nítido */
+body.light-mode input[type="text"],
+body.light-mode input[type="number"],
+body.light-mode input[type="file"],
+body.light-mode textarea {
+  background: rgba(255,255,255,0.86) !important;
+  background-color: rgba(255,255,255,0.86) !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(255,255,255,0.95) !important;
+  box-shadow: 0 2px 6px rgba(15,23,42,0.05), inset 0 1px 0 #ffffff !important;
+}
+
+/* 3. Cabecera del Combinador de Fuentes conserva su degradado coral con texto blanco */
+body.light-mode .header-combinador-coral {
+  background: linear-gradient(135deg, #f43f5e 0%, #fb7185 50%, #f97316 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 20px rgba(244,63,94,0.22), inset 0 1px 0 rgba(255,255,255,0.45) !important;
+}
+body.light-mode .header-combinador-coral * {
+  color: #ffffff !important;
+}
+
+/* 4. Ajustar escala y padding de las 4 tarjetas de Plantillas predefinidas para que no se corte ni Viral ni FUTURO */
+.preset-limpio-sin-cajas {
+  min-height: 104px !important;
+  padding: 22px 6px 8px 6px !important;
+  font-size: 11px !important;
+}
+
 </style>
 <script id="theme-claro-oscuro-js">
 (function() {
@@ -5289,7 +5332,21 @@ body.light-mode .subtexto-oscuro-claro { color: #334155 !important; }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initLiquidGlass);
   else initLiquidGlass();
-  setTimeout(initLiquidGlass, 250);
+  setTimeout(function(){ initLiquidGlass(); 
+    document.querySelectorAll('div, header').forEach(el => {
+      if (el.closest('[id*="modal"], [class*="modal"]')) return;
+      const txt = (el.textContent || '').trim();
+      if (/Escaner de Video de Referencia/i.test(txt) && el.offsetHeight < 90 && el.parentElement) {
+        el.parentElement.classList.add('glass-3d-panel');
+      }
+      if (/Combinador de Fuentes y Subt/i.test(txt) && el.offsetHeight < 85 && el.children.length <= 4) {
+        el.classList.add('header-combinador-coral');
+      }
+      if ((/Fuente 1 \(Principal/i.test(txt) || /O escribe nombres personalizados/i.test(txt)) && el.offsetHeight < 170) {
+        el.classList.add('glass-subbox-3d');
+      }
+    });
+ }, 250);
 })();
 </script>
 </body>
