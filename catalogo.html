@@ -3729,11 +3729,368 @@ document.addEventListener("click", function(e) {
 
 
 <div id="tab-autocaptions" style="display:none;max-width:1280px;margin:20px auto;padding:22px;border-radius:16px;background:#0b1120;border:1px solid #1e293b;">
-  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
-    <div id="tab-autocaptions-header" style="min-width:0;">
-      <h2 style="padding:20px 24px;margin:0;color:#f8fafc;font-size:15px;letter-spacing:1px;">AUTO CAPTIONS DA VINCI — PREVIEWS</h2>
-      <p id="tab-autocaptions-contador" style="margin:4px 0 0;font-size:12px;color:#94a3b8;">14 plantillas cargadas · Desliza para ver más</p>
+
+  <div id="ac-panel-wrapper" style="background:rgba(15,23,42,0.82); border:1px solid rgba(251,146,60,0.35); border-radius:18px; padding:20px; margin-top:10px;">
+    <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:end; justify-content:space-between; background:rgba(30,41,59,0.85); border:1px solid rgba(148,163,184,0.25); border-radius:14px; padding:16px; margin-bottom:18px;">
+      <div style="flex:1; min-width:200px;">
+        <label style="display:block; font-size:11px; font-weight:800; color:#94a3b8; margin-bottom:5px;">1. PALABRA NORMAL (BASE)</label>
+        <select id="ac-sel-normal" style="width:100%; padding:9px 12px; border-radius:10px; background:#0f172a; color:#fff; border:1px solid #475569;">
+          <option value="clean">Texto Limpio Legible (Inter / Sans SemiBold)</option>
+          <option value="1">#01 · Template 01</option>
+<option value="2">#02 · Template 02</option>
+<option value="3">#03 · Template 03</option>
+<option value="4">#04 · Template 04</option>
+<option value="5">#05 · Template 05</option>
+<option value="6">#06 · Template 06</option>
+<option value="7">#07 · Template 07</option>
+<option value="8">#08 · Template 08</option>
+<option value="9">#09 · Template 09</option>
+<option value="10">#10 · Template 10</option>
+<option value="11">#11 · Template 11</option>
+<option value="12">#12 · Template 12</option>
+<option value="13">#13 · Template 13</option>
+<option value="14">#14 · Template 14</option>
+        </select>
+      </div>
+      <div style="flex:1; min-width:200px;">
+        <label style="display:block; font-size:11px; font-weight:800; color:#fb923c; margin-bottom:5px;">2. PALABRA DESTACADA / CLAVE (+15%)</label>
+        <select id="ac-sel-destacada" style="width:100%; padding:9px 12px; border-radius:10px; background:#0f172a; color:#fff; border:1px solid #fb923c;">
+          <option value="1">#01 · Template 01</option>
+<option value="2">#02 · Template 02</option>
+<option value="3">#03 · Template 03</option>
+<option value="4">#04 · Template 04</option>
+<option value="5">#05 · Template 05</option>
+<option value="6">#06 · Template 06</option>
+<option value="7">#07 · Template 07</option>
+<option value="8">#08 · Template 08</option>
+<option value="9">#09 · Template 09</option>
+<option value="10">#10 · Template 10</option>
+<option value="11">#11 · Template 11</option>
+<option value="12">#12 · Template 12</option>
+<option value="13">#13 · Template 13</option>
+<option value="14">#14 · Template 14</option>
+        </select>
+      </div>
+      <div style="flex:1; min-width:200px;">
+        <label style="display:block; font-size:11px; font-weight:800; color:#38bdf8; margin-bottom:5px;">3. MODO DE APLICACIÓN</label>
+        <select id="ac-sel-modo" style="width:100%; padding:9px 12px; border-radius:10px; background:#0f172a; color:#fff; border:1px solid #38bdf8;">
+          <option value="enfasis">⚡ Modo Énfasis (80% limpio + 3 capas en claves)</option>
+          <option value="completo">🔥 Modo Completo (Preset multicapa en todo)</option>
+        </select>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <label style="display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; color:#f8fafc; cursor:pointer;">
+          <input type="checkbox" id="ac-chk-sfx" checked style="width:16px; height:16px; accent-color:#f97316;">
+          🔊 Sonidos aleatorios (-12 dB en A2/A3)
+        </label>
+        <button type="button" onclick="ejecutarAutoCaptionsPrompt()"
+                style="background:linear-gradient(135deg,#ea580c 0%,#f97316 100%); color:#fff; border:none; border-radius:10px; padding:10px 18px; font-weight:800; font-size:13px; cursor:pointer; box-shadow:0 6px 16px rgba(234,88,12,0.35);">
+          📋 Copiar Instrucción DaVinci
+        </button>
+      </div>
     </div>
+
+    <div id="ac-galeria-14" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(245px, 1fr)); gap:16px;">
+      
+    <div class="ac-template-card" id="ac-card-1" data-idx="1" data-title="Template 01 · EBM Captions" data-vid="template_01.mp4"
+         onclick="seleccionarTemplateAC(1, 'Template 01 · EBM Captions', 'template_01.mp4')"
+         onmouseenter="const v=this.querySelector('video'); if(v){v.muted=false; v.volume=0.8; v.play().catch(()=>{v.muted=true; v.play().catch(()=>{});});}"
+         onmouseleave="const v=this.querySelector('video'); if(v){v.pause(); v.currentTime=0;}"
+         style="background:#1e293b; border:1px solid rgba(148,163,184,0.28); border-radius:16px; overflow:hidden; cursor:pointer; transition:transform .18s, box-shadow .18s; display:flex; flex-direction:column;">
+      <div style="position:relative; height:190px; background:#090d16; overflow:hidden;">
+        <video src="https://github.iotemplate_01.mp4" onerror="if(this.src!=='./previews_captions/template_01.mp4')this.src='./previews_captions/template_01.mp4'"
+               preload="metadata" loop playsinline
+               style="width:100%; height:100%; object-fit:cover;"></video>
+        <span style="position:absolute; top:10px; left:10px; background:rgba(15,23,42,0.85); color:#fb923c; font-size:11px; font-weight:800; padding:3px 9px; border-radius:8px; border:1px solid rgba(251,146,60,0.4);">#01</span>
+        <span style="position:absolute; bottom:8px; right:8px; background:rgba(0,0,0,0.7); color:#fff; font-size:10px; padding:2px 7px; border-radius:6px;">🔊 Hover / Clic</span>
+      </div>
+      <div style="padding:14px 16px; display:flex; flex-direction:column; gap:6px; flex:1;">
+        <div style="font-weight:800; font-size:14.5px; color:#f8fafc;">Template 01 · EBM Captions</div>
+        <div style="font-size:12px; color:#cbd5e1; line-height:1.45;">Preset multicapa nativo (3 capas V1-V3) clonado directo desde EBM_Captions_V2 en DaVinci Resolve.</div>
+        <div style="margin-top:auto; padding-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span style="background:#ea580c; color:#fff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">3 Capas Nativas · Text+</span>
+          <span style="background:#0ea5e9; color:#fff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">9:16 &amp; 16:9</span>
+        </div>
+      </div>
+    </div>
+    <div class="ac-template-card" id="ac-card-2" data-idx="2" data-title="Template 02 · EBM Captions" data-vid="template_02.mp4"
+         onclick="seleccionarTemplateAC(2, 'Template 02 · EBM Captions', 'template_02.mp4')"
+         onmouseenter="const v=this.querySelector('video'); if(v){v.muted=false; v.volume=0.8; v.play().catch(()=>{v.muted=true; v.play().catch(()=>{});});}"
+         onmouseleave="const v=this.querySelector('video'); if(v){v.pause(); v.currentTime=0;}"
+         style="background:#1e293b; border:1px solid rgba(148,163,184,0.28); border-radius:16px; overflow:hidden; cursor:pointer; transition:transform .18s, box-shadow .18s; display:flex; flex-direction:column;">
+      <div style="position:relative; height:190px; background:#090d16; overflow:hidden;">
+        <video src="https://github.iotemplate_02.mp4" onerror="if(this.src!=='./previews_captions/template_02.mp4')this.src='./previews_captions/template_02.mp4'"
+               preload="metadata" loop playsinline
+               style="width:100%; height:100%; object-fit:cover;"></video>
+        <span style="position:absolute; top:10px; left:10px; background:rgba(15,23,42,0.85); color:#fb923c; font-size:11px; font-weight:800; padding:3px 9px; border-radius:8px; border:1px solid rgba(251,146,60,0.4);">#02</span>
+        <span style="position:absolute; bottom:8px; right:8px; background:rgba(0,0,0,0.7); color:#fff; font-size:10px; padding:2px 7px; border-radius:6px;">🔊 Hover / Clic</span>
+      </div>
+      <div style="padding:14px 16px; display:flex; flex-direction:column; gap:6px; flex:1;">
+        <div style="font-weight:800; font-size:14.5px; color:#f8fafc;">Template 02 · EBM Captions</div>
+        <div style="font-size:12px; color:#cbd5e1; line-height:1.45;">Preset multicapa nativo (3 capas V1-V3) clonado directo desde EBM_Captions_V2 en DaVinci Resolve.</div>
+        <div style="margin-top:auto; padding-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span style="background:#ea580c; color:#fff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">3 Capas Nativas · Text+</span>
+          <span style="background:#0ea5e9; color:#fff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">9:16 &amp; 16:9</span>
+        </div>
+      </div>
+    </div>
+    <div class="ac-template-card" id="ac-card-3" data-idx="3" data-title="Template 03 · EBM Captions" data-vid="template_03.mp4"
+         onclick="seleccionarTemplateAC(3, 'Template 03 · EBM Captions', 'template_03.mp4')"
+         onmouseenter="const v=this.querySelector('video'); if(v){v.muted=false; v.volume=0.8; v.play().catch(()=>{v.muted=true; v.play().catch(()=>{});});}"
+         onmouseleave="const v=this.querySelector('video'); if(v){v.pause(); v.currentTime=0;}"
+         style="background:#1e293b; border:1px solid rgba(148,163,184,0.28); border-radius:16px; overflow:hidden; cursor:pointer; transition:transform .18s, box-shadow .18s; display:flex; flex-direction:column;">
+      <div style="position:relative; height:190px; background:#090d16; overflow:hidden;">
+        <video src="https://github.iotemplate_03.mp4" onerror="if(this.src!=='./previews_captions/template_03.mp4')this.src='./previews_captions/template_03.mp4'"
+               preload="metadata" loop playsinline
+               style="width:100%; height:100%; object-fit:cover;"></video>
+        <span style="position:absolute; top:10px; left:10px; background:rgba(15,23,42,0.85); color:#fb923c; font-size:11px; font-weight:800; padding:3px 9px; border-radius:8px; border:1px solid rgba(251,146,60,0.4);">#03</span>
+        <span style="position:absolute; bottom:8px; right:8px; background:rgba(0,0,0,0.7); color:#fff; font-size:10px; padding:2px 7px; border-radius:6px;">🔊 Hover / Clic</span>
+      </div>
+      <div style="padding:14px 16px; display:flex; flex-direction:column; gap:6px; flex:1;">
+        <div style="font-weight:800; font-size:14.5px; color:#f8fafc;">Template 03 · EBM Captions</div>
+        <div style="font-size:12px; color:#cbd5e1; line-height:1.45;">Preset multicapa nativo (3 capas V1-V3) clonado directo desde EBM_Captions_V2 en DaVinci Resolve.</div>
+        <div style="margin-top:auto; padding-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span style="background:#ea580c; color:#fff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">3 Capas Nativas · Text+</span>
+          <span style="background:#0ea5e9; color:#fff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">9:16 &amp; 16:9</span>
+        </div>
+      </div>
+    </div>
+    <div class="ac-template-card" id="ac-card-4" data-idx="4" data-title="Template 04 · EBM Captions" data-vid="template_04.mp4"
+         onclick="seleccionarTemplateAC(4, 'Template 04 · EBM Captions', 'template_04.mp4')"
+         onmouseenter="const v=this.querySelector('video'); if(v){v.muted=false; v.volume=0.8; v.play().catch(()=>{v.muted=true; v.play().catch(()=>{});});}"
+         onmouseleave="const v=this.querySelector('video'); if(v){v.pause(); v.currentTime=0;}"
+         style="background:#1e293b; border:1px solid rgba(148,163,184,0.28); border-radius:16px; overflow:hidden; cursor:pointer; transition:transform .18s, box-shadow .18s; display:flex; flex-direction:column;">
+      <div style="position:relative; height:190px; background:#090d16; overflow:hidden;">
+        <video src="https://github.iotemplate_04.mp4" onerror="if(this.src!=='./previews_captions/template_04.mp4')this.src='./previews_captions/template_04.mp4'"
+               preload="metadata" loop playsinline
+               style="width:100%; height:100%; object-fit:cover;"></video>
+        <span style="position:absolute; top:10px; left:10px; background:rgba(15,23,42,0.85); color:#fb923c; font-size:11px; font-weight:800; padding:3px 9px; border-radius:8px; border:1px solid rgba(251,146,60,0.4);">#04</span>
+        <span style="position:absolute; bottom:8px; right:8px; background:rgba(0,0,0,0.7); color:#fff; font-size:10px; padding:2px 7px; border-radius:6px;">🔊 Hover / Clic</span>
+      </div>
+      <div style="padding:14px 16px; display:flex; flex-direction:column; gap:6px; flex:1;">
+        <div style="font-weight:800; font-size:14.5px; color:#f8fafc;">Template 04 · EBM Captions</div>
+        <div style="font-size:12px; color:#cbd5e1; line-height:1.45;">Preset multicapa nativo (3 capas V1-V3) clonado directo desde EBM_Captions_V2 en DaVinci Resolve.</div>
+        <div style="margin-top:auto; padding-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span style="background:#ea580c; color:#fff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">3 Capas Nativas · Text+</span>
+          <span style="background:#0ea5e9; color:#fff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">9:16 &amp; 16:9</span>
+        </div>
+      </div>
+    </div>
+    <div class="ac-template-card" id="ac-card-5" data-idx="5" data-title="Template 05 · EBM Captions" data-vid="template_05.mp4"
+         onclick="seleccionarTemplateAC(5, 'Template 05 · EBM Captions', 'template_05.mp4')"
+         onmouseenter="const v=this.querySelector('video'); if(v){v.muted=false; v.volume=0.8; v.play().catch(()=>{v.muted=true; v.play().catch(()=>{});});}"
+         onmouseleave="const v=this.querySelector('video'); if(v){v.pause(); v.currentTime=0;}"
+         style="background:#1e293b; border:1px solid rgba(148,163,184,0.28); border-radius:16px; overflow:hidden; cursor:pointer; transition:transform .18s, box-shadow .18s; display:flex; flex-direction:column;">
+      <div style="position:relative; height:190px; background:#090d16; overflow:hidden;">
+        <video src="https://github.iotemplate_05.mp4" onerror="if(this.src!=='./previews_captions/template_05.mp4')this.src='./previews_captions/template_05.mp4'"
+               preload="metadata" loop playsinline
+               style="width:100%; height:100%; object-fit:cover;"></video>
+        <span style="position:absolute; top:10px; left:10px; background:rgba(15,23,42,0.85); color:#fb923c; font-size:11px; font-weight:800; padding:3px 9px; border-radius:8px; border:1px solid rgba(251,146,60,0.4);">#05</span>
+        <span style="position:absolute; bottom:8px; right:8px; background:rgba(0,0,0,0.7); color:#fff; font-size:10px; padding:2px 7px; border-radius:6px;">🔊 Hover / Clic</span>
+      </div>
+      <div style="padding:14px 16px; display:flex; flex-direction:column; gap:6px; flex:1;">
+        <div style="font-weight:800; font-size:14.5px; color:#f8fafc;">Template 05 · EBM Captions</div>
+        <div style="font-size:12px; color:#cbd5e1; line-height:1.45;">Preset multicapa nativo (3 capas V1-V3) clonado directo desde EBM_Captions_V2 en DaVinci Resolve.</div>
+        <div style="margin-top:auto; padding-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span style="background:#ea580c; color:#fff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">3 Capas Nativas · Text+</span>
+          <span style="background:#0ea5e9; color:#fff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">9:16 &amp; 16:9</span>
+        </div>
+      </div>
+    </div>
+    <div class="ac-template-card" id="ac-card-6" data-idx="6" data-title="Template 06 · EBM Captions" data-vid="template_06.mp4"
+         onclick="seleccionarTemplateAC(6, 'Template 06 · EBM Captions', 'template_06.mp4')"
+         onmouseenter="const v=this.querySelector('video'); if(v){v.muted=false; v.volume=0.8; v.play().catch(()=>{v.muted=true; v.play().catch(()=>{});});}"
+         onmouseleave="const v=this.querySelector('video'); if(v){v.pause(); v.currentTime=0;}"
+         style="background:#1e293b; border:1px solid rgba(148,163,184,0.28); border-radius:16px; overflow:hidden; cursor:pointer; transition:transform .18s, box-shadow .18s; display:flex; flex-direction:column;">
+      <div style="position:relative; height:190px; background:#090d16; overflow:hidden;">
+        <video src="https://github.iotemplate_06.mp4" onerror="if(this.src!=='./previews_captions/template_06.mp4')this.src='./previews_captions/template_06.mp4'"
+               preload="metadata" loop playsinline
+               style="width:100%; height:100%; object-fit:cover;"></video>
+        <span style="position:absolute; top:10px; left:10px; background:rgba(15,23,42,0.85); color:#fb923c; font-size:11px; font-weight:800; padding:3px 9px; border-radius:8px; border:1px solid rgba(251,146,60,0.4);">#06</span>
+        <span style="position:absolute; bottom:8px; right:8px; background:rgba(0,0,0,0.7); color:#fff; font-size:10px; padding:2px 7px; border-radius:6px;">🔊 Hover / Clic</span>
+      </div>
+      <div style="padding:14px 16px; display:flex; flex-direction:column; gap:6px; flex:1;">
+        <div style="font-weight:800; font-size:14.5px; color:#f8fafc;">Template 06 · EBM Captions</div>
+        <div style="font-size:12px; color:#cbd5e1; line-height:1.45;">Preset multicapa nativo (3 capas V1-V3) clonado directo desde EBM_Captions_V2 en DaVinci Resolve.</div>
+        <div style="margin-top:auto; padding-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span style="background:#ea580c; color:#fff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">3 Capas Nativas · Text+</span>
+          <span style="background:#0ea5e9; color:#fff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">9:16 &amp; 16:9</span>
+        </div>
+      </div>
+    </div>
+    <div class="ac-template-card" id="ac-card-7" data-idx="7" data-title="Template 07 · EBM Captions" data-vid="template_07.mp4"
+         onclick="seleccionarTemplateAC(7, 'Template 07 · EBM Captions', 'template_07.mp4')"
+         onmouseenter="const v=this.querySelector('video'); if(v){v.muted=false; v.volume=0.8; v.play().catch(()=>{v.muted=true; v.play().catch(()=>{});});}"
+         onmouseleave="const v=this.querySelector('video'); if(v){v.pause(); v.currentTime=0;}"
+         style="background:#1e293b; border:1px solid rgba(148,163,184,0.28); border-radius:16px; overflow:hidden; cursor:pointer; transition:transform .18s, box-shadow .18s; display:flex; flex-direction:column;">
+      <div style="position:relative; height:190px; background:#090d16; overflow:hidden;">
+        <video src="https://github.iotemplate_07.mp4" onerror="if(this.src!=='./previews_captions/template_07.mp4')this.src='./previews_captions/template_07.mp4'"
+               preload="metadata" loop playsinline
+               style="width:100%; height:100%; object-fit:cover;"></video>
+        <span style="position:absolute; top:10px; left:10px; background:rgba(15,23,42,0.85); color:#fb923c; font-size:11px; font-weight:800; padding:3px 9px; border-radius:8px; border:1px solid rgba(251,146,60,0.4);">#07</span>
+        <span style="position:absolute; bottom:8px; right:8px; background:rgba(0,0,0,0.7); color:#fff; font-size:10px; padding:2px 7px; border-radius:6px;">🔊 Hover / Clic</span>
+      </div>
+      <div style="padding:14px 16px; display:flex; flex-direction:column; gap:6px; flex:1;">
+        <div style="font-weight:800; font-size:14.5px; color:#f8fafc;">Template 07 · EBM Captions</div>
+        <div style="font-size:12px; color:#cbd5e1; line-height:1.45;">Preset multicapa nativo (3 capas V1-V3) clonado directo desde EBM_Captions_V2 en DaVinci Resolve.</div>
+        <div style="margin-top:auto; padding-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span style="background:#ea580c; color:#fff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">3 Capas Nativas · Text+</span>
+          <span style="background:#0ea5e9; color:#fff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">9:16 &amp; 16:9</span>
+        </div>
+      </div>
+    </div>
+    <div class="ac-template-card" id="ac-card-8" data-idx="8" data-title="Template 08 · EBM Captions" data-vid="template_08.mp4"
+         onclick="seleccionarTemplateAC(8, 'Template 08 · EBM Captions', 'template_08.mp4')"
+         onmouseenter="const v=this.querySelector('video'); if(v){v.muted=false; v.volume=0.8; v.play().catch(()=>{v.muted=true; v.play().catch(()=>{});});}"
+         onmouseleave="const v=this.querySelector('video'); if(v){v.pause(); v.currentTime=0;}"
+         style="background:#1e293b; border:1px solid rgba(148,163,184,0.28); border-radius:16px; overflow:hidden; cursor:pointer; transition:transform .18s, box-shadow .18s; display:flex; flex-direction:column;">
+      <div style="position:relative; height:190px; background:#090d16; overflow:hidden;">
+        <video src="https://github.iotemplate_08.mp4" onerror="if(this.src!=='./previews_captions/template_08.mp4')this.src='./previews_captions/template_08.mp4'"
+               preload="metadata" loop playsinline
+               style="width:100%; height:100%; object-fit:cover;"></video>
+        <span style="position:absolute; top:10px; left:10px; background:rgba(15,23,42,0.85); color:#fb923c; font-size:11px; font-weight:800; padding:3px 9px; border-radius:8px; border:1px solid rgba(251,146,60,0.4);">#08</span>
+        <span style="position:absolute; bottom:8px; right:8px; background:rgba(0,0,0,0.7); color:#fff; font-size:10px; padding:2px 7px; border-radius:6px;">🔊 Hover / Clic</span>
+      </div>
+      <div style="padding:14px 16px; display:flex; flex-direction:column; gap:6px; flex:1;">
+        <div style="font-weight:800; font-size:14.5px; color:#f8fafc;">Template 08 · EBM Captions</div>
+        <div style="font-size:12px; color:#cbd5e1; line-height:1.45;">Preset multicapa nativo (3 capas V1-V3) clonado directo desde EBM_Captions_V2 en DaVinci Resolve.</div>
+        <div style="margin-top:auto; padding-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span style="background:#ea580c; color:#fff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">3 Capas Nativas · Text+</span>
+          <span style="background:#0ea5e9; color:#fff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">9:16 &amp; 16:9</span>
+        </div>
+      </div>
+    </div>
+    <div class="ac-template-card" id="ac-card-9" data-idx="9" data-title="Template 09 · EBM Captions" data-vid="template_09.mp4"
+         onclick="seleccionarTemplateAC(9, 'Template 09 · EBM Captions', 'template_09.mp4')"
+         onmouseenter="const v=this.querySelector('video'); if(v){v.muted=false; v.volume=0.8; v.play().catch(()=>{v.muted=true; v.play().catch(()=>{});});}"
+         onmouseleave="const v=this.querySelector('video'); if(v){v.pause(); v.currentTime=0;}"
+         style="background:#1e293b; border:1px solid rgba(148,163,184,0.28); border-radius:16px; overflow:hidden; cursor:pointer; transition:transform .18s, box-shadow .18s; display:flex; flex-direction:column;">
+      <div style="position:relative; height:190px; background:#090d16; overflow:hidden;">
+        <video src="https://github.iotemplate_09.mp4" onerror="if(this.src!=='./previews_captions/template_09.mp4')this.src='./previews_captions/template_09.mp4'"
+               preload="metadata" loop playsinline
+               style="width:100%; height:100%; object-fit:cover;"></video>
+        <span style="position:absolute; top:10px; left:10px; background:rgba(15,23,42,0.85); color:#fb923c; font-size:11px; font-weight:800; padding:3px 9px; border-radius:8px; border:1px solid rgba(251,146,60,0.4);">#09</span>
+        <span style="position:absolute; bottom:8px; right:8px; background:rgba(0,0,0,0.7); color:#fff; font-size:10px; padding:2px 7px; border-radius:6px;">🔊 Hover / Clic</span>
+      </div>
+      <div style="padding:14px 16px; display:flex; flex-direction:column; gap:6px; flex:1;">
+        <div style="font-weight:800; font-size:14.5px; color:#f8fafc;">Template 09 · EBM Captions</div>
+        <div style="font-size:12px; color:#cbd5e1; line-height:1.45;">Preset multicapa nativo (3 capas V1-V3) clonado directo desde EBM_Captions_V2 en DaVinci Resolve.</div>
+        <div style="margin-top:auto; padding-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span style="background:#ea580c; color:#fff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">3 Capas Nativas · Text+</span>
+          <span style="background:#0ea5e9; color:#fff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">9:16 &amp; 16:9</span>
+        </div>
+      </div>
+    </div>
+    <div class="ac-template-card" id="ac-card-10" data-idx="10" data-title="Template 10 · EBM Captions" data-vid="template_10.mp4"
+         onclick="seleccionarTemplateAC(10, 'Template 10 · EBM Captions', 'template_10.mp4')"
+         onmouseenter="const v=this.querySelector('video'); if(v){v.muted=false; v.volume=0.8; v.play().catch(()=>{v.muted=true; v.play().catch(()=>{});});}"
+         onmouseleave="const v=this.querySelector('video'); if(v){v.pause(); v.currentTime=0;}"
+         style="background:#1e293b; border:1px solid rgba(148,163,184,0.28); border-radius:16px; overflow:hidden; cursor:pointer; transition:transform .18s, box-shadow .18s; display:flex; flex-direction:column;">
+      <div style="position:relative; height:190px; background:#090d16; overflow:hidden;">
+        <video src="https://github.iotemplate_10.mp4" onerror="if(this.src!=='./previews_captions/template_10.mp4')this.src='./previews_captions/template_10.mp4'"
+               preload="metadata" loop playsinline
+               style="width:100%; height:100%; object-fit:cover;"></video>
+        <span style="position:absolute; top:10px; left:10px; background:rgba(15,23,42,0.85); color:#fb923c; font-size:11px; font-weight:800; padding:3px 9px; border-radius:8px; border:1px solid rgba(251,146,60,0.4);">#10</span>
+        <span style="position:absolute; bottom:8px; right:8px; background:rgba(0,0,0,0.7); color:#fff; font-size:10px; padding:2px 7px; border-radius:6px;">🔊 Hover / Clic</span>
+      </div>
+      <div style="padding:14px 16px; display:flex; flex-direction:column; gap:6px; flex:1;">
+        <div style="font-weight:800; font-size:14.5px; color:#f8fafc;">Template 10 · EBM Captions</div>
+        <div style="font-size:12px; color:#cbd5e1; line-height:1.45;">Preset multicapa nativo (3 capas V1-V3) clonado directo desde EBM_Captions_V2 en DaVinci Resolve.</div>
+        <div style="margin-top:auto; padding-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span style="background:#ea580c; color:#fff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">3 Capas Nativas · Text+</span>
+          <span style="background:#0ea5e9; color:#fff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">9:16 &amp; 16:9</span>
+        </div>
+      </div>
+    </div>
+    <div class="ac-template-card" id="ac-card-11" data-idx="11" data-title="Template 11 · EBM Captions" data-vid="template_11.mp4"
+         onclick="seleccionarTemplateAC(11, 'Template 11 · EBM Captions', 'template_11.mp4')"
+         onmouseenter="const v=this.querySelector('video'); if(v){v.muted=false; v.volume=0.8; v.play().catch(()=>{v.muted=true; v.play().catch(()=>{});});}"
+         onmouseleave="const v=this.querySelector('video'); if(v){v.pause(); v.currentTime=0;}"
+         style="background:#1e293b; border:1px solid rgba(148,163,184,0.28); border-radius:16px; overflow:hidden; cursor:pointer; transition:transform .18s, box-shadow .18s; display:flex; flex-direction:column;">
+      <div style="position:relative; height:190px; background:#090d16; overflow:hidden;">
+        <video src="https://github.iotemplate_11.mp4" onerror="if(this.src!=='./previews_captions/template_11.mp4')this.src='./previews_captions/template_11.mp4'"
+               preload="metadata" loop playsinline
+               style="width:100%; height:100%; object-fit:cover;"></video>
+        <span style="position:absolute; top:10px; left:10px; background:rgba(15,23,42,0.85); color:#fb923c; font-size:11px; font-weight:800; padding:3px 9px; border-radius:8px; border:1px solid rgba(251,146,60,0.4);">#11</span>
+        <span style="position:absolute; bottom:8px; right:8px; background:rgba(0,0,0,0.7); color:#fff; font-size:10px; padding:2px 7px; border-radius:6px;">🔊 Hover / Clic</span>
+      </div>
+      <div style="padding:14px 16px; display:flex; flex-direction:column; gap:6px; flex:1;">
+        <div style="font-weight:800; font-size:14.5px; color:#f8fafc;">Template 11 · EBM Captions</div>
+        <div style="font-size:12px; color:#cbd5e1; line-height:1.45;">Preset multicapa nativo (3 capas V1-V3) clonado directo desde EBM_Captions_V2 en DaVinci Resolve.</div>
+        <div style="margin-top:auto; padding-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span style="background:#ea580c; color:#fff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">3 Capas Nativas · Text+</span>
+          <span style="background:#0ea5e9; color:#fff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">9:16 &amp; 16:9</span>
+        </div>
+      </div>
+    </div>
+    <div class="ac-template-card" id="ac-card-12" data-idx="12" data-title="Template 12 · EBM Captions" data-vid="template_12.mp4"
+         onclick="seleccionarTemplateAC(12, 'Template 12 · EBM Captions', 'template_12.mp4')"
+         onmouseenter="const v=this.querySelector('video'); if(v){v.muted=false; v.volume=0.8; v.play().catch(()=>{v.muted=true; v.play().catch(()=>{});});}"
+         onmouseleave="const v=this.querySelector('video'); if(v){v.pause(); v.currentTime=0;}"
+         style="background:#1e293b; border:1px solid rgba(148,163,184,0.28); border-radius:16px; overflow:hidden; cursor:pointer; transition:transform .18s, box-shadow .18s; display:flex; flex-direction:column;">
+      <div style="position:relative; height:190px; background:#090d16; overflow:hidden;">
+        <video src="https://github.iotemplate_12.mp4" onerror="if(this.src!=='./previews_captions/template_12.mp4')this.src='./previews_captions/template_12.mp4'"
+               preload="metadata" loop playsinline
+               style="width:100%; height:100%; object-fit:cover;"></video>
+        <span style="position:absolute; top:10px; left:10px; background:rgba(15,23,42,0.85); color:#fb923c; font-size:11px; font-weight:800; padding:3px 9px; border-radius:8px; border:1px solid rgba(251,146,60,0.4);">#12</span>
+        <span style="position:absolute; bottom:8px; right:8px; background:rgba(0,0,0,0.7); color:#fff; font-size:10px; padding:2px 7px; border-radius:6px;">🔊 Hover / Clic</span>
+      </div>
+      <div style="padding:14px 16px; display:flex; flex-direction:column; gap:6px; flex:1;">
+        <div style="font-weight:800; font-size:14.5px; color:#f8fafc;">Template 12 · EBM Captions</div>
+        <div style="font-size:12px; color:#cbd5e1; line-height:1.45;">Preset multicapa nativo (3 capas V1-V3) clonado directo desde EBM_Captions_V2 en DaVinci Resolve.</div>
+        <div style="margin-top:auto; padding-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span style="background:#ea580c; color:#fff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">3 Capas Nativas · Text+</span>
+          <span style="background:#0ea5e9; color:#fff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">9:16 &amp; 16:9</span>
+        </div>
+      </div>
+    </div>
+    <div class="ac-template-card" id="ac-card-13" data-idx="13" data-title="Template 13 · EBM Captions" data-vid="template_13.mp4"
+         onclick="seleccionarTemplateAC(13, 'Template 13 · EBM Captions', 'template_13.mp4')"
+         onmouseenter="const v=this.querySelector('video'); if(v){v.muted=false; v.volume=0.8; v.play().catch(()=>{v.muted=true; v.play().catch(()=>{});});}"
+         onmouseleave="const v=this.querySelector('video'); if(v){v.pause(); v.currentTime=0;}"
+         style="background:#1e293b; border:1px solid rgba(148,163,184,0.28); border-radius:16px; overflow:hidden; cursor:pointer; transition:transform .18s, box-shadow .18s; display:flex; flex-direction:column;">
+      <div style="position:relative; height:190px; background:#090d16; overflow:hidden;">
+        <video src="https://github.iotemplate_13.mp4" onerror="if(this.src!=='./previews_captions/template_13.mp4')this.src='./previews_captions/template_13.mp4'"
+               preload="metadata" loop playsinline
+               style="width:100%; height:100%; object-fit:cover;"></video>
+        <span style="position:absolute; top:10px; left:10px; background:rgba(15,23,42,0.85); color:#fb923c; font-size:11px; font-weight:800; padding:3px 9px; border-radius:8px; border:1px solid rgba(251,146,60,0.4);">#13</span>
+        <span style="position:absolute; bottom:8px; right:8px; background:rgba(0,0,0,0.7); color:#fff; font-size:10px; padding:2px 7px; border-radius:6px;">🔊 Hover / Clic</span>
+      </div>
+      <div style="padding:14px 16px; display:flex; flex-direction:column; gap:6px; flex:1;">
+        <div style="font-weight:800; font-size:14.5px; color:#f8fafc;">Template 13 · EBM Captions</div>
+        <div style="font-size:12px; color:#cbd5e1; line-height:1.45;">Preset multicapa nativo (3 capas V1-V3) clonado directo desde EBM_Captions_V2 en DaVinci Resolve.</div>
+        <div style="margin-top:auto; padding-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span style="background:#ea580c; color:#fff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">3 Capas Nativas · Text+</span>
+          <span style="background:#0ea5e9; color:#fff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">9:16 &amp; 16:9</span>
+        </div>
+      </div>
+    </div>
+    <div class="ac-template-card" id="ac-card-14" data-idx="14" data-title="Template 14 · EBM Captions" data-vid="template_14.mp4"
+         onclick="seleccionarTemplateAC(14, 'Template 14 · EBM Captions', 'template_14.mp4')"
+         onmouseenter="const v=this.querySelector('video'); if(v){v.muted=false; v.volume=0.8; v.play().catch(()=>{v.muted=true; v.play().catch(()=>{});});}"
+         onmouseleave="const v=this.querySelector('video'); if(v){v.pause(); v.currentTime=0;}"
+         style="background:#1e293b; border:1px solid rgba(148,163,184,0.28); border-radius:16px; overflow:hidden; cursor:pointer; transition:transform .18s, box-shadow .18s; display:flex; flex-direction:column;">
+      <div style="position:relative; height:190px; background:#090d16; overflow:hidden;">
+        <video src="https://github.iotemplate_14.mp4" onerror="if(this.src!=='./previews_captions/template_14.mp4')this.src='./previews_captions/template_14.mp4'"
+               preload="metadata" loop playsinline
+               style="width:100%; height:100%; object-fit:cover;"></video>
+        <span style="position:absolute; top:10px; left:10px; background:rgba(15,23,42,0.85); color:#fb923c; font-size:11px; font-weight:800; padding:3px 9px; border-radius:8px; border:1px solid rgba(251,146,60,0.4);">#14</span>
+        <span style="position:absolute; bottom:8px; right:8px; background:rgba(0,0,0,0.7); color:#fff; font-size:10px; padding:2px 7px; border-radius:6px;">🔊 Hover / Clic</span>
+      </div>
+      <div style="padding:14px 16px; display:flex; flex-direction:column; gap:6px; flex:1;">
+        <div style="font-weight:800; font-size:14.5px; color:#f8fafc;">Template 14 · EBM Captions</div>
+        <div style="font-size:12px; color:#cbd5e1; line-height:1.45;">Preset multicapa nativo (3 capas V1-V3) clonado directo desde EBM_Captions_V2 en DaVinci Resolve.</div>
+        <div style="margin-top:auto; padding-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span style="background:#ea580c; color:#fff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">3 Capas Nativas · Text+</span>
+          <span style="background:#0ea5e9; color:#fff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">9:16 &amp; 16:9</span>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+
+</div>
+</div>
     <div style="display:flex;align-items:center;gap:8px;">
       <button type="button" onclick="showTab('hyperframes')" style="background:#2563eb;color:#fff;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;">← Volver a Estilos</button>
     </div>
@@ -6759,6 +7116,26 @@ body.light-mode .lm-subtext { color: #475569 !important; }
     }
   }, true);
 })();
+</script>
+
+
+<script id="ac-galeria-helpers-js">
+function seleccionarTemplateAC(idx, titulo, vid) {
+  const selDest = document.getElementById('ac-sel-destacada');
+  if (selDest) selDest.value = String(idx);
+  document.querySelectorAll('.ac-template-card').forEach(c => {
+    c.style.outline = (c.dataset.idx === String(idx)) ? '2.5px solid #f97316' : 'none';
+  });
+}
+function ejecutarAutoCaptionsPrompt() {
+  const norm = document.getElementById('ac-sel-normal')?.selectedOptions[0]?.text || 'Texto Limpio';
+  const dest = document.getElementById('ac-sel-destacada')?.selectedOptions[0]?.text || 'Template 01';
+  const modo = document.getElementById('ac-sel-modo')?.value || 'enfasis';
+  const sfx = document.getElementById('ac-chk-sfx')?.checked;
+  const prompt = `Aplica AutoCaptions nativos en mi línea de tiempo activa de DaVinci Resolve usando ~/Documents/catalogo-estilos/davinci_captions_index.json:\n- Palabra Normal: ${norm}\n- Palabra Destacada (+15% escala): ${dest}\n- Modo: ${modo === 'enfasis' ? 'Modo Énfasis (80% limpio + clonación de las 3 capas nativas V1-V3 solo en palabras clave)' : 'Modo Completo (clonación de las 3 capas nativas en todos los bloques)'}\n- Adaptación automática 9:16 / 16:9 (-15% Size y ajuste Center Y en horizontal)\n- Audio SFX: ${sfx ? 'Activado (escanear /Volumes/Generadores/Generadores/Sonidos/SFX/Sonidos para textos/ sin repetir e insertar en A2/A3 a -12 dB sin tocar A1)' : 'Desactivado'}`;
+  if (navigator.clipboard) navigator.clipboard.writeText(prompt).catch(() => {});
+  alert('✅ Instrucción de AutoCaptions DaVinci copiada al portapapeles. Pégala en Claude Code para ejecutarla en tu timeline.');
+}
 </script>
 
 </body>
