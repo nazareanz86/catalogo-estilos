@@ -7118,37 +7118,39 @@ document.addEventListener('click', function(e) {
 
 
 
-<style id="css-guardar-cero-cpu">
-  button[id="btn-guardar-combinacion-fijo"],
-  button.btn-guardar-calido-ambos,
-  button[onclick*="guardar"] {
+
+<style id="css-guardar-definitivo">
+  button[data-es-guardar="1"],
+  html body button[data-es-guardar="1"],
+  html body.light-mode button[data-es-guardar="1"] {
     background: linear-gradient(135deg, #e11d48 0%, #f43f5e 48%, #f97316 100%) !important;
     background-image: linear-gradient(135deg, #e11d48 0%, #f43f5e 48%, #f97316 100%) !important;
+    background-color: #f43f5e !important;
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
     border: 1px solid rgba(255, 255, 255, 0.35) !important;
     border-radius: 10px !important;
+    box-shadow: 0 6px 16px rgba(244, 63, 94, 0.28) !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+  }
+  button[data-es-guardar="1"] * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
   }
 </style>
-
-
-<script id="fix-btn-guardar-once">
+<script id="js-guardar-definitivo">
 (function() {
-  function pintarGuardar() {
-    document.querySelectorAll('button').forEach(btn => {
-      if (/Guardar Combinaci/i.test(btn.textContent || '')) {
-        btn.style.setProperty('background', 'linear-gradient(135deg, #e11d48 0%, #f43f5e 48%, #f97316 100%)', 'important');
-        btn.style.setProperty('background-image', 'linear-gradient(135deg, #e11d48 0%, #f43f5e 48%, #f97316 100%)', 'important');
-        btn.style.setProperty('color', '#ffffff', 'important');
-        btn.style.setProperty('-webkit-text-fill-color', '#ffffff', 'important');
-        btn.style.setProperty('border', '1px solid rgba(255, 255, 255, 0.35)', 'important');
-        btn.style.setProperty('border-radius', '10px', 'important');
+  function marcarGuardar() {
+    document.querySelectorAll('button').forEach(b => {
+      if (/Guardar Combinaci/i.test(b.textContent || '')) {
+        b.setAttribute('data-es-guardar', '1');
       }
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pintarGuardar);
-  else pintarGuardar();
-  setTimeout(pintarGuardar, 350);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', marcarGuardar);
+  else marcarGuardar();
+  setTimeout(marcarGuardar, 400);
 })();
 </script>
 
