@@ -7348,5 +7348,21 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
 })();
 </script>
 
+
+<style id="fix-opacidad-modal-tv">
+  /* Suavizar el velo de fondo de los modales para no apagar el brillo en pantallas grandes/TV */
+  #modal-sub, #prompt-modal, #modal-preview, #modal-preview-modo {
+    background: rgba(15, 23, 42, 0.48) !important;
+    backdrop-filter: blur(6px) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+  }
+  body.light-mode #modal-sub,
+  body.light-mode #prompt-modal,
+  body.light-mode #modal-preview,
+  body.light-mode #modal-preview-modo {
+    background: rgba(15, 23, 42, 0.28) !important;
+  }
+</style>
+
 </body>
 </html>
