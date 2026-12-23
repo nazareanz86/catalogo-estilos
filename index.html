@@ -5667,5 +5667,62 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 })();
 </script>
 
+
+<style id="fix-seleccionar-claros">
+  body.light-mode .btn-seleccionar-claro,
+  body.light-mode select {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06) !important;
+  }
+  body.light-mode .btn-seleccionar-claro * {
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+  }
+</style>
+<script id="fix-seleccionar-claros-js">
+(function() {
+  function aclararSeleccionar() {
+    const esLight = document.body.classList.contains('light-mode');
+    document.querySelectorAll('select, button, [role="button"], [role="combobox"], div').forEach(el => {
+      if (el.closest('[id*="modal"], [class*="modal"]')) return;
+      const txt = (el.textContent || '').trim();
+      const esDesplegableFuente = (el.tagName === 'SELECT') ||
+        (/Seleccionar/i.test(txt) && el.offsetHeight >= 26 && el.offsetHeight <= 58 && el.offsetWidth >= 110 && el.offsetWidth <= 380 && el.children.length <= 3);
+
+      if (esDesplegableFuente) {
+        el.classList.add('btn-seleccionar-claro');
+        if (esLight) {
+          el.style.setProperty('background', '#ffffff', 'important');
+          el.style.setProperty('background-color', '#ffffff', 'important');
+          el.style.setProperty('background-image', 'none', 'important');
+          el.style.setProperty('color', '#0f172a', 'important');
+          el.style.setProperty('-webkit-text-fill-color', '#0f172a', 'important');
+          el.style.setProperty('border', '1px solid #cbd5e1', 'important');
+        } else {
+          el.style.removeProperty('background');
+          el.style.removeProperty('background-color');
+          el.style.removeProperty('background-image');
+          el.style.removeProperty('color');
+          el.style.removeProperty('-webkit-text-fill-color');
+          el.style.removeProperty('border');
+        }
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aclararSeleccionar);
+  else aclararSeleccionar();
+  setTimeout(aclararSeleccionar, 250);
+  setTimeout(aclararSeleccionar, 600);
+  document.addEventListener('click', e => {
+    if (e.target && e.target.id === 'theme-toggle-btn') setTimeout(aclararSeleccionar, 20);
+  });
+})();
+</script>
+
 </body>
 </html>
