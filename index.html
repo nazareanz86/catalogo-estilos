@@ -5205,6 +5205,14 @@ body.light-mode .escaner-contenedor-blanco {
   border-radius: 18px !important;
   box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08), inset 0 1.5px 1px #ffffff !important;
 }
+body.light-mode .lm-panel:has(input[type="file"]) > div,
+body.light-mode .escaner-contenedor-blanco,
+body.light-mode .escaner-contenedor-blanco > div:not(.lm-subbox) {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
 body.light-mode .lm-subbox {
   background: #e7edf6 !important; border: 1px solid #d2dce9 !important; border-radius: 12px !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.75) !important; color: #0f172a !important;
@@ -5323,12 +5331,21 @@ body.light-mode .lm-subtext { color: #475569 !important; }
       }
 
       // 2. Título limpio con degradado sutil azul-índigo en Modo Claro (sin píldora encima)
-      if (/^Escaner de Video de Referencia$/i.test(txt) && el.offsetHeight > 18 && el.offsetHeight < 75 && el.children.length <= 1) {
+      if (/^Escaner de Video de Referencia$/i.test(txt) && el.offsetHeight > 18 && el.offsetHeight < 85 && el.children.length <= 1) {
         if (esLight) {
           el.style.setProperty('background', 'linear-gradient(90deg, #1d4ed8 0%, #3b82f6 65%, #6366f1 100%)', 'important');
           el.style.setProperty('-webkit-background-clip', 'text', 'important');
           el.style.setProperty('-webkit-text-fill-color', 'transparent', 'important');
+          el.style.setProperty('padding', '0', 'important');
+          el.style.setProperty('box-shadow', 'none', 'important');
         } else {
+          el.style.removeProperty('background');
+          el.style.removeProperty('-webkit-background-clip');
+          el.style.removeProperty('-webkit-text-fill-color');
+          el.style.removeProperty('padding');
+          el.style.removeProperty('box-shadow');
+        }
+      } else {
           el.style.removeProperty('background');
           el.style.removeProperty('-webkit-background-clip');
           el.style.removeProperty('-webkit-text-fill-color');
