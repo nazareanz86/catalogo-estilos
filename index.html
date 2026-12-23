@@ -6922,5 +6922,49 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 })();
 </script>
 
+
+<script id="fix-ancestors-ac">
+(function() {
+  function expandirAutoCaptionsAl100() {
+    const ta = document.getElementById('tab-autocaptions');
+    if (!ta) return;
+
+    // 1. Ocultar el panel izquierdo ("#02 · BigDeal Estate · Editorial Jerárquico" con la X)
+    ['modal-sub', 'prompt-modal'].forEach(id => {
+      const m = document.getElementById(id);
+      if (m) m.style.setProperty('display', 'none', 'important');
+    });
+    document.querySelectorAll('div').forEach(el => {
+      if (el.contains(ta) || ta.contains(el)) return;
+      const txt = el.textContent || '';
+      if (txt.includes('Paso 2 - Formato y Opciones') && txt.includes('Vista previa del Prompt generado') && el.offsetWidth > 200 && el.offsetWidth < 550) {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+
+    // 2. Convertir todos los padres de #tab-autocaptions en bloque de 100% de ancho
+    let p = ta.parentElement;
+    while (p && p !== document.body) {
+      p.style.setProperty('display', 'block', 'important');
+      p.style.setProperty('width', '100%', 'important');
+      p.style.setProperty('max-width', '1320px', 'important');
+      p.style.setProperty('margin-left', 'auto', 'important');
+      p.style.setProperty('margin-right', 'auto', 'important');
+      p = p.parentElement;
+    }
+    ta.style.setProperty('display', 'block', 'important');
+    ta.style.setProperty('width', '100%', 'important');
+    ta.style.setProperty('max-width', '100%', 'important');
+  }
+
+  document.addEventListener('click', function(e) {
+    if (e.target.closest('#btn-tab-autocaptions')) {
+      setTimeout(expandirAutoCaptionsAl100, 10);
+      setTimeout(expandirAutoCaptionsAl100, 120);
+    }
+  }, true);
+})();
+</script>
+
 </body>
 </html>
