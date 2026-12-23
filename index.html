@@ -6451,5 +6451,82 @@ body.light-mode .lm-subtext { color: #475569 !important; }
   }
 </style>
 
+
+<style id="fix-modal-tema-claro">
+  /* === MODAL EN MODO CLARO (SIN TOCAR MODO OSCURO) === */
+  body.light-mode #modal-sub,
+  body.light-mode #prompt-modal,
+  body.light-mode #modal-preview,
+  body.light-mode #modal-preview-modo {
+    background: rgba(15, 23, 42, 0.35) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+  }
+
+  /* Tarjeta interior del modal en Cristal Claro Liquid Glass */
+  body.light-mode #modal-sub > div,
+  body.light-mode #prompt-modal > div,
+  body.light-mode #modal-preview > div,
+  body.light-mode #modal-preview-modo > div {
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(241, 245, 252, 0.90) 100%) !important;
+    background-color: #f8fafc !important;
+    border: 1px solid #ffffff !important;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18), inset 0 1px 0 #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  /* Sub-cajas internas del modal (Orientacion, Guion, Vista previa del Prompt) en gris-azul suave */
+  body.light-mode #modal-sub > div div[style*="background"],
+  body.light-mode #prompt-modal > div div[style*="background"],
+  body.light-mode #modal-sub pre,
+  body.light-mode #prompt-modal pre {
+    background: #e9eff8 !important;
+    background-color: #e9eff8 !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+
+  /* Textos y etiquetas del modal en azul marino / pizarra oscuro legible */
+  body.light-mode #modal-sub h2,
+  body.light-mode #modal-sub h3,
+  body.light-mode #modal-sub label,
+  body.light-mode #modal-sub span,
+  body.light-mode #modal-sub p,
+  body.light-mode #modal-sub div,
+  body.light-mode #prompt-modal h2,
+  body.light-mode #prompt-modal h3,
+  body.light-mode #prompt-modal label,
+  body.light-mode #prompt-modal span,
+  body.light-mode #prompt-modal p,
+  body.light-mode #prompt-modal div,
+  body.light-mode #modal-preview-titulo {
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+  }
+
+  /* Inputs, textareas y selects dentro del modal en blanco nitido */
+  body.light-mode #modal-sub select,
+  body.light-mode #modal-sub textarea,
+  body.light-mode #modal-sub input,
+  body.light-mode #prompt-modal select,
+  body.light-mode #prompt-modal textarea,
+  body.light-mode #prompt-modal input {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+
+  /* Boton X de cierre del modal en Modo Claro */
+  body.light-mode #modal-sub button:first-of-type,
+  body.light-mode #prompt-modal button:first-of-type {
+    background: #e2e8f0 !important;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+</style>
+
 </body>
 </html>
