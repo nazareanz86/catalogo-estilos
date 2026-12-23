@@ -5400,5 +5400,64 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 })();
 </script>
 
+
+<style id="fix-dos-degradados-css">
+  /* 1. Tarjeta izquierda (Escaner): degradado radial azul-indigo visible y suave en Modo Claro */
+  body.light-mode .lm-panel:has(input[type="file"]) {
+    background:
+      radial-gradient(circle at 12% 8%, rgba(59, 130, 246, 0.28) 0%, rgba(99, 102, 241, 0.13) 40%, rgba(248, 250, 253, 0.94) 82%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.95) !important;
+    border-radius: 18px !important;
+  }
+  /* Quitar la cajita blanca con rayita azul del titulo dentro del Escaner */
+  body.light-mode .lm-panel:has(input[type="file"]) .lm-section-heading {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 0 4px 0 !important;
+  }
+
+  /* 2. Cabecera Combinador de Fuentes: degradado calido rojito-naranjita en AMBOS modos */
+  .header-combinador-fijo {
+    background: linear-gradient(135deg, #e11d48 0%, #f43f5e 48%, #f97316 100%) !important;
+    border-radius: 14px !important;
+    padding: 14px 18px !important;
+    margin-bottom: 14px !important;
+    box-shadow: 0 8px 20px rgba(244, 63, 94, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+    color: #ffffff !important;
+  }
+  .header-combinador-fijo * {
+    color: #ffffff !important;
+    background: transparent !important;
+  }
+
+  /* 3. Selects "- Seleccionar -" blancos y legibles en Modo Claro (pisando linear-gradient inline) */
+  body.light-mode select {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+</style>
+<script id="fix-dos-degradados-js">
+(function() {
+  function aplicarDegradados() {
+    document.querySelectorAll('div, header').forEach(el => {
+      if (el.closest('[id*="modal"], [class*="modal"]')) return;
+      const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      // Localizar la fila superior del Combinador (la que contiene el icono abc y el titulo Combinador de Fuentes)
+      if (/Combinador de Fuentes y Subt/i.test(txt) && el.offsetHeight >= 40 && el.offsetHeight <= 115 && el.offsetWidth >= 300 && el.offsetWidth <= 750) {
+        el.classList.add('header-combinador-fijo');
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aplicarDegradados);
+  else aplicarDegradados();
+  setTimeout(aplicarDegradados, 250);
+})();
+</script>
+
 </body>
 </html>
