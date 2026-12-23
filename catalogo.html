@@ -7003,5 +7003,34 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 })();
 </script>
 
+
+<script id="fix-alargar-prompt-box">
+(function() {
+  function alargarVistaPreviaPrompt() {
+    document.querySelectorAll('div, pre, textarea').forEach(el => {
+      const txt = el.textContent || '';
+      if (txt.includes('Vista previa del Prompt generado')) {
+        // Liberar altura en la tarjeta izquierda completa y en el recuadro interno del texto
+        el.style.setProperty('height', 'auto', 'important');
+        el.style.setProperty('max-height', 'none', 'important');
+        el.style.setProperty('overflow', 'visible', 'important');
+        el.querySelectorAll('div, pre, textarea').forEach(sub => {
+          sub.style.setProperty('height', 'auto', 'important');
+          sub.style.setProperty('max-height', 'none', 'important');
+          sub.style.setProperty('overflow', 'visible', 'important');
+          sub.style.setProperty('white-space', 'pre-wrap', 'important');
+        });
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', alargarVistaPreviaPrompt);
+  else alargarVistaPreviaPrompt();
+  setTimeout(alargarVistaPreviaPrompt, 150);
+  setTimeout(alargarVistaPreviaPrompt, 450);
+  document.addEventListener('click', () => setTimeout(alargarVistaPreviaPrompt, 30), true);
+})();
+</script>
+
 </body>
 </html>
