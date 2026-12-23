@@ -4940,40 +4940,57 @@ window.limpiarVideoReferencia = limpiarVideoReferencia;
     opacity: 1 !important;
     align-items: center;
     gap: 6px;
-    padding: 8px 14px;
+    padding: 8px 15px;
     border-radius: 999px;
-    border: 1px solid rgba(148, 163, 184, 0.45);
-    background: #0f172a;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(15, 23, 42, 0.9);
     color: #f8fafc;
     font-family: -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    transition: all 0.2s ease;
   }
+  #theme-toggle-btn:hover { transform: translateY(-1px); }
+
+  /* === MODO CLARO ARMÓNICO === */
   body.light-mode {
-    background: #f1f5f9 !important;
+    background: #f3f5f8 !important;
     background-image: none !important;
     color: #0f172a !important;
   }
   body.light-mode #theme-toggle-btn {
     background: #ffffff !important;
     color: #0f172a !important;
-    border-color: #cbd5e1 !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08) !important;
   }
+
+  /* Contenedores y tarjetas principales en blanco limpio con sombra sutil */
   body.light-mode .card,
+  body.light-mode .style-card,
   body.light-mode [class*="card"],
   body.light-mode [class*="panel"],
   body.light-mode section {
+    background: #ffffff !important;
     background-color: #ffffff !important;
     color: #0f172a !important;
-    border-color: #cbd5e1 !important;
-    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06) !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05) !important;
   }
-  body.light-mode h1, body.light-mode h2, body.light-mode h3, body.light-mode h4,
-  body.light-mode label, body.light-mode p, body.light-mode span:not([style*="color"]) {
-    color: #1e293b;
+
+  /* Sub-bloques internos (como Orientación, estado del escáner, grupos de controles) en gris perla suave */
+  body.light-mode .rt-slider-group,
+  body.light-mode [id*="status"],
+  body.light-mode [id*="info"],
+  body.light-mode [class*="box"]:not([class*="preview"]):not([id*="preview"]) {
+    background-color: #f8fafc !important;
+    border-color: #e2e8f0 !important;
   }
+
+  /* Inputs y selectores limpios */
   body.light-mode input[type="text"],
   body.light-mode input[type="number"],
   body.light-mode input[type="file"],
@@ -4983,12 +5000,44 @@ window.limpiarVideoReferencia = limpiarVideoReferencia;
     color: #0f172a !important;
     border: 1px solid #cbd5e1 !important;
   }
-  body.light-mode [data-cromatico-done="1"],
-  body.light-mode [data-cromatico-locked="1"],
+
+  /* Textos y números legibles en todas las tarjetas (incluyendo estilos de Cine y artista) */
+  body.light-mode h1, body.light-mode h2, body.light-mode h3, body.light-mode h4,
+  body.light-mode .style-num, body.light-mode .style-title,
+  body.light-mode [class*="num"], body.light-mode [class*="title"],
+  body.light-mode strong, body.light-mode label {
+    color: #0f172a !important;
+  }
+  body.light-mode p, body.light-mode .style-desc, body.light-mode [class*="desc"],
+  body.light-mode small, body.light-mode span {
+    color: #334155 !important;
+  }
+
+  /* EXCEPCIONES: Preservar intactos los previews oscuros, miniaturas de cine/arte y botones de acción */
   body.light-mode [id*="preview"],
-  body.light-mode [class*="preview"] {
+  body.light-mode [class*="preview"],
+  body.light-mode .card-preview,
+  body.light-mode .thumb-stage,
+  body.light-mode [class*="thumb"],
+  body.light-mode [class*="stage"],
+  body.light-mode [class*="canvas"],
+  body.light-mode [data-cromatico-done="1"],
+  body.light-mode [data-cromatico-locked="1"] {
     background-color: #0f172a !important;
-    color: #f8fafc !important;
+    color: #ffffff !important;
+  }
+  body.light-mode [id*="preview"] *,
+  body.light-mode [class*="preview"] *,
+  body.light-mode .card-preview *,
+  body.light-mode .thumb-stage *,
+  body.light-mode [class*="thumb"] *,
+  body.light-mode [class*="stage"] *,
+  body.light-mode [data-cromatico-done="1"] *,
+  body.light-mode [data-cromatico-locked="1"] * {
+    color: inherit !important;
+  }
+  body.light-mode button:not(#theme-toggle-btn) {
+    color: #ffffff !important;
   }
 </style>
 <script id="theme-claro-oscuro-js">
