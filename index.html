@@ -5041,6 +5041,36 @@ window.limpiarVideoReferencia = limpiarVideoReferencia;
   body.light-mode button:not(#theme-toggle-btn) {
     color: #ffffff !important;
   }
+
+  /* Combinador de Fuentes y Subtitulos en gris suave (excepto la caja de Vista Previa en Vivo y las miniaturas) */
+  body.light-mode #font-combiner,
+  body.light-mode [id*="combiner"],
+  body.light-mode [id*="combinador"],
+  body.light-mode [class*="combiner"],
+  body.light-mode [class*="combinador"],
+  body.light-mode div:has(> #rt-titulo1),
+  body.light-mode div:has(> div > #rt-titulo1) {
+    background: #eaedf3 !important;
+    background-color: #eaedf3 !important;
+    color: #1e293b !important;
+    border-color: #cbd5e1 !important;
+  }
+  /* Barra superior roja/naranja del Combinador y barra azul del Escaner mantienen su acento limpio */
+  body.light-mode div[style*="linear-gradient"] {
+    color: #ffffff !important;
+  }
+  body.light-mode div[style*="linear-gradient"] * {
+    color: #ffffff !important;
+  }
+  /* Caja interior de Vista Previa en Vivo (Amazing GRACE) siempre oscura para contrastar tipografias */
+  body.light-mode #live-preview-box,
+  body.light-mode #rt-preview-box,
+  body.light-mode [id*="live-preview"],
+  body.light-mode [id*="preview-stage"] {
+    background: #0b0f19 !important;
+    background-color: #0b0f19 !important;
+    color: #ffffff !important;
+  }
 </style>
 <script id="theme-claro-oscuro-js">
 (function() {
