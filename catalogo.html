@@ -7178,42 +7178,91 @@ body.light-mode #ac-favoritos-section .ac-mini-label { background: #ffffff !impo
 
 
 
+
 <style id="fix-layout-final-ac">
-  #modal-sub { padding-top: 52px !important; align-items: flex-start !important; }
-  #modal-sub > div { margin-top: 0 !important; }
-  .ac-der-nivelada { margin-top: 52px !important; padding-top: 16px !important; align-self: flex-start !important; }
-  #ac-favoritos-section { margin: 10px 0 14px 0 !important; width: 100% !important; background: rgba(15,23,42,0.95) !important; border: 1.5px solid #38bdf8 !important; border-radius: 12px !important; }
+  #modal-sub {
+    align-items: flex-start !important;
+    justify-content: center !important;
+    padding: 58px 24px 40px 24px !important;
+    overflow-y: auto !important;
+  }
+  #modal-sub > div {
+    margin-top: 0 !important;
+    align-self: flex-start !important;
+    gap: 24px !important;
+  }
+  #tab-autocaptions {
+    margin-top: 0 !important;
+    align-self: flex-start !important;
+  }
+  #ac-favoritos-section {
+    margin: 12px 0 14px 0 !important;
+    width: 100% !important;
+    background: rgba(15, 23, 42, 0.95) !important;
+    border: 1.5px solid #38bdf8 !important;
+    border-radius: 12px !important;
+  }
 </style>
 <script id="fix-layout-final-ac-js">
-(function(){
+(function() {
   const GH = 'https://' + 'nazzreon286.github.io/catalogo-estilos/previews_captions/';
-  function acomodar() {
-    const box = document.getElementById('ac-favoritos-section');
+
+  function sincronizarVistaAC() {
     const ms = document.getElementById('modal-sub');
-    if (box && ms) {
-      const pLbl = Array.from(ms.querySelectorAll('*')).find(x => x.children.length === 0 && /Vista previa del Prompt generado/i.test(x.textContent || ''));
-      const pHdr = pLbl ? (pLbl.closest('div') || pLbl) : null;
-      if (pHdr && box.nextElementSibling !== pHdr) pHdr.insertAdjacentElement('beforebegin', box);
-    }
     const ta = document.getElementById('tab-autocaptions');
+    const box = document.getElementById('ac-favoritos-section');
+
+    // A) Mover acordeon de Favoritos dentro de la columna izquierda (arriba de Vista previa del Prompt)
+    if (box && ms) {
+      const lbl = Array.from(ms.querySelectorAll('*')).find(el =>
+        el.children.length === 0 && /Vista previa del Prompt/i.test(el.textContent || '')
+      );
+      const hdr = lbl ? (lbl.closest('div') || lbl) : null;
+      if (hdr && box.nextElementSibling !== hdr) {
+        hdr.insertAdjacentElement('beforebegin', box);
+      }
+    }
+
+    // B) Asegurar que todos los videos preview dentro de #tab-autocaptions tengan src valido y carguen fotograma
     if (ta) {
-      let der = ta;
-      while (der.parentElement && der.parentElement !== document.body && !der.parentElement.querySelector('#modal-sub')) der = der.parentElement;
-      if (der && der !== document.body) der.classList.add('ac-der-nivelada');
-      ta.querySelectorAll('video').forEach((v, i) => {
-        const num = String(i + 1).padStart(2, '0');
+      ta.querySelectorAll('video').forEach((v, idx) => {
+        const num = String(idx + 1).padStart(2, '0');
         const fn = 'template_' + num + '.mp4';
-        if (!v.getAttribute('src') || v.getAttribute('src').endsWith('github.io')) {
+        const s = v.getAttribute('src') || '';
+        if (!s || s.endsWith('github.io')) {
           v.setAttribute('src', '/previews_captions/' + fn);
           v.onerror = function() { if (!this.dataset.fb) { this.dataset.fb = '1'; this.src = GH + fn; } };
           v.load();
+        } else if (v.readyState === 0) {
+          try { v.load(); } catch (e) {}
         }
       });
     }
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', acomodar); else acomodar();
-  setTimeout(acomodar, 250);
-  document.addEventListener('click', () => setTimeout(acomodar, 50), true);
+
+  // C) Hacer funcionar el boton "← Volver a Estilos" dentro de AutoCaptions
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('button');
+    if (btn && /Volver a Estilos/i.test(btn.textContent || '')) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const ta = document.getElementById('tab-autocaptions');
+      const th = document.getElementById('tab-hyperframes');
+      const ms = document.getElementById('modal-sub');
+      if (ta) ta.style.setProperty('display', 'none', 'important');
+      if (th) th.style.setProperty('display', 'block', 'important');
+      if (ms) ms.style.setProperty('display', 'none', 'important');
+      document.documentElement.style.removeProperty('overflow');
+      document.body.style.removeProperty('overflow');
+      return;
+    }
+    setTimeout(sincronizarVistaAC, 40);
+  }, true);
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sincronizarVistaAC);
+  else sincronizarVistaAC();
+  setTimeout(sincronizarVistaAC, 250);
+  setTimeout(sincronizarVistaAC, 700);
 })();
 </script>
 
