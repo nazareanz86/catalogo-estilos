@@ -5401,15 +5401,14 @@ body.light-mode .lm-subtext { color: #475569 !important; }
 </script>
 
 
+
 <style id="fix-dos-degradados-css">
-  /* 1. Tarjeta izquierda (Escaner): degradado radial azul-indigo visible y suave en Modo Claro */
+  /* 1. Asegurar que la tarjeta del Escaner vuelva a su cristal claro limpio en Modo Claro */
   body.light-mode .lm-panel:has(input[type="file"]) {
-    background:
-      radial-gradient(circle at 12% 8%, rgba(59, 130, 246, 0.28) 0%, rgba(99, 102, 241, 0.13) 40%, rgba(248, 250, 253, 0.94) 82%) !important;
+    background: rgba(248, 250, 253, 0.88) !important;
     border: 1px solid rgba(255, 255, 255, 0.95) !important;
     border-radius: 18px !important;
   }
-  /* Quitar la cajita blanca con rayita azul del titulo dentro del Escaner */
   body.light-mode .lm-panel:has(input[type="file"]) .lm-section-heading {
     background: transparent !important;
     border: none !important;
@@ -5418,44 +5417,80 @@ body.light-mode .lm-subtext { color: #475569 !important; }
     margin: 0 0 4px 0 !important;
   }
 
-  /* 2. Cabecera Combinador de Fuentes: degradado calido rojito-naranjita en AMBOS modos */
-  .header-combinador-fijo {
-    background: linear-gradient(135deg, #e11d48 0%, #f43f5e 48%, #f97316 100%) !important;
-    border-radius: 14px !important;
-    padding: 14px 18px !important;
-    margin-bottom: 14px !important;
-    box-shadow: 0 8px 20px rgba(244, 63, 94, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+  /* 2. Degradados SOLO en las cabeceras/titulos en Modo Claro (Modo Oscuro intacto) */
+  body.light-mode .titulo-gradiente-azul {
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 55%, #6366f1 100%) !important;
+    border-radius: 12px !important;
+    padding: 10px 14px !important;
+    margin-bottom: 10px !important;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
     color: #ffffff !important;
   }
-  .header-combinador-fijo * {
+  body.light-mode .titulo-gradiente-azul * {
     color: #ffffff !important;
     background: transparent !important;
   }
 
-  /* 3. Selects "- Seleccionar -" blancos y legibles en Modo Claro (pisando linear-gradient inline) */
-  body.light-mode select {
-    background: #ffffff !important;
-    background-color: #ffffff !important;
-    background-image: none !important;
-    color: #0f172a !important;
-    border: 1px solid #cbd5e1 !important;
+  body.light-mode .titulo-gradiente-calido {
+    background: linear-gradient(135deg, #e11d48 0%, #f43f5e 48%, #f97316 100%) !important;
+    border-radius: 12px !important;
+    padding: 10px 14px !important;
+    margin-bottom: 10px !important;
+    box-shadow: 0 6px 16px rgba(244, 63, 94, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+    color: #ffffff !important;
+  }
+  body.light-mode .titulo-gradiente-calido * {
+    color: #ffffff !important;
+    background: transparent !important;
   }
 </style>
 <script id="fix-dos-degradados-js">
 (function() {
-  function aplicarDegradados() {
-    document.querySelectorAll('div, header').forEach(el => {
+  function aplicarSoloTitulos() {
+    const esLight = document.body.classList.contains('light-mode');
+
+    // Buscar el titulo exacto de cada panel y etiquetar SOLO su fila de cabecera
+    document.querySelectorAll('h1, h2, h3, div, span').forEach(el => {
       if (el.closest('[id*="modal"], [class*="modal"]')) return;
       const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
-      // Localizar la fila superior del Combinador (la que contiene el icono abc y el titulo Combinador de Fuentes)
-      if (/Combinador de Fuentes y Subt/i.test(txt) && el.offsetHeight >= 40 && el.offsetHeight <= 115 && el.offsetWidth >= 300 && el.offsetWidth <= 750) {
-        el.classList.add('header-combinador-fijo');
+
+      if (/^Escaner de Video de Referencia$/i.test(txt) && el.children.length <= 1) {
+        const headerRow = el.closest('div[style*="flex"]') || el.parentElement;
+        if (headerRow && headerRow.offsetHeight < 120) {
+          headerRow.classList.add('titulo-gradiente-azul');
+        }
+      }
+
+      if (/^Combinador de Fuentes y Subt/i.test(txt) && el.children.length <= 1) {
+        const headerRow = el.closest('div[style*="flex"]') || el.parentElement;
+        if (headerRow && headerRow.offsetHeight < 120) {
+          headerRow.classList.add('titulo-gradiente-calido');
+        }
+      }
+    });
+
+    // Aclarar selects "- Seleccionar -" solo en Modo Claro
+    document.querySelectorAll('select').forEach(sel => {
+      if (esLight) {
+        sel.style.setProperty('background', '#ffffff', 'important');
+        sel.style.setProperty('background-image', 'none', 'important');
+        sel.style.setProperty('color', '#0f172a', 'important');
+        sel.style.setProperty('border', '1px solid #cbd5e1', 'important');
+      } else {
+        sel.style.removeProperty('background');
+        sel.style.removeProperty('background-image');
+        sel.style.removeProperty('color');
+        sel.style.removeProperty('border');
       }
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aplicarDegradados);
-  else aplicarDegradados();
-  setTimeout(aplicarDegradados, 250);
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aplicarSoloTitulos);
+  else aplicarSoloTitulos();
+  setTimeout(aplicarSoloTitulos, 250);
+  document.addEventListener('click', e => {
+    if (e.target && e.target.id === 'theme-toggle-btn') setTimeout(aplicarSoloTitulos, 20);
+  });
 })();
 </script>
 
