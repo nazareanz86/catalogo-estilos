@@ -37,7 +37,8 @@ class Bridge(http.server.BaseHTTPRequestHandler):
             open("/tmp/claude_auto_prompt.txt", "w", encoding="utf-8").write(prompt)
         if "chat" in self.path:
             subprocess.run(["pbcopy"], input=prompt_txt, text=True)
-            subprocess.Popen(["osascript", "-e", 'tell application "Claude" to activate
+            osa = 'tell application "Claude" to activate\ndelay 0.8\ntell application "System Events" to tell process "Claude"\nkeystroke "n" using {command down}\ndelay 0.5\nkeystroke "v" using {command down}\ndelay 0.3\nkey code 36\nend tell'
+            subprocess.Popen(["osascript", "-e", osa])
 delay 0.8
 tell application "System Events" to tell process "Claude"
 keystroke "n" using {command down}
