@@ -7830,66 +7830,35 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', () => {
   const fileIn = document.querySelector('input[type="file"]');
   if (!fileIn) return;
-
-  // Asegurar que al volver a hacer clic en Examinar siempre dispare change incluso si es el mismo archivo
+  const card = fileIn.closest('div, section, aside');
+  const getBox = () => {
+    if (!card) return null;
+    const btns = card.querySelector('.clean-dual-actions') || card.querySelector('div[style*="grid-template-columns:1fr 1fr"]');
+    return btns ? btns.previousElementSibling : null;
+  };
   fileIn.addEventListener('click', () => { fileIn.value = ''; });
-
-  // Interceptar cualquier botón de "Quitar" para limpiar sin destruir los nodos de miniatura
-  document.querySelectorAll('button').forEach(btn => {
-    if (btn.textContent && btn.textContent.includes('Quitar')) {
-      btn.addEventListener('click', (e) => {
-        setTimeout(() => {
-          fileIn.value = '';
-          const card = fileIn.closest('div, section, aside');
-          if (!card) return;
-          card.querySelectorAll('video, img, canvas').forEach(m => {
-            if (m.tagName === 'VIDEO') { m.pause(); m.removeAttribute('src'); m.load(); }
-            m.style.display = 'none';
-          });
-        }, 30);
-      }, true);
-    }
-  });
-
-  // Restaurar visibilidad de miniatura/video cuando se selecciona un nuevo archivo
   fileIn.addEventListener('change', () => {
     const f = fileIn.files && fileIn.files[0];
     if (!f) return;
-    const card = fileIn.closest('div, section, aside');
-    if (!card) return;
-    const url = URL.createObjectURL(f);
-    let vid = card.querySelector('video');
-    if (!vid) {
-      vid = document.createElement('video');
-      vid.muted = true;
-      vid.playsInline = true;
-      vid.style.cssText = 'width:76px;height:48px;object-fit:cover;border-radius:8px;border:1px solid rgba(56,189,248,.45);flex-shrink:0;';
-      const statusBox = Array.from(card.querySelectorAll('div')).find(d => d.textContent.includes('Sube un video') || d.textContent.includes('detectar duración'));
-      if (statusBox) {
-        statusBox.style.display = 'flex';
-        statusBox.style.alignItems = 'center';
-        statusBox.style.gap = '12px';
-        statusBox.prepend(vid);
-      }
-    }
-    vid.src = url;
-    vid.style.display = 'block';
-    vid.onloadedmetadata = () => {
-      const dur = vid.duration ? vid.duration.toFixed(1) + 's' : '';
-      const statusBox = vid.parentElement;
-      if (statusBox) {
-        let info = statusBox.querySelector('.vid-meta-info');
-        if (!info) {
-          info = document.createElement('div');
-          info.className = 'vid-meta-info';
-          info.style.cssText = 'font-size:12px;color:#e2e8f0;line-height:1.35;overflow:hidden;text-overflow:ellipsis;';
-          statusBox.innerHTML = '';
-          statusBox.appendChild(vid);
-          statusBox.appendChild(info);
-        }
-        info.innerHTML = `<strong style="color:#38bdf8;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${f.name}</strong><span style="color:#94a3b8;">Duración detectada: ${dur} (+1.5s margen)</span>`;
-      }
-    };
+    setTimeout(() => {
+      const box = getBox();
+      if (!box) return;
+      const url = URL.createObjectURL(f);
+      const vid = document.createElement('video');
+      vid.muted = true; vid.playsInline = true; vid.src = url;
+      vid.style.cssText = 'width:76px;height:48px;object-fit:cover;border-radius:8px;border:1px solid rgba(56,189,248,.5);flex-shrink:0;';
+      const info = document.createElement('div');
+      info.style.cssText = 'font-size:12px;color:#e2e8f0;line-height:1.35;overflow:hidden;';
+      info.innerHTML = `<strong style="color:#38bdf8;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${f.name}</strong><span style="color:#94a3b8;">Analizando duración...</span>`;
+      box.style.cssText = 'display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;border:1px solid rgba(56,189,248,.35);background:rgba(15,23,42,.65);margin-top:12px;';
+      box.innerHTML = '';
+      box.appendChild(vid);
+      box.appendChild(info);
+      vid.onloadedmetadata = () => {
+        const dur = vid.duration ? vid.duration.toFixed(1) + 's' : '';
+        info.querySelector('span').textContent = `Duración detectada: ${dur} (+1.5s margen)`;
+      };
+    }, 80);
   });
 });
 </script>
