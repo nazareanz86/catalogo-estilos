@@ -7828,9 +7828,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
 <script id="fixVideoReset">
 document.addEventListener('DOMContentLoaded', () => {
-  const st = document.createElement('style');
-  st.textContent = '#scanner-sub-style { display: block !important; visibility: visible !important; opacity: 1 !important; }';
-  document.head.appendChild(st);
+  const sel = document.getElementById('scanner-sub-style');
+  const titleEl = document.getElementById('scanner-status-title');
+  if (!sel || !titleEl) return;
+
+  const boxContainer = sel.parentElement;
+  const savedSelectHTML = sel.outerHTML;
+
+  const observer = new MutationObserver(() => {
+    if (!document.getElementById('scanner-sub-style')) {
+      boxContainer.insertAdjacentHTML('beforeend', savedSelectHTML);
+    }
+  });
+
+  observer.observe(boxContainer, { childList: true, subtree: true });
 
   const fileIn = document.querySelector('input[type="file"]');
   if (fileIn) fileIn.addEventListener('click', () => { fileIn.value = ''; });
