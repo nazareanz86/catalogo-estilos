@@ -74,6 +74,7 @@ for _ in range(6):
     if new_tl: break
     time.sleep(1.5)
 if new_tl:
+    time.sleep(1.2)
     proj.SetCurrentTimeline(new_tl)
     new_tl.SetSetting("timelineResolutionWidth", w_res)
     new_tl.SetSetting("timelineResolutionHeight", h_res)
