@@ -8073,5 +8073,59 @@ window.sendScannerUnified = async function(btn) {
 })();
 </script>
 
+
+<script id="exactModalGuionSync">
+(function(){
+  const findPreviewBox = () => {
+    const modal = document.getElementById('prompt-modal');
+    if (!modal) return null;
+    const label = Array.from(modal.querySelectorAll('*')).find(el =>
+      el.children.length === 0 && (el.textContent || '').includes('Vista previa del Prompt generado')
+    );
+    if (label && label.parentElement) {
+      const next = label.parentElement.nextElementSibling || label.nextElementSibling;
+      if (next) return next;
+    }
+    return modal.querySelector('#prompt-preview');
+  };
+
+  const findGuionField = () => {
+    const mediaWrap = document.getElementById('opt-sub-media-wrap');
+    if (mediaWrap && mediaWrap.nextElementSibling) return mediaWrap.nextElementSibling;
+    const modal = document.getElementById('prompt-modal');
+    return modal ? modal.querySelector('textarea') : null;
+  };
+
+  const syncNow = () => {
+    const box = findPreviewBox();
+    const field = findGuionField();
+    if (!box) return;
+    let txt = (box.textContent || '')
+      .replace(/\s*Guion:\s*"[\s\S]*?"\./g, '')
+      .replace(/\s*Archivo base de audio\/video:[\s\S]*?archivo\)\./g, '')
+      .trim();
+    const val = field ? ((field.value !== undefined ? field.value : field.textContent) || '').trim() : '';
+    if (val) txt += ' Guion: "' + val + '".';
+    const mf = document.getElementById('opt-sub-media')?.files?.[0];
+    if (mf) txt += ' Archivo base de audio/video: "' + mf.name + '" (transcribe con whisper-cli y monta los subtítulos sincronizados encima del archivo).';
+    box.textContent = txt;
+  };
+
+  ['input', 'keyup', 'change', 'paste'].forEach(ev => {
+    document.addEventListener(ev, (e) => {
+      if (e.target && e.target.closest('#prompt-modal')) {
+        syncNow();
+        setTimeout(syncNow, 30);
+      }
+    }, true);
+  });
+  document.addEventListener('click', (e) => {
+    if (e.target && e.target.closest('.style-card, [onclick*="abrirModal"], .font-combo-toggle-btn, #opt-sub-media-clear')) {
+      setTimeout(syncNow, 70);
+    }
+  }, true);
+})();
+</script>
+
 </body>
 </html>
