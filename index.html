@@ -2384,7 +2384,26 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
     ].filter(Boolean).join("\n");
   };
 
-  // interceptor duplicado removido: usa modal-preview original
+  window.abrirModalEstilo = function(tag, name, desc, isSub) {
+  const pm = document.getElementById("prompt-modal");
+  const titleEl = document.getElementById("m-title");
+  if (titleEl) {
+    const label = (name && String(name).startsWith("#")) ? name : ((tag || "") + (name ? " · " + name : ""));
+    titleEl.textContent = label.trim() || "Estilo seleccionado";
+  }
+  const mText = document.getElementById("m-text");
+  if (mText) {
+    mText.value = "";
+    delete mText.dataset.usertyped;
+  }
+  if (pm) {
+    pm.style.setProperty("display", "flex", "important");
+    pm.classList.add("open");
+    const box = pm.querySelector(".modal-box");
+    if (box) { box.style.maxHeight = "90vh"; box.style.overflowY = "auto"; }
+  }
+  if (typeof updatePrompt === "function") updatePrompt();
+};
 
   document.addEventListener("input", function(e) {
     if (e.target && e.target.closest("#prompt-modal")) {
