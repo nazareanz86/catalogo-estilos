@@ -7976,7 +7976,7 @@ window.sendScannerUnified = async function(btn) {
     return els[els.length - 1] || null;
   };
 
-  const refreshPreview = () => {
+  const refreshPreview = (typedEl) => {
     if (typeof window.updatePrompt === 'function') window.updatePrompt();
     const prev = document.querySelector('#prompt-modal #prompt-preview') || getVisible('#prompt-preview');
     const ta = document.querySelector('#prompt-modal #m-text') || document.querySelector('#prompt-modal textarea');
@@ -7993,7 +7993,8 @@ window.sendScannerUnified = async function(btn) {
       t = t.replace(/,\s*Fuentes:\s*[^.,]+/gi, '');
       t += ' Tipografía: Por defecto del estilo (sin combinación de fuentes).';
     }
-    const g = ta ? ta.value.trim() : '';
+    const activeTa = (typedEl && typedEl.tagName === 'TEXTAREA') ? typedEl : Array.from(document.querySelectorAll('#prompt-modal textarea')).find(x => x.value.trim().length > 0);
+    const g = activeTa ? activeTa.value.trim() : '';
     if (g) t += ' Guion: "' + g + '".';
     const mf = document.getElementById('opt-sub-media')?.files?.[0];
     if (mf) t += ' Archivo base de audio/video: "' + mf.name + '" (transcribe con whisper-cli y monta los subtítulos sincronizados encima del archivo).';
@@ -8060,7 +8061,7 @@ window.sendScannerUnified = async function(btn) {
 
   setup();
   document.addEventListener('input', (e) => {
-    if (e.target && e.target.tagName === 'TEXTAREA') { refreshPreview(); setTimeout(refreshPreview, 80); }
+    if (e.target && e.target.tagName === 'TEXTAREA') { const el = e.target; refreshPreview(el); setTimeout(() => refreshPreview(el), 80); }
   }, true);
   document.addEventListener('change', (e) => {
     if (e.target && e.target.closest('#prompt-modal')) setTimeout(refreshPreview, 10);
