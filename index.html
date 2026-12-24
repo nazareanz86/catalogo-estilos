@@ -8079,14 +8079,9 @@ window.sendScannerUnified = async function(btn) {
   const findPreviewBox = () => {
     const modal = document.getElementById('prompt-modal');
     if (!modal) return null;
-    const label = Array.from(modal.querySelectorAll('*')).find(el =>
-      el.children.length === 0 && (el.textContent || '').includes('Vista previa del Prompt generado')
-    );
-    if (label && label.parentElement) {
-      const next = label.parentElement.nextElementSibling || label.nextElementSibling;
-      if (next) return next;
-    }
-    return modal.querySelector('#prompt-preview');
+    return Array.from(modal.querySelectorAll('div, pre, code')).find(el =>
+      el.children.length === 0 && (el.textContent || '').trim().startsWith('Usa ')
+    ) || modal.querySelector('#prompt-preview');
   };
 
   const findGuionField = () => {
