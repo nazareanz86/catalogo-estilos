@@ -24,10 +24,10 @@
     <label class="fld">👁️ VISTA PREVIA DEL PROMPT GENERADO</label>
     <pre class="prompt-box" id="prompt-out"></pre>
     <div class="exec-grid">
-      <button type="button" onclick="runDirectPython(this)" style="grid-column:1/-1;width:100%;margin-bottom:6px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:8px;padding:12px 14px;font-weight:800;font-size:13px;cursor:pointer;">🐍 1. Ejecutar en Python (Directo)</button><button type="button" class="btn-exec btn-code" onclick="runCmd('code')">⚡ 2. Claude Terminal</button>
+      <button type="button" onclick="runDirectPython(this)" style="width:100%;padding:16px 20px;font-size:15px;font-weight:800;letter-spacing:.3px;border-radius:12px;border:1px solid rgba(52,211,153,.75);background:linear-gradient(135deg,#10b981,#059669);color:#fff;box-shadow:0 0 22px rgba(16,185,129,.55),0 6px 18px rgba(5,150,105,.45);cursor:pointer;transition:all .2s ease;" onmouseover="this.style.boxShadow='0 0 32px rgba(52,211,153,.85),0 8px 24px rgba(16,185,129,.65)';this.style.transform='translateY(-1px)'" onmouseout="this.style.boxShadow='0 0 22px rgba(16,185,129,.55),0 6px 18px rgba(5,150,105,.45)';this.style.transform='translateY(0)'">🐍 1. Ejecutar en Python (Directo)</button><button type="button" class="btn-exec btn-code" onclick="runCmd('code')">⚡ 2. Claude Terminal</button>
       <button type="button" class="btn-exec btn-chat" onclick="runCmd('chat')">🟠 3. Claude Chat</button>
-      <button type="button" class="btn-exec btn-copy" onclick="runCmd('copy')">📋 📋 Copiar Prompt (Code)</button>
-      <button type="button" class="btn-exec btn-copy" onclick="runCmd('copy')">📋 📋 Copiar Prompt (Chat)</button>
+      <button type="button" class="btn-exec btn-copy" onclick="runCmd('copy')">📋 Copiar Prompt (Code)</button>
+      <button type="button" class="btn-exec btn-copy" onclick="runCmd('copy')">📋 Copiar Prompt (Chat)</button>
     </div>
   </div>
   <div class="panel-box">

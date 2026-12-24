@@ -8,9 +8,22 @@ def log(msg):
 open(LOG, "w", encoding="utf-8").write("=== RUNNER AUTOCAPTIONS DESDE EBM_CAPTIONS_V2.DRT ===\n")
 
 job = json.load(open("/tmp/catalogo_python_job.json", encoding="utf-8")) if os.path.exists("/tmp/catalogo_python_job.json") else {}
-if "autocaptions" not in (job.get("page") or "").lower():
+page_l = (job.get("page") or "").lower()
+prompt_l = (job.get("prompt") or "").lower()
+if "autocaptions" not in page_l and "autocaptions" not in prompt_l:
+    # Ruta 1: Clonadora de estilos (index.html)
+    if "clon" in prompt_l or "index" in page_l:
+        clon_script = os.path.expanduser("~/.claude/skills/clonador-estilos-davinci/scripts/clonador_estilos.py")
+        if not os.path.exists(clon_script):
+            clon_script = os.path.expanduser("~/.claude/skills/mis-estilos/clonador_estilos.py")
+        if os.path.exists(clon_script):
+            log("RUTA CLONADORA -> Ejecutando clonador_estilos.py")
+            subprocess.run(["python3", clon_script], check=False)
+            sys.exit(0)
+    # Ruta 2: Subtítulos HyperFrames / BigDeal Estate (catalogo.html)
     bd_script = os.path.expanduser("~/.claude/skills/subtitulos-bigdeal-estate-davinci/scripts/subtitulos_bigdeal_estate_davinci.py")
     if os.path.exists(bd_script):
+        log("RUTA HYPERFRAMES -> Ejecutando subtitulos_bigdeal_estate_davinci.py")
         subprocess.run(["python3", bd_script], check=False)
         sys.exit(0)
 
