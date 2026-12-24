@@ -34,7 +34,7 @@ class BridgeHandler(http.server.SimpleHTTPRequestHandler):
             subprocess.Popen([
                 "osascript",
                 "-e", 'tell application "Terminal" to activate',
-                "-e", 'tell application "Terminal" to do script "claude --dangerously-skip-permissions \\"$(pbpaste)\\""',
+                "-e", 'tell application "Terminal" to do script "cd ~/Documents/catalogo-estilos && claude --dangerously-skip-permissions \\"$(pbpaste)\\""',
             ])
             self._json({"ok": True})
         else:
