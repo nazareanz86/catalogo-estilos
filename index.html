@@ -713,7 +713,7 @@ body {
     <div id="scanner-live-card" style="background:rgba(9,13,22,0.72);border:1px solid #1e293b;border-radius:12px;padding:12px 14px;margin:12px 0 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:84px;">
   <div style="display:flex;align-items:center;gap:12px;min-width:0;">
     <video id="scanner-vid-thumb" muted playsinline style="display:none;width:62px;height:62px;object-fit:cover;border-radius:8px;border:1px solid #38bdf8;background:#000;"></video>
-    <div id="scanner-placeholder-icon" style="width:46px;height:46px;border-radius:10px;background:rgba(56,189,248,0.12);border:1px dashed rgba(56,189,248,0.35);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🎞️</div>
+    <div id="scanner-placeholder-icon" style="width:46px;height:46px;border-radius:10px;background:rgba(56,189,248,0.12);border:1px dashed rgba(56,189,248,0.35);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="m10 8 5 3-5 3V8z"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></div>
     <div style="min-width:0;">
       <div id="scanner-status-title" style="font-size:13px;font-weight:700;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Listo para escanear referencia</div>
       <div id="scanner-status-meta" style="font-size:11px;color:#94a3b8;margin-top:3px;">Sube un video y/o audio para detectar duración exacta (+1.5s margen) y enlazar tu tipografía.</div>
@@ -727,8 +727,13 @@ body {
     <option value="dinamicos">#01 Virales Dinámicos</option>
   </select>
 </div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;margin-top:16px;">
+  <button type="button" class="btn-py-glow" onclick="sendCatalogAction('python', this)" style="width:100%;min-height:60px;font-size:15.5px;">🐍 Python</button>
+  <button type="button" class="btn-cc-glow" onclick="sendCatalogAction('terminal', this)" style="width:100%;min-height:60px;font-size:15.5px;">⚡ Claude Code</button>
+</div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-      <div class="clean-dual-actions"><button type="button" class="btn-py-glow" onclick="sendCatalogAction('python', this)">🐍 Python</button><button type="button" class="btn-cc-glow" onclick="sendCatalogAction('terminal', this)">⚡ Claude Code</button></div>
+      
     </div>
   </div>
 
