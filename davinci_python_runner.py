@@ -1,320 +1,188 @@
-#!/usr/bin/env python3
-"""AutoCaptions nativo en DaVinci Resolve - Genera subtítulos estilo BigDeal Estate"""
-import glob, json, os, random, re, subprocess, sys, time
-sys.path.append("/Library/Application Support/Blackmagic Design/DaVinci Resolve/Developer/Scripting/Modules")
-import DaVinciResolveScript as dvr
+import json, os, random, re, shutil, subprocess, sys, time
 
 LOG = "/tmp/catalogo_python_last.log"
 def log(msg):
-    with open(LOG, "a", encoding="utf-8") as f: f.write(msg + "\n")
+    with open(LOG, "a", encoding="utf-8") as f:
+        f.write(msg + "\n")
 
-open(LOG, "w").close()
+open(LOG, "w", encoding="utf-8").write("=== RUNNER AUTOCAPTIONS SOBRE BASE BIGDEAL ===\n")
 
 job = json.load(open("/tmp/catalogo_python_job.json", encoding="utf-8")) if os.path.exists("/tmp/catalogo_python_job.json") else {}
 if "autocaptions" not in (job.get("page") or "").lower():
     bd_script = os.path.expanduser("~/.claude/skills/subtitulos-bigdeal-estate-davinci/scripts/subtitulos_bigdeal_estate_davinci.py")
     if os.path.exists(bd_script):
-        log("RUTA HYPERFRAMES -> Ejecutando subtitulos_bigdeal_estate_davinci.py original")
+        log("RUTA HYPERFRAMES -> Ejecutando subtitulos_bigdeal_estate_davinci.py puro")
         subprocess.run(["python3", bd_script], check=False)
         sys.exit(0)
 
+base_dir = os.path.expanduser("~/Documents/catalogo-estilos")
+presets_db = json.load(open(os.path.join(base_dir, "presets_fusion/presets_db.json"), encoding="utf-8")) if os.path.exists(os.path.join(base_dir, "presets_fusion/presets_db.json")) else {"templates": {}}
+all_tpls = sorted(presets_db.get("templates", {}).keys())
 
-db = json.load(open(os.path.expanduser("~/Documents/catalogo-estilos/presets_fusion/presets_db.json"), encoding="utf-8"))
+prompt_txt = job.get("prompt", "")
+sel_nums = re.findall(r"Template\s*(\d+)", prompt_txt, re.I)
+pool_tpls = [f"template_{int(n):02d}" for n in sel_nums if f"template_{int(n):02d}" in presets_db.get("templates", {})] or all_tpls
+sfx_enabled = ("sfx: desactivado" not in prompt_txt.lower())
+force_vert = ("9:16" in prompt_txt)
+force_horiz = ("16:9" in prompt_txt)
+
+sys.path.insert(0, os.path.expanduser("~/.claude/skills/subtitulos-bigdeal-estate-davinci/scripts"))
+from motor_bigdeal import *
+sys.path.insert(0, "/Library/Application Support/Blackmagic Design/DaVinci Resolve/Developer/Scripting/Modules")
+import DaVinciResolveScript as dvr
 
 resolve = dvr.scriptapp("Resolve")
-if not resolve:
-    log("ERROR: No se pudo conectar a DaVinci Resolve"); sys.exit(1)
-
-proj = resolve.GetProjectManager().GetCurrentProject()
-if not proj:
-    log("ERROR: No hay proyecto abierto"); sys.exit(1)
-
+pm = resolve.GetProjectManager()
+proj = pm.GetCurrentProject()
 mp = proj.GetMediaPool()
-base_tl = proj.GetCurrentTimeline()
+tl = proj.GetCurrentTimeline()
+fps = float(tl.GetSetting("timelineFrameRate") or 30.0)
 
-if not base_tl or base_tl.GetName().startswith(("_TMP_", "_EBM_")):
-    log("ERROR: Abre primero tu línea de tiempo principal en DaVinci Resolve"); sys.exit(1)
-
-def get_or_create_bin(parent, name):
-    for f in (parent.GetSubFolderList() or []):
-        if f.GetName() == name: return f
+def get_or_make_bin(parent, name):
+    for sub in (parent.GetSubFolderList() or []):
+        if sub.GetName() == name: return sub
     return mp.AddSubFolder(parent, name)
 
 root_bin = mp.GetRootFolder()
-sub_bin = get_or_create_bin(root_bin, "Subtitulos_AutoCaptions")
-sfx_bin = get_or_create_bin(sub_bin, "SFX")
-tl_bin = get_or_create_bin(sub_bin, "Timelines")
-ebm_bin = get_or_create_bin(sub_bin, "Presets_EBM")
+main_bin = get_or_make_bin(root_bin, "Subtitulos_AutoCaptions")
+tl_bin = get_or_make_bin(main_bin, "Timelines")
+sfx_bin = get_or_make_bin(main_bin, "SFX")
 
-# Mover clips sueltos a sus carpetas
-loose_sfx = [c for c in (root_bin.GetClipList() or []) if re.match(r"^\d+\.(mp3|wav)$", c.GetName(), re.I)]
-if loose_sfx: mp.MoveClips(loose_sfx, sfx_bin)
-loose_ebm = [c for c in (root_bin.GetClipList() or []) if "ebm" in c.GetName().lower() or c.GetName().startswith("_TMP_")]
-if loose_ebm: mp.MoveClips(loose_ebm, ebm_bin)
-
-def find_clip(folder, name):
-    for c in (folder.GetClipList() or []):
-        if name.lower() in c.GetName().lower(): return c
-    for s in (folder.GetSubFolderList() or []):
-        r = find_clip(s, name)
-        if r: return r
-    return None
-
-plantilla_mp = find_clip(root_bin, "BigDeal Subtitulos")
-
-dest_name = f"{base_tl.GetName()}_AutoCaptions"
-for i in range(1, (proj.GetTimelineCount() or 0) + 1):
-    t = proj.GetTimelineByIndex(i)
-    if t and t.GetName() == dest_name and callable(getattr(mp, "DeleteTimelines", None)):
-        mp.DeleteTimelines([t]); break
-
+plantilla_mp = next((c for c in (root_bin.GetClipList() or []) if c.GetName() == "BigDeal Subtitulos"), None)
 mp.SetCurrentFolder(tl_bin)
-proj.SetCurrentTimeline(base_tl)
-tl = base_tl.DuplicateTimeline(dest_name)
-proj.SetCurrentTimeline(tl)
+copia = tl.DuplicateTimeline(tl.GetName() + "_AutoCaptions")
+proj.SetCurrentTimeline(copia)
 
-fps = float(tl.GetSetting("timelineFrameRate") or 30.0)
-tl_start = int(tl.GetStartFrame() or 0)
-orient = job.get("orient", "9:16")
-if "16:9" in orient:
-    tl.SetSetting("timelineResolutionWidth", "1920")
-    tl.SetSetting("timelineResolutionHeight", "1080")
-    y_shift, size_mult = -0.10, 1.18
-else:
-    tl.SetSetting("timelineResolutionWidth", "1080")
-    tl.SetSetting("timelineResolutionHeight", "1920")
-    y_shift, size_mult = -0.08, 1.10
+if copia.GetTrackCount("subtitle") == 0: copia.AddTrack("subtitle")
+if not any(copia.GetItemListInTrack("subtitle", 1) or []):
+    try: copia.CreateSubtitlesFromAudio(); time.sleep(2.5)
+    except Exception: pass
 
-# Crear subtítulos nativos ST1 con el analizador propio de DaVinci Resolve (si aún no existen)
-if (tl.GetTrackCount("subtitle") or 0) == 0 or not (tl.GetItemListInTrack("subtitle", 1) or []):
-    if callable(getattr(tl, "CreateSubtitlesFromAudio", None)):
-        tl.CreateSubtitlesFromAudio({"language": "Spanish", "captionPreset": "Subtitle Default", "charsPerLine": 24, "lineBreak": "Single"})
-        for _ in range(40):
-            if tl.GetItemListInTrack("subtitle", 1): break
-            time.sleep(0.5)
+subs = copia.GetItemListInTrack("subtitle", 1) or []
+crudos = [(int(s.GetStart()), int(s.GetEnd()), s.GetName()) for s in subs if (s.GetName() or "").strip()]
+bloques = [b for ini_s, fin_s, txt_s in crudos for b in repartir(ini_s, fin_s, agrupar(limpiar(txt_s)))]
 
-st_items = tl.GetItemListInTrack("subtitle", 1) or []
-blocks = []
-for it in st_items:
-    txt = " ".join((it.GetName() or "").strip().split())
-    if txt:
-        blocks.append((int(it.GetStart()), int(it.GetEnd()), txt))
+base_v = copia.GetTrackCount("video")
+while copia.GetTrackCount("video") < base_v + 2: copia.AddTrack("video")
+tg, tp = base_v + 1, base_v + 2
 
-max_occ_v = 2
-for v_i in range(1, (tl.GetTrackCount("video") or 1) + 1):
-    if tl.GetItemListInTrack("video", v_i):
-        max_occ_v = max(max_occ_v, v_i)
+vals_base = {"Font": "Poppins", "Style": "Bold", "Red1": 1.0, "Green1": 1.0, "Blue1": 1.0, "Alpha1": 1.0}
+mg = {"track": tg, "size": 0.22, "vals": dict(vals_base)}
+mpq = {"track": tp, "size": 0.09, "vals": dict(vals_base)}
+is_horiz = force_horiz or (not force_vert and int(copia.GetSetting("timelineResolutionWidth") or 1080) > int(copia.GetSetting("timelineResolutionHeight") or 1920))
+def extract_kw_vals(tpl_key):
+    tpl = presets_db.get("templates", {}).get(tpl_key, {})
+    specs = [t for l in tpl.get("layers", []) for t in l.get("tools", []) if t.get("reg") == "TextPlus"]
+    chosen = next((s for s in specs if s.get("inputs", {}).get("Red1", 1.0) < 0.98), specs[0] if specs else {})
+    inp = dict(chosen.get("inputs", {}))
+    out = dict(vals_base)
+    for k, v in inp.items():
+        if k in ("StyledText", "Size", "Center", "Alpha2", "ElementShape2"): continue
+        if k == "Enabled2" and float(inp.get("Alpha2", 1.0)) == 0.0: v = 0
+        if k == "Alpha1": v = 1.0
+        out[k] = v
+    return out
 
-v_base, v_cap1, v_cap2, v_cap3 = max_occ_v + 1, max_occ_v + 2, max_occ_v + 3, max_occ_v + 4
-while (tl.GetTrackCount("video") or 0) < v_cap3:
-    tl.AddTrack("video")
-for v_i in range(1, v_cap3 + 1):
-    tl.SetTrackLock("video", v_i, False)
-
-tl.SetTrackName("video", v_base, "Sub_Base_BigDeal")
-tl.SetTrackName("video", v_cap1, "Sub_Destacada_L1")
-tl.SetTrackName("video", v_cap2, "Sub_Destacada_L2")
-tl.SetTrackName("video", v_cap3, "Sub_Destacada_L3")
-
-pct_base = float(job.get("pct_base", 60)) / 100.0
-dest_mode = job.get("dest_mode", "single")
-all_tpls = sorted(db.get("templates", {}).keys()) or ["template_01"]
-sel_tpls = [t for t in (job.get("selected_templates") or [job.get("destacada", "template_01")]) if t in db.get("templates", {})] or ["template_01"]
-pool_tpls = all_tpls if dest_mode == "random" else sel_tpls[:10]
-
-sfx_dir = "/Volumes/Generadores/Generadores/Sonidos/SFX/Sonidos para textos"
-sfx_files = [f for f in glob.glob(os.path.join(sfx_dir, "*")) if f.lower().endswith((".wav", ".mp3", ".aif", ".aiff", ".m4a"))]
-random.shuffle(sfx_files)
-sfx_pool = sfx_files[:]
-sfx_enabled = bool(job.get("sfx", True)) and len(sfx_pool) > 0
-
-if sfx_enabled:
-    while (tl.GetTrackCount("audio") or 0) < 2:
-        tl.AddTrack("audio")
-    tl.SetTrackLock("audio", 2, False)
-    tl.SetTrackName("audio", 2, "SFX_Captions")
-tl.SetTrackLock("audio", 1, True)
-
-def apply_tools(item, tools_spec, text_str, scale_boost=1.0, anim_style="pop", pos_xy=(0.5, 0.40)):
-    if not item or not callable(getattr(item, "GetFusionCompByIndex", None)): return
-    comp = item.GetFusionCompByIndex(1)
-    if not comp or not callable(getattr(comp, "GetToolList", None)): return
+def aplicar_caja_ac(item, estilo, txt, geom):
     try: item.SetProperty("CompositeMode", 0)
     except Exception: pass
-    t_list = list((comp.GetToolList(False) or {}).values())
-    text_tools = [t for t in t_list if callable(getattr(t, "GetAttrs", None)) and t.GetAttrs("TOOLS_RegID") == "TextPlus"]
-    spec_texts = [s for s in tools_spec if s.get("reg") == "TextPlus"]
-    is_vert = ("16:9" not in orient)
-    max_w_ratio = 0.42 if is_vert else 0.32
-    node = text_tools[0] if text_tools else comp.AddTool("TextPlus")
-    inp = (spec_texts[0].get("inputs", {}) if spec_texts else {})
-    font_name = str(inp.get("Font") or node.GetInput("Font") or "Poppins")
-    font_style = str(inp.get("Style") or "Bold")
+    comp = item.GetFusionCompByIndex(1)
+    tools = list((comp.GetToolList(False, "TextPlus") or {}).values()) if comp else []
+    if not tools: return False
+    tool = tools[0]
+    font_name = str(estilo["vals"].get("Font", "Poppins"))
     is_script = any(k in font_name.lower() for k in ("script", "snell", "brush", "cursive", "hand", "sign", "callig", "edward", "vibes", "pacifico", "lobster", "italic", "savoye", "zapfino"))
-    clean_txt = text_str.capitalize() if is_script else (text_str if scale_boost < 1.0 else text_str.upper())
-
-    try:
-        node.SetInput("Font", font_name)
-        node.SetInput("Style", font_style)
-    except Exception: pass
-
-    for en_key in ("Enabled1", "Enabled2", "Enabled3", "Enabled4"):
-        if en_key in inp:
-            val_en = 0 if (en_key == "Enabled2" and float(inp.get("Alpha2", 1.0)) == 0.0) else int(inp[en_key])
-            try: node.SetInput(en_key, val_en)
-            except Exception: pass
-
-    for k, v in inp.items():
-        if k in ("StyledText", "Font", "Style", "Enabled1", "Enabled2", "Enabled3", "Enabled4", "Alpha2", "ElementShape2", "Size", "Center"): continue
-        if k == "Alpha1": v = 1.0
-        try: node.SetInput(k, v)
+    clean_txt = txt.capitalize() if is_script else txt
+    sz = round(geom["size"] * (0.84 if is_script else 1.0), 4)
+    for k, v in estilo["vals"].items():
+        try: tool.SetInput(k, v)
         except Exception: pass
-
-    raw_sz = max(0.088, float(inp.get("Size", 0.095))) * size_mult * scale_boost * (0.68 if is_script else 1.0)
-    target_sz = round(max(0.034, min(raw_sz, max_w_ratio / max(len(clean_txt), 5))), 4)
-    try:
-        node.SetInput("Size", target_sz)
-        node.SetInput("Center", {1: pos_xy[0], 2: pos_xy[1], 3: 0.0})
-        node.SetInput("StyledText", clean_txt)
+    try: tool.StyledText = clean_txt
     except Exception: pass
-
-    # Aplicar efectos completos del preset (SoftGlow, Shadow, Background, contornos)
-    for spec in tools_spec:
-        reg = spec.get("reg")
-        if reg in ("Shadow", "SoftGlow", "Background", "Transform"):
-            existing = [t for t in (comp.GetToolList(False) or {}).values() if callable(getattr(t, "GetAttrs", None)) and t.GetAttrs("TOOLS_RegID") == reg]
-            fx_node = existing[0] if existing else comp.AddTool(reg)
-            if fx_node:
-                for fk, fv in spec.get("inputs", {}).items():
-                    if fk == "Center": continue
-                    try: fx_node.SetInput(fk, fv)
-                    except Exception: pass
-
+    tool.SetInput("StyledText", clean_txt)
+    tool.SetInput("Font", font_name)
+    tool.SetInput("Style", estilo["vals"].get("Style", "Bold"))
+    tool.SetInput("Size", sz)
+    tool.SetInput("Center", {1: geom["x"], 2: geom["y"], 3: 0.0})
     try:
+        dur_f = max(8, int(geom.get("dur", 24)))
+        exit_type = geom.get("exit", "dissolve")
+        t_out = max(1, dur_f - 6)
         comp.CurrentTime = 0
-        if anim_style == "pop":
-            node.AddModifier("Size", "BezierSpline")
-            node.Size[0] = target_sz * 0.25
-            node.Size[4] = target_sz * 1.12
-            node.Size[7] = target_sz
-        elif anim_style == "bounce":
-            node.AddModifier("Size", "BezierSpline")
-            node.Size[0] = target_sz * 0.10
-            node.Size[3] = target_sz * 1.22
-            node.Size[6] = target_sz * 0.94
-            node.Size[9] = target_sz
-        elif anim_style == "reveal":
-            node.AddModifier("WriteOn", "BezierSpline")
-            node.WriteOn[0] = {1: 0.0, 2: 0.0}
-            node.WriteOn[8] = {1: 0.0, 2: 1.0}
-        elif anim_style == "flicker":
-            node.AddModifier("Alpha1", "BezierSpline")
-            node.Alpha1[0] = 0.0
-            node.Alpha1[2] = 1.0
-            node.Alpha1[4] = 0.2
-            node.Alpha1[6] = 1.0
-    except Exception: pass
+        tool.AddModifier("Opacity1", "BezierSpline")
+        tool.Opacity1[0] = 1.0
+        tool.Opacity1[t_out] = 1.0
+        tool.Opacity1[dur_f] = 0.0
+        if exit_type == "blur":
+            tool.AddModifier("Softness1", "BezierSpline")
+            tool.Softness1[t_out] = 1.0
+            tool.Softness1[dur_f] = 18.0
+        elif exit_type in ("slide_up", "slide_down", "slide_left", "slide_right"):
+            dx = -0.10 if exit_type == "slide_left" else (0.10 if exit_type == "slide_right" else 0.0)
+            dy = 0.07 if exit_type == "slide_up" else (-0.07 if exit_type == "slide_down" else 0.0)
+            tool.AddModifier("Center", "Path")
+            tool.Center[t_out] = {1: geom["x"], 2: geom["y"], 3: 0.0}
+            tool.Center[dur_f] = {1: geom["x"] + dx, 2: geom["y"] + dy, 3: 0.0}
+    except Exception:
+        pass
+    return True
 
-created, sfx_added = 0, 0
-# Regla BigDeal: limpiar puntuación innecesaria y unir conectores cortos con su palabra vecina
-CONECTORES = {"y","e","o","u","de","del","al","en","la","las","el","los","un","una","que","con","por","para","se","me","te","le","nos","su","tu","mi","sin","no","a","es","son","más","muy"}
+sfx_dir = "/Volumes/Generadores/Generadores/Sonidos/SFX/Sonidos para textos/"
+sfx_files = [os.path.join(sfx_dir, f) for f in os.listdir(sfx_dir) if not f.startswith(".") and f.lower().endswith((".wav", ".mp3", ".aif", ".m4a"))] if os.path.isdir(sfx_dir) else []
+sfx_pool = []
 
-def clean_word_token(w):
-    return re.sub(r"[,;:¡!¿?\"«»()\[\]]+", "", w).rstrip(".")
-
-smart_chunks = []
-for ini, fin, phrase in blocks:
-    raw_ws = [clean_word_token(w) for w in phrase.split() if clean_word_token(w)]
-    if not raw_ws: continue
-    # Unir conectores cortos a la palabra siguiente
-    merged = []
-    i = 0
-    while i < len(raw_ws):
-        if raw_ws[i].lower() in CONECTORES and i + 1 < len(raw_ws):
-            merged.append(raw_ws[i] + " " + raw_ws[i + 1])
-            i += 2
-        else:
-            merged.append(raw_ws[i])
-            i += 1
-    step = max(4, (fin - ini) // max(1, len(merged)))
-    for mi, token in enumerate(merged):
-        smart_chunks.append((ini + mi * step, ini + (mi + 1) * step, token))
-
-# Construir grupos variables de 1, 2 o 3 piezas según ritmo (Patrones A, B, C, D, E)
-groups = []
-idx_c = 0
-patterns = ["center_3", "diag_lr", "diag_rl", "duo_2", "impact_1"]
-last_pat = None
-while idx_c < len(smart_chunks):
-    avail_pats = [p for p in patterns if p != last_pat]
-    pat = random.choice(avail_pats)
-    last_pat = pat
-    take = 1 if pat == "impact_1" else (2 if pat == "duo_2" else 3)
-    grp = smart_chunks[idx_c:idx_c + take]
-    if grp:
-        groups.append((pat, grp))
-    idx_c += max(1, len(grp))
-
+modos, ultimo_modo = ["apilado", "escalonado", "invertido"], None
+exits = ["dissolve", "blur", "slide_up", "slide_down", "slide_left", "slide_right"]
+last_exit = None
 tpl_cycle = pool_tpls[:]
 random.shuffle(tpl_cycle)
-anim_cycle = ["pop", "bounce", "reveal", "flicker"]
 
-for g_idx, (pat, grp) in enumerate(groups):
-    ini_g = max(tl_start, grp[0][0] - 2)
-    next_g = groups[g_idx + 1][1][0][0] if g_idx + 1 < len(groups) else (grp[-1][1] + int(fps * 0.85))
-    fin_g = min(next_g - 1, grp[-1][1] + int(fps * 0.35))
-    dur_g = fin_g - ini_g
-    if dur_g < 5 or not plantilla_mp: continue
+n, sfx_added = 0, 0
+for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
+    next_ini = bloques[idx_b + 1][0] if idx_b + 1 < len(bloques) else (fin + int(fps * 0.9))
+    fin = max(ini + 14, next_ini - 1)
+    modo = random.choice([m for m in modos if m != ultimo_modo] or modos)
+    ultimo_modo = modo
+    exit_fx = random.choice([e for e in exits if e != last_exit] or exits)
+    last_exit = exit_fx
 
-    is_vert = ("16:9" not in orient)
-    y_top, y_mid, y_bot = (0.45, 0.39, 0.33) if is_vert else (0.44, 0.385, 0.33)
-
-    if len(grp) == 1:
-        coords = [(0.50, y_mid)]
-        kw_pos = 0
-    elif len(grp) == 2:
-        coords = [(0.50, 0.43 if is_vert else 0.42), (0.50, 0.36 if is_vert else 0.355)]
-        kw_pos = 1
-    else:
-        if pat == "diag_lr":
-            coords = [(0.37, y_top), (0.50, y_mid), (0.63, y_bot)]
-        elif pat == "diag_rl":
-            coords = [(0.63, y_top), (0.50, y_mid), (0.37, y_bot)]
-        else:
-            coords = [(0.50, y_top), (0.50, y_mid), (0.50, y_bot)]
-        kw_pos = 1
+    geom_g, geom_p = construir_geometria(tg_txt, tp_txt, pos_rel, modo)
+    geom_g["dur"], geom_p["dur"] = fin - ini, fin - ini
+    geom_g["exit"], geom_p["exit"] = exit_fx, exit_fx
+    if is_horiz:
+        geom_g["size"], geom_p["size"] = round(geom_g["size"] * 0.62, 4), round(geom_p["size"] * 0.68, 4)
+        mid_y = max(0.28, min(0.42, (geom_g["y"] + geom_p["y"]) / 2.0))
+        _sep = 0.032 if (idx_b % 3 == 1) else 0.044
+        geom_g["y"], geom_p["y"] = (round(mid_y + _sep, 4), round(mid_y - _sep, 4)) if geom_g["y"] >= geom_p["y"] else (round(mid_y - _sep, 4), round(mid_y + _sep, 4))
 
     if not tpl_cycle:
         tpl_cycle = pool_tpls[:]
         random.shuffle(tpl_cycle)
-    tpl = db["templates"][tpl_cycle.pop()]
-    anim_kind = anim_cycle[g_idx % len(anim_cycle)]
-    tools_dest = [t for l in tpl.get("layers", []) for t in l.get("tools", [])]
+    tpl_key = tpl_cycle.pop()
+    mg_kw = {"track": tg, "size": mg["size"], "vals": extract_kw_vals(tpl_key)}
 
-    for idx_w, (w_ini, w_fin, w_txt) in enumerate(grp):
-        is_kw = (idx_w == kw_pos)
-        st_f = max(ini_g, w_ini - 1)
-        d_f = max(4, fin_g - st_f)
-        sc = (1.26 if len(grp) == 1 else 1.15) if is_kw else 0.78
-        ins = mp.AppendToTimeline([{"mediaPoolItem": plantilla_mp, "startFrame": 0, "endFrame": d_f, "mediaType": 1, "trackIndex": v_base + idx_w, "recordFrame": st_f}])
-        if ins:
-            apply_tools(ins[0], tools_dest if is_kw else db.get("bigdeal", []), w_txt, scale_boost=sc, anim_style=(anim_kind if is_kw else "pop"), pos_xy=coords[idx_w])
-            created += 1
+    for m, txt, td, geom in ((mg_kw, tg_txt, tg, geom_g), (mpq, tp_txt, tp, geom_p)):
+        if not txt: continue
+        if plantilla_mp:
+            ins = mp.AppendToTimeline([{"mediaPoolItem": plantilla_mp, "startFrame": 0, "endFrame": fin - ini - 1, "mediaType": 1, "trackIndex": td, "recordFrame": ini}])
+            nuevo = ins[0] if ins else None
+        else:
+            copia.SetCurrentTimecode(a_tc(ini))
+            nuevo = copia.InsertFusionTitleIntoTimeline("Text+")
+        if nuevo and aplicar_caja_ac(nuevo, m, txt, geom): n += 1
 
-    if sfx_enabled:
+    if sfx_enabled and sfx_files and tg_txt:
         if not sfx_pool:
             sfx_pool = sfx_files[:]; random.shuffle(sfx_pool)
         mp.SetCurrentFolder(sfx_bin)
         imp = mp.ImportMedia([sfx_pool.pop()])
         if imp:
-            mp.AppendToTimeline([{"mediaPoolItem": imp[0], "startFrame": 0, "endFrame": int(fps * 1.0), "trackIndex": 2, "recordFrame": ini_g, "mediaType": 2}])
+            mp.AppendToTimeline([{"mediaPoolItem": imp[0], "startFrame": 0, "endFrame": int(fps * 1.0), "trackIndex": 2, "recordFrame": ini, "mediaType": 2}])
             sfx_added += 1
 
-for a2 in (tl.GetItemListInTrack("audio", 2) or []):
-    a2.SetProperty("Volume", -12.0)
+for a2 in (copia.GetItemListInTrack("audio", 2) or []):
+    try: a2.SetProperty("Volume", -12.0)
+    except Exception: pass
 
-if (tl.GetTrackCount("subtitle") or 0) >= 1:
-    tl.SetTrackEnable("subtitle", 1, False)
-
-mp.SetCurrentFolder(root_bin)
-log(f"COMPLETADO | ST1 nativo: {len(blocks)} | Cajas V{v_base}-V{v_cap3}: {created} | SFX A2 (-12 dB): {sfx_added}")
+if copia.GetTrackCount("subtitle") > 0: copia.SetTrackEnable("subtitle", 1, False)
+log(f"OK | {copia.GetName()} | Cajas: {n} | SFX: {sfx_added}")
