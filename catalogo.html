@@ -596,6 +596,46 @@ body {
   }
 </style>
 
+
+<style id="unifiedHeroCss">
+.btn-py-glow {
+  width: 100%;
+  padding: 15px 18px;
+  font-size: 15px;
+  font-weight: 800;
+  border-radius: 12px;
+  border: 1px solid rgba(52, 211, 153, 0.75);
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  box-shadow: 0 0 22px rgba(16, 185, 129, 0.55), inset 0 1px 0 rgba(255,255,255,0.28);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-py-glow:hover {
+  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+  box-shadow: 0 0 36px rgba(52, 211, 153, 0.95), 0 8px 24px rgba(16, 185, 129, 0.65);
+  transform: translateY(-2px) scale(1.015);
+}
+.btn-cc-glow {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  font-weight: 700;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.6);
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(14, 165, 233, 0.45);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-cc-glow:hover {
+  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.85);
+  transform: translateY(-1px);
+}
+</style>
+
 </head>
 <body>
 <div id="tab-hyperframes">
@@ -669,7 +709,10 @@ body {
 </div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
       <button id="btn-copy-chat" type="button" style="background:#2563eb;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">📋 Copiar para Chat / Code</button>
-      <button id="btn-copy-term" type="button" style="background:#10b981;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">⚡ Abrir Terminal y Ejecutar</button>
+      <div class="clean-dual-actions" style="display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px;">
+  <button type="button" class="btn-py-glow" onclick="sendCatalogAction('python', this)">🐍 Ejecutar en Python</button>
+  <button type="button" class="btn-cc-glow" onclick="sendCatalogAction('terminal', this)">⚡ Claude Code</button>
+</div>
     </div>
   </div>
 
@@ -1967,7 +2010,10 @@ document.addEventListener("DOMContentLoaded", () => {
     <div style="margin-top:18px;padding-top:14px;border-top:1px solid #334155;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
       <div style="font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:8px;width:100%">📋 Paso 4 · Copiar Prompt Listo</div>
       <button id="btn-copy-prompt" type="button" style="background:#3b82f6;color:#fff;border:none;border-radius:8px;padding:10px 18px;font-weight:800;font-size:13px;cursor:pointer;flex:1;min-width:160px">📋 Copiar Prompt</button>
-      <button id="btn-copy-term" type="button" style="background:#10b981;color:#052e16;border:none;border-radius:8px;padding:10px 18px;font-weight:800;font-size:13px;cursor:pointer;flex:1;min-width:160px">💻 Abrir Terminal y Ejecutar</button>
+      <div class="clean-dual-actions" style="display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px;">
+  <button type="button" class="btn-py-glow" onclick="sendCatalogAction('python', this)">🐍 Ejecutar en Python</button>
+  <button type="button" class="btn-cc-glow" onclick="sendCatalogAction('terminal', this)">⚡ Claude Code</button>
+</div>
     </div>
 
   </div></div>
