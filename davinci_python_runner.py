@@ -159,14 +159,23 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
                 comp_dst = nuevo.GetFusionCompByIndex(1)
                 if comp_dst:
                     try:
-                        for old_t in (comp_dst.GetToolList(False) or {}).values():
-                            if old_t.GetAttrs("TOOLS_RegID") not in ("MediaOut",):
+                        mout_orig = next((t for t in (comp_dst.GetToolList(False) or {}).values() if t.GetAttrs("TOOLS_RegID") == "MediaOut"), None)
+                        for old_t in list((comp_dst.GetToolList(False) or {}).values()):
+                            if old_t != mout_orig:
                                 old_t.Delete()
                         comp_dst.Paste(comp_data)
-                        mout = next((t for t in (comp_dst.GetToolList(False) or {}).values() if t.GetAttrs("TOOLS_RegID") == "MediaOut"), None)
-                        last_node = next((t for t in (comp_dst.GetToolList(False, "TextPlus") or {}).values()), None)
-                        if mout and last_node:
-                            mout.ConnectInput("Input", last_node)
+                        mouts = [t for t in (comp_dst.GetToolList(False) or {}).values() if t.GetAttrs("TOOLS_RegID") == "MediaOut"]
+                        pasted_mout = next((m for m in mouts if m != mout_orig), None)
+                        src_out = None
+                        if pasted_mout and pasted_mout.FindMainInput(1):
+                            conn = pasted_mout.FindMainInput(1).GetConnectedOutput()
+                            if conn: src_out = conn.GetTool()
+                        if not src_out:
+                            src_out = next((t for t in (comp_dst.GetToolList(False, "TextPlus") or {}).values()), None)
+                        if pasted_mout:
+                            pasted_mout.Delete()
+                        if mout_orig and src_out:
+                            mout_orig.ConnectInput("Input", src_out)
                     except Exception:
                         pass
                 if update_ebm_clip(nuevo, tg_txt, geom_g, layer_pos == 0):
