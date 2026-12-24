@@ -63,6 +63,10 @@ proj = pm.GetCurrentProject()
 if not proj or proj.GetName() != "Master":
     loaded = pm.LoadProject("Master")
     if loaded: proj = loaded
+for _ in range(15):
+    if proj and proj.GetMediaPool() and proj.GetMediaPool().GetRootFolder():
+        break
+    time.sleep(1.0)
 mp = proj.GetMediaPool()
 tl_orig = proj.GetCurrentTimeline()
 fps = float(tl_orig.GetSetting("timelineFrameRate") or 30.0)
