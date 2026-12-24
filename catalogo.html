@@ -7947,7 +7947,18 @@ window.sendScannerUnified = async function(btn) {
   };
 
   const boot = () => {
-    purgeLooseFonts();
+    
+  Object.keys(localStorage).forEach(k => {
+    const v = localStorage.getItem(k);
+    if (v && v.toLowerCase().includes('autobahn')) {
+      try {
+        const arr = JSON.parse(v);
+        if (Array.isArray(arr)) localStorage.setItem(k, JSON.stringify(arr.filter(x => !String(x).toLowerCase().includes('autobahn'))));
+      } catch(e) {}
+    }
+  });
+
+  purgeLooseFonts();
     const sel = document.querySelector("#prompt-modal #opt-kelsie-fonts");
     if (sel) new MutationObserver(purgeLooseFonts).observe(sel, { childList: true });
 
