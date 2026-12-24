@@ -196,7 +196,8 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
             if tools_tp:
                 tool = tools_tp[0]
                 kw_vals = extract_kw_vals(tpl_k)
-                font_n = str(kw_vals.get("Font", "Poppins"))
+                raw_font = str(kw_vals.get("Font", "Poppins"))
+                font_n = raw_font if any(k in raw_font.lower() for k in ("script", "snell", "brush", "cursive", "hand", "sign", "callig", "edward", "vibes", "pacifico", "lobster", "italic", "savoye", "zapfino", "rubik")) else "Poppins"
                 is_scr = any(k in font_n.lower() for k in ("script", "snell", "brush", "cursive", "hand", "sign", "callig", "edward", "vibes", "pacifico", "lobster", "italic", "savoye", "zapfino"))
                 final_kw = tg_txt.capitalize() if is_scr else tg_txt
                 sz_kw = round(geom_g["size"] * (0.84 if is_scr else 1.0), 4)
@@ -206,7 +207,7 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
                     try: tool.SetInput(k, v)
                     except Exception: pass
                 tool.SetInput("Font", font_n)
-                tool.SetInput("Style", kw_vals.get("Style", "Bold"))
+                tool.SetInput("Style", "Regular" if is_scr else "Bold")
                 tool.SetInput("Size", sz_kw)
                 tool.SetInput("Center", {1: geom_g["x"], 2: geom_g["y"], 3: 0.0})
                 rgb_col, has_glow = TPL_COLORS.get(tpl_k, ((1.0, 0.88, 0.05), True))
