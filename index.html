@@ -7912,94 +7912,6 @@ window.sendScannerUnified = async function(btn) {
 
 
 
-<script id="modalRefinementsFix">
-(function() {
-  const purgeLooseFonts = () => {
-    const sel = document.querySelector("#prompt-modal #opt-kelsie-fonts");
-    if (!sel) return;
-    Array.from(sel.options).forEach(opt => {
-      const t = opt.textContent.trim();
-      const l = t.toLowerCase();
-      if (!(l.startsWith("auto") || l.startsWith("combo ") || t.includes("+") )) {
-        opt.remove();
-      }
-    });
-  };
-
-  let syncing = false;
-  const enforceGuionAndMedia = () => {
-    if (syncing) return;
-    const prev = document.getElementById("prompt-preview");
-    const mText = document.querySelector("#prompt-modal #m-text");
-    if (!prev || !mText) return;
-    syncing = true;
-    try {
-      let baseTxt = (prev.textContent || "")
-        .replace(/\s*Guion:\s*"[\s\S]*?"\./g, "")
-        .replace(/\s*Archivo base de audio\/video:[\s\S]*?archivo\)\./g, "")
-        .trim();
-      const g = mText.value.trim();
-      if (g) baseTxt += ` Guion: "${g}".`;
-      const mf = document.getElementById("opt-sub-media")?.files?.[0];
-      if (mf) baseTxt += ` Archivo base de audio/video: "${mf.name}" (transcribe con whisper-cli y monta los subtítulos sincronizados encima del archivo).`;
-      if (prev.textContent !== baseTxt) prev.textContent = baseTxt;
-    } finally {
-      syncing = false;
-    }
-  };
-
-  const boot = () => {
-    
-  Object.keys(localStorage).forEach(k => {
-    const v = localStorage.getItem(k);
-    if (v && v.toLowerCase().includes('autobahn')) {
-      try {
-        const arr = JSON.parse(v);
-        if (Array.isArray(arr)) localStorage.setItem(k, JSON.stringify(arr.filter(x => !String(x).toLowerCase().includes('autobahn'))));
-      } catch(e) {}
-    }
-  });
-
-  purgeLooseFonts();
-    const sel = document.querySelector("#prompt-modal #opt-kelsie-fonts");
-    if (sel) new MutationObserver(purgeLooseFonts).observe(sel, { childList: true });
-
-    const prev = document.getElementById("prompt-preview");
-    if (prev) new MutationObserver(enforceGuionAndMedia).observe(prev, { childList: true, characterData: true, subtree: true });
-
-    const mText = document.querySelector("#prompt-modal #m-text");
-    if (mText) {
-      if (!document.getElementById("opt-sub-media-wrap")) {
-        const wrap = document.createElement("div");
-        wrap.id = "opt-sub-media-wrap";
-        wrap.style.cssText = "margin:10px 0 12px 0;padding:10px 12px;border-radius:10px;background:rgba(15,23,42,.85);border:1px solid rgba(56,189,248,.35);display:flex;flex-wrap:wrap;align-items:center;gap:10px;";
-        wrap.innerHTML = '<span style="font-size:12px;font-weight:700;color:#38bdf8;">🎵 AUDIO / VIDEO PARA MONTAR SUBTÍTULOS (Opcional):</span>' +
-          '<input type="file" id="opt-sub-media" accept="audio/*,video/*" style="font-size:12px;color:#e2e8f0;max-width:260px;">' +
-          '<button type="button" id="opt-sub-media-clear" style="display:none;background:rgba(239,68,68,.2);border:1px solid rgba(239,68,68,.5);color:#fca5a5;border-radius:6px;padding:3px 8px;font-size:11px;cursor:pointer;">✕ Quitar</button>';
-        mText.parentElement.insertBefore(wrap, mText);
-
-        const fileInp = document.getElementById("opt-sub-media");
-        const clearBtn = document.getElementById("opt-sub-media-clear");
-        fileInp.addEventListener("change", () => {
-          clearBtn.style.display = fileInp.files.length ? "inline-block" : "none";
-          enforceGuionAndMedia();
-        });
-        clearBtn.addEventListener("click", () => {
-          fileInp.value = "";
-          clearBtn.style.display = "none";
-          enforceGuionAndMedia();
-        });
-      }
-      ["input", "keyup", "change", "paste"].forEach(ev => mText.addEventListener(ev, enforceGuionAndMedia));
-    }
-  };
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
-  else boot();
-})();
-</script>
-
-
 <style id="lightScannerCardFix">
   div:has(> div > *:contains("Listo para escanear referencia")),
   [class*="scanner"], [id*="scanner"] {
@@ -8053,122 +7965,96 @@ window.sendScannerUnified = async function(btn) {
 </script>
 
 
-<script id="cleanFontCombosSelect">
+
+<script id="cleanModalZeroLoop">
 (function(){
-  const rebuildSelect = () => {
+  const setup = () => {
     document.querySelectorAll('#opt-kelsie-fonts').forEach(sel => {
-      const cur = sel.value;
-      const savedRaw = localStorage.getItem('mis_combinaciones_fuentes') || localStorage.getItem('fontCombos') || localStorage.getItem('savedCombos') || '[]';
-      let saved = [];
-      try { saved = JSON.parse(savedRaw); } catch(e) {}
-      const valid = [
-        { v: 'default', t: 'Por defecto del estilo (No usar combinación)' },
-        { v: 'auto', t: 'Auto (Rotar los 4 Combos)' },
-        { v: 'combo1', t: 'Combo 1: Relationship of Mélodrame + Milker' },
-        { v: 'combo2', t: 'Combo 2: Relationship of Mélodrame + Rubik' },
-        { v: 'combo3', t: 'Combo 3: Relationship of Mélodrame + Provicali' },
-        { v: 'combo4', t: 'Combo 4: Editorial Glow (Relationship of Mélodrame + Montserrat)' }
-      ];
-      if (Array.isArray(saved)) {
-        saved.forEach((item, idx) => {
-          const name = typeof item === 'string' ? item : (item.nombre || item.name || item.title || '');
-          if (name && !/autobahn/i.test(name) && !valid.some(x => x.t.includes(name))) {
-            valid.push({ v: 'custom_' + idx, t: name });
-          }
-        });
-      }
-      const sig = valid.map(x => x.t).join('|');
-      if (sel.dataset.sig !== sig) {
-        sel.innerHTML = valid.map(x => `<option value="${x.v}">${x.t}</option>`).join('');
-        sel.dataset.sig = sig;
-        if (valid.some(x => x.v === cur)) sel.value = cur;
-        else sel.value = 'default';
-      }
-    });
-  };
-  document.addEventListener('DOMContentLoaded', rebuildSelect);
-  document.addEventListener('click', rebuildSelect, true);
-  setInterval(rebuildSelect, 400);
-})();
-</script>
-
-
-
-<script id="fontComboToggleScript">
-(function(){
-  const setupToggle = () => {
-    document.querySelectorAll('#opt-kelsie-fonts').forEach(sel => {
-      const parent = sel.parentElement;
-      if (!parent || parent.querySelector('.font-combo-toggle-btn')) return;
-
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'font-combo-toggle-btn';
-      btn.dataset.enabled = '0';
-      btn.style.cssText = 'padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .15s;border:1px solid rgba(244,63,94,.5);background:rgba(244,63,94,.16);color:#fda4af;';
-      btn.textContent = '🚫 Sin combinación (Por defecto)';
-
-      sel.disabled = true;
-      sel.style.opacity = '0.45';
-      sel.style.pointerEvents = 'none';
-
-      btn.addEventListener('click', () => {
-        const isEnabled = btn.dataset.enabled === '1';
-        if (isEnabled) {
-          btn.dataset.enabled = '0';
-          btn.textContent = '🚫 Sin combinación (Por defecto)';
-          btn.style.borderColor = 'rgba(244,63,94,.5)';
-          btn.style.background = 'rgba(244,63,94,.16)';
-          btn.style.color = '#fda4af';
-          sel.disabled = true;
-          sel.style.opacity = '0.45';
-          sel.style.pointerEvents = 'none';
-        } else {
-          btn.dataset.enabled = '1';
-          btn.textContent = '✅ Usar combinación';
-          btn.style.borderColor = 'rgba(16,185,129,.55)';
-          btn.style.background = 'rgba(16,185,129,.18)';
-          btn.style.color = '#6ee7b7';
-          sel.disabled = false;
-          sel.style.opacity = '1';
-          sel.style.pointerEvents = 'auto';
-        }
-        if (typeof updatePrompt === 'function') updatePrompt();
+      Array.from(sel.options).forEach(opt => {
+        if (/autobahn/i.test(opt.textContent)) opt.remove();
       });
+      const parent = sel.parentElement;
+      if (parent && !parent.querySelector('.font-combo-toggle-btn')) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'font-combo-toggle-btn';
+        btn.dataset.enabled = '0';
+        btn.style.cssText = 'padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .15s;border:1px solid rgba(244,63,94,.5);background:rgba(244,63,94,.16);color:#fda4af;';
+        btn.textContent = '🚫 Sin combinación (Por defecto)';
+        sel.disabled = true;
+        sel.style.opacity = '0.45';
+        sel.style.pointerEvents = 'none';
 
-      parent.appendChild(btn);
-    });
-  };
-
-  let guarding = false;
-  const syncPromptFontState = () => {
-    if (guarding) return;
-    const prev = document.getElementById('prompt-preview');
-    const btn = document.querySelector('#prompt-modal .font-combo-toggle-btn') || document.querySelector('.font-combo-toggle-btn');
-    if (!prev || !btn) return;
-    guarding = true;
-    try {
-      let t = prev.textContent || '';
-      t = t.replace(/\s*Tipografía:\s*Por defecto del estilo \(sin combinación de fuentes\)\./g, '');
-      if (btn.dataset.enabled !== '1') {
-        t = t.replace(/,\s*Fuentes:\s*[^.,]+/gi, '');
-        t = t.trim() + ' Tipografía: Por defecto del estilo (sin combinación de fuentes).';
+        btn.addEventListener('click', () => {
+          const on = btn.dataset.enabled !== '1';
+          btn.dataset.enabled = on ? '1' : '0';
+          btn.textContent = on ? '✅ Usar combinación' : '🚫 Sin combinación (Por defecto)';
+          btn.style.borderColor = on ? 'rgba(16,185,129,.55)' : 'rgba(244,63,94,.5)';
+          btn.style.background = on ? 'rgba(16,185,129,.18)' : 'rgba(244,63,94,.16)';
+          btn.style.color = on ? '#6ee7b7' : '#fda4af';
+          sel.disabled = !on;
+          sel.style.opacity = on ? '1' : '0.45';
+          sel.style.pointerEvents = on ? 'auto' : 'none';
+          refreshPreview();
+        });
+        parent.appendChild(btn);
       }
-      if (prev.textContent !== t) prev.textContent = t;
-    } finally {
-      guarding = false;
+    });
+
+    const mText = document.querySelector('#prompt-modal #m-text');
+    if (mText && !document.getElementById('opt-sub-media-wrap')) {
+      const wrap = document.createElement('div');
+      wrap.id = 'opt-sub-media-wrap';
+      wrap.style.cssText = 'margin:10px 0 12px 0;padding:10px 12px;border-radius:10px;background:rgba(15,23,42,.85);border:1px solid rgba(56,189,248,.35);display:flex;flex-wrap:wrap;align-items:center;gap:10px;';
+      wrap.innerHTML = '<span style="font-size:12px;font-weight:700;color:#38bdf8;">🎵 AUDIO / VIDEO PARA MONTAR SUBTÍTULOS (Opcional):</span>' +
+        '<input type="file" id="opt-sub-media" accept="audio/*,video/*" style="font-size:12px;color:#e2e8f0;max-width:260px;">' +
+        '<button type="button" id="opt-sub-media-clear" style="display:none;background:rgba(239,68,68,.2);border:1px solid rgba(239,68,68,.5);color:#fca5a5;border-radius:6px;padding:3px 8px;font-size:11px;cursor:pointer;">✕ Quitar</button>';
+      mText.parentElement.insertBefore(wrap, mText);
+
+      const fileInp = document.getElementById('opt-sub-media');
+      const clearBtn = document.getElementById('opt-sub-media-clear');
+      fileInp.addEventListener('change', () => {
+        clearBtn.style.display = fileInp.files.length ? 'inline-block' : 'none';
+        refreshPreview();
+      });
+      clearBtn.addEventListener('click', () => {
+        fileInp.value = '';
+        clearBtn.style.display = 'none';
+        refreshPreview();
+      });
+    }
+    if (mText && !mText.dataset.boundClean) {
+      mText.dataset.boundClean = '1';
+      mText.addEventListener('input', refreshPreview);
     }
   };
 
-  const boot = () => {
-    setupToggle();
+  const refreshPreview = () => {
+    if (typeof window.updatePrompt === 'function') window.updatePrompt();
     const prev = document.getElementById('prompt-preview');
-    if (prev) new MutationObserver(syncPromptFontState).observe(prev, { childList: true, characterData: true, subtree: true });
-    setInterval(() => { setupToggle(); syncPromptFontState(); }, 400);
+    const mText = document.querySelector('#prompt-modal #m-text');
+    const btn = document.querySelector('#prompt-modal .font-combo-toggle-btn');
+    if (!prev) return;
+    let t = (prev.textContent || '')
+      .replace(/\s*Tipografía:\s*Por defecto del estilo \(sin combinación de fuentes\)\./g, '')
+      .replace(/\s*Guion:\s*"[\s\S]*?"\./g, '')
+      .replace(/\s*Archivo base de audio\/video:[\s\S]*?archivo\)\./g, '')
+      .trim();
+    if (btn && btn.dataset.enabled !== '1') {
+      t = t.replace(/,\s*Fuentes:\s*[^.,]+/gi, '');
+      t += ' Tipografía: Por defecto del estilo (sin combinación de fuentes).';
+    }
+    const g = mText ? mText.value.trim() : '';
+    if (g) t += ` Guion: "${g}".`;
+    const mf = document.getElementById('opt-sub-media')?.files?.[0];
+    if (mf) t += ` Archivo base de audio/video: "${mf.name}" (transcribe con whisper-cli y monta los subtítulos sincronizados encima del archivo).`;
+    prev.textContent = t;
   };
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-  else boot();
+  document.addEventListener('DOMContentLoaded', setup);
+  document.addEventListener('change', (e) => {
+    if (e.target && e.target.closest('#prompt-modal')) refreshPreview();
+  });
 })();
 </script>
 
