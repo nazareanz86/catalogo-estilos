@@ -7699,5 +7699,50 @@ window.sendCatalogAction = async function(mode, btn) {
 };
 </script>
 
+
+<script>
+window.copyPromptInline = function(btn) {
+  const wrap = btn.closest('.prompt-inline-wrap') || document;
+  const el = wrap.querySelector('textarea, pre, [id*="prompt"]') || document.getElementById('promptPreview');
+  const txt = el ? (el.value || el.innerText || '') : '';
+  if (!txt) return;
+  navigator.clipboard.writeText(txt);
+  const orig = btn.innerHTML;
+  btn.innerHTML = '✅';
+  setTimeout(() => { btn.innerHTML = orig; }, 1600);
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. Eliminar botones viejos de Copiar Prompt y textos duplicados
+  document.querySelectorAll('button').forEach(b => {
+    const t = b.textContent || '';
+    if (t.includes('Copiar Prompt') || (t.includes('Claude Terminal') && !b.closest('.unified-action-grid'))) {
+      b.remove();
+    }
+  });
+
+  // 2. Añadir icono discreto 📋 dentro de cada caja de vista previa del prompt
+  document.querySelectorAll('#promptPreview, #promptBox, textarea[readonly]').forEach(el => {
+    if (el.parentElement && !el.parentElement.classList.contains('prompt-inline-wrap')) {
+      const wrap = document.createElement('div');
+      wrap.className = 'prompt-inline-wrap';
+      wrap.style.cssText = 'position:relative;width:100%;';
+      el.parentNode.insertBefore(wrap, el);
+      wrap.appendChild(el);
+
+      const iconBtn = document.createElement('button');
+      iconBtn.type = 'button';
+      iconBtn.title = 'Copiar prompt universal para Claude';
+      iconBtn.innerHTML = '📋';
+      iconBtn.setAttribute('onclick', 'copyPromptInline(this)');
+      iconBtn.style.cssText = 'position:absolute;top:8px;right:8px;background:rgba(15,23,42,.85);border:1px solid rgba(148,163,184,.35);color:#f8fafc;border-radius:7px;padding:4px 7px;font-size:13px;cursor:pointer;z-index:10;backdrop-filter:blur(4px);transition:all .15s;';
+      iconBtn.onmouseover = () => { iconBtn.style.borderColor = '#38bdf8'; iconBtn.style.transform = 'scale(1.08)'; };
+      iconBtn.onmouseout = () => { iconBtn.style.borderColor = 'rgba(148,163,184,.35)'; iconBtn.style.transform = 'scale(1)'; };
+      wrap.appendChild(iconBtn);
+    }
+  });
+});
+</script>
+
 </body>
 </html>
