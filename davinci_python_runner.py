@@ -55,7 +55,12 @@ proj.SetCurrentTimeline(copia)
 
 if copia.GetTrackCount("subtitle") == 0: copia.AddTrack("subtitle")
 if not any(copia.GetItemListInTrack("subtitle", 1) or []):
-    try: copia.CreateSubtitlesFromAudio(); time.sleep(2.5)
+    try:
+        copia.CreateSubtitlesFromAudio()
+        for _ in range(16):
+            time.sleep(0.5)
+            if copia.GetItemListInTrack("subtitle", 1):
+                break
     except Exception: pass
 
 subs = copia.GetItemListInTrack("subtitle", 1) or []
@@ -70,7 +75,14 @@ vals_base = {"Font": "Poppins", "Style": "Bold", "Red1": 1.0, "Green1": 1.0, "Bl
 mg = {"track": tg, "size": 0.22, "vals": dict(vals_base)}
 mpq = {"track": tp, "size": 0.09, "vals": dict(vals_base)}
 is_horiz = force_horiz or (not force_vert and int(copia.GetSetting("timelineResolutionWidth") or 1080) > int(copia.GetSetting("timelineResolutionHeight") or 1920))
-shared_root = mp.GetSharedRootFolder() if callable(getattr(mp, "GetSharedRootFolder", None)) else None
+shared_root = None
+for fn_name in ("GetSharedRootFolder", "GetPowerBinRootFolder"):
+    fn = getattr(mp, fn_name, None)
+    if callable(fn):
+        try:
+            shared_root = fn()
+            if shared_root: break
+        except Exception: pass
 tv_bin = next((f for f in (shared_root.GetSubFolderList() or []) if "Textos Virales" in f.GetName()), shared_root) if shared_root else None
 shared_clips = (tv_bin.GetClipList() or []) if tv_bin else []
 
@@ -210,4 +222,4 @@ for a2 in (copia.GetItemListInTrack("audio", 2) or []):
     except Exception: pass
 
 if copia.GetTrackCount("subtitle") > 0: copia.SetTrackEnable("subtitle", 1, False)
-log(f"OK | {copia.GetName()} | Cajas: {n} | SFX: {sfx_added}")
+log(f"OK | {copia.GetName()} | Subs: {len(subs)} | SharedPresets: {len(shared_clips)} | Cajas: {n} | SFX: {sfx_added}")
