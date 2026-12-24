@@ -7997,5 +7997,53 @@ window.sendScannerUnified = async function(btn) {
 })();
 </script>
 
+
+<style id="lightScannerCardFix">
+  div:has(> div > *:contains("Listo para escanear referencia")),
+  [class*="scanner"], [id*="scanner"] {
+    max-width: 100% !important;
+  }
+  .scanner-fix-parent {
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+  .scanner-fix-text {
+    flex: 1 1 auto !important;
+    min-width: 240px !important;
+    max-width: 100% !important;
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+</style>
+<script id="lightScannerCardFixJs">
+document.addEventListener("DOMContentLoaded", () => {
+  const fix = () => {
+    document.querySelectorAll("h1,h2,h3,h4,div,span,p").forEach(el => {
+      if (el.children.length === 0 && el.textContent && el.textContent.trim() === "Listo para escanear referencia") {
+        const textCol = el.parentElement;
+        const rowBox = textCol ? textCol.parentElement : null;
+        if (textCol && rowBox) {
+          textCol.classList.add("scanner-fix-text");
+          rowBox.classList.add("scanner-fix-parent");
+          if (rowBox.parentElement) {
+            rowBox.parentElement.style.width = "100%";
+            rowBox.parentElement.style.maxWidth = "100%";
+          }
+        }
+      }
+    });
+  };
+  fix();
+  setTimeout(fix, 400);
+});
+</script>
+
 </body>
 </html>
