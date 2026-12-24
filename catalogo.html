@@ -8050,5 +8050,45 @@ window.sendScannerUnified = async function(btn) {
 })();
 </script>
 
+
+<script id="cleanFontCombosSelect">
+(function(){
+  const rebuildSelect = () => {
+    document.querySelectorAll('#opt-kelsie-fonts').forEach(sel => {
+      const cur = sel.value;
+      const savedRaw = localStorage.getItem('mis_combinaciones_fuentes') || localStorage.getItem('fontCombos') || localStorage.getItem('savedCombos') || '[]';
+      let saved = [];
+      try { saved = JSON.parse(savedRaw); } catch(e) {}
+      const valid = [
+        { v: 'default', t: 'Por defecto del estilo (No usar combinación)' },
+        { v: 'auto', t: 'Auto (Rotar los 4 Combos)' },
+        { v: 'combo1', t: 'Combo 1: Relationship of Mélodrame + Milker' },
+        { v: 'combo2', t: 'Combo 2: Relationship of Mélodrame + Rubik' },
+        { v: 'combo3', t: 'Combo 3: Relationship of Mélodrame + Provicali' },
+        { v: 'combo4', t: 'Combo 4: Editorial Glow (Relationship of Mélodrame + Montserrat)' }
+      ];
+      if (Array.isArray(saved)) {
+        saved.forEach((item, idx) => {
+          const name = typeof item === 'string' ? item : (item.nombre || item.name || item.title || '');
+          if (name && !/autobahn/i.test(name) && !valid.some(x => x.t.includes(name))) {
+            valid.push({ v: 'custom_' + idx, t: name });
+          }
+        });
+      }
+      const sig = valid.map(x => x.t).join('|');
+      if (sel.dataset.sig !== sig) {
+        sel.innerHTML = valid.map(x => `<option value="${x.v}">${x.t}</option>`).join('');
+        sel.dataset.sig = sig;
+        if (valid.some(x => x.v === cur)) sel.value = cur;
+        else sel.value = 'default';
+      }
+    });
+  };
+  document.addEventListener('DOMContentLoaded', rebuildSelect);
+  document.addEventListener('click', rebuildSelect, true);
+  setInterval(rebuildSelect, 400);
+})();
+</script>
+
 </body>
 </html>
