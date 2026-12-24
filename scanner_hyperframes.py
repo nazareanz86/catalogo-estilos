@@ -139,10 +139,11 @@ clone_bin = next((f for f in (root_b.GetSubFolderList() or []) if f.GetName() ==
 mp.SetCurrentFolder(clone_bin)
 time.sleep(2.0)
 new_tl = None
-for _ in range(6):
-    new_tl = mp.CreateEmptyTimeline(f"RefClone_{base_slug[:22]}")
+for attempt in range(1, 20):
+    cand = f"RefClone_{base_slug[:20]}" if attempt == 1 else f"RefClone_{base_slug[:18]}_{attempt:02d}"
+    new_tl = mp.CreateEmptyTimeline(cand)
     if new_tl: break
-    time.sleep(1.5)
+    time.sleep(0.5)
 
 if new_tl:
     time.sleep(1.2)
