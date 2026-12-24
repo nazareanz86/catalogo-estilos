@@ -7828,39 +7828,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
 <script id="fixVideoReset">
 document.addEventListener('DOMContentLoaded', () => {
+  const st = document.createElement('style');
+  st.textContent = '#scanner-sub-style { display: block !important; visibility: visible !important; opacity: 1 !important; }';
+  document.head.appendChild(st);
+
   const fileIn = document.querySelector('input[type="file"]');
-  if (!fileIn) return;
-  const card = fileIn.closest('div, section, aside');
-  if (!card) return;
-
-  // Guardar copia exacta del <select> nativo original (Replicar subtitulos, Sin subtitulos, #02 BigDeal, etc.)
-  const nativeSel = Array.from(card.querySelectorAll('select')).find(s => s.textContent.includes('Replicar'));
-  const savedSelectHTML = nativeSel ? nativeSel.outerHTML : '';
-
-  const restoreNativeSelect = () => {
-    if (!savedSelectHTML) return;
-    const curSel = Array.from(card.querySelectorAll('select')).find(s => s.textContent.includes('Replicar'));
-    if (!curSel) {
-      const targetRow = Array.from(card.querySelectorAll('div')).find(d => d.textContent.includes('Listo para escanear') || d.textContent.includes('Sube un video'));
-      if (targetRow) {
-        const holder = document.createElement('div');
-        holder.style.cssText = 'margin-top:8px;width:100%;';
-        holder.innerHTML = savedSelectHTML;
-        targetRow.appendChild(holder);
-      }
-    }
-  };
-
-  fileIn.addEventListener('click', () => { fileIn.value = ''; });
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('button');
-    if (btn && btn.textContent && btn.textContent.includes('Quitar')) {
-      setTimeout(() => { fileIn.value = ''; restoreNativeSelect(); }, 80);
-    }
-  }, true);
-  fileIn.addEventListener('change', () => {
-    setTimeout(restoreNativeSelect, 120);
-  });
+  if (fileIn) fileIn.addEventListener('click', () => { fileIn.value = ''; });
 });
 </script>
 
