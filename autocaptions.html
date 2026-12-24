@@ -1,42 +1,56 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AutoCaptions DaVinci Resolve</title><link rel="stylesheet" href="autocaptions.css">
-<style id="unifiedHeroCss">
+
+
+
+<style id="compactActionCss">
 .btn-py-glow {
   width: 100%;
-  padding: 15px 18px;
-  font-size: 15px;
-  font-weight: 800;
-  border-radius: 12px;
-  border: 1px solid rgba(52, 211, 153, 0.75);
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-  color: #ffffff;
-  box-shadow: 0 0 22px rgba(16, 185, 129, 0.55), inset 0 1px 0 rgba(255,255,255,0.28);
+  padding: 10px 14px !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  border-radius: 9px !important;
+  border: 1px solid rgba(52, 211, 153, 0.7) !important;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.45) !important;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.2s ease !important;
 }
 .btn-py-glow:hover {
-  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
-  box-shadow: 0 0 36px rgba(52, 211, 153, 0.95), 0 8px 24px rgba(16, 185, 129, 0.65);
-  transform: translateY(-2px) scale(1.015);
+  background: linear-gradient(135deg, #34d399 0%, #10b981 100%) !important;
+  box-shadow: 0 0 24px rgba(52, 211, 153, 0.85), 0 4px 12px rgba(16, 185, 129, 0.5) !important;
+  transform: translateY(-1px) !important;
 }
 .btn-cc-glow {
   width: 100%;
-  padding: 12px 16px;
-  font-size: 13.5px;
-  font-weight: 700;
-  border-radius: 10px;
-  border: 1px solid rgba(56, 189, 248, 0.6);
-  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-  color: #ffffff;
-  box-shadow: 0 0 18px rgba(14, 165, 233, 0.45);
+  padding: 8px 12px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(56, 189, 248, 0.5) !important;
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 10px rgba(14, 165, 233, 0.35) !important;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.2s ease !important;
 }
 .btn-cc-glow:hover {
-  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
-  box-shadow: 0 0 28px rgba(56, 189, 248, 0.85);
-  transform: translateY(-1px);
+  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%) !important;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.75) !important;
+  transform: translateY(-1px) !important;
+}
+.clean-dual-actions {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 7px !important;
+  margin-top: 8px !important;
+}
+#promptPreview {
+  max-height: 135px !important;
+  min-height: 115px !important;
+  font-size: 11px !important;
 }
 </style>
 
@@ -64,10 +78,10 @@
     <label class="fld">👁️ VISTA PREVIA DEL PROMPT GENERADO</label>
     <pre class="prompt-box" id="prompt-out"></pre>
     <div class="exec-grid">
-      <button type="button" onclick="runDirectPython(this)" style="width:100%;padding:16px 20px;font-size:15px;font-weight:800;letter-spacing:.3px;border-radius:12px;border:1px solid rgba(52,211,153,.75);background:linear-gradient(135deg,#10b981,#059669);color:#fff;box-shadow:0 0 22px rgba(16,185,129,.55),0 6px 18px rgba(5,150,105,.45);cursor:pointer;transition:all .2s ease;" onmouseover="this.style.boxShadow='0 0 32px rgba(52,211,153,.85),0 8px 24px rgba(16,185,129,.65)';this.style.transform='translateY(-1px)'" onmouseout="this.style.boxShadow='0 0 22px rgba(16,185,129,.55),0 6px 18px rgba(5,150,105,.45)';this.style.transform='translateY(0)'">🐍 Ejecutar en Python</button><button type="button" class="btn-exec btn-code">⚡ Claude Code</button onclick="sendCatalogAction('terminal', this)">⚡ Claude Code</button>
+      <button type="button" class="btn-exec btn-code">⚡ Claude Code</button onclick="sendCatalogAction('terminal', this)">⚡ Claude Code</button>
       <button type="button" class="btn-exec btn-chat" onclick="runCmd('chat')">🟠 3. Claude Chat</button>
-      <button type="button" class="btn-exec btn-copy" onclick="runCmd('copy')">📋 Copiar Prompt (Code)</button>
-      <button type="button" class="btn-exec btn-copy" onclick="runCmd('copy')">📋 Copiar Prompt (Chat)</button>
+      
+      
     </div>
   </div>
   <div class="panel-box">
