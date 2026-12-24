@@ -7903,5 +7903,70 @@ window.sendScannerUnified = async function(btn) {
 
 
 
+
+<script id="modalRefinementsFix">
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Dejar en #opt-kelsie-fonts solo Auto + los 4 Combos base + combos del Combinador de Fuentes
+  const filterFontCombos = () => {
+    const sel = document.getElementById("opt-kelsie-fonts");
+    if (!sel) return;
+    const saved = JSON.parse(localStorage.getItem("subtitle-combos") || "[]");
+    const allowedPrefixes = ["auto", "combo 1", "combo 2", "combo 3", "combo 4"];
+    Array.from(sel.options).forEach(opt => {
+      const txt = opt.textContent.trim().toLowerCase();
+      const val = opt.value.trim().toLowerCase();
+      const isAllowed = allowedPrefixes.some(p => txt.startsWith(p) || val.startsWith(p)) || saved.includes(opt.textContent.trim()) || saved.includes(opt.value.trim());
+      if (!isAllowed) opt.remove();
+    });
+  };
+  filterFontCombos();
+  setInterval(filterFontCombos, 1200);
+
+  // 2. Insertar bloque Audio/Video base opcional antes de Paso 3 si no existe
+  const mText = document.getElementById("m-text");
+  if (mText && !document.getElementById("opt-sub-media-wrap")) {
+    const wrap = document.createElement("div");
+    wrap.id = "opt-sub-media-wrap";
+    wrap.style.cssText = "margin:10px 0 12px 0;padding:10px 12px;border-radius:10px;background:rgba(15,23,42,.85);border:1px solid rgba(56,189,248,.35);display:flex;flex-wrap:wrap;align-items:center;gap:10px;";
+    wrap.innerHTML = '<span style="font-size:12px;font-weight:700;color:#38bdf8;">🎵 AUDIO / VIDEO PARA MONTAR SUBTÍTULOS (Opcional):</span>' +
+      '<input type="file" id="opt-sub-media" accept="audio/*,video/*" style="font-size:12px;color:#e2e8f0;max-width:260px;">' +
+      '<button type="button" id="opt-sub-media-clear" style="display:none;background:rgba(239,68,68,.2);border:1px solid rgba(239,68,68,.5);color:#fca5a5;border-radius:6px;padding:3px 8px;font-size:11px;cursor:pointer;">✕ Quitar</button>';
+    mText.parentElement.insertBefore(wrap, mText);
+
+    const fileInp = document.getElementById("opt-sub-media");
+    const clearBtn = document.getElementById("opt-sub-media-clear");
+    fileInp.addEventListener("change", () => {
+      clearBtn.style.display = fileInp.files.length ? "inline-block" : "none";
+      if (typeof updatePrompt === "function") updatePrompt();
+    });
+    clearBtn.addEventListener("click", () => {
+      fileInp.value = "";
+      clearBtn.style.display = "none";
+      if (typeof updatePrompt === "function") updatePrompt();
+    });
+  }
+
+  // 3. Envolver updatePrompt() para incluir siempre en tiempo real el Guion y el Audio/Video seleccionado
+  if (typeof window.updatePrompt === "function") {
+    const origUpdatePrompt = window.updatePrompt;
+    window.updatePrompt = function() {
+      origUpdatePrompt.apply(this, arguments);
+      const prev = document.getElementById("prompt-preview");
+      if (!prev) return;
+      let txt = prev.textContent || "";
+      const guionVal = (document.getElementById("m-text")?.value || "").trim();
+      if (guionVal && !txt.includes(`Guion: "${guionVal}"`)) {
+        txt += ` Guion: "${guionVal}".`;
+      }
+      const mediaFile = document.getElementById("opt-sub-media")?.files?.[0];
+      if (mediaFile && !txt.includes(mediaFile.name)) {
+        txt += ` Archivo base de audio/video: "${mediaFile.name}" (transcribe con whisper-cli y monta los subtítulos sincronizados encima del archivo).`;
+      }
+      prev.textContent = txt;
+    };
+  }
+});
+</script>
+
 </body>
 </html>
