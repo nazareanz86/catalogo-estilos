@@ -7993,8 +7993,7 @@ window.sendScannerUnified = async function(btn) {
       t = t.replace(/,\s*Fuentes:\s*[^.,]+/gi, '');
       t += ' Tipografía: Por defecto del estilo (sin combinación de fuentes).';
     }
-    const activeTa = (typedEl && typedEl.tagName === 'TEXTAREA') ? typedEl : Array.from(document.querySelectorAll('#prompt-modal textarea')).find(x => x.value.trim().length > 0);
-    const g = activeTa ? activeTa.value.trim() : '';
+    const g = Array.from(document.querySelectorAll('textarea')).map(x => (x.value || '').trim()).find(v => v.length > 0) || '';
     if (g) t += ' Guion: "' + g + '".';
     const mf = document.getElementById('opt-sub-media')?.files?.[0];
     if (mf) t += ' Archivo base de audio/video: "' + mf.name + '" (transcribe con whisper-cli y monta los subtítulos sincronizados encima del archivo).';
