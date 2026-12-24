@@ -155,7 +155,9 @@ TPL_COLORS = {
 }
 
 vals_base = {"Font": "Poppins", "Style": "Bold", "Red1": 1.0, "Green1": 1.0, "Blue1": 1.0, "Alpha1": 1.0}
-is_horiz = force_horiz or (not force_vert and int(copia.GetSetting("timelineResolutionWidth") or 1080) > int(copia.GetSetting("timelineResolutionHeight") or 1920))
+tl_w = int(copia.GetSetting("timelineResolutionWidth") or 1080)
+tl_h = int(copia.GetSetting("timelineResolutionHeight") or 1920)
+is_horiz = (tl_w > tl_h)
 
 def update_ebm_clip(item, new_txt, geom, is_primary_layer):
     comp = item.GetFusionCompByIndex(1)
@@ -224,7 +226,7 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
     if is_horiz:
         geom_g["size"], geom_p["size"] = round(geom_g["size"] * 0.62, 4), round(geom_p["size"] * 0.68, 4)
         mid_y = max(0.28, min(0.42, (geom_g["y"] + geom_p["y"]) / 2.0))
-        _sep = 0.032 if (idx_b % 3 == 1) else 0.044
+        _sep = 0.042 if (idx_b % 3 == 1) else 0.052
         geom_g["y"], geom_p["y"] = (round(mid_y + _sep, 4), round(mid_y - _sep, 4)) if geom_g["y"] >= geom_p["y"] else (round(mid_y - _sep, 4), round(mid_y + _sep, 4))
 
     if not idx_cycle:
