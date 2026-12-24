@@ -2384,51 +2384,7 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
     ].filter(Boolean).join("\n");
   };
 
-  window.abrirModalEstilo = function(nombre, desc, soloSubtitulo) {
-    window._modalState = {
-      nombre: nombre || "Estilo seleccionado",
-      desc: desc || "",
-      soloSubtitulo: !!soloSubtitulo
-    };
-    const { modal, titleEl, subsWrap, subsEl } = getModalDom();
-    if (!modal) return;
-
-    if (titleEl) titleEl.textContent = window._modalState.nombre;
-    if (subsWrap) subsWrap.style.display = soloSubtitulo ? "none" : "flex";
-    if (!soloSubtitulo && subsEl) subsEl.style.display = "";
-
-    modal.style.setProperty("display", "flex", "important");
-    modal.classList.add("open", "active");
-    window.actualizarPromptMaestro();
-  };
-
-  window.updatePrompt = window.actualizarPromptMaestro;
-
-  document.addEventListener("click", function(e) {
-    if (e.target.closest(".fav-star-btn")) return;
-    const card = e.target.closest(".card");
-    if (!card) return;
-    e.stopImmediatePropagation();
-    e.preventDefault();
-
-    const h3 = card.querySelector("h3");
-    const p = card.querySelector("p");
-    const tag = card.querySelector(".badge, .tag");
-    const titulo = h3 ? h3.textContent.trim() : "Estilo";
-    const desc = p ? p.textContent.trim() : "";
-    const tagTxt = tag ? tag.textContent.trim() : "";
-    const fullTitle = (tagTxt && !titulo.startsWith(tagTxt)) ? `${tagTxt} · ${titulo}` : titulo;
-    const esSub = !!card.closest("#sec-subtitulos") || /^#0(?:1|2)?\b/.test(fullTitle);
-
-    window.abrirModalEstilo(fullTitle, desc, esSub);
-  }, true);
-
-  document.addEventListener("change", function(e) {
-    if (e.target && e.target.closest("#prompt-modal")) {
-      e.stopImmediatePropagation();
-      window.actualizarPromptMaestro();
-    }
-  }, true);
+  // interceptor duplicado removido: usa modal-preview original
 
   document.addEventListener("input", function(e) {
     if (e.target && e.target.closest("#prompt-modal")) {
