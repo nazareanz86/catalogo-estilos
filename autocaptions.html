@@ -48,13 +48,30 @@
       <select id="sel-destacada" onchange="onDestSelectChange()"></select>
       <div id="dest-pills-box" style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;"></div>
     </div>
-      <div><label class="fld">3. MODO DE APLICACIÓN</label><select id="sel-modo" onchange="updatePrompt()"><option value="Modo Énfasis (Solo palabras clave)">Modo Énfasis (Solo palabras clave)</option><option value="Modo Completo (Todo el texto)">Modo Completo (Todo el texto)</option></select></div>
+      <div><label class="fld">3. MODO DE APLICACIÓN</label><select id="sel-modo" onchange="updatePrompt()"><option value="Modo Énfasis (Solo palabras clave)">Modo Énfasis (Solo palabras clave)</option><option value="Modo Completo (Todo el texto)">Modo Completo (Todo el texto)</option></select>
+          <div id="kwDensityBox" style="margin-top:10px;padding:10px 12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#cbd5e1;margin-bottom:6px;">
+              <span>Cantidad de palabras clave:</span>
+              <strong id="kwDensityVal" style="color:#38bdf8;">50% (Equilibrado)</strong>
+            </div>
+            <input id="kwDensitySlider" type="range" min="15" max="100" step="5" value="50" style="width:100%;accent-color:#38bdf8;cursor:pointer;" oninput="updateKwDensityLabel(); if(typeof buildPrompt==='function') buildPrompt();">
+          </div></div>
       <div><label class="fld">4. ORIENTACIÓN Y AUDIO SFX</label><select id="sel-orient" onchange="updatePrompt()"><option value="9:16 Vertical (Reels / Shorts)">9:16 Vertical (Reels / Shorts)</option><option value="16:9 Horizontal (YouTube)">16:9 Horizontal (YouTube)</option></select><label style="display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;font-weight:700;"><input type="checkbox" id="chk-sfx" checked onchange="updatePrompt()"> 🔊 Sonidos SFX (-12 dB)</label></div>
     </div>
     <div class="cards-grid" id="cards-grid"></div>
   </div>
 </div>
-<script>window.TPLS=[{"num": "01", "title": "Template 01", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_01.mp4"}, {"num": "02", "title": "Template 02", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_02.mp4"}, {"num": "03", "title": "Template 03", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_03.mp4"}, {"num": "04", "title": "Template 04", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_04.mp4"}, {"num": "05", "title": "Template 05", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_05.mp4"}, {"num": "06", "title": "Template 06", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_06.mp4"}, {"num": "07", "title": "Template 07", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_07.mp4"}, {"num": "08", "title": "Template 08", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_08.mp4"}, {"num": "09", "title": "Template 09", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_09.mp4"}, {"num": "10", "title": "Template 10", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_10.mp4"}, {"num": "11", "title": "Template 11", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_11.mp4"}, {"num": "12", "title": "Template 12", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_12.mp4"}, {"num": "13", "title": "Template 13", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_13.mp4"}, {"num": "14", "title": "Template 14", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_14.mp4"}];</script>
+<script>window.TPLS=[{"num": "01", "title": "Template 01", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_01.mp4"}, {"num": "02", "title": "Template 02", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_02.mp4"}, {"num": "03", "title": "Template 03", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_03.mp4"}, {"num": "04", "title": "Template 04", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_04.mp4"}, {"num": "05", "title": "Template 05", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_05.mp4"}, {"num": "06", "title": "Template 06", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_06.mp4"}, {"num": "07", "title": "Template 07", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_07.mp4"}, {"num": "08", "title": "Template 08", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_08.mp4"}, {"num": "09", "title": "Template 09", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_09.mp4"}, {"num": "10", "title": "Template 10", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_10.mp4"}, {"num": "11", "title": "Template 11", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_11.mp4"}, {"num": "12", "title": "Template 12", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_12.mp4"}, {"num": "13", "title": "Template 13", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_13.mp4"}, {"num": "14", "title": "Template 14", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_14.mp4"}];
+function updateKwDensityLabel() {
+  const sl = document.getElementById('kwDensitySlider');
+  const lb = document.getElementById('kwDensityVal');
+  if (!sl || !lb) return;
+  const v = parseInt(sl.value, 10);
+  const tag = v <= 30 ? 'Minimalista' : (v <= 65 ? 'Equilibrado' : 'Alta energía');
+  lb.textContent = `${v}% (${tag})`;
+}
+
+</script>
 <script src="autocaptions.js"></script>
 <script>
 function runDirectPython(btn) {

@@ -22,7 +22,9 @@ pool_idxs = [int(n) - 1 for n in sel_nums if 1 <= int(n) <= 14] or list(range(14
 sfx_enabled = ("sfx: desactivado" not in prompt_txt.lower())
 force_vert = ("9:16" in prompt_txt)
 force_horiz = ("16:9" in prompt_txt)
-only_kw_mode = ("solo palabras clave" in prompt_txt.lower() or "palabras clave" in prompt_txt.lower())
+only_kw_mode = ("solo palabras clave" in prompt_txt.lower())
+m_dens = re.search(r"Densidad Palabras Clave:\s*(\d+)%", prompt_txt, re.I)
+kw_density = max(15, min(100, int(m_dens.group(1)))) if m_dens else 50
 
 sys.path.insert(0, os.path.expanduser("~/.claude/skills/subtitulos-bigdeal-estate-davinci/scripts"))
 from motor_bigdeal import *
@@ -201,6 +203,17 @@ modos, ultimo_modo = ["apilado", "escalonado", "invertido"], None
 idx_cycle = pool_idxs[:]
 random.shuffle(idx_cycle)
 
+scored_blocks = []
+for b_i, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
+    kw_s, ctx_s, sc = analizar_bloque_clave(tg_txt, tp_txt)
+    scored_blocks.append((sc, b_i))
+allowed_idxs = set(range(len(bloques)))
+if only_kw_mode and scored_blocks:
+    valid_scored = [x for x in scored_blocks if x[0] > 0]
+    keep_n = max(1, round(len(valid_scored) * (kw_density / 100.0)))
+    top_b = sorted(valid_scored, key=lambda x: (-x[0], x[1]))[:keep_n]
+    allowed_idxs = {x[1] for x in top_b}
+
 n, sfx_added, last_kw_end = 0, 0, -9999
 for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
     next_ini = bloques[idx_b + 1][0] if idx_b + 1 < len(bloques) else (fin + int(fps * 0.9))
@@ -223,7 +236,7 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
     if kw_smart:
         tg_txt, tp_txt = kw_smart, ctx_smart
     if only_kw_mode:
-        if kw_score < 3 or (ini - last_kw_end < int(fps * 2.0)):
+        if idx_b not in allowed_idxs:
             continue
         fin = min(fin, ini + int(fps * 1.8))
         last_kw_end = fin
