@@ -67,7 +67,12 @@ open(os.path.join(hf_dir, "index.html"), "w", encoding="utf-8").write(f'<!doctyp
 root_b = mp.GetRootFolder()
 clone_bin = next((f for f in (root_b.GetSubFolderList() or []) if f.GetName() == "Clonador_Referencias"), None) or mp.AddSubFolder(root_b, "Clonador_Referencias")
 mp.SetCurrentFolder(clone_bin)
-new_tl = mp.CreateEmptyTimeline(f"RefClone_{base_slug[:22]}")
+time.sleep(2.5)
+new_tl = None
+for _ in range(6):
+    new_tl = mp.CreateEmptyTimeline(f"RefClone_{base_slug[:22]}")
+    if new_tl: break
+    time.sleep(1.5)
 if new_tl:
     proj.SetCurrentTimeline(new_tl)
     new_tl.SetSetting("timelineResolutionWidth", w_res)
