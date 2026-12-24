@@ -7831,55 +7831,35 @@ document.addEventListener('DOMContentLoaded', () => {
   const fileIn = document.querySelector('input[type="file"]');
   if (!fileIn) return;
   const card = fileIn.closest('div, section, aside');
-  const getBtnsBox = () => card ? (card.querySelector('div[style*="grid-template-columns:1fr 1fr"]') || card.querySelector('.clean-dual-actions')) : null;
+  if (!card) return;
 
-  const ensureModeSelect = () => {
-    const btns = getBtnsBox();
-    if (!btns || document.getElementById('refModeWrap')) return;
-    const wrap = document.createElement('div');
-    wrap.id = 'refModeWrap';
-    wrap.style.cssText = 'width:100%;margin-top:10px;';
-    wrap.innerHTML = `
-      <label style="display:block;font-size:11px;font-weight:700;letter-spacing:.4px;color:#94a3b8;margin-bottom:5px;text-transform:uppercase;">Modo de replicación:</label>
-      <select id="refVideoModeSelect" style="width:100%;padding:9px 11px;border-radius:8px;border:1px solid rgba(56,189,248,.45);background:#0f172a;color:#f8fafc;font-size:12.5px;font-weight:600;cursor:pointer;">
-        <option value="replicar_subs">🎬 Replicar subtítulos del video</option>
-        <option value="sin_subs">🎞️ Sin subtítulos (solo ritmo y estructura)</option>
-        <option value="cambiar_estilo">✨ Cambiar subtítulos por estilo del catálogo</option>
-      </select>`;
-    btns.parentNode.insertBefore(wrap, btns);
+  // Guardar copia exacta del <select> nativo original (Replicar subtitulos, Sin subtitulos, #02 BigDeal, etc.)
+  const nativeSel = Array.from(card.querySelectorAll('select')).find(s => s.textContent.includes('Replicar'));
+  const savedSelectHTML = nativeSel ? nativeSel.outerHTML : '';
+
+  const restoreNativeSelect = () => {
+    if (!savedSelectHTML) return;
+    const curSel = Array.from(card.querySelectorAll('select')).find(s => s.textContent.includes('Replicar'));
+    if (!curSel) {
+      const targetRow = Array.from(card.querySelectorAll('div')).find(d => d.textContent.includes('Listo para escanear') || d.textContent.includes('Sube un video'));
+      if (targetRow) {
+        const holder = document.createElement('div');
+        holder.style.cssText = 'margin-top:8px;width:100%;';
+        holder.innerHTML = savedSelectHTML;
+        targetRow.appendChild(holder);
+      }
+    }
   };
 
-  ensureModeSelect();
-  if (card) {
-    new MutationObserver(() => ensureModeSelect()).observe(card, { childList: true, subtree: true });
-  }
-
   fileIn.addEventListener('click', () => { fileIn.value = ''; });
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (btn && btn.textContent && btn.textContent.includes('Quitar')) {
+      setTimeout(() => { fileIn.value = ''; restoreNativeSelect(); }, 80);
+    }
+  }, true);
   fileIn.addEventListener('change', () => {
-    const f = fileIn.files && fileIn.files[0];
-    if (!f) return;
-    setTimeout(() => {
-      ensureModeSelect();
-      const wrap = document.getElementById('refModeWrap');
-      const previewBox = wrap ? wrap.previousElementSibling : null;
-      if (!previewBox) return;
-      const url = URL.createObjectURL(f);
-      const vid = document.createElement('video');
-      vid.muted = true; vid.playsInline = true; vid.src = url;
-      vid.style.cssText = 'width:76px;height:48px;object-fit:cover;border-radius:8px;border:1px solid rgba(56,189,248,.55);flex-shrink:0;';
-      const info = document.createElement('div');
-      info.style.cssText = 'flex:1;min-width:0;font-size:12px;color:#e2e8f0;line-height:1.35;';
-      info.innerHTML = `<strong style="color:#38bdf8;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${f.name}</strong><span class="dur-lbl" style="color:#94a3b8;">Analizando duración...</span>`;
-      previewBox.style.cssText = 'display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;border:1px solid rgba(56,189,248,.45);background:rgba(15,23,42,.72);margin-top:10px;';
-      previewBox.innerHTML = '';
-      previewBox.appendChild(vid);
-      previewBox.appendChild(info);
-      vid.onloadedmetadata = () => {
-        const dur = vid.duration ? vid.duration.toFixed(1) + 's' : '';
-        const lbl = info.querySelector('.dur-lbl');
-        if (lbl) lbl.textContent = `Duración detectada: ${dur} (+1.5s margen)`;
-      };
-    }, 120);
+    setTimeout(restoreNativeSelect, 120);
   });
 });
 </script>
