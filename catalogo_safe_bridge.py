@@ -1,4 +1,4 @@
-import http.server, json, os, socketserver, subprocess
+import http.server, json, os, subprocess
 
 PORT = 8770
 ROOT = os.path.expanduser("~/Documents/catalogo-estilos")
@@ -34,7 +34,7 @@ class BridgeHandler(http.server.SimpleHTTPRequestHandler):
             subprocess.Popen([
                 "osascript",
                 "-e", 'tell application "Terminal" to activate',
-                "-e", 'tell application "Terminal" to do script "claude --dangerously-skip-permissions \"$(pbpaste)\""',
+                "-e", 'tell application "Terminal" to do script "claude --dangerously-skip-permissions \\"$(pbpaste)\\""',
             ])
             self._json({"ok": True})
         else:
