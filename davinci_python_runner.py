@@ -48,9 +48,21 @@ from motor_bigdeal import *
 sys.path.insert(0, "/Library/Application Support/Blackmagic Design/DaVinci Resolve/Developer/Scripting/Modules")
 import DaVinciResolveScript as dvr
 
+import time
 resolve = dvr.scriptapp("Resolve")
+if not resolve:
+    subprocess.Popen(["open", "-a", "DaVinci Resolve"])
+    for _ in range(45):
+        time.sleep(1.5)
+        resolve = dvr.scriptapp("Resolve")
+        if resolve:
+            time.sleep(3.0)
+            break
 pm = resolve.GetProjectManager()
 proj = pm.GetCurrentProject()
+if not proj or proj.GetName() != "Master":
+    loaded = pm.LoadProject("Master")
+    if loaded: proj = loaded
 mp = proj.GetMediaPool()
 tl_orig = proj.GetCurrentTimeline()
 fps = float(tl_orig.GetSetting("timelineFrameRate") or 30.0)
