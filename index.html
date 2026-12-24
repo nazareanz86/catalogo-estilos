@@ -8023,26 +8023,31 @@ window.sendScannerUnified = async function(btn) {
   }
 </style>
 <script id="lightScannerCardFixJs">
-document.addEventListener("DOMContentLoaded", () => {
+(function(){
   const fix = () => {
-    document.querySelectorAll("h1,h2,h3,h4,div,span,p").forEach(el => {
-      if (el.children.length === 0 && el.textContent && el.textContent.trim() === "Listo para escanear referencia") {
-        const textCol = el.parentElement;
-        const rowBox = textCol ? textCol.parentElement : null;
-        if (textCol && rowBox) {
-          textCol.classList.add("scanner-fix-text");
-          rowBox.classList.add("scanner-fix-parent");
-          if (rowBox.parentElement) {
-            rowBox.parentElement.style.width = "100%";
-            rowBox.parentElement.style.maxWidth = "100%";
+    document.querySelectorAll("div, h3, h4, span, p").forEach(el => {
+      if (el.children.length === 0 && (el.textContent || "").includes("Listo para escanear referencia")) {
+        let box = el.parentElement;
+        for (let i = 0; i < 3 && box; i++) {
+          box.style.setProperty("width", "auto", "important");
+          box.style.setProperty("max-width", "100%", "important");
+          box.style.setProperty("min-width", "0", "important");
+          box.style.setProperty("flex", "1 1 auto", "important");
+          if (i === 0 || i === 1) {
+            box.style.setProperty("border", "none", "important");
+            box.style.setProperty("background", "transparent", "important");
+            box.style.setProperty("box-shadow", "none", "important");
+            box.style.setProperty("padding", "0", "important");
           }
+          box = box.parentElement;
         }
       }
     });
   };
-  fix();
-  setTimeout(fix, 400);
-});
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fix);
+  else fix();
+  setTimeout(fix, 300);
+})();
 </script>
 
 </body>
