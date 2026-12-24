@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de Estilos - Video Reference Scanner</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-secondary: #111827;
+      --card: rgba(15,23,42,0.6);
+      --border: #374151;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-secondary: #8b5cf6;
+      --error: #f87171;
+      --success: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+    }
+
+    #top-grid-left {
+      display: grid;
+      grid-template-areas:
+        "header scanner-ref"
+        "main content";
+      gap: 24px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 768px) {
+      #top-grid-left {
+        grid-template-areas:
+          "header"
+          "scanner-ref"
+          "main";
+        gap: 16px;
+      }
+    }
+
+    header {
+      grid-area: header;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    #scanner-ref {
+      background: linear-gradient(135deg, var(--bg), var(--bg-secondary));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #scanner-ref::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle at top right, rgba(56,189,248,0.15), transparent 70%);
+      pointer-events: none;
+    }
+
+    #scanner-ref > div {
+      position: relative;
+      z-index: 1;
+    }
+
+    .scanner-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .scanner-title .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .scanner-title h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .scanner-title p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 4px 0 0;
+    }
+
+    /* === INPUT IN OWN BLOCK === */
+    .file-input-block {
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(15,23,42,0.6);
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .file-input-block input[type="file"] {
+      width: 100%;
+      background: #090d16;
+      border: 1px var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .file-input-block span {
+      display: none !important;
+      width: 100%;
+      padding: 0 14px;
+      background: #090d16;
+      border: 1px solid #1f2937;
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    /* ======================== */
+
+    .video-selector-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .video-selector-row .label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .video-selector-row .close-btn {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(239,68,68,0.18);
+      border: 1px solid rgba(248,113,113,0.5);
+      color: #fecaca;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: none;
+      cursor: pointer;
+    }
+
+    #render-opts {
+      margin-top: 16px;
+    }
+
+    .render-opts-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      height: auto;
+      box-sizing: border-box;
+    }
+
+    .orientation-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .orientation-select {
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      cursor: pointer;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .scanner-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .scanner-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .scanner-card .input-wrapper {
+      display: flex;
+      gap: 8px;
+    }
+
+    .scanner-card input[type="file"] {
+      flex: 1;
+    }
+
+    .scanner-card span {
+      display: none !important;
+      display: flex;
+      align-items: center;
+      height: 48px;
+      padding: 0 14px;
+      background: #090d16;
+      border: 1px solid #1f2937;
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .scanner-live-card {
+      background: rgba(9,13,22,0.72);
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 84px;
+    }
+
+    .scanner-live-card .video-thumb {
+      display: none;
+      width: 62px;
+      height: 62px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: #000;
+    }
+
+    .scanner-live-card .placeholder-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: rgba(56,189,248,0.12);
+      border: 1px dashed rgba(56,189,248,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .scanner-live-card .status-text {
+      min-width: 0;
+    }
+
+    .scanner-live-card .status-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .scanner-live-card .status-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .sub-style-selector {
+      display: block;
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .ref-info {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div id="top-grid-left">
+    <header>
+      <h1>Catálogo de Estilos Fundadorz</h1>
+    </header>
+
+    <section id="scanner-ref">
+      <div style="position:absolute;top:0;right:0;width:220px;height:220px;background:radial-gradient(circle at top right,rgba(56,189,248,.15),transparent 70%);pointer-events:none"></div>
+      <div style="position:relative;z-index:1">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+          <span style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#38bdf8,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:22px">🎬</span>
+          <div>
+            <h2 style="font-size:20px;font-weight:800;color:#60a5fa;margin:0;text-transform:none;letter-spacing:0">Escaner de Video de Referencia</h2>
+            <p style="font-size:13px;color:#94a3b8;margin:4px 0 0">Analiza segundo a segundo cualquier video y genera estructura para HyperFrames</p>
+          </div>
+        </div>
+
+        <!-- Input de archivo en su propia caja bloque, siempre arriba y nunca superpuesto -->
+        <div style="margin-bottom:12px; padding:8px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.12); background:rgba(15,23,42,0.6); width:100%; max-width:100%; box-sizing:border-box;">
+          <input id="ref-video-input" type="file" accept="video/*" style="width:100%; background:#090d16; border:1px solid #374151; border-radius:10px; padding:12px 14px; color:#f8fafc; font-size:13px; cursor:pointer;">
+          <span id="ref-video-name" style="display:none !important; width:100%; padding:0 14px; background:#090d16; border:1px solid #1f2937; border-radius:10px; color:#64748b; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">Ningún archivo seleccionado</span>
+        </div>
+
+        <!-- Fila superior: texto del selector + botón quitar vídeo -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <span style="font-size:12px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.5px">🎞️ ELEGIR VIDEO DE REFERENCIA</span>
+          <button type="button" id="ref-video-close" style="display: none; align-items: center; gap: 5px; padding: 4px 12px; border-radius: 999px; background: rgba(239,68,68,0.18); border: 1px solid rgba(248,113,113,0.5); color: #fecaca; font-size: 12px; font-weight: 600; text-transform: none; cursor: pointer;">✕ Quitar vídeo</button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:20px">
+          <div>
+
+            <div style="display:flex;gap:8px">
+              <input id="ref-video-input" type="file" accept="video/*" style="flex:1;background:#090d16;border:1px solid #374151;border-radius:10px;padding:12px 14px;color:#f8fafc;font-size:13px;cursor:pointer">
+              <span id="ref-video-name" style="display:none !important;display:flex;align-items:center;height:48px;padding:0 14px;background:#090d16;border:1f2937;border-radius:10px;color:#64748b;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Ningún archivo seleccionado</span>
+            </div>
+          </div>
+        </div>
+  <div id="render-opts" style="margin-top:16px">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;width:100%;height:auto;box-sizing:border-box;">
+      <div style="display:flex;align-items:center;gap:8px;flex:1 1 240px;min-width:0;">
+        <span style="font-size:12px;color:#94a3b8;font-weight:600">📐 ORIENTACIÓN:</span>
+        <select id="opt-orient" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;flex:1;min-width:0;">
+          <option value="vertical">📱 Vertical 9:16 (1080x1920)</option>
+          <option value="horizontal">🖥️ Horizontal 16:9 (1920x1080)</option>
+        </select>
+      </div>
+
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;flex:1 1 220px;min-width:0;">
+        <input type="checkbox" id="opt-alpha" style="accent-color:#10b981;width:16px;height:16px;cursor:pointer">
+        <span style="font-size:13px;color:#f8fafc;font-weight:600">🏁 Fondo Transparente (Canal Alfa .mov)</span>
+      </label>
+    </div>
+    </div>
+    </div>
+    </section>
+
+    <main>
+      <p>Contenido principal del catálogo</p>
+    </main>
+  </div>
+
+  <script>
+    function aplicarAutoCaptions(){
+      var prompt = generarPromptAutoCaptions();
+      alert('Aplicando en DaVinci Resolve con:\n\n' + prompt + '\n\n(Conectar con DaVinci Resolve Studio 21 vía bridge en http://127.0.0.1:8765)');
+    }
+
+    function limpiarVideoReferencia(e) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      const input = document.getElementById('ref-video-input');
+      const nameSpan = document.getElementById('ref-video-name');
+      const closeBtn = document.getElementById('ref-video-close');
+      const thumb = document.getElementById('scanner-vid-thumb');
+      const placeholder = document.getElementById('scanner-placeholder-icon');
+      const statusTitle = document.getElementById('scanner-status-title');
+      const statusMeta = document.getElementById('scanner-status-meta');
+
+      // Vaciar el input de archivo
+      if (input) input.value = '';
+
+      // Ocultar nombre de archivo
+      if (nameSpan) nameSpan.style.display = 'none !important';
+
+      // Ocultar botón de quitar
+      if (closeBtn) closeBtn.style.display = 'none';
+
+      // Limpiar miniatura de video
+      if (thumb) thumb.style.display = 'none';
+      if (placeholder) placeholder.style.display = 'flex';
+
+      // Restablecer texto y meta de estado
+      if (statusTitle) statusTitle.textContent = 'Listo para escanear referencia';
+      if (statusMeta) statusMeta.textContent = 'Sube un video y/o audio para detectar duración exacta (+1.5s margen) y enlazar tu tipografía.';
+
+      // Reset video data reference
+      window.refVideoData = null;
+    }
+    window.limpiarVideoReferencia = limpiarVideoReferencia;
+
+    /* Default: overlay hidden, no pointer events (clicks pass through page) */
+    .ac-overlay{
+      display: none !important;
+      pointer-events: none !important;
+    }
+    @media (max-width: 1080px) {
+      #ac-overlay{
+        flex-direction: column !important;
+        overflow-y: auto !important;
+      }
+      #ac-overlay > div {
+        width: 100% !important;
+        flex: none !important;
+        height: auto !important;
+      }
+    }
+    .ac-overlay.open{
+      display: flex !important;
+      pointer-events: auto !important;
+    }
+  </script>
+</body>
+</html>

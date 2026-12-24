@@ -24,10 +24,10 @@
     <label class="fld">👁️ VISTA PREVIA DEL PROMPT GENERADO</label>
     <pre class="prompt-box" id="prompt-out"></pre>
     <div class="exec-grid">
-      <button type="button" class="btn-exec btn-code" onclick="runCmd('code')">⚡ Abrir Claude Code</button>
-      <button type="button" class="btn-exec btn-chat" onclick="runCmd('chat')">🟠 Abrir Claude Chat</button>
-      <button type="button" class="btn-exec btn-copy" onclick="runCmd('copy')">📋 Copiar a Claude Code</button>
-      <button type="button" class="btn-exec btn-copy" onclick="runCmd('copy')">📋 Copiar a Claude Chat</button>
+      <button type="button" onclick="runDirectPython(this)" style="grid-column:1/-1;width:100%;margin-bottom:6px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:8px;padding:12px 14px;font-weight:800;font-size:13px;cursor:pointer;">🐍 1. Ejecutar en Python (Directo)</button><button type="button" class="btn-exec btn-code" onclick="runCmd('code')">⚡ 2. Claude Terminal</button>
+      <button type="button" class="btn-exec btn-chat" onclick="runCmd('chat')">🟠 3. Claude Chat</button>
+      <button type="button" class="btn-exec btn-copy" onclick="runCmd('copy')">📋 📋 Copiar Prompt (Code)</button>
+      <button type="button" class="btn-exec btn-copy" onclick="runCmd('copy')">📋 📋 Copiar Prompt (Chat)</button>
     </div>
   </div>
   <div class="panel-box">
@@ -56,4 +56,68 @@
 </div>
 <script>window.TPLS=[{"num": "01", "title": "Template 01", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_01.mp4"}, {"num": "02", "title": "Template 02", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_02.mp4"}, {"num": "03", "title": "Template 03", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_03.mp4"}, {"num": "04", "title": "Template 04", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_04.mp4"}, {"num": "05", "title": "Template 05", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_05.mp4"}, {"num": "06", "title": "Template 06", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_06.mp4"}, {"num": "07", "title": "Template 07", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_07.mp4"}, {"num": "08", "title": "Template 08", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_08.mp4"}, {"num": "09", "title": "Template 09", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_09.mp4"}, {"num": "10", "title": "Template 10", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_10.mp4"}, {"num": "11", "title": "Template 11", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_11.mp4"}, {"num": "12", "title": "Template 12", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_12.mp4"}, {"num": "13", "title": "Template 13", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_13.mp4"}, {"num": "14", "title": "Template 14", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_14.mp4"}];</script>
 <script src="autocaptions.js"></script>
+<script>
+function runDirectPython(btn) {
+  const orig = btn.innerHTML;
+  btn.innerHTML = "⏳ Procesando en DaVinci...";
+  const g = id => document.getElementById(id);
+  const selected = [...document.querySelectorAll(".tpl-card.selected, .tpl-card.active, [data-tpl].selected, [data-tpl].active")]
+    .map(el => el.dataset.tpl || el.dataset.id || el.id).filter(Boolean);
+  const payload = {
+    page: location.pathname,
+    guion: (g("inp-guion")||{}).value || "",
+    audio_file: (g("inp-audio-file")||{}).value || "",
+    pct_base: Number((g("rng-pct-base")||{}).value || 60),
+    base_style: (g("sel-base-style")||{}).value || "bigdeal",
+    dest_mode: (g("sel-dest-mode")||{}).value || "single",
+    destacada: (g("sel-destacada")||{}).value || "template_01",
+    selected_templates: selected,
+    modo: (g("sel-modo")||{}).value || "enfasis",
+    orient: (g("sel-orient")||{}).value || "9:16",
+    sfx: g("chk-sfx") ? g("chk-sfx").checked : true,
+    prompt: (g("prompt-out")||{}).innerText || "",
+    ts: Date.now()
+  };
+  fetch("/run-python", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload) })
+    .then(() => { btn.innerHTML = "✅ Enviado a DaVinci"; })
+    .catch(() => { btn.innerHTML = "❌ Error puente"; })
+    .finally(() => { setTimeout(() => { btn.innerHTML = orig; }, 2200); });
+}
+</script>
+<script>
+window.runDirectPython = function(btn) {
+  const orig = btn ? btn.innerHTML : "";
+  if (btn) btn.innerHTML = "⏳ Procesando en DaVinci...";
+  const g = id => document.getElementById(id);
+  const selected = [...document.querySelectorAll(".tpl-card.selected, .tpl-card.active, [data-tpl].selected, [data-tpl].active")]
+    .map(el => el.dataset.tpl || el.dataset.id || el.id).filter(Boolean);
+  const payload = {
+    page: location.pathname,
+    guion: (g("inp-guion")||{}).value || "",
+    audio_file: (g("inp-audio-file")||{}).value || "",
+    pct_base: Number((g("rng-pct-base")||{}).value || 60),
+    base_style: (g("sel-base-style")||{}).value || "bigdeal",
+    dest_mode: (g("sel-dest-mode")||{}).value || "single",
+    destacada: (g("sel-destacada")||{}).value || "template_01",
+    selected_templates: selected,
+    modo: (g("sel-modo")||{}).value || "enfasis",
+    orient: (g("sel-orient")||{}).value || "9:16",
+    sfx: g("chk-sfx") ? g("chk-sfx").checked : true,
+    prompt: (g("prompt-out")||g("prompt-preview")||{}).innerText || "",
+    ts: Date.now()
+  };
+  fetch("/run-python", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload) })
+    .then(() => { if (btn) btn.innerHTML = "✅ Enviado a DaVinci"; })
+    .catch(() => { if (btn) btn.innerHTML = "❌ Error puente"; })
+    .finally(() => { if (btn) setTimeout(() => { btn.innerHTML = orig; }, 2200); });
+};
+window.runCmd = function(mode) {
+  const box = document.getElementById("prompt-out") || document.getElementById("prompt-preview");
+  const prompt = box ? (box.value || box.innerText || "").trim() : "";
+  if (prompt && navigator.clipboard) navigator.clipboard.writeText(prompt).catch(()=>{});
+  fetch(mode === "chat" ? "/claude-chat" : "/claude-code", {
+    method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({ prompt })
+  });
+};
+</script>
 </body></html>

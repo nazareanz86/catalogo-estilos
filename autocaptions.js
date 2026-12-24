@@ -172,7 +172,7 @@ function updatePrompt() {
 function runCmd(md) {
   const txt = document.getElementById('prompt-out').textContent;
   if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
-  if (md === 'code') fetch('/run-claude-code', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt: txt }) }).catch(() => {});
+  if (md === 'code' || md === 'chat') fetch(md === 'chat' ? '/open-claude-chat' : '/run-claude-code', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt: txt }) }).catch(() => {});
   alert('✅ Instrucción lista y copiada.');
 }
 

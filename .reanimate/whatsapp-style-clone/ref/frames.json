@@ -1,0 +1,12 @@
+{
+  "input": "/Users/nazmini/Downloads/WhatsApp Video 2026-12-02 at 6.03.38 PM.mp4",
+  "durationS": 19.09,
+  "width": 478,
+  "height": 850,
+  "sourceFps": 30,
+  "fps": 25,
+  "count": 477,
+  "start": 0,
+  "end": 19.09,
+  "note": "frame i (1-based file name) is at t = start + (i-1)/fps seconds of the source"
+}

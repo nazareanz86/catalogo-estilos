@@ -1,0 +1,327 @@
+Composition {
+	CurrentTime = 0,
+	RenderRange = { 0, 68 },
+	GlobalRange = { 0, 68 },
+	CurrentID = 426,
+	HiQ = true,
+	PlaybackUpdateMode = 0,
+	StereoMode = false,
+	Version = "DaVinci Resolve Studio 21.2.2.0009",
+	SavedOutputs = 0,
+	HeldTools = 0,
+	DisabledTools = 0,
+	LockedTools = 0,
+	AudioOffset = 0,
+	Resumable = true,
+	OutputClips = {
+	},
+	CustomData = { TEMPLATE_ID = "Text+" },
+	Tools = {
+		Glow1 = Glow {
+			Inputs = {
+				Blend = Input { Value = 0.2, },
+				Filter = Input { Value = FuID { "Fast Gaussian" }, },
+				XGlowSize = Input { Value = 47.2, },
+				Glow = Input { Value = 0.611, },
+				Input = Input {
+					SourceOp = "Template",
+					Source = "Output",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 715, 49.5 } },
+		},
+		Path1Desplazamiento = BezierSpline {
+			SplineColor = { Red = 255, Green = 0, Blue = 255 },
+			CtrlWZoom = false,
+			KeyFrames = {
+				[0] = { 0, RH = { 4.999995, 0.5 }, Flags = { LockedY = true } },
+				[15] = { 1, LH = { 10.000005, 1 }, Flags = { LockedY = true } }
+			}
+		},
+		Template = TextPlus {
+			CtrlWZoom = false,
+			Inputs = {
+				EffectMask = Input {
+					SourceOp = "Instance_Template",
+					Source = "Output",
+				},
+				GlobalOut = Input { Value = 68, },
+				Width = Input { Value = 1080, },
+				Height = Input { Value = 1920, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				CharacterSpacing = Input { Value = 0.963, },
+				Type1 = Input { Value = 2, },
+				ShadingGradient1 = Input {
+					Value = Gradient {
+						Colors = {
+							[0.199004975124378] = { 0.996078431372549, 1, 1, 1 },
+							[0.681592039800995] = { 1, 1, 1, 1 }
+						}
+					},
+				},
+				ShadingMappingSize1 = Input { Value = 1.897, },
+				Softness1 = Input { Value = 1, },
+				SoftnessOnFillColorToo1 = Input { Value = 1, },
+				StyledText = Input {
+					SourceOp = "Follower1",
+					Source = "StyledText",
+				},
+				Font = Input { Value = "Poppins", },
+				Style = Input { Value = "SemiBold", },
+				Size = Input { Value = 0.1285, },
+				VerticalJustificationNew = Input { Value = 3, },
+				HorizontalJustificationNew = Input { Value = 3, },
+				ElementShape5 = Input { Value = 2, },
+				Level5 = Input { Value = 2, },
+				ExtendHorizontal5 = Input { Value = -0.035, },
+				ExtendVertical5 = Input { Value = -0.027, },
+				Softness5 = Input { Value = 1, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 605, 49.5 } },
+			Version = 1
+		},
+		MediaOut1 = MediaOut {
+			Inputs = {
+				Index = Input { Value = "0", },
+				Input = Input {
+					SourceOp = "Glow1",
+					Source = "Output",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 1155, 49.5 } },
+		},
+		Follower1 = StyledTextFollower {
+			CtrlWZoom = false,
+			Inputs = {
+				Order = Input { Value = 7, },
+				Delay = Input { Value = 0.84, },
+				Text = Input {
+					Value = StyledText {
+						Value = "BigDeal"
+					},
+				},
+				SelectTransform = Input { Value = 1, },
+				WordOffset = Input {
+					SourceOp = "Path1",
+					Source = "Position",
+				},
+				TransformRotation = Input { Value = 1, },
+				SelectElement = Input { Value = 4, },
+				Enabled5 = Input { Value = 1, },
+				Softness1 = Input { Value = 1, },
+				Softness2 = Input { Value = 1, },
+				Softness3 = Input { Value = 1, },
+				Softness4 = Input { Value = 1, },
+				Opacity5 = Input {
+					SourceOp = "Follower1Opacidad5",
+					Source = "Value",
+				},
+				Softness5 = Input { Value = 1, },
+				Softness6 = Input { Value = 1, },
+				Softness7 = Input { Value = 1, },
+				Softness8 = Input { Value = 1, }
+			},
+		},
+		Path1 = PolyPath {
+			DrawMode = "InsertAndModify",
+			CtrlWZoom = false,
+			Inputs = {
+				Displacement = Input {
+					SourceOp = "Path1Desplazamiento",
+					Source = "Value",
+				},
+				PolyLine = Input {
+					Value = Polyline {
+						Points = {
+							{ Linear = true, LockY = true, X = -0.5, Y = -0.569688172043011, RX = 0, RY = 0.0232293906810036 },
+							{ Linear = true, LockY = true, X = -0.5, Y = -0.5, LX = 0, LY = -0.0232293906810036 }
+						}
+					},
+				}
+			},
+		},
+		Follower1Opacidad5 = BezierSpline {
+			SplineColor = { Red = 179, Green = 28, Blue = 244 },
+			CtrlWZoom = false,
+			KeyFrames = {
+				[0] = { 0, RH = { 4.999995, 0.5 } },
+				[15] = { 1, LH = { 10.000005, 1 } }
+			}
+		},
+		Instance_Template = TextPlus {
+			SourceOp = "Template",
+			Inputs = {
+				EffectMask = Input {
+				},
+				SettingsNest = Input {
+				},
+				ImageNest = Input {
+				},
+				["Gamut.ColorSpaceNest"] = Input {
+				},
+				["Gamut.GammaSpaceNest"] = Input {
+				},
+				Layout = Input {
+				},
+				LayoutRotation = Input {
+				},
+				Background = Input {
+				},
+				TransformTransform = Input {
+				},
+				TransformRotation = Input {
+				},
+				TransformPivot = Input {
+				},
+				TransformShear = Input {
+				},
+				TransformSize = Input {
+				},
+				Enabled1 = Input {
+					Value = 0,
+				},
+				Enabled5 = Input {
+					Value = 1,
+				},
+				Properties1 = Input {
+				},
+				Softness1 = Input {
+				},
+				Position1 = Input {
+				},
+				Rotation1 = Input {
+				},
+				PivotNest1 = Input {
+				},
+				Shear1 = Input {
+				},
+				Size1 = Input {
+				},
+				TextText = Input {
+				},
+				TabSpacing = Input {
+				},
+				AdvancedFontControls = Input {
+				},
+				ClearSelectedKerning = Input {
+				},
+				ClearAllKerning = Input {
+				},
+				ClearSelectedPlacement = Input {
+				},
+				ClearAllPlacement = Input {
+				},
+				Internal = Input {
+				},
+				CommentsNest = Input {
+				},
+				FrameRenderScriptNest = Input {
+				},
+				StartRenderScripts = Input {
+				},
+				EndRenderScripts = Input {
+				},
+				Properties5 = Input {
+					Value = 0,
+				},
+				Softness5 = Input {
+				},
+				Position5 = Input {
+					Value = 0,
+				},
+				Rotation5 = Input {
+					Value = 1,
+				},
+				PivotNest5 = Input {
+					Value = 1,
+				},
+				Shear5 = Input {
+				},
+				Size5 = Input {
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 495, 49.5 } },
+			Version = 1
+		}
+	},
+	Frames = {
+	},
+	Prefs = {
+		Comp = {
+			Interactive = {
+				Proxy = {
+					Scale = 1,
+				},
+			},
+			Views = {
+				RightView = {
+					Viewer = {
+						LUTSelected = "",
+						FollowActive = false,
+						CheckerUnderlay = true,
+						Normalise = false,
+						ID = "GLImageViewer",
+						OverlayColor = 7,
+						Smooth = true,
+						SmoothThreshold = 1000000,
+						AlphaOverlay = false,
+						Region = { Show = true, Lock = false, Auto = false, Bottom = 0, Enable = false, Right = 1, Left = 0, Top = 1 },
+						ShowControls = true,
+						Layer = "",
+						ScaleMode = 0,
+						ShowLabels = true,
+						PixelGrid = false,
+						Channel = -1,
+						OverlayOpacity = 100,
+						DoD = { Show = false },
+						View360 = 0,
+						One2One = false
+					},
+					MaterialViewer = { Options = { RendererType = "RendererOpenGL", LightPosition = 0, SurfaceType = 0, LightingEnabled = true }, Camera = { Rotation = { Y = -20, X = 15, Z = 0 } } },
+					["3DHistogram"] = { Proxy = 4, Log = false, Transparent = true, LoopLines = true, DrawStyles = 0 },
+					CheckerUnderlay = false,
+					ViewHydra = { Options = { SkyDome = true, Shadows = false, Lighting = true, PickMode = "prim", CamLight = true, Materials = true, DrawMode = "shaded_smooth", Renderer = "", Complexity = 1.2, SceneLights = false, Purposes = 6 }, CamRight = { Rotation = { Y = -90, X = 0, Z = 0 }, Scale = 1, Position = { Y = 0, X = 0, Z = 0 } }, CamLeft = { Rotation = { Y = 90, X = 0, Z = 0 }, Scale = 1, Position = { Y = 0, X = 0, Z = 0 } }, CamFront = { Rotation = { Y = 0, X = 0, Z = 0 }, Scale = 1, Position = { Y = 0, X = 0, Z = 0 } }, CamPersp = { Rotation = { Y = 0, X = 30, Z = 0 }, Scale = 1, Position = { Y = 0, X = 0, Z = 0 } }, CamTop = { Rotation = { Y = 0, X = 90, Z = 0 }, Scale = 1, Position = { Y = 0, X = 0, Z = 0 } }, CameraName = "Perspective" },
+					SubView = { Enabled = false, Navigator = false, Magnifier = false, ID = "GLHistogramViewer", MagnifierScale = 8 },
+					FullScreen = false,
+					QuadLayoutName = "4-Way",
+					Backend = "OpenGL",
+					View3D = { Options = { SelectionBoxStipple = 65520, ShowTextureMemory = false, SelectionBoxStippleHidden = 52416, ShowLights = true, Lighting = false, Shadows = false, ShowPointClouds = true, Grid = true, ShowFastLabel = false, ShowVertexNormals = false, ShowMatteObjects = false, DefaultLight = true, Culling = false, ShowCameras = true, Wireframe = false, ShowVertexTangents = false }, CamLeft = { Rotation = { Y = 90, X = 0, Z = 0 }, Scale = 1, Position = { Y = 0, X = 0, Z = 0 } }, CamPersp = { Rotation = { Y = 0, X = 30, Z = 0 }, Scale = 1, Position = { Y = 0, X = 0, Z = 0 } }, CamRight = { Rotation = { Y = -90, X = 0, Z = 0 }, Scale = 1, Position = { Y = 0, X = 0, Z = 0 } }, CamFront = { Rotation = { Y = 0, X = 0, Z = 0 }, Scale = 1, Position = { Y = 0, X = 0, Z = 0 } }, SortMethod = "ZBuffer", OverscanMode = 0, CustomOverscan = 1.37, CamTop = { Rotation = { Y = 0, X = 90, Z = 0 }, Scale = 1, Position = { Y = 0, X = 0, Z = 0 } }, CameraName = "Perspective" },
+					Waveform = { OneLine = false, SubSampling = 4, Mode = 0, LoopLines = true, ColorSpace = 0 },
+					Dither = false,
+					Mirror = { Enable = false, StereoMethod = "Auto", Device = "" },
+					Vectorscope = { DrawStyles = 1, OneLine = false, Color = false, LoopLines = true, SubSampling = 4, ColorSpace = 0 },
+					BgColor = -1,
+					VideoOut = false,
+					Toolbar = { Style = 0, Size = 0 },
+					AlwaysOnTop = true,
+					QuadView = false,
+					Histogram = { DrawStyles = 0, Channels = 7, Scale = 0, Transparent = false },
+					ShowClipFrameNumbers = true,
+					Guides = { Show = false, Center = true, User = "", SafeTitle = true, SafeImage = true, FrameAspect = "Default", Film = false },
+					Controls = { Hiding = 0, Autofade = false, FadeSpeed = 1, SnapPixel = false, Opacity = 100, FadeDelay = 2000, SnapPixelMode = 0, StippleHidden = true },
+					BufferLUT = { Enable = false, Selected = "", Plugin = "FusionViewLUT" },
+					Stereo = { Enabled = false, Swap = false, AnaglyphMethod = "Color", ABSource = false, OffsetX = { QuadB = 0, Stack = 0 }, OffsetY = { QuadB = 0, Stack = 0 }, DisplayMethod = "Quad Buffer", Stack = false, StackMethod = "Horizontal", AnaglyphColor = "Red/Cyan" },
+					OpToolbar = { Style = 0, Size = 0 }
+				},
+			},
+			Paths = {
+				Map = {
+					["ResolveCaches:"] = "/Users/nazmini/Movies/CacheClip/6ab2242d-62d6-43d6-85d1-55dfd669f61b/9b5e23a4-ecd1-46fa-ac94-c5a8edd5eacb/8d1d61df-0856-4eb2-a681-c5fbf56559d3/Fusion",
+				},
+			},
+			FrameFormat = {
+				Width = 1080,
+				Height = 1920,
+				GuideRatio = 1.77777777777778,
+				DepthFull = 3,
+				DepthPreview = 3,
+				DepthInteractive = 3,
+			},
+			LastFile = "C:\\Users\\kunal\\Videos\\sachin football\\WhatsApp Image 2025-06-23 at 18.14.59_f4cbc07d.jpg",
+			Unsorted = {
+				GlobalEnd = 68
+			},
+		}
+	},
+}
+

@@ -1,0 +1,13 @@
+.btn-corazon-unico { border: 1.5px solid #38bdf8 !important; background: rgba(56,189,248,0.14) !important; box-shadow: 0 0 10px rgba(56,189,248,0.25) !important; border-radius: 999px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; }
+.btn-corazon-unico.is-liked { border-color: #f43f5e !important; background: rgba(244,63,94,0.18) !important; box-shadow: 0 0 12px rgba(244,63,94,0.35) !important; }
+.btn-corazon-unico * { border: none !important; background: transparent !important; box-shadow: none !important; }
+.corazon-duplicado-oculto { display: none !important; }
+#ac-favoritos-section { background: rgba(15,23,42,0.88); border: 1px solid rgba(56,189,248,0.45); border-radius: 14px; padding: 12px 16px; margin: 14px 0 18px 0; width: 100%; box-sizing: border-box; }
+#ac-favoritos-section .ac-fav-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+#ac-favoritos-section .ac-fav-title { font-size: 12.5px; font-weight: 800; color: #38bdf8; }
+#ac-favoritos-section .ac-fav-list { display: flex; flex-wrap: wrap; gap: 8px; }
+#ac-favoritos-section .ac-fav-chip { background: rgba(30,41,59,0.95); border: 1px solid #38bdf8; color: #f8fafc; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+body.light-mode #ac-favoritos-section { background: #e0f2fe !important; border-color: #7dd3fc !important; }
+body.light-mode #ac-favoritos-section .ac-fav-title { color: #0369a1 !important; }
+body.light-mode #ac-favoritos-section .ac-fav-chip { background: #ffffff !important; color: #0f172a !important; }
+#modal-sub, #modal-sub > div, #modal-sub > div > div { max-height: none !important; height: auto !important; overflow: visible !important; }

@@ -1,0 +1,3825 @@
+{
+  "bigdeal": [
+    {
+      "reg": "BezierSpline",
+      "name": "Path1Desplazamiento",
+      "inputs": {}
+    },
+    {
+      "reg": "Glow",
+      "name": "Glow1",
+      "inputs": {}
+    },
+    {
+      "reg": "TextPlus",
+      "name": "Template",
+      "inputs": {
+        "StyledText": "BigDeal",
+        "Font": "Poppins",
+        "Style": "SemiBold",
+        "Size": 0.1285,
+        "CharacterSpacing": 0.963,
+        "LineSpacing": 1.0,
+        "Red1": 1.0,
+        "Green1": 1.0,
+        "Blue1": 1.0,
+        "Alpha1": 1.0,
+        "Enabled1": 1.0,
+        "Type1": 2.0,
+        "Enabled2": 0.0,
+        "Enabled3": 0.0,
+        "Enabled4": 0.0,
+        "Center": {
+          "1": 0.5,
+          "2": 0.5,
+          "3": 0.0
+        },
+        "AngleZ": 0.0,
+        "Width": 1080.0,
+        "Height": 1920.0
+      }
+    },
+    {
+      "reg": "MediaOut",
+      "name": "MediaOut1",
+      "inputs": {}
+    },
+    {
+      "reg": "StyledTextFollower",
+      "name": "Follower1",
+      "inputs": {
+        "Size": 0.08,
+        "CharacterSpacing": 1.0,
+        "LineSpacing": 1.0,
+        "Red1": 1.0,
+        "Green1": 1.0,
+        "Blue1": 1.0,
+        "Alpha1": 1.0,
+        "Enabled1": 1.0,
+        "Type1": 0.0,
+        "Red2": 1.0,
+        "Green2": 0.0,
+        "Blue2": 0.0,
+        "Alpha2": 1.0,
+        "Enabled2": 0.0,
+        "ElementShape2": 1.0,
+        "Thickness2": 0.02,
+        "Offset2": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0
+        },
+        "Red3": 0.0,
+        "Green3": 0.0,
+        "Blue3": 0.0,
+        "Alpha3": 1.0,
+        "Enabled3": 0.0,
+        "ElementShape3": 0.0,
+        "Thickness3": 0.02,
+        "Offset3": {
+          "1": 0.05,
+          "2": -0.05,
+          "3": 0.0
+        },
+        "Red4": 0.0,
+        "Green4": 0.0,
+        "Blue4": 1.0,
+        "Alpha4": 1.0,
+        "Enabled4": 0.0,
+        "ElementShape4": 2.0,
+        "Thickness4": 0.02,
+        "Offset4": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0
+        }
+      }
+    },
+    {
+      "reg": "PolyPath",
+      "name": "Path1",
+      "inputs": {
+        "Size": 1.0,
+        "Center": {
+          "1": 0.5,
+          "2": 0.5,
+          "3": 0.0
+        }
+      }
+    },
+    {
+      "reg": "BezierSpline",
+      "name": "Follower1Opacidad5",
+      "inputs": {}
+    },
+    {
+      "reg": "TextPlus",
+      "name": "Instance_Template",
+      "inputs": {
+        "StyledText": "BigDeal",
+        "Font": "Poppins",
+        "Style": "SemiBold",
+        "Size": 0.1285,
+        "CharacterSpacing": 0.963,
+        "LineSpacing": 1.0,
+        "Red1": 1.0,
+        "Green1": 1.0,
+        "Blue1": 1.0,
+        "Alpha1": 1.0,
+        "Enabled1": 0.0,
+        "Type1": 2.0,
+        "Enabled2": 0.0,
+        "Enabled3": 0.0,
+        "Enabled4": 0.0,
+        "Center": {
+          "1": 0.5,
+          "2": 0.5,
+          "3": 0.0
+        },
+        "AngleZ": 0.0,
+        "Width": 1080.0,
+        "Height": 1920.0
+      }
+    }
+  ],
+  "templates": {
+    "template_01": {
+      "layers": [
+        {
+          "track": 1,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "StyledTextFollower",
+              "name": "Follower1",
+              "inputs": {
+                "Size": 0.08,
+                "CharacterSpacing": 1.0,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Red2": 1.0,
+                "Green2": 0.0,
+                "Blue2": 0.0,
+                "Alpha2": 1.0,
+                "Enabled2": 0.0,
+                "ElementShape2": 1.0,
+                "Thickness2": 0.02,
+                "Offset2": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                },
+                "Red3": 0.0,
+                "Green3": 0.0,
+                "Blue3": 0.0,
+                "Alpha3": 1.0,
+                "Enabled3": 0.0,
+                "ElementShape3": 0.0,
+                "Thickness3": 0.02,
+                "Offset3": {
+                  "1": 0.05,
+                  "2": -0.05,
+                  "3": 0.0
+                },
+                "Red4": 0.0,
+                "Green4": 0.0,
+                "Blue4": 1.0,
+                "Alpha4": 1.0,
+                "Enabled4": 0.0,
+                "ElementShape4": 2.0,
+                "Thickness4": 0.02,
+                "Offset4": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "Best",
+                "Font": "SF Pro Display",
+                "Style": "Regular",
+                "Size": 0.115,
+                "CharacterSpacing": 0.96,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Red4": 1.0,
+                "Green4": 1.0,
+                "Blue4": 1.0,
+                "Alpha4": 1.0,
+                "Enabled4": 1.0,
+                "ElementShape4": 2.0,
+                "Thickness4": 0.02,
+                "Offset4": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                },
+                "Center": {
+                  "1": 0.404,
+                  "2": 0.537,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "Follower1Opacidad4",
+              "inputs": {}
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            }
+          ]
+        },
+        {
+          "track": 2,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "Captions",
+                "Font": "SF Pro Display",
+                "Style": "Bold",
+                "Size": 0.23,
+                "CharacterSpacing": 0.96,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Red4": 1.0,
+                "Green4": 1.0,
+                "Blue4": 1.0,
+                "Alpha4": 1.0,
+                "Enabled4": 1.0,
+                "ElementShape4": 2.0,
+                "Thickness4": 0.02,
+                "Offset4": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                },
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            },
+            {
+              "reg": "StyledTextFollower",
+              "name": "Follower1",
+              "inputs": {
+                "Size": 0.08,
+                "CharacterSpacing": 1.0,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Red2": 1.0,
+                "Green2": 0.0,
+                "Blue2": 0.0,
+                "Alpha2": 1.0,
+                "Enabled2": 0.0,
+                "ElementShape2": 1.0,
+                "Thickness2": 0.02,
+                "Offset2": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                },
+                "Red3": 0.0,
+                "Green3": 0.0,
+                "Blue3": 0.0,
+                "Alpha3": 1.0,
+                "Enabled3": 0.0,
+                "ElementShape3": 0.0,
+                "Thickness3": 0.02,
+                "Offset3": {
+                  "1": 0.05,
+                  "2": -0.05,
+                  "3": 0.0
+                },
+                "Red4": 0.0,
+                "Green4": 0.0,
+                "Blue4": 1.0,
+                "Alpha4": 1.0,
+                "Enabled4": 0.0,
+                "ElementShape4": 2.0,
+                "Thickness4": 0.02,
+                "Offset4": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "Follower1Opacidad4",
+              "inputs": {}
+            }
+          ]
+        },
+        {
+          "track": 3,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "StyledTextFollower",
+              "name": "Follower1",
+              "inputs": {
+                "Size": 0.08,
+                "CharacterSpacing": 1.0,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Red2": 1.0,
+                "Green2": 0.0,
+                "Blue2": 0.0,
+                "Alpha2": 1.0,
+                "Enabled2": 0.0,
+                "ElementShape2": 1.0,
+                "Thickness2": 0.02,
+                "Offset2": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                },
+                "Red3": 0.0,
+                "Green3": 0.0,
+                "Blue3": 0.0,
+                "Alpha3": 1.0,
+                "Enabled3": 0.0,
+                "ElementShape3": 0.0,
+                "Thickness3": 0.02,
+                "Offset3": {
+                  "1": 0.05,
+                  "2": -0.05,
+                  "3": 0.0
+                },
+                "Red4": 0.0,
+                "Green4": 0.0,
+                "Blue4": 1.0,
+                "Alpha4": 1.0,
+                "Enabled4": 0.0,
+                "ElementShape4": 2.0,
+                "Thickness4": 0.02,
+                "Offset4": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "pack.",
+                "Font": "SF Pro Display",
+                "Style": "Regular",
+                "Size": 0.115,
+                "CharacterSpacing": 0.96,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Red4": 1.0,
+                "Green4": 1.0,
+                "Blue4": 1.0,
+                "Alpha4": 1.0,
+                "Enabled4": 1.0,
+                "ElementShape4": 2.0,
+                "Thickness4": 0.02,
+                "Offset4": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                },
+                "Center": {
+                  "1": 0.639,
+                  "2": 0.453,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "Follower1Opacidad4",
+              "inputs": {}
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            }
+          ]
+        }
+      ]
+    },
+    "template_02": {
+      "layers": [
+        {
+          "track": 1,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "TemplateTamañoX1",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "Go",
+                "Font": "Helvetica Neue",
+                "Style": "Bold",
+                "Size": 0.1457,
+                "CharacterSpacing": 0.958,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.522,
+                  "2": 0.544,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            }
+          ]
+        },
+        {
+          "track": 2,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "BezierSpline",
+              "name": "TemplateTamañoX1",
+              "inputs": {}
+            },
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "viral",
+                "Font": "Helvetica Neue",
+                "Style": "Bold",
+                "Size": 0.3307,
+                "CharacterSpacing": 0.958,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 0.494117647058824,
+                "Blue1": 0.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            }
+          ]
+        },
+        {
+          "track": 3,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "TemplateTamañoX1",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "today.",
+                "Font": "Helvetica Neue",
+                "Style": "Bold",
+                "Size": 0.1457,
+                "CharacterSpacing": 0.958,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.508,
+                  "2": 0.437,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            }
+          ]
+        }
+      ]
+    },
+    "template_03": {
+      "layers": [
+        {
+          "track": 1,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "BezierSpline",
+              "name": "Follower1Opacidad5",
+              "inputs": {}
+            },
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "Less talk",
+                "Font": "SF Pro Display",
+                "Style": "Medium",
+                "Size": 0.1001,
+                "CharacterSpacing": 0.981,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.512,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "Path1Desplazamiento",
+              "inputs": {}
+            },
+            {
+              "reg": "StyledTextFollower",
+              "name": "Follower1",
+              "inputs": {
+                "Size": 0.08,
+                "CharacterSpacing": 1.0,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Red2": 1.0,
+                "Green2": 0.0,
+                "Blue2": 0.0,
+                "Alpha2": 1.0,
+                "Enabled2": 0.0,
+                "ElementShape2": 1.0,
+                "Thickness2": 0.02,
+                "Offset2": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                },
+                "Red3": 0.0,
+                "Green3": 0.0,
+                "Blue3": 0.0,
+                "Alpha3": 1.0,
+                "Enabled3": 0.0,
+                "ElementShape3": 0.0,
+                "Thickness3": 0.02,
+                "Offset3": {
+                  "1": 0.05,
+                  "2": -0.05,
+                  "3": 0.0
+                },
+                "Red4": 0.0,
+                "Green4": 0.0,
+                "Blue4": 1.0,
+                "Alpha4": 1.0,
+                "Enabled4": 0.0,
+                "ElementShape4": 2.0,
+                "Thickness4": 0.02,
+                "Offset4": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            },
+            {
+              "reg": "PolyPath",
+              "name": "Path1",
+              "inputs": {
+                "Size": 1.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Instance_Template",
+              "inputs": {
+                "StyledText": "Less talk",
+                "Font": "SF Pro Display",
+                "Style": "Medium",
+                "Size": 0.1001,
+                "CharacterSpacing": 0.981,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 0.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.512,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            }
+          ]
+        },
+        {
+          "track": 2,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "More Motion.",
+                "Font": "Apple Garamond",
+                "Style": "Bold Italic",
+                "Size": 0.1654,
+                "CharacterSpacing": 0.973,
+                "LineSpacing": 0.9,
+                "Red1": 0.556862745098039,
+                "Green1": 0.980392156862745,
+                "Blue1": 0.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.471,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "LUTBezier",
+              "name": "Bevel1Shape",
+              "inputs": {}
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "Follower1Opacidad5",
+              "inputs": {}
+            },
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "Path1Desplazamiento",
+              "inputs": {}
+            },
+            {
+              "reg": "StyledTextFollower",
+              "name": "Follower1",
+              "inputs": {
+                "Size": 0.08,
+                "CharacterSpacing": 1.0,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Red2": 1.0,
+                "Green2": 0.0,
+                "Blue2": 0.0,
+                "Alpha2": 1.0,
+                "Enabled2": 0.0,
+                "ElementShape2": 1.0,
+                "Thickness2": 0.02,
+                "Offset2": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                },
+                "Red3": 0.0,
+                "Green3": 0.0,
+                "Blue3": 0.0,
+                "Alpha3": 1.0,
+                "Enabled3": 0.0,
+                "ElementShape3": 0.0,
+                "Thickness3": 0.02,
+                "Offset3": {
+                  "1": 0.05,
+                  "2": -0.05,
+                  "3": 0.0
+                },
+                "Red4": 0.0,
+                "Green4": 0.0,
+                "Blue4": 1.0,
+                "Alpha4": 1.0,
+                "Enabled4": 0.0,
+                "ElementShape4": 2.0,
+                "Thickness4": 0.02,
+                "Offset4": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "KD_Bevel",
+              "name": "Bevel1",
+              "inputs": {
+                "Height": 0.0788
+              }
+            },
+            {
+              "reg": "PolyPath",
+              "name": "Path1",
+              "inputs": {
+                "Size": 1.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Instance_Template",
+              "inputs": {
+                "StyledText": "More Motion.",
+                "Font": "Apple Garamond",
+                "Style": "Bold Italic",
+                "Size": 0.1654,
+                "CharacterSpacing": 0.973,
+                "LineSpacing": 0.9,
+                "Red1": 0.556862745098039,
+                "Green1": 0.980392156862745,
+                "Blue1": 0.0,
+                "Alpha1": 1.0,
+                "Enabled1": 0.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.471,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "template_04": {
+      "layers": [
+        {
+          "track": 1,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "BezierSpline",
+              "name": "TextScramble1Aleatoriedad",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "ka2e hPFk",
+                "Font": "SF Pro Display",
+                "Style": "Regular",
+                "Size": 0.1181,
+                "CharacterSpacing": 0.972,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.477,
+                  "2": 0.516,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            },
+            {
+              "reg": "TextScramble",
+              "name": "TextScramble1",
+              "inputs": {}
+            },
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            }
+          ]
+        },
+        {
+          "track": 2,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "BezierSpline",
+              "name": "TextScramble1Aleatoriedad",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "VkHxowxj",
+                "Font": "SF Pro Display",
+                "Style": "Bold",
+                "Size": 0.2559,
+                "CharacterSpacing": 0.972,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 0.984313725490196,
+                "Blue1": 0.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.475,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            },
+            {
+              "reg": "TextScramble",
+              "name": "TextScramble1",
+              "inputs": {}
+            },
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            }
+          ]
+        }
+      ]
+    },
+    "template_05": {
+      "layers": [
+        {
+          "track": 1,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "Your captions",
+                "Font": "Rubik",
+                "Style": "Regular",
+                "Size": 0.09,
+                "CharacterSpacing": 0.983,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.537,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "Follower1ÁngulodepalabraX",
+              "inputs": {}
+            },
+            {
+              "reg": "StyledTextFollower",
+              "name": "Follower1",
+              "inputs": {
+                "Size": 0.08,
+                "CharacterSpacing": 1.0,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Red2": 1.0,
+                "Green2": 0.0,
+                "Blue2": 0.0,
+                "Alpha2": 1.0,
+                "Enabled2": 0.0,
+                "ElementShape2": 1.0,
+                "Thickness2": 0.02,
+                "Offset2": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                },
+                "Red3": 0.0,
+                "Green3": 0.0,
+                "Blue3": 0.0,
+                "Alpha3": 1.0,
+                "Enabled3": 0.0,
+                "ElementShape3": 0.0,
+                "Thickness3": 0.02,
+                "Offset3": {
+                  "1": 0.05,
+                  "2": -0.05,
+                  "3": 0.0
+                },
+                "Red4": 0.0,
+                "Green4": 0.0,
+                "Blue4": 1.0,
+                "Alpha4": 1.0,
+                "Enabled4": 0.0,
+                "ElementShape4": 2.0,
+                "Thickness4": 0.02,
+                "Offset4": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            }
+          ]
+        },
+        {
+          "track": 2,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "MATTER.",
+                "Font": "Rubik",
+                "Style": "ExtraBold",
+                "Size": 0.2,
+                "CharacterSpacing": 0.983,
+                "LineSpacing": 1.0,
+                "Red1": 0.933333333333333,
+                "Green1": 0.0862745098039216,
+                "Blue1": 0.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.49,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "Follower1ÁngulodepalabraX",
+              "inputs": {}
+            },
+            {
+              "reg": "StyledTextFollower",
+              "name": "Follower1",
+              "inputs": {
+                "Size": 0.08,
+                "CharacterSpacing": 1.0,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Red2": 1.0,
+                "Green2": 0.0,
+                "Blue2": 0.0,
+                "Alpha2": 1.0,
+                "Enabled2": 0.0,
+                "ElementShape2": 1.0,
+                "Thickness2": 0.02,
+                "Offset2": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                },
+                "Red3": 0.0,
+                "Green3": 0.0,
+                "Blue3": 0.0,
+                "Alpha3": 1.0,
+                "Enabled3": 0.0,
+                "ElementShape3": 0.0,
+                "Thickness3": 0.02,
+                "Offset3": {
+                  "1": 0.05,
+                  "2": -0.05,
+                  "3": 0.0
+                },
+                "Red4": 0.0,
+                "Green4": 0.0,
+                "Blue4": 1.0,
+                "Alpha4": 1.0,
+                "Enabled4": 0.0,
+                "ElementShape4": 2.0,
+                "Thickness4": 0.02,
+                "Offset4": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            }
+          ]
+        }
+      ]
+    },
+    "template_06": {
+      "layers": [
+        {
+          "track": 1,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "BezierSpline",
+              "name": "Follower1Opacidad5",
+              "inputs": {}
+            },
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "Level up",
+                "Font": "SF Pro Display",
+                "Style": "Medium",
+                "Size": 0.1102,
+                "CharacterSpacing": 0.964,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.528,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "Path1Desplazamiento",
+              "inputs": {}
+            },
+            {
+              "reg": "StyledTextFollower",
+              "name": "Follower1",
+              "inputs": {
+                "Size": 0.08,
+                "CharacterSpacing": 1.0,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Red2": 1.0,
+                "Green2": 0.0,
+                "Blue2": 0.0,
+                "Alpha2": 1.0,
+                "Enabled2": 0.0,
+                "ElementShape2": 1.0,
+                "Thickness2": 0.02,
+                "Offset2": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                },
+                "Red3": 0.0,
+                "Green3": 0.0,
+                "Blue3": 0.0,
+                "Alpha3": 1.0,
+                "Enabled3": 0.0,
+                "ElementShape3": 0.0,
+                "Thickness3": 0.02,
+                "Offset3": {
+                  "1": 0.05,
+                  "2": -0.05,
+                  "3": 0.0
+                },
+                "Red4": 0.0,
+                "Green4": 0.0,
+                "Blue4": 1.0,
+                "Alpha4": 1.0,
+                "Enabled4": 0.0,
+                "ElementShape4": 2.0,
+                "Thickness4": 0.02,
+                "Offset4": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            },
+            {
+              "reg": "PolyPath",
+              "name": "Path1",
+              "inputs": {
+                "Size": 1.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Instance_Template",
+              "inputs": {
+                "StyledText": "Level up",
+                "Font": "SF Pro Display",
+                "Style": "Medium",
+                "Size": 0.1102,
+                "CharacterSpacing": 0.964,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 0.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.528,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            }
+          ]
+        },
+        {
+          "track": 2,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "Your Edits.",
+                "Font": "SF Pro Display",
+                "Style": "Bold",
+                "Size": 0.1969,
+                "CharacterSpacing": 0.955,
+                "LineSpacing": 0.9,
+                "Red1": 0.156862745098039,
+                "Green1": 0.827450980392157,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.478,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "Shake",
+              "name": "Shake1",
+              "inputs": {}
+            },
+            {
+              "reg": "StyledTextFollower",
+              "name": "Follower1",
+              "inputs": {
+                "Size": 0.08,
+                "CharacterSpacing": 1.0,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Red2": 1.0,
+                "Green2": 0.0,
+                "Blue2": 0.0,
+                "Alpha2": 1.0,
+                "Enabled2": 0.0,
+                "ElementShape2": 1.0,
+                "Thickness2": 0.02,
+                "Offset2": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                },
+                "Red3": 0.0,
+                "Green3": 0.0,
+                "Blue3": 0.0,
+                "Alpha3": 1.0,
+                "Enabled3": 0.0,
+                "ElementShape3": 0.0,
+                "Thickness3": 0.02,
+                "Offset3": {
+                  "1": 0.05,
+                  "2": -0.05,
+                  "3": 0.0
+                },
+                "Red4": 0.0,
+                "Green4": 0.0,
+                "Blue4": 1.0,
+                "Alpha4": 1.0,
+                "Enabled4": 0.0,
+                "ElementShape4": 2.0,
+                "Thickness4": 0.02,
+                "Offset4": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "Shake1Mínimo",
+              "inputs": {}
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "Shake1Máximo",
+              "inputs": {}
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            }
+          ]
+        }
+      ]
+    },
+    "template_07": {
+      "layers": [
+        {
+          "track": 1,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "BezierSpline",
+              "name": "Follower1Opacidad5",
+              "inputs": {}
+            },
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "Keep them",
+                "Font": "SF Pro Display",
+                "Style": "Regular",
+                "Size": 0.085,
+                "CharacterSpacing": 0.964,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.371,
+                  "2": 0.531,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "Path1Desplazamiento",
+              "inputs": {}
+            },
+            {
+              "reg": "StyledTextFollower",
+              "name": "Follower1",
+              "inputs": {
+                "Size": 0.08,
+                "CharacterSpacing": 1.0,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Red2": 1.0,
+                "Green2": 0.0,
+                "Blue2": 0.0,
+                "Alpha2": 1.0,
+                "Enabled2": 0.0,
+                "ElementShape2": 1.0,
+                "Thickness2": 0.02,
+                "Offset2": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                },
+                "Red3": 0.0,
+                "Green3": 0.0,
+                "Blue3": 0.0,
+                "Alpha3": 1.0,
+                "Enabled3": 0.0,
+                "ElementShape3": 0.0,
+                "Thickness3": 0.02,
+                "Offset3": {
+                  "1": 0.05,
+                  "2": -0.05,
+                  "3": 0.0
+                },
+                "Red4": 0.0,
+                "Green4": 0.0,
+                "Blue4": 1.0,
+                "Alpha4": 1.0,
+                "Enabled4": 0.0,
+                "ElementShape4": 2.0,
+                "Thickness4": 0.02,
+                "Offset4": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            },
+            {
+              "reg": "PolyPath",
+              "name": "Path1",
+              "inputs": {
+                "Size": 1.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Instance_Template",
+              "inputs": {
+                "StyledText": "Keep them",
+                "Font": "SF Pro Display",
+                "Style": "Regular",
+                "Size": 0.085,
+                "CharacterSpacing": 0.964,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 0.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.371,
+                  "2": 0.531,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            }
+          ]
+        },
+        {
+          "track": 2,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "watching.",
+                "Font": "Apple Garamond",
+                "Style": "Bold Italic",
+                "Size": 0.252,
+                "CharacterSpacing": 0.964,
+                "LineSpacing": 0.9,
+                "Red1": 0.0,
+                "Green1": 0.976470588235294,
+                "Blue1": 0.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            },
+            {
+              "reg": "StyledTextFollower",
+              "name": "Follower1",
+              "inputs": {
+                "Size": 0.08,
+                "CharacterSpacing": 1.0,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Red2": 1.0,
+                "Green2": 0.0,
+                "Blue2": 0.0,
+                "Alpha2": 1.0,
+                "Enabled2": 0.0,
+                "ElementShape2": 1.0,
+                "Thickness2": 0.02,
+                "Offset2": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                },
+                "Red3": 0.0,
+                "Green3": 0.0,
+                "Blue3": 0.0,
+                "Alpha3": 1.0,
+                "Enabled3": 0.0,
+                "ElementShape3": 0.0,
+                "Thickness3": 0.02,
+                "Offset3": {
+                  "1": 0.05,
+                  "2": -0.05,
+                  "3": 0.0
+                },
+                "Red4": 0.0,
+                "Green4": 0.0,
+                "Blue4": 1.0,
+                "Alpha4": 1.0,
+                "Enabled4": 0.0,
+                "ElementShape4": 2.0,
+                "Thickness4": 0.02,
+                "Offset4": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "Path1Desplazamiento",
+              "inputs": {}
+            },
+            {
+              "reg": "PolyPath",
+              "name": "Path1",
+              "inputs": {
+                "Size": 1.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "Follower1Opacidad1",
+              "inputs": {}
+            }
+          ]
+        }
+      ]
+    },
+    "template_08": {
+      "layers": [
+        {
+          "track": 1,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "BezierSpline",
+              "name": "Follower1Opacidad5",
+              "inputs": {}
+            },
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "Please",
+                "Font": "Apple Garamond",
+                "Style": "Italic",
+                "Size": 0.098,
+                "CharacterSpacing": 0.955,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.315,
+                  "2": 0.546,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "Path1Desplazamiento",
+              "inputs": {}
+            },
+            {
+              "reg": "StyledTextFollower",
+              "name": "Follower1",
+              "inputs": {
+                "Size": 0.08,
+                "CharacterSpacing": 1.0,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Red2": 1.0,
+                "Green2": 0.0,
+                "Blue2": 0.0,
+                "Alpha2": 1.0,
+                "Enabled2": 0.0,
+                "ElementShape2": 1.0,
+                "Thickness2": 0.02,
+                "Offset2": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                },
+                "Red3": 0.0,
+                "Green3": 0.0,
+                "Blue3": 0.0,
+                "Alpha3": 1.0,
+                "Enabled3": 0.0,
+                "ElementShape3": 0.0,
+                "Thickness3": 0.02,
+                "Offset3": {
+                  "1": 0.05,
+                  "2": -0.05,
+                  "3": 0.0
+                },
+                "Red4": 0.0,
+                "Green4": 0.0,
+                "Blue4": 1.0,
+                "Alpha4": 1.0,
+                "Enabled4": 0.0,
+                "ElementShape4": 2.0,
+                "Thickness4": 0.02,
+                "Offset4": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            },
+            {
+              "reg": "PolyPath",
+              "name": "Path1",
+              "inputs": {
+                "Size": 1.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Instance_Template",
+              "inputs": {
+                "StyledText": "Please",
+                "Font": "Apple Garamond",
+                "Style": "Italic",
+                "Size": 0.098,
+                "CharacterSpacing": 0.955,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 0.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.315,
+                  "2": 0.546,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            }
+          ]
+        },
+        {
+          "track": 2,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "BezierSpline",
+              "name": "Follower1Opacidad5",
+              "inputs": {}
+            },
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "STOP MAKING",
+                "Font": "Impact",
+                "Style": "Regular",
+                "Size": 0.18,
+                "CharacterSpacing": 0.986,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 0.576470588235294,
+                "Blue1": 0.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "Path1Desplazamiento",
+              "inputs": {}
+            },
+            {
+              "reg": "StyledTextFollower",
+              "name": "Follower1",
+              "inputs": {
+                "Size": 0.08,
+                "CharacterSpacing": 1.0,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Red2": 1.0,
+                "Green2": 0.0,
+                "Blue2": 0.0,
+                "Alpha2": 1.0,
+                "Enabled2": 0.0,
+                "ElementShape2": 1.0,
+                "Thickness2": 0.02,
+                "Offset2": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                },
+                "Red3": 0.0,
+                "Green3": 0.0,
+                "Blue3": 0.0,
+                "Alpha3": 1.0,
+                "Enabled3": 0.0,
+                "ElementShape3": 0.0,
+                "Thickness3": 0.02,
+                "Offset3": {
+                  "1": 0.05,
+                  "2": -0.05,
+                  "3": 0.0
+                },
+                "Red4": 0.0,
+                "Green4": 0.0,
+                "Blue4": 1.0,
+                "Alpha4": 1.0,
+                "Enabled4": 0.0,
+                "ElementShape4": 2.0,
+                "Thickness4": 0.02,
+                "Offset4": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            },
+            {
+              "reg": "PolyPath",
+              "name": "Path1",
+              "inputs": {
+                "Size": 1.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Instance_Template",
+              "inputs": {
+                "StyledText": "STOP MAKING",
+                "Font": "Impact",
+                "Style": "Regular",
+                "Size": 0.18,
+                "CharacterSpacing": 0.986,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 0.576470588235294,
+                "Blue1": 0.0,
+                "Alpha1": 1.0,
+                "Enabled1": 0.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            }
+          ]
+        },
+        {
+          "track": 3,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "BezierSpline",
+              "name": "Follower1Opacidad5",
+              "inputs": {}
+            },
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "boring content!",
+                "Font": "Apple Garamond",
+                "Style": "Italic",
+                "Size": 0.098,
+                "CharacterSpacing": 0.955,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.584,
+                  "2": 0.464,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "Path1Desplazamiento",
+              "inputs": {}
+            },
+            {
+              "reg": "StyledTextFollower",
+              "name": "Follower1",
+              "inputs": {
+                "Size": 0.08,
+                "CharacterSpacing": 1.0,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Red2": 1.0,
+                "Green2": 0.0,
+                "Blue2": 0.0,
+                "Alpha2": 1.0,
+                "Enabled2": 0.0,
+                "ElementShape2": 1.0,
+                "Thickness2": 0.02,
+                "Offset2": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                },
+                "Red3": 0.0,
+                "Green3": 0.0,
+                "Blue3": 0.0,
+                "Alpha3": 1.0,
+                "Enabled3": 0.0,
+                "ElementShape3": 0.0,
+                "Thickness3": 0.02,
+                "Offset3": {
+                  "1": 0.05,
+                  "2": -0.05,
+                  "3": 0.0
+                },
+                "Red4": 0.0,
+                "Green4": 0.0,
+                "Blue4": 1.0,
+                "Alpha4": 1.0,
+                "Enabled4": 0.0,
+                "ElementShape4": 2.0,
+                "Thickness4": 0.02,
+                "Offset4": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            },
+            {
+              "reg": "PolyPath",
+              "name": "Path1",
+              "inputs": {
+                "Size": 1.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Instance_Template",
+              "inputs": {
+                "StyledText": "boring content!",
+                "Font": "Apple Garamond",
+                "Style": "Italic",
+                "Size": 0.098,
+                "CharacterSpacing": 0.955,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 0.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.584,
+                  "2": 0.464,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "template_09": {
+      "layers": [
+        {
+          "track": 1,
+          "clip_name": "Color sólido",
+          "tools": []
+        },
+        {
+          "track": 2,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "BezierSpline",
+              "name": "Follower1Opacidad5",
+              "inputs": {}
+            },
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "Why most",
+                "Font": "Poppins",
+                "Style": "Bold",
+                "Size": 0.085,
+                "CharacterSpacing": 0.964,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.513,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "Path1Desplazamiento",
+              "inputs": {}
+            },
+            {
+              "reg": "StyledTextFollower",
+              "name": "Follower1",
+              "inputs": {
+                "Size": 0.08,
+                "CharacterSpacing": 1.0,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Red2": 1.0,
+                "Green2": 0.0,
+                "Blue2": 0.0,
+                "Alpha2": 1.0,
+                "Enabled2": 0.0,
+                "ElementShape2": 1.0,
+                "Thickness2": 0.02,
+                "Offset2": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                },
+                "Red3": 0.0,
+                "Green3": 0.0,
+                "Blue3": 0.0,
+                "Alpha3": 1.0,
+                "Enabled3": 0.0,
+                "ElementShape3": 0.0,
+                "Thickness3": 0.02,
+                "Offset3": {
+                  "1": 0.05,
+                  "2": -0.05,
+                  "3": 0.0
+                },
+                "Red4": 0.0,
+                "Green4": 0.0,
+                "Blue4": 1.0,
+                "Alpha4": 1.0,
+                "Enabled4": 0.0,
+                "ElementShape4": 2.0,
+                "Thickness4": 0.02,
+                "Offset4": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            },
+            {
+              "reg": "PolyPath",
+              "name": "Path1",
+              "inputs": {
+                "Size": 1.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Instance_Template",
+              "inputs": {
+                "StyledText": "Why most",
+                "Font": "Poppins",
+                "Style": "Bold",
+                "Size": 0.085,
+                "CharacterSpacing": 0.964,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 0.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.513,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            }
+          ]
+        },
+        {
+          "track": 3,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "BezierSpline",
+              "name": "Follower1Opacidad5",
+              "inputs": {}
+            },
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "Creators Fail?",
+                "Font": "Poppins",
+                "Style": "ExtraBold",
+                "Size": 0.13,
+                "CharacterSpacing": 0.971,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.482,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "Path1Desplazamiento",
+              "inputs": {}
+            },
+            {
+              "reg": "StyledTextFollower",
+              "name": "Follower1",
+              "inputs": {
+                "Size": 0.08,
+                "CharacterSpacing": 1.0,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Red2": 1.0,
+                "Green2": 0.0,
+                "Blue2": 0.0,
+                "Alpha2": 1.0,
+                "Enabled2": 0.0,
+                "ElementShape2": 1.0,
+                "Thickness2": 0.02,
+                "Offset2": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                },
+                "Red3": 0.0,
+                "Green3": 0.0,
+                "Blue3": 0.0,
+                "Alpha3": 1.0,
+                "Enabled3": 0.0,
+                "ElementShape3": 0.0,
+                "Thickness3": 0.02,
+                "Offset3": {
+                  "1": 0.05,
+                  "2": -0.05,
+                  "3": 0.0
+                },
+                "Red4": 0.0,
+                "Green4": 0.0,
+                "Blue4": 1.0,
+                "Alpha4": 1.0,
+                "Enabled4": 0.0,
+                "ElementShape4": 2.0,
+                "Thickness4": 0.02,
+                "Offset4": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            },
+            {
+              "reg": "PolyPath",
+              "name": "Path1",
+              "inputs": {
+                "Size": 1.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Instance_Template",
+              "inputs": {
+                "StyledText": "Creators Fail?",
+                "Font": "Poppins",
+                "Style": "ExtraBold",
+                "Size": 0.13,
+                "CharacterSpacing": 0.971,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 0.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.482,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "template_10": {
+      "layers": [
+        {
+          "track": 1,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "This",
+                "Font": "SF Pro Display",
+                "Style": "Bold",
+                "Size": 0.09,
+                "CharacterSpacing": 0.959,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "Path1Desplazamiento",
+              "inputs": {}
+            },
+            {
+              "reg": "PolyPath",
+              "name": "Path1",
+              "inputs": {
+                "Size": 1.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "Transform",
+              "name": "Transform1",
+              "inputs": {
+                "Size": 1.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.417,
+                  "3": 0.0
+                },
+                "Width": 1.0,
+                "Height": 1.0
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            }
+          ]
+        },
+        {
+          "track": 2,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "actually",
+                "Font": "Playfair Display",
+                "Style": "ExtraBold Italic",
+                "Size": 0.18,
+                "CharacterSpacing": 0.955,
+                "LineSpacing": 0.9,
+                "Red1": 0.556862745098039,
+                "Green1": 0.980392156862745,
+                "Blue1": 0.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "Path1Desplazamiento",
+              "inputs": {}
+            },
+            {
+              "reg": "PolyPath",
+              "name": "Path1",
+              "inputs": {
+                "Size": 1.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "Transform",
+              "name": "Transform1",
+              "inputs": {
+                "Size": 1.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.417,
+                  "3": 0.0
+                },
+                "Width": 1.0,
+                "Height": 1.0
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            }
+          ]
+        },
+        {
+          "track": 3,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "works.",
+                "Font": "SF Pro Display",
+                "Style": "Bold",
+                "Size": 0.09,
+                "CharacterSpacing": 0.959,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "Path1Desplazamiento",
+              "inputs": {}
+            },
+            {
+              "reg": "PolyPath",
+              "name": "Path1",
+              "inputs": {
+                "Size": 1.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "Transform",
+              "name": "Transform1",
+              "inputs": {
+                "Size": 1.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.417,
+                  "3": 0.0
+                },
+                "Width": 1.0,
+                "Height": 1.0
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            }
+          ]
+        }
+      ]
+    },
+    "template_11": {
+      "layers": [
+        {
+          "track": 1,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "BezierSpline",
+              "name": "Follower1Opacidad5",
+              "inputs": {}
+            },
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "Steal this",
+                "Font": "LEMON MILK",
+                "Style": "Bold",
+                "Size": 0.13,
+                "CharacterSpacing": 0.961,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "Path1Desplazamiento",
+              "inputs": {}
+            },
+            {
+              "reg": "StyledTextFollower",
+              "name": "Follower1",
+              "inputs": {
+                "Size": 0.08,
+                "CharacterSpacing": 1.0,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Red2": 1.0,
+                "Green2": 0.0,
+                "Blue2": 0.0,
+                "Alpha2": 1.0,
+                "Enabled2": 0.0,
+                "ElementShape2": 1.0,
+                "Thickness2": 0.02,
+                "Offset2": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                },
+                "Red3": 0.0,
+                "Green3": 0.0,
+                "Blue3": 0.0,
+                "Alpha3": 1.0,
+                "Enabled3": 0.0,
+                "ElementShape3": 0.0,
+                "Thickness3": 0.02,
+                "Offset3": {
+                  "1": 0.05,
+                  "2": -0.05,
+                  "3": 0.0
+                },
+                "Red4": 0.0,
+                "Green4": 0.0,
+                "Blue4": 1.0,
+                "Alpha4": 1.0,
+                "Enabled4": 0.0,
+                "ElementShape4": 2.0,
+                "Thickness4": 0.02,
+                "Offset4": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            },
+            {
+              "reg": "PolyPath",
+              "name": "Path1",
+              "inputs": {
+                "Size": 1.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Instance_Template",
+              "inputs": {
+                "StyledText": "Steal this",
+                "Font": "LEMON MILK",
+                "Style": "Bold",
+                "Size": 0.13,
+                "CharacterSpacing": 0.961,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 0.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            }
+          ]
+        },
+        {
+          "track": 2,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "BezierSpline",
+              "name": "Follower1Opacidad5",
+              "inputs": {}
+            },
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "EXACT look!",
+                "Font": "LEMON MILK",
+                "Style": "Bold",
+                "Size": 0.13,
+                "CharacterSpacing": 0.961,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 0.250980392156863,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.464,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "Path1Desplazamiento",
+              "inputs": {}
+            },
+            {
+              "reg": "StyledTextFollower",
+              "name": "Follower1",
+              "inputs": {
+                "Size": 0.08,
+                "CharacterSpacing": 1.0,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Red2": 1.0,
+                "Green2": 0.0,
+                "Blue2": 0.0,
+                "Alpha2": 1.0,
+                "Enabled2": 0.0,
+                "ElementShape2": 1.0,
+                "Thickness2": 0.02,
+                "Offset2": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                },
+                "Red3": 0.0,
+                "Green3": 0.0,
+                "Blue3": 0.0,
+                "Alpha3": 1.0,
+                "Enabled3": 0.0,
+                "ElementShape3": 0.0,
+                "Thickness3": 0.02,
+                "Offset3": {
+                  "1": 0.05,
+                  "2": -0.05,
+                  "3": 0.0
+                },
+                "Red4": 0.0,
+                "Green4": 0.0,
+                "Blue4": 1.0,
+                "Alpha4": 1.0,
+                "Enabled4": 0.0,
+                "ElementShape4": 2.0,
+                "Thickness4": 0.02,
+                "Offset4": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            },
+            {
+              "reg": "PolyPath",
+              "name": "Path1",
+              "inputs": {
+                "Size": 1.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Instance_Template",
+              "inputs": {
+                "StyledText": "EXACT look!",
+                "Font": "LEMON MILK",
+                "Style": "Bold",
+                "Size": 0.13,
+                "CharacterSpacing": 0.961,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 0.250980392156863,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 0.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.464,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "template_12": {
+      "layers": [
+        {
+          "track": 1,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "BezierSpline",
+              "name": "Follower1Opacidad5",
+              "inputs": {}
+            },
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "SPEED UP YOUR",
+                "Font": "Inter",
+                "Style": "SemiBold",
+                "Size": 0.085,
+                "CharacterSpacing": 0.955,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.519,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "Path1Desplazamiento",
+              "inputs": {}
+            },
+            {
+              "reg": "StyledTextFollower",
+              "name": "Follower1",
+              "inputs": {
+                "Size": 0.08,
+                "CharacterSpacing": 1.0,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Red2": 1.0,
+                "Green2": 0.0,
+                "Blue2": 0.0,
+                "Alpha2": 1.0,
+                "Enabled2": 0.0,
+                "ElementShape2": 1.0,
+                "Thickness2": 0.02,
+                "Offset2": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                },
+                "Red3": 0.0,
+                "Green3": 0.0,
+                "Blue3": 0.0,
+                "Alpha3": 1.0,
+                "Enabled3": 0.0,
+                "ElementShape3": 0.0,
+                "Thickness3": 0.02,
+                "Offset3": {
+                  "1": 0.05,
+                  "2": -0.05,
+                  "3": 0.0
+                },
+                "Red4": 0.0,
+                "Green4": 0.0,
+                "Blue4": 1.0,
+                "Alpha4": 1.0,
+                "Enabled4": 0.0,
+                "ElementShape4": 2.0,
+                "Thickness4": 0.02,
+                "Offset4": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            },
+            {
+              "reg": "PolyPath",
+              "name": "Path1",
+              "inputs": {
+                "Size": 1.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Instance_Template",
+              "inputs": {
+                "StyledText": "SPEED UP YOUR",
+                "Font": "Inter",
+                "Style": "SemiBold",
+                "Size": 0.085,
+                "CharacterSpacing": 0.955,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 0.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.519,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            }
+          ]
+        },
+        {
+          "track": 2,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "BezierSpline",
+              "name": "Follower1Opacidad5",
+              "inputs": {}
+            },
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "WORKFLOW!",
+                "Font": "Inter",
+                "Style": "Black",
+                "Size": 0.14,
+                "CharacterSpacing": 0.955,
+                "LineSpacing": 0.9,
+                "Red1": 0.0,
+                "Green1": 0.588235294117647,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.482,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "Path1Desplazamiento",
+              "inputs": {}
+            },
+            {
+              "reg": "StyledTextFollower",
+              "name": "Follower1",
+              "inputs": {
+                "Size": 0.08,
+                "CharacterSpacing": 1.0,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Red2": 1.0,
+                "Green2": 0.0,
+                "Blue2": 0.0,
+                "Alpha2": 1.0,
+                "Enabled2": 0.0,
+                "ElementShape2": 1.0,
+                "Thickness2": 0.02,
+                "Offset2": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                },
+                "Red3": 0.0,
+                "Green3": 0.0,
+                "Blue3": 0.0,
+                "Alpha3": 1.0,
+                "Enabled3": 0.0,
+                "ElementShape3": 0.0,
+                "Thickness3": 0.02,
+                "Offset3": {
+                  "1": 0.05,
+                  "2": -0.05,
+                  "3": 0.0
+                },
+                "Red4": 0.0,
+                "Green4": 0.0,
+                "Blue4": 1.0,
+                "Alpha4": 1.0,
+                "Enabled4": 0.0,
+                "ElementShape4": 2.0,
+                "Thickness4": 0.02,
+                "Offset4": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            },
+            {
+              "reg": "PolyPath",
+              "name": "Path1",
+              "inputs": {
+                "Size": 1.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Instance_Template",
+              "inputs": {
+                "StyledText": "WORKFLOW!",
+                "Font": "Inter",
+                "Style": "Black",
+                "Size": 0.14,
+                "CharacterSpacing": 0.955,
+                "LineSpacing": 0.9,
+                "Red1": 0.0,
+                "Green1": 0.588235294117647,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 0.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.482,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "template_13": {
+      "layers": [
+        {
+          "track": 1,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "BezierSpline",
+              "name": "TemplateWriteOnEnd",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "I WAS WRONG",
+                "Font": "Helvetica Neue",
+                "Style": "Bold",
+                "Size": 0.093,
+                "CharacterSpacing": 0.961,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.513,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "TemplateTamaño",
+              "inputs": {}
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "TemplateWriteOnStart",
+              "inputs": {}
+            }
+          ]
+        },
+        {
+          "track": 2,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "BezierSpline",
+              "name": "TemplateWriteOnEnd",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "ABOUT THIS.",
+                "Font": "Helvetica Neue",
+                "Style": "Bold",
+                "Size": 0.104,
+                "CharacterSpacing": 0.961,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.481,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "TemplateTamaño",
+              "inputs": {}
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "TemplateWriteOnStart",
+              "inputs": {}
+            }
+          ]
+        }
+      ]
+    },
+    "template_14": {
+      "layers": [
+        {
+          "track": 1,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "BezierSpline",
+              "name": "Follower1Opacidad5",
+              "inputs": {}
+            },
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "The exact",
+                "Font": "SF Pro Display",
+                "Style": "Bold",
+                "Size": 0.085,
+                "CharacterSpacing": 0.964,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.61,
+                  "2": 0.529,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "Path1Desplazamiento",
+              "inputs": {}
+            },
+            {
+              "reg": "StyledTextFollower",
+              "name": "Follower1",
+              "inputs": {
+                "Size": 0.08,
+                "CharacterSpacing": 1.0,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Red2": 1.0,
+                "Green2": 0.0,
+                "Blue2": 0.0,
+                "Alpha2": 1.0,
+                "Enabled2": 0.0,
+                "ElementShape2": 1.0,
+                "Thickness2": 0.02,
+                "Offset2": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                },
+                "Red3": 0.0,
+                "Green3": 0.0,
+                "Blue3": 0.0,
+                "Alpha3": 1.0,
+                "Enabled3": 0.0,
+                "ElementShape3": 0.0,
+                "Thickness3": 0.02,
+                "Offset3": {
+                  "1": 0.05,
+                  "2": -0.05,
+                  "3": 0.0
+                },
+                "Red4": 0.0,
+                "Green4": 0.0,
+                "Blue4": 1.0,
+                "Alpha4": 1.0,
+                "Enabled4": 0.0,
+                "ElementShape4": 2.0,
+                "Thickness4": 0.02,
+                "Offset4": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            },
+            {
+              "reg": "PolyPath",
+              "name": "Path1",
+              "inputs": {
+                "Size": 1.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Instance_Template",
+              "inputs": {
+                "StyledText": "The exact",
+                "Font": "SF Pro Display",
+                "Style": "Bold",
+                "Size": 0.085,
+                "CharacterSpacing": 0.964,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 0.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.61,
+                  "2": 0.529,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            }
+          ]
+        },
+        {
+          "track": 2,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "Blueprint",
+                "Font": "Tempting",
+                "Style": "Regular",
+                "Size": 0.2008,
+                "CharacterSpacing": 0.97,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 0.984313725490196,
+                "Blue1": 0.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            }
+          ]
+        },
+        {
+          "track": 3,
+          "clip_name": "Text+",
+          "tools": [
+            {
+              "reg": "BezierSpline",
+              "name": "Follower1Opacidad5",
+              "inputs": {}
+            },
+            {
+              "reg": "Glow",
+              "name": "Glow1",
+              "inputs": {}
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Template",
+              "inputs": {
+                "StyledText": "i used.",
+                "Font": "SF Pro Display",
+                "Style": "Bold",
+                "Size": 0.085,
+                "CharacterSpacing": 0.964,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.628,
+                  "2": 0.466,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            },
+            {
+              "reg": "BezierSpline",
+              "name": "Path1Desplazamiento",
+              "inputs": {}
+            },
+            {
+              "reg": "StyledTextFollower",
+              "name": "Follower1",
+              "inputs": {
+                "Size": 0.08,
+                "CharacterSpacing": 1.0,
+                "LineSpacing": 1.0,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 1.0,
+                "Type1": 0.0,
+                "Red2": 1.0,
+                "Green2": 0.0,
+                "Blue2": 0.0,
+                "Alpha2": 1.0,
+                "Enabled2": 0.0,
+                "ElementShape2": 1.0,
+                "Thickness2": 0.02,
+                "Offset2": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                },
+                "Red3": 0.0,
+                "Green3": 0.0,
+                "Blue3": 0.0,
+                "Alpha3": 1.0,
+                "Enabled3": 0.0,
+                "ElementShape3": 0.0,
+                "Thickness3": 0.02,
+                "Offset3": {
+                  "1": 0.05,
+                  "2": -0.05,
+                  "3": 0.0
+                },
+                "Red4": 0.0,
+                "Green4": 0.0,
+                "Blue4": 1.0,
+                "Alpha4": 1.0,
+                "Enabled4": 0.0,
+                "ElementShape4": 2.0,
+                "Thickness4": 0.02,
+                "Offset4": {
+                  "1": 0.0,
+                  "2": 0.0,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "MediaOut",
+              "name": "MediaOut1",
+              "inputs": {}
+            },
+            {
+              "reg": "PolyPath",
+              "name": "Path1",
+              "inputs": {
+                "Size": 1.0,
+                "Center": {
+                  "1": 0.5,
+                  "2": 0.5,
+                  "3": 0.0
+                }
+              }
+            },
+            {
+              "reg": "TextPlus",
+              "name": "Instance_Template",
+              "inputs": {
+                "StyledText": "i used.",
+                "Font": "SF Pro Display",
+                "Style": "Bold",
+                "Size": 0.085,
+                "CharacterSpacing": 0.964,
+                "LineSpacing": 0.9,
+                "Red1": 1.0,
+                "Green1": 1.0,
+                "Blue1": 1.0,
+                "Alpha1": 1.0,
+                "Enabled1": 0.0,
+                "Type1": 0.0,
+                "Enabled2": 0.0,
+                "Enabled3": 0.0,
+                "Enabled4": 0.0,
+                "Center": {
+                  "1": 0.628,
+                  "2": 0.466,
+                  "3": 0.0
+                },
+                "AngleZ": 0.0,
+                "Width": 1080.0,
+                "Height": 1920.0
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
