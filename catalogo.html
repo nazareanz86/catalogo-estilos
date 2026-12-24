@@ -7978,10 +7978,8 @@ window.sendScannerUnified = async function(btn) {
 
   const refreshPreview = () => {
     if (typeof window.updatePrompt === 'function') window.updatePrompt();
-    const prev = getVisible('#prompt-preview');
-    const ta = (document.activeElement && document.activeElement.tagName === 'TEXTAREA')
-      ? document.activeElement
-      : getVisible('#prompt-modal textarea, textarea');
+    const prev = document.querySelector('#prompt-modal #prompt-preview') || getVisible('#prompt-preview');
+    const ta = document.querySelector('#prompt-modal #m-text') || document.querySelector('#prompt-modal textarea');
     const btn = getVisible('.font-combo-toggle-btn');
     if (!prev) return;
 
