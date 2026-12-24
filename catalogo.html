@@ -7833,32 +7833,58 @@ document.addEventListener('DOMContentLoaded', () => {
   const card = fileIn.closest('div, section, aside');
   const getBox = () => {
     if (!card) return null;
-    const btns = card.querySelector('.clean-dual-actions') || card.querySelector('div[style*="grid-template-columns:1fr 1fr"]');
+    const btns = card.querySelector('div[style*="grid-template-columns:1fr 1fr"]') || card.querySelector('.clean-dual-actions');
     return btns ? btns.previousElementSibling : null;
   };
+  const box = getBox();
+  const origBoxHTML = box ? box.innerHTML : '';
+
   fileIn.addEventListener('click', () => { fileIn.value = ''; });
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (btn && btn.textContent && btn.textContent.includes('Quitar')) {
+      setTimeout(() => {
+        fileIn.value = '';
+        const b = getBox();
+        if (b && origBoxHTML) {
+          b.innerHTML = origBoxHTML;
+        }
+      }, 60);
+    }
+  }, true);
+
   fileIn.addEventListener('change', () => {
     const f = fileIn.files && fileIn.files[0];
     if (!f) return;
     setTimeout(() => {
-      const box = getBox();
-      if (!box) return;
+      const b = getBox();
+      if (!b) return;
+      const existingSelect = b.querySelector('select') || (origBoxHTML ? new DOMParser().parseFromString(origBoxHTML, 'text/html').querySelector('select') : null);
       const url = URL.createObjectURL(f);
       const vid = document.createElement('video');
       vid.muted = true; vid.playsInline = true; vid.src = url;
       vid.style.cssText = 'width:76px;height:48px;object-fit:cover;border-radius:8px;border:1px solid rgba(56,189,248,.5);flex-shrink:0;';
+
       const info = document.createElement('div');
-      info.style.cssText = 'font-size:12px;color:#e2e8f0;line-height:1.35;overflow:hidden;';
-      info.innerHTML = `<strong style="color:#38bdf8;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${f.name}</strong><span style="color:#94a3b8;">Analizando duración...</span>`;
-      box.style.cssText = 'display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;border:1px solid rgba(56,189,248,.35);background:rgba(15,23,42,.65);margin-top:12px;';
-      box.innerHTML = '';
-      box.appendChild(vid);
-      box.appendChild(info);
+      info.style.cssText = 'flex:1;min-width:0;font-size:12px;color:#e2e8f0;line-height:1.35;';
+      info.innerHTML = `<strong style="color:#38bdf8;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${f.name}</strong><span class="dur-lbl" style="color:#94a3b8;display:block;margin-bottom:6px;">Analizando duración...</span>`;
+      if (existingSelect) {
+        existingSelect.style.width = '100%';
+        info.appendChild(existingSelect);
+      }
+
+      b.style.cssText = 'display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;border:1px solid rgba(56,189,248,.35);background:rgba(15,23,42,.65);margin-top:12px;';
+      b.innerHTML = '';
+      b.appendChild(vid);
+      b.appendChild(info);
+
       vid.onloadedmetadata = () => {
         const dur = vid.duration ? vid.duration.toFixed(1) + 's' : '';
-        info.querySelector('span').textContent = `Duración detectada: ${dur} (+1.5s margen)`;
+        const lbl = info.querySelector('.dur-lbl');
+        if (lbl) lbl.textContent = `Duración detectada: ${dur} (+1.5s margen)`;
       };
-    }, 80);
+    }, 90);
   });
 });
 </script>
