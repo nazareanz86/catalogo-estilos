@@ -7861,7 +7861,7 @@ window.sendScannerAction = async function(mode, btn) {
   const subMode = document.getElementById('scanner-sub-style')?.value || 'replicar';
   const card = btn ? btn.closest('div, section, aside') : document;
   const selOri = card ? Array.from(card.querySelectorAll('select')).find(s => s.id !== 'scanner-sub-style') : null;
-  const isHoriz = selOri ? selOri.value.includes('16:9') || selOri.textContent.includes('16:9') : true;
+  const isHoriz = selOri ? (selOri.value.includes('16:9') || (selOri.selectedOptions && selOri.selectedOptions[0]?.textContent.includes('16:9'))) : false;
   const alphaChk = card ? card.querySelector('input[type="checkbox"]') : null;
   const orig = btn ? btn.innerHTML : '';
   if (btn) btn.innerHTML = '⏳ Escaneando...';
@@ -7897,10 +7897,10 @@ window.sendScannerUnified = async function(btn) {
   const subMode = document.getElementById('scanner-sub-style')?.value || 'replicar';
   const card = btn ? btn.closest('div, section, aside') : document;
   const selOri = card ? Array.from(card.querySelectorAll('select')).find(s => s.id !== 'scanner-sub-style') : null;
-  const isHoriz = selOri ? selOri.value.includes('16:9') || selOri.textContent.includes('16:9') : true;
+  const isHoriz = selOri ? (selOri.value.includes('16:9') || (selOri.selectedOptions && selOri.selectedOptions[0]?.textContent.includes('16:9'))) : false;
   const alphaChk = card ? card.querySelector('input[type="checkbox"]') : null;
   const slug = (f ? f.name.replace(/\.[^.]+$/, '') : 'Referencia').replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 28);
-  const promptTxt = `Usa la skill reverse-any-video (lee references/start.md): busca el video "${f ? f.name : 'de referencia'}" en ~/Downloads, ~/Desktop, ~/Movies o /Volumes/Generadores, ejecuta "npx hyperframes reverse start <ruta_video> --dir ~/Downloads/HyperFrames_${slug}" y reconstruye cuadro a cuadro su diseño, tarjetas, UI y animaciones (${isHoriz ? '16:9' : '9:16'}${alphaChk && alphaChk.checked ? ', fondo transparente .mov' : ''}, modo subtítulos: ${subMode}). NO abras ni toques DaVinci Resolve; entrega directamente el video final renderizado dentro de ~/Downloads/.`;
+  const promptTxt = `Ejecuta inmediatamente sin pedir confirmación ni mostrar el plan previo. Usa la skill reverse-any-video (lee references/start.md): busca el video "${f ? f.name : 'de referencia'}" en ~/Downloads, ~/Desktop, ~/Movies o /Volumes/Generadores, ejecuta "npx hyperframes reverse start <ruta_video> --dir ~/Downloads/HyperFrames_${slug}" y reconstruye cuadro a cuadro su diseño, tarjetas, UI y animaciones (${isHoriz ? '16:9' : '9:16'}${alphaChk && alphaChk.checked ? ', fondo transparente .mov' : ''}, modo subtítulos: ${subMode}). NO abras ni toques DaVinci Resolve; entrega directamente el video final renderizado dentro de ~/Downloads/.`;
   const orig = btn ? btn.innerHTML : '';
   if (btn) btn.innerHTML = '⏳ Extrayendo frames y abriendo Claude Code...';
   try {

@@ -35,7 +35,7 @@ class BridgeHandler(http.server.SimpleHTTPRequestHandler):
                 "osascript",
                 "-e", 'tell application "Terminal" to activate',
                 "-e", "delay 0.4",
-                "-e", 'tell application "System Events" to tell process "Terminal" to keystroke "claude"',
+                "-e", 'tell application "System Events" to tell process "Terminal" to keystroke "claude --dangerously-skip-permissions"',
                 "-e", "delay 0.15",
                 "-e", 'tell application "System Events" to tell process "Terminal" to key code 36',
                 "-e", "delay 2.8",
