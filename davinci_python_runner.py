@@ -22,6 +22,7 @@ pool_idxs = [int(n) - 1 for n in sel_nums if 1 <= int(n) <= 14] or list(range(14
 sfx_enabled = ("sfx: desactivado" not in prompt_txt.lower())
 force_vert = ("9:16" in prompt_txt)
 force_horiz = ("16:9" in prompt_txt)
+only_kw_mode = ("solo palabras clave" in prompt_txt.lower() or "palabras clave" in prompt_txt.lower())
 
 sys.path.insert(0, os.path.expanduser("~/.claude/skills/subtitulos-bigdeal-estate-davinci/scripts"))
 from motor_bigdeal import *
@@ -164,7 +165,7 @@ modos, ultimo_modo = ["apilado", "escalonado", "invertido"], None
 idx_cycle = pool_idxs[:]
 random.shuffle(idx_cycle)
 
-n, sfx_added = 0, 0
+n, sfx_added, last_kw_end = 0, 0, -9999
 for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
     next_ini = bloques[idx_b + 1][0] if idx_b + 1 < len(bloques) else (fin + int(fps * 0.9))
     fin = max(ini + 14, next_ini - 1)
@@ -182,7 +183,15 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
         random.shuffle(idx_cycle)
     tpl_idx = idx_cycle.pop()
 
-    is_real_kw = bool(tg_txt) and (len(re.sub(r"[^a-zA-ZáéíóúÁÉÍÓÚñÑ0-9]", "", tg_txt)) >= 5)
+    clean_len = len(re.sub(r"[^a-zA-ZáéíóúÁÉÍÓÚñÑ0-9]", "", tg_txt or ""))
+    has_digit = any(ch.isdigit() for ch in (tg_txt or ""))
+    if only_kw_mode:
+        if (clean_len < 6 and not has_digit) or (ini - last_kw_end < int(fps * 2.5)):
+            continue
+        fin = min(fin, ini + int(fps * 1.4))
+        tp_txt = ""
+        last_kw_end = fin
+    is_real_kw = bool(tg_txt) and (clean_len >= 5 or has_digit)
     if tg_txt and not is_real_kw:
         if plantilla_mp:
             ins = mp.AppendToTimeline([{"mediaPoolItem": plantilla_mp, "startFrame": 0, "endFrame": fin - ini - 1, "mediaType": 1, "trackIndex": tg, "recordFrame": ini}])
@@ -261,10 +270,16 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
         if nuevo and aplicar_base_ctx(nuevo, tp_txt, geom_p): n += 1
 
     if sfx_enabled and sfx_files and is_real_kw:
-        if not sfx_pool:
-            sfx_pool = sfx_files[:]; random.shuffle(sfx_pool)
+        if len(pool_idxs) == 1:
+            if not sfx_pool:
+                sfx_pool = [sorted(sfx_files)[pool_idxs[0] % len(sfx_files)]]
+            chosen_sfx = sfx_pool[0]
+        else:
+            if not sfx_pool:
+                sfx_pool = sfx_files[:]; random.shuffle(sfx_pool)
+            chosen_sfx = sfx_pool.pop()
         mp.SetCurrentFolder(sfx_bin)
-        imp = mp.ImportMedia([sfx_pool.pop()])
+        imp = mp.ImportMedia([chosen_sfx])
         if imp:
             mp.AppendToTimeline([{"mediaPoolItem": imp[0], "startFrame": 0, "endFrame": int(fps * 1.0), "trackIndex": 2, "recordFrame": ini, "mediaType": 2}])
             sfx_added += 1
