@@ -1,63 +1,15 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AutoCaptions DaVinci Resolve</title><link rel="stylesheet" href="autocaptions.css">
-
-
-
-
-
-
-<style id="compactActionCss">
-.clean-dual-actions {
-  display: grid !important;
-  grid-template-columns: 1.25fr 1fr !important;
-  gap: 10px !important;
-  margin-top: 12px !important;
-  width: 100% !important;
-}
-.btn-py-glow {
-  width: 100%;
-  padding: 13px 12px !important;
-  font-size: 13.5px !important;
-  font-weight: 800 !important;
-  border-radius: 10px !important;
-  border: 1px solid rgba(52, 211, 153, 0.85) !important;
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
-  color: #ffffff !important;
-  box-shadow: 0 0 22px rgba(16, 185, 129, 0.65), 0 4px 14px rgba(5, 150, 105, 0.45) !important;
-  cursor: pointer;
-  transition: all 0.2s ease !important;
-}
-.btn-py-glow:hover {
-  background: linear-gradient(135deg, #34d399 0%, #10b981 100%) !important;
-  box-shadow: 0 0 36px rgba(52, 211, 153, 0.98), 0 6px 22px rgba(16, 185, 129, 0.75) !important;
-  transform: translateY(-2px) !important;
-}
-.btn-cc-glow {
-  width: 100%;
-  padding: 13px 10px !important;
-  font-size: 13px !important;
-  font-weight: 700 !important;
-  border-radius: 10px !important;
-  border: 1px solid rgba(56, 189, 248, 0.75) !important;
-  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
-  color: #ffffff !important;
-  box-shadow: 0 0 18px rgba(14, 165, 233, 0.55) !important;
-  cursor: pointer;
-  transition: all 0.2s ease !important;
-}
-.btn-cc-glow:hover {
-  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%) !important;
-  box-shadow: 0 0 32px rgba(56, 189, 248, 0.95) !important;
-  transform: translateY(-2px) !important;
-}
-#promptPreview {
-  max-height: 140px !important;
-  min-height: 115px !important;
-  font-size: 11px !important;
-}
+<title>AutoCaptions DaVinci Resolve</title><link rel="stylesheet" href="autocaptions.css"><style id="proActionCss">
+.clean-dual-actions { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 12px !important; margin-top: 14px !important; width: 100% !important; }
+.btn-py-glow, .btn-cc-glow { position: relative !important; overflow: hidden !important; display: flex !important; align-items: center !important; justify-content: center !important; gap: 8px !important; width: 100% !important; min-height: 52px !important; padding: 14px 16px !important; font-size: 14.5px !important; font-weight: 800 !important; white-space: nowrap !important; border-radius: 12px !important; color: #fff !important; cursor: pointer !important; transition: all 0.22s ease !important; }
+.btn-py-glow { border: 1px solid rgba(52,211,153,.9) !important; background: linear-gradient(135deg,#10b981,#059669) !important; box-shadow: 0 0 22px rgba(16,185,129,.55) !important; }
+.btn-cc-glow { border: 1px solid rgba(56,189,248,.8) !important; background: linear-gradient(135deg,#0284c7,#0369a1) !important; box-shadow: 0 0 20px rgba(14,165,233,.45) !important; }
+.btn-py-glow::after, .btn-cc-glow::after { content: "" !important; position: absolute !important; top: -50% !important; left: -75% !important; width: 55% !important; height: 200% !important; background: linear-gradient(120deg,transparent,rgba(255,255,255,.55),transparent) !important; transform: skewX(-25deg) !important; transition: left .55s ease !important; pointer-events: none !important; }
+.btn-py-glow:hover::after, .btn-cc-glow:hover::after { left: 135% !important; }
+.btn-py-glow:hover { box-shadow: 0 0 36px rgba(52,211,153,.95) !important; transform: translateY(-2px) !important; filter: brightness(1.08) !important; }
+.btn-cc-glow:hover { box-shadow: 0 0 32px rgba(56,189,248,.9) !important; transform: translateY(-2px) !important; filter: brightness(1.08) !important; }
 </style>
-
 </head>
 <body>
 <div class="top-nav"><a href="catalogo.html" class="btn-volver">← Subtítulos HyperFrames</a><button type="button" class="btn-theme" id="btn-theme-ac">☀️ Cristal Claro</button></div>
@@ -81,12 +33,7 @@
     <textarea id="inp-guion" rows="2" placeholder="Deja vacío para transcribir automáticamente el audio A1 con whisper-cli..." oninput="updatePrompt()"></textarea>
     <label class="fld">👁️ VISTA PREVIA DEL PROMPT GENERADO</label>
     <pre class="prompt-box" id="prompt-out"></pre>
-    <div class="exec-grid">
-      <button type="button" class="btn-exec btn-code">⚡ Claude Code</button onclick="sendCatalogAction('terminal', this)">⚡ Claude Code</button>
-      <button type="button" class="btn-exec btn-chat" onclick="runCmd('chat')">🟠 3. Claude Chat</button>
-      
-      
-    </div>
+    <div class="clean-dual-actions"><button type="button" class="btn-py-glow" onclick="sendCatalogAction('python', this)">🐍 Python</button><button type="button" class="btn-cc-glow" onclick="sendCatalogAction('terminal', this)">⚡ Claude Code</button></div>
   </div>
   <div class="panel-box">
     <span class="pill-davinci" id="tpl-counter">CARGANDO PLANTILLAS...</span>
@@ -221,49 +168,40 @@ window.sendCatalogAction = async function(mode, btn) {
 };
 </script>
 
-
-<script>
+<script id="proCatalogJs">
+window.sendCatalogAction = async function(mode, btn) {
+  const box = btn ? btn.closest('.modal, [id*="modal"], [class*="modal"]') : null;
+  const el = (box && box.querySelector('textarea, pre, [id*="prompt"]')) || document.querySelector('#promptPreview, #promptText, #generatedPrompt, #promptBox, textarea[readonly], pre');
+  const txt = el ? (el.value || el.innerText || '') : document.title;
+  const orig = btn ? btn.innerHTML : '';
+  if (btn) btn.innerHTML = '⏳...';
+  try {
+    const r = await fetch('http://127.0.0.1:' + '8770/' + mode, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ page: window.location.pathname, mode, prompt: txt }) });
+    const d = await r.json();
+    if (btn) btn.innerHTML = d.ok ? '✅ Listo' : '⚠️ Error';
+  } catch (e) { if (btn) btn.innerHTML = '⚠️ Error'; }
+  setTimeout(() => { if (btn) btn.innerHTML = orig; }, 2000);
+};
 window.copyPromptInline = function(btn) {
   const wrap = btn.closest('.prompt-inline-wrap') || document;
-  const el = wrap.querySelector('textarea, pre, [id*="prompt"]') || document.getElementById('promptPreview');
+  const el = wrap.querySelector('textarea, pre, div[id*="prompt"]') || document.querySelector('#promptPreview, #promptText, #generatedPrompt, textarea, pre');
   const txt = el ? (el.value || el.innerText || '') : '';
   if (!txt) return;
   navigator.clipboard.writeText(txt);
-  const orig = btn.innerHTML;
   btn.innerHTML = '✅';
-  setTimeout(() => { btn.innerHTML = orig; }, 1600);
+  setTimeout(() => { btn.innerHTML = '📋'; }, 1500);
 };
-
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Eliminar botones viejos de Copiar Prompt y textos duplicados
-  document.querySelectorAll('button').forEach(b => {
-    const t = b.textContent || '';
-    if (t.includes('Copiar Prompt') || (t.includes('Claude Terminal') && !b.closest('.unified-action-grid'))) {
-      b.remove();
-    }
-  });
-
-  // 2. Añadir icono discreto 📋 dentro de cada caja de vista previa del prompt
-  document.querySelectorAll('#promptPreview, #promptBox, textarea[readonly]').forEach(el => {
+  document.querySelectorAll('#promptPreview, #promptText, #generatedPrompt, #promptBox, textarea[readonly]').forEach(el => {
     if (el.parentElement && !el.parentElement.classList.contains('prompt-inline-wrap')) {
-      const wrap = document.createElement('div');
-      wrap.className = 'prompt-inline-wrap';
-      wrap.style.cssText = 'position:relative;width:100%;';
-      el.parentNode.insertBefore(wrap, el);
-      wrap.appendChild(el);
-
-      const iconBtn = document.createElement('button');
-      iconBtn.type = 'button';
-      iconBtn.title = 'Copiar prompt universal para Claude';
-      iconBtn.innerHTML = '📋';
-      iconBtn.setAttribute('onclick', 'copyPromptInline(this)');
-      iconBtn.style.cssText = 'position:absolute;top:8px;right:8px;background:rgba(15,23,42,.85);border:1px solid rgba(148,163,184,.35);color:#f8fafc;border-radius:7px;padding:4px 7px;font-size:13px;cursor:pointer;z-index:10;backdrop-filter:blur(4px);transition:all .15s;';
-      iconBtn.onmouseover = () => { iconBtn.style.borderColor = '#38bdf8'; iconBtn.style.transform = 'scale(1.08)'; };
-      iconBtn.onmouseout = () => { iconBtn.style.borderColor = 'rgba(148,163,184,.35)'; iconBtn.style.transform = 'scale(1)'; };
-      wrap.appendChild(iconBtn);
+      const w = document.createElement('div'); w.className = 'prompt-inline-wrap'; w.style.cssText = 'position:relative;width:100%;';
+      el.parentNode.insertBefore(w, el); w.appendChild(el);
+      const b = document.createElement('button'); b.type = 'button'; b.innerHTML = '📋'; b.title = 'Copiar prompt';
+      b.setAttribute('onclick', 'copyPromptInline(this)');
+      b.style.cssText = 'position:absolute;top:8px;right:8px;background:rgba(15,23,42,.88);border:1px solid rgba(148,163,184,.4);color:#fff;border-radius:7px;padding:4px 7px;font-size:13px;cursor:pointer;z-index:15;';
+      w.appendChild(b);
     }
   });
 });
 </script>
-
 </body></html>
