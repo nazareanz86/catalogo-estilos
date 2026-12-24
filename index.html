@@ -8093,27 +8093,82 @@ window.sendScannerUnified = async function(btn) {
 </script>
 
 
-<script id="forceDefaultFontOption">
+
+<script id="fontComboToggleScript">
 (function(){
-  const ensureDefaultOpt = () => {
+  const setupToggle = () => {
     document.querySelectorAll('#opt-kelsie-fonts').forEach(sel => {
-      if (!sel.querySelector('option[value="default"]')) {
-        const opt = document.createElement('option');
-        opt.value = 'default';
-        opt.textContent = 'Por defecto del estilo (No usar combinación)';
-        sel.insertBefore(opt, sel.firstChild);
-        if (!sel.dataset.userPicked) {
-          sel.value = 'default';
+      const parent = sel.parentElement;
+      if (!parent || parent.querySelector('.font-combo-toggle-btn')) return;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'font-combo-toggle-btn';
+      btn.dataset.enabled = '0';
+      btn.style.cssText = 'padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .15s;border:1px solid rgba(244,63,94,.5);background:rgba(244,63,94,.16);color:#fda4af;';
+      btn.textContent = '🚫 Sin combinación (Por defecto)';
+
+      sel.disabled = true;
+      sel.style.opacity = '0.45';
+      sel.style.pointerEvents = 'none';
+
+      btn.addEventListener('click', () => {
+        const isEnabled = btn.dataset.enabled === '1';
+        if (isEnabled) {
+          btn.dataset.enabled = '0';
+          btn.textContent = '🚫 Sin combinación (Por defecto)';
+          btn.style.borderColor = 'rgba(244,63,94,.5)';
+          btn.style.background = 'rgba(244,63,94,.16)';
+          btn.style.color = '#fda4af';
+          sel.disabled = true;
+          sel.style.opacity = '0.45';
+          sel.style.pointerEvents = 'none';
+        } else {
+          btn.dataset.enabled = '1';
+          btn.textContent = '✅ Usar combinación';
+          btn.style.borderColor = 'rgba(16,185,129,.55)';
+          btn.style.background = 'rgba(16,185,129,.18)';
+          btn.style.color = '#6ee7b7';
+          sel.disabled = false;
+          sel.style.opacity = '1';
+          sel.style.pointerEvents = 'auto';
         }
-      }
+        if (typeof updatePrompt === 'function') updatePrompt();
+      });
+
+      parent.appendChild(btn);
     });
   };
-  document.addEventListener('change', (e) => {
-    if (e.target && e.target.id === 'opt-kelsie-fonts') {
-      e.target.dataset.userPicked = '1';
+
+  let guarding = false;
+  const syncPromptFontState = () => {
+    if (guarding) return;
+    const prev = document.getElementById('prompt-preview');
+    const btn = document.querySelector('#prompt-modal .font-combo-toggle-btn') || document.querySelector('.font-combo-toggle-btn');
+    if (!prev || !btn) return;
+    guarding = true;
+    try {
+      let t = prev.textContent || '';
+      t = t.replace(/\s*Tipografía:\s*Por defecto del estilo \(sin combinación de fuentes\)\./g, '');
+      if (btn.dataset.enabled !== '1') {
+        t = t.replace(/,\s*Fuentes:\s*[^.,]+/gi, '');
+        t = t.trim() + ' Tipografía: Por defecto del estilo (sin combinación de fuentes).';
+      }
+      if (prev.textContent !== t) prev.textContent = t;
+    } finally {
+      guarding = false;
     }
-  }, true);
-  setInterval(ensureDefaultOpt, 200);
+  };
+
+  const boot = () => {
+    setupToggle();
+    const prev = document.getElementById('prompt-preview');
+    if (prev) new MutationObserver(syncPromptFontState).observe(prev, { childList: true, characterData: true, subtree: true });
+    setInterval(() => { setupToggle(); syncPromptFontState(); }, 400);
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
 </script>
 
