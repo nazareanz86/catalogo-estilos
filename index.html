@@ -7918,7 +7918,7 @@ window.sendScannerUnified = async function(btn) {
     Array.from(sel.options).forEach(opt => {
       const t = opt.textContent.trim();
       const l = t.toLowerCase();
-      if (!(l.startsWith("auto") || l.startsWith("combo ") || t.includes("+") || l.includes("escribir"))) {
+      if (!(l.startsWith("auto") || l.startsWith("combo ") || t.includes("+") )) {
         opt.remove();
       }
     });
