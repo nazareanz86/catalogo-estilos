@@ -75,15 +75,12 @@ vals_base = {"Font": "Poppins", "Style": "Bold", "Red1": 1.0, "Green1": 1.0, "Bl
 mg = {"track": tg, "size": 0.22, "vals": dict(vals_base)}
 mpq = {"track": tp, "size": 0.09, "vals": dict(vals_base)}
 is_horiz = force_horiz or (not force_vert and int(copia.GetSetting("timelineResolutionWidth") or 1080) > int(copia.GetSetting("timelineResolutionHeight") or 1920))
-shared_root = None
-for fn_name in ("GetSharedRootFolder", "GetPowerBinRootFolder"):
-    fn = getattr(mp, fn_name, None)
-    if callable(fn):
-        try:
-            shared_root = fn()
-            if shared_root: break
-        except Exception: pass
-tv_bin = next((f for f in (shared_root.GetSubFolderList() or []) if "Textos Virales" in f.GetName()), shared_root) if shared_root else None
+drb_path = os.path.join(base_dir, "presets_fusion", "Textos_Virales.drb")
+tv_bin = next((f for f in (main_bin.GetSubFolderList() or []) if "Textos Virales" in f.GetName()), None)
+if not tv_bin and os.path.exists(drb_path):
+    mp.SetCurrentFolder(main_bin)
+    mp.ImportFolderFromFile(drb_path)
+    tv_bin = next((f for f in (main_bin.GetSubFolderList() or []) if "Textos Virales" in f.GetName()), None)
 shared_clips = (tv_bin.GetClipList() or []) if tv_bin else []
 
 TPL_TO_CLIP = {
