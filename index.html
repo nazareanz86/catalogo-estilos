@@ -7829,15 +7829,21 @@ document.addEventListener('DOMContentLoaded', () => {
 <script id="fixVideoReset">
 document.addEventListener('DOMContentLoaded', () => {
   const sel = document.getElementById('scanner-sub-style');
-  const titleEl = document.getElementById('scanner-status-title');
-  if (!sel || !titleEl) return;
+  if (!sel) return;
 
   const boxContainer = sel.parentElement;
-  const savedSelectHTML = sel.outerHTML;
+  const savedBoxHTML = boxContainer.innerHTML;
+  let restoring = false;
 
   const observer = new MutationObserver(() => {
-    if (!document.getElementById('scanner-sub-style')) {
-      boxContainer.insertAdjacentHTML('beforeend', savedSelectHTML);
+    if (restoring) return;
+    if (!document.getElementById('scanner-sub-style') || !document.getElementById('scanner-placeholder-icon')) {
+      const curVal = document.getElementById('scanner-sub-style')?.value || 'replicar';
+      restoring = true;
+      boxContainer.innerHTML = savedBoxHTML;
+      const newSel = document.getElementById('scanner-sub-style');
+      if (newSel) newSel.value = curVal;
+      setTimeout(() => { restoring = false; }, 50);
     }
   });
 
