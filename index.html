@@ -728,8 +728,8 @@ body {
   </select>
 </div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;margin-top:16px;">
-  <button type="button" class="btn-py-glow" onclick="sendCatalogAction('python', this)" style="width:100%;min-height:60px;font-size:15.5px;">🐍 Python</button>
-  <button type="button" class="btn-cc-glow" onclick="sendCatalogAction('terminal', this)" style="width:100%;min-height:60px;font-size:15.5px;">⚡ Claude Code</button>
+  <button type="button" class="btn-py-glow" onclick="sendScannerAction('python', this)" style="width:100%;min-height:60px;font-size:15.5px;">🐍 Python</button>
+  <button type="button" class="btn-cc-glow" onclick="sendScannerAction('terminal', this)" style="width:100%;min-height:60px;font-size:15.5px;">⚡ Claude Code</button>
 </div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
       
@@ -7852,6 +7852,42 @@ document.addEventListener('DOMContentLoaded', () => {
   const fileIn = document.querySelector('input[type="file"]');
   if (fileIn) fileIn.addEventListener('click', () => { fileIn.value = ''; });
 });
+</script>
+
+
+<script id="scannerActionBridge">
+window.sendScannerAction = async function(mode, btn) {
+  const fileIn = document.querySelector('input[type="file"]');
+  const f = fileIn && fileIn.files && fileIn.files[0];
+  const subMode = document.getElementById('scanner-sub-style')?.value || 'replicar';
+  const card = btn ? btn.closest('div, section, aside') : document;
+  const selOri = card ? Array.from(card.querySelectorAll('select')).find(s => s.id !== 'scanner-sub-style') : null;
+  const isHoriz = selOri ? selOri.value.includes('16:9') || selOri.textContent.includes('16:9') : true;
+  const alphaChk = card ? card.querySelector('input[type="checkbox"]') : null;
+  const orig = btn ? btn.innerHTML : '';
+  if (btn) btn.innerHTML = '⏳ Escaneando...';
+  const payload = {
+    page: 'scanner',
+    mode: mode,
+    video_name: f ? f.name : '',
+    sub_mode: subMode,
+    orientation: isHoriz ? '16:9' : '9:16',
+    alpha: alphaChk ? alphaChk.checked : false,
+    prompt: `Escanear video de referencia: ${f ? f.name : 'timeline activo'} | Modo subtítulos: ${subMode} | Orientación: ${isHoriz ? '16:9' : '9:16'}`
+  };
+  try {
+    const r = await fetch('http://127.0.0.1:' + '8770/' + mode, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    });
+    const d = await r.json();
+    if (btn) btn.innerHTML = d.ok ? '✅ Clonado en Resolve' : '⚠️ Error';
+  } catch (e) {
+    if (btn) btn.innerHTML = '⚠️ Error puente';
+  }
+  setTimeout(() => { if (btn) btn.innerHTML = orig; }, 2500);
+};
 </script>
 
 </body>
