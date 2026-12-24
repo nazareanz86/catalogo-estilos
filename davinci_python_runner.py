@@ -68,8 +68,8 @@ crudos = [(int(s.GetStart()), int(s.GetEnd()), s.GetName()) for s in subs if (s.
 bloques = [b for ini_s, fin_s, txt_s in crudos for b in repartir(ini_s, fin_s, agrupar(limpiar(txt_s)))]
 
 base_v = copia.GetTrackCount("video")
-while copia.GetTrackCount("video") < base_v + 4: copia.AddTrack("video")
-tg, tp = base_v + 1, base_v + 4
+while copia.GetTrackCount("video") < base_v + 2: copia.AddTrack("video")
+tg, tp = base_v + 1, base_v + 2
 
 vals_base = {"Font": "Poppins", "Style": "Bold", "Red1": 1.0, "Green1": 1.0, "Blue1": 1.0, "Alpha1": 1.0}
 mg = {"track": tg, "size": 0.22, "vals": dict(vals_base)}
@@ -94,13 +94,14 @@ TPL_TO_CLIP = {
 }
 
 def find_shared_layers(tpl_key):
-    text_plus_clips = [c for c in shared_clips if c.GetName() == "Text+"]
     try:
-        idx = int(tpl_key.split("_")[1]) - 1
+        num = int(tpl_key.split("_")[1])
+        title_name = f"Title {num:02d}".lower()
+        exact_title = next((c for c in shared_clips if c.GetName().strip().lower() == title_name), None)
+        if exact_title:
+            return [exact_title]
     except Exception:
-        idx = 0
-    if len(text_plus_clips) >= (idx + 1) * 3:
-        return text_plus_clips[idx * 3 : (idx + 1) * 3]
+        pass
     target = TPL_TO_CLIP.get(tpl_key, "").lower()
     exact = next((c for c in shared_clips if target and target in c.GetName().lower()), None)
     return [exact] if exact else []
@@ -126,6 +127,9 @@ def aplicar_caja_ac(item, estilo, txt, geom):
     tools = list((comp.GetToolList(False, "TextPlus") or {}).values()) if comp else []
     if not tools: return False
     tool = tools[0]
+    for extra_t in tools[1:]:
+        try: extra_t.StyledText = ""; extra_t.SetInput("StyledText", "")
+        except Exception: pass
     font_name = str(estilo["vals"].get("Font", "Poppins"))
     is_script = any(k in font_name.lower() for k in ("script", "snell", "brush", "cursive", "hand", "sign", "callig", "edward", "vibes", "pacifico", "lobster", "italic", "savoye", "zapfino"))
     clean_txt = txt.capitalize() if is_script else txt
