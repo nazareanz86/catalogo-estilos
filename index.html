@@ -1667,7 +1667,7 @@ function buildOptimalPrompt(num, name, audioPath) {
 }
 
 function copyTerminalCmd() {
-  const promptText = document.getElementById("m-text").value;
+  const promptText = document.querySelector("#prompt-modal #m-text").value;
   const escaped = promptText.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, " ");
   const cmd = `claude --model sonnet --dangerously-skip-permissions "${escaped}"`;
   navigator.clipboard.writeText(cmd);
@@ -1677,7 +1677,7 @@ function copyTerminalCmd() {
 }
 
 function copyReadyPrompt() {
-  const ta = document.getElementById("m-text");
+  const ta = document.querySelector("#prompt-modal #m-text");
   ta.select();
   navigator.clipboard.writeText(ta.value);
   const btn = document.getElementById("btn-copy-chat");
@@ -2177,7 +2177,7 @@ function updatePrompt() {
   const kelsieFonts = document.getElementById("opt-kelsie-fonts")?.value || "";
   const customFont = document.getElementById("opt-kelsie-custom-font")?.value || "";
   const alpha = document.getElementById("opt-alpha")?.checked || false;
-  const guion = document.getElementById("m-text")?.value || "";
+  const guion = document.querySelector("#prompt-modal #m-text")?.value || "";
 
   // Detectar si es un estilo de subtítulos (#0, #01, #02)
   const isSubtitleStyle = title.includes("#0") || title.includes("#01") || title.includes("#02");
@@ -2193,7 +2193,7 @@ function updatePrompt() {
   if (isSubtitleStyle) {
     // Estilos de subtítulos (#0, #01, #02): inyectar prompt técnico DaVinci Resolve completo
     // Dejar guion vacío (el usuario lo escribirá si quiere)
-    const mText = document.getElementById("m-text");
+    const mText = document.querySelector("#prompt-modal #m-text");
     if (mText && !mText.dataset.userTyped) {
       mText.value = "";
     }
@@ -2281,7 +2281,7 @@ document.getElementById("opt-kelsie-color")?.addEventListener("change", updatePr
 document.getElementById("opt-kelsie-fonts")?.addEventListener("change", updatePrompt);
 document.getElementById("opt-kelsie-custom-font")?.addEventListener("input", updatePrompt);
 document.getElementById("opt-alpha")?.addEventListener("change", updatePrompt);
-document.getElementById("m-text")?.addEventListener("input", (e) => {
+document.querySelector("#prompt-modal #m-text")?.addEventListener("input", (e) => {
   e.target.dataset.userTyped = "true";
   updatePrompt();
 });
@@ -2391,7 +2391,7 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
     const label = (name && String(name).startsWith("#")) ? name : ((tag || "") + (name ? " · " + name : ""));
     titleEl.textContent = label.trim() || "Estilo seleccionado";
   }
-  const mText = document.getElementById("m-text");
+  const mText = document.querySelector("#prompt-modal #m-text");
   if (mText) {
     mText.value = "";
     delete mText.dataset.usertyped;
@@ -7928,7 +7928,7 @@ window.sendScannerUnified = async function(btn) {
   const enforceGuionAndMedia = () => {
     if (syncing) return;
     const prev = document.getElementById("prompt-preview");
-    const mText = document.getElementById("m-text");
+    const mText = document.querySelector("#prompt-modal #m-text");
     if (!prev || !mText) return;
     syncing = true;
     try {
@@ -7954,7 +7954,7 @@ window.sendScannerUnified = async function(btn) {
     const prev = document.getElementById("prompt-preview");
     if (prev) new MutationObserver(enforceGuionAndMedia).observe(prev, { childList: true, characterData: true, subtree: true });
 
-    const mText = document.getElementById("m-text");
+    const mText = document.querySelector("#prompt-modal #m-text");
     if (mText) {
       if (!document.getElementById("opt-sub-media-wrap")) {
         const wrap = document.createElement("div");
