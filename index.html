@@ -7802,15 +7802,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
 <script id="scannerExactFix">
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('div, section, aside, article').forEach(card => {
-    if (card.textContent && card.textContent.includes('Escaner de Video de Referencia')) {
-      const box = card.querySelector('.clean-dual-actions');
-      if (box && !card.parentElement?.textContent.includes('Escaner de Video de Referencia')) {
-        box.style.cssText = 'display:grid !important; grid-template-columns:1fr 1fr !important; gap:10px !important; width:100% !important; margin-top:14px !important;';
-        box.querySelectorAll('button').forEach(b => {
-          b.style.cssText += '; width:100% !important; min-height:52px !important; font-size:13.5px !important; padding:12px 10px !important;';
-        });
+  document.querySelectorAll('.clean-dual-actions').forEach(box => {
+    const card = box.closest('div, section, aside');
+    if (card && card.textContent.includes('Escaner de Video de Referencia')) {
+      if (box.parentElement) {
+        box.parentElement.style.width = '100%';
+        box.parentElement.style.display = 'block';
       }
+      box.style.cssText = 'display:grid !important; grid-template-columns:1fr 1fr !important; gap:12px !important; width:100% !important; margin-top:14px !important;';
+      box.querySelectorAll('button').forEach(b => {
+        b.style.cssText += '; width:100% !important; min-height:54px !important; font-size:14px !important; padding:12px 14px !important;';
+      });
     }
   });
 });
