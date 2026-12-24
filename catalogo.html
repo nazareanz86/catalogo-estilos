@@ -8052,6 +8052,7 @@ window.sendScannerUnified = async function(btn) {
   };
 
   document.addEventListener('DOMContentLoaded', setup);
+  document.addEventListener('input', (e) => { if (e.target && e.target.id === 'm-text') setTimeout(refreshPreview, 0); }, true);
   document.addEventListener('change', (e) => {
     if (e.target && e.target.closest('#prompt-modal')) refreshPreview();
   });
