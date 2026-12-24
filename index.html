@@ -7673,5 +7673,31 @@ window.runCmd = function(mode) {
   });
 };
 </script>
+
+<script>
+window.sendCatalogAction = async function(mode, btn) {
+  const modalBox = btn ? btn.closest('.modal, [id*="modal"], [class*="modal"]') : null;
+  const promptEl = (modalBox && modalBox.querySelector('textarea, pre, [id*="prompt"]'))
+    || document.getElementById('promptPreview')
+    || document.getElementById('promptBox')
+    || document.querySelector('textarea, pre');
+  const promptTxt = promptEl ? (promptEl.value || promptEl.innerText || '') : document.title;
+  const orig = btn ? btn.innerHTML : '';
+  if (btn) btn.innerHTML = '⏳ Enviando...';
+  try {
+    const r = await fetch('http://127.0.0' + mode, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ page: window.location.pathname, mode: mode, prompt: promptTxt })
+    });
+    const d = await r.json();
+    if (btn) btn.innerHTML = d.ok ? '✅ Listo' : '⚠️ Error';
+  } catch (e) {
+    if (btn) btn.innerHTML = '⚠️ Error puente';
+  }
+  setTimeout(() => { if (btn) btn.innerHTML = orig; }, 2500);
+};
+</script>
+
 </body>
 </html>

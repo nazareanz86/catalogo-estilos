@@ -31,7 +31,14 @@ class BridgeHandler(http.server.SimpleHTTPRequestHandler):
             self._json({"ok": True})
         elif "terminal" in mode or "code" in mode:
             subprocess.run(["pbcopy"], input=prompt_txt, text=True)
-            subprocess.Popen(["osascript", "-e", 'tell application "Terminal" to activate'])
+            subprocess.Popen([
+                "osascript",
+                "-e", 'tell application "Terminal" to activate',
+                "-e", "delay 0.5",
+                "-e", 'tell application "System Events" to tell process "Terminal" to keystroke "v" using {command down}',
+                "-e", "delay 0.2",
+                "-e", 'tell application "System Events" to tell process "Terminal" to key code 36',
+            ])
             self._json({"ok": True})
         else:
             subprocess.run(["pbcopy"], input=prompt_txt, text=True)
