@@ -8092,5 +8092,30 @@ window.sendScannerUnified = async function(btn) {
 })();
 </script>
 
+
+<script id="forceDefaultFontOption">
+(function(){
+  const ensureDefaultOpt = () => {
+    document.querySelectorAll('#opt-kelsie-fonts').forEach(sel => {
+      if (!sel.querySelector('option[value="default"]')) {
+        const opt = document.createElement('option');
+        opt.value = 'default';
+        opt.textContent = 'Por defecto del estilo (No usar combinación)';
+        sel.insertBefore(opt, sel.firstChild);
+        if (!sel.dataset.userPicked) {
+          sel.value = 'default';
+        }
+      }
+    });
+  };
+  document.addEventListener('change', (e) => {
+    if (e.target && e.target.id === 'opt-kelsie-fonts') {
+      e.target.dataset.userPicked = '1';
+    }
+  }, true);
+  setInterval(ensureDefaultOpt, 200);
+})();
+</script>
+
 </body>
 </html>
