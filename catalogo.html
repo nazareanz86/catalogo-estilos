@@ -654,20 +654,7 @@ body {
 .btn-cc-glow:hover { box-shadow: 0 0 34px rgba(56, 189, 248, 0.95), 0 8px 24px rgba(14, 165, 233, 0.7) !important; transform: translateY(-2px) scale(1.02) !important; filter: brightness(1.1) !important; }
 </style>
 
-<style id="scannerOnlyFix">
-/* Ajuste exclusivo para la columna estrecha del Escáner sin tocar AutoCaptions ni modales */
-aside .clean-dual-actions, .sidebar .clean-dual-actions, [class*="left"] .clean-dual-actions {
-  grid-template-columns: 1fr !important;
-  gap: 8px !important;
-}
-aside .btn-py-glow, aside .btn-cc-glow,
-.sidebar .btn-py-glow, .sidebar .btn-cc-glow,
-[class*="left"] .btn-py-glow, [class*="left"] .btn-cc-glow {
-  min-height: 44px !important;
-  padding: 10px 12px !important;
-  font-size: 13.5px !important;
-}
-</style>
+
 
 </head>
 <body>
@@ -7812,5 +7799,22 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 </script>
+
+<script id="scannerExactFix">
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('div, section, aside, article').forEach(card => {
+    if (card.textContent && card.textContent.includes('Escaner de Video de Referencia')) {
+      const box = card.querySelector('.clean-dual-actions');
+      if (box && !card.parentElement?.textContent.includes('Escaner de Video de Referencia')) {
+        box.style.cssText = 'display:grid !important; grid-template-columns:1fr 1fr !important; gap:10px !important; width:100% !important; margin-top:14px !important;';
+        box.querySelectorAll('button').forEach(b => {
+          b.style.cssText += '; width:100% !important; min-height:52px !important; font-size:13.5px !important; padding:12px 10px !important;';
+        });
+      }
+    }
+  });
+});
+</script>
+
 </body>
 </html>
