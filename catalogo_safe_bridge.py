@@ -30,6 +30,14 @@ class BridgeHandler(http.server.SimpleHTTPRequestHandler):
             subprocess.Popen(["python3", RUNNER])
             self._json({"ok": True})
         elif "terminal" in mode or "code" in mode:
+            import re as _re
+            m = _re.search(r'el video "([^"]+)"', prompt_txt)
+            if m:
+                vname = m.group(1)
+                found = subprocess.check_output(["mdfind", "-name", vname], text=True).splitlines()
+                valid = [p for p in found if os.path.isfile(p) and not "/.Trash/" in p]
+                if valid:
+                    prompt_txt = prompt_txt.replace(f'"{vname}"', f'"{valid[0]}"', 1)
             subprocess.run(["pbcopy"], input=prompt_txt, text=True)
             subprocess.Popen([
                 "osascript",
