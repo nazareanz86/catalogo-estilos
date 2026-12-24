@@ -68,8 +68,8 @@ crudos = [(int(s.GetStart()), int(s.GetEnd()), s.GetName()) for s in subs if (s.
 bloques = [b for ini_s, fin_s, txt_s in crudos for b in repartir(ini_s, fin_s, agrupar(limpiar(txt_s)))]
 
 base_v = copia.GetTrackCount("video")
-while copia.GetTrackCount("video") < base_v + 2: copia.AddTrack("video")
-tg, tp = base_v + 1, base_v + 2
+while copia.GetTrackCount("video") < base_v + 4: copia.AddTrack("video")
+tg, tp = base_v + 1, base_v + 4
 
 vals_base = {"Font": "Poppins", "Style": "Bold", "Red1": 1.0, "Green1": 1.0, "Blue1": 1.0, "Alpha1": 1.0}
 mg = {"track": tg, "size": 0.22, "vals": dict(vals_base)}
@@ -93,14 +93,17 @@ TPL_TO_CLIP = {
     "template_13": "Fastest", "template_14": "Trendy",
 }
 
-def find_shared_preset(tpl_key, word_txt=""):
-    if not shared_clips: return None
-    if any(ch.isdigit() for ch in (word_txt or "")):
-        cnt = next((c for c in shared_clips if "counter - styled" in c.GetName().lower()), None)
-        if cnt: return cnt
+def find_shared_layers(tpl_key):
+    text_plus_clips = [c for c in shared_clips if c.GetName() == "Text+"]
+    try:
+        idx = int(tpl_key.split("_")[1]) - 1
+    except Exception:
+        idx = 0
+    if len(text_plus_clips) >= (idx + 1) * 3:
+        return text_plus_clips[idx * 3 : (idx + 1) * 3]
     target = TPL_TO_CLIP.get(tpl_key, "").lower()
     exact = next((c for c in shared_clips if target and target in c.GetName().lower()), None)
-    return exact or random.choice(shared_clips)
+    return [exact] if exact else []
 
 def extract_kw_vals(tpl_key):
     tpl = presets_db.get("templates", {}).get(tpl_key, {})
@@ -196,17 +199,20 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
     tpl_key = tpl_cycle.pop()
     mg_kw = {"track": tg, "size": mg["size"], "vals": extract_kw_vals(tpl_key), "keep_native_anim": bool(shared_clips)}
 
-    for m, txt, td, geom in ((mg_kw, tg_txt, tg, geom_g), (mpq, tp_txt, tp, geom_p)):
-        if not txt: continue
-        src_clip = find_shared_preset(tpl_key, tg_txt) if (m is mg_kw) else plantilla_mp
-        if not src_clip: src_clip = plantilla_mp
-        if src_clip:
-            ins = mp.AppendToTimeline([{"mediaPoolItem": src_clip, "startFrame": 0, "endFrame": fin - ini - 1, "mediaType": 1, "trackIndex": td, "recordFrame": ini}])
+    if tg_txt:
+        kw_layers = find_shared_layers(tpl_key) or ([plantilla_mp] if plantilla_mp else [])
+        for l_idx, src_clip in enumerate(kw_layers):
+            ins = mp.AppendToTimeline([{"mediaPoolItem": src_clip, "startFrame": 0, "endFrame": fin - ini - 1, "mediaType": 1, "trackIndex": tg + l_idx, "recordFrame": ini}])
+            nuevo = ins[0] if ins else None
+            if nuevo and aplicar_caja_ac(nuevo, mg_kw, tg_txt, geom_g): n += 1
+    if tp_txt:
+        if plantilla_mp:
+            ins = mp.AppendToTimeline([{"mediaPoolItem": plantilla_mp, "startFrame": 0, "endFrame": fin - ini - 1, "mediaType": 1, "trackIndex": tp, "recordFrame": ini}])
             nuevo = ins[0] if ins else None
         else:
             copia.SetCurrentTimecode(a_tc(ini))
             nuevo = copia.InsertFusionTitleIntoTimeline("Text+")
-        if nuevo and aplicar_caja_ac(nuevo, m, txt, geom): n += 1
+        if nuevo and aplicar_caja_ac(nuevo, mpq, tp_txt, geom_p): n += 1
 
     if sfx_enabled and sfx_files and tg_txt:
         if not sfx_pool:
