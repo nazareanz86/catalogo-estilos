@@ -22,13 +22,18 @@ class BridgeHandler(http.server.SimpleHTTPRequestHandler):
         length = int(self.headers.get("Content-Length", 0))
         raw = self.rfile.read(length).decode("utf-8", errors="ignore")
         data = json.loads(raw) if raw else {}
-        prompt_txt = data.get("prompt", "")
+        prompt_txt = data.get("prompt") or data.get("text") or ""
+        mode = (data.get("mode") or self.path).lower()
 
-        if self.path in ("/run_python", "/run-python"):
+        if "python" in mode or "run" in mode:
             open("/tmp/catalogo_python_job.json", "w", encoding="utf-8").write(json.dumps(data, ensure_ascii=False))
             subprocess.Popen(["python3", RUNNER])
             self._json({"ok": True})
-        elif self.path in ("/open_claude_chat", "/open-claude-chat"):
+        elif "terminal" in mode or "code" in mode:
+            subprocess.run(["pbcopy"], input=prompt_txt, text=True)
+            subprocess.Popen(["osascript", "-e", 'tell application "Terminal" to activate'])
+            self._json({"ok": True})
+        else:
             subprocess.run(["pbcopy"], input=prompt_txt, text=True)
             subprocess.Popen([
                 "osascript",
@@ -41,13 +46,6 @@ class BridgeHandler(http.server.SimpleHTTPRequestHandler):
                 "-e", 'tell application "System Events" to tell process "Claude" to key code 36',
             ])
             self._json({"ok": True})
-        elif self.path in ("/open_claude_terminal", "/open-claude-terminal"):
-            subprocess.run(["pbcopy"], input=prompt_txt, text=True)
-            subprocess.Popen(["osascript", "-e", 'tell application "Terminal" to activate'])
-            self._json({"ok": True})
-        else:
-            self.send_response(404)
-            self.end_headers()
 
     def _json(self, obj):
         body = json.dumps(obj).encode("utf-8")
