@@ -57,12 +57,14 @@ if tl_ebm:
     v3_list = sorted(tl_ebm.GetItemListInTrack("video", 3) or [], key=lambda x: x.GetStart())
     for c1 in v1_list[:14]:
         s1, e1 = int(c1.GetStart()), int(c1.GetEnd())
-        col = [(1, c1)]
-        for c2 in v2_list:
-            if int(c2.GetStart()) < e1 and int(c2.GetEnd()) > s1: col.append((2, c2))
-        for c3 in v3_list:
-            if int(c3.GetStart()) < e1 and int(c3.GetEnd()) > s1: col.append((3, c3))
-        ebm_columns.append(col)
+        raw_items = [c1] + [c2 for c2 in v2_list if int(c2.GetStart()) < e1 and int(c2.GetEnd()) > s1] + [c3 for c3 in v3_list if int(c3.GetStart()) < e1 and int(c3.GetEnd()) > s1]
+        col_comps = []
+        for it in raw_items:
+            comp_src = it.GetFusionCompByIndex(1)
+            if comp_src:
+                copied = comp_src.Copy()
+                if copied: col_comps.append(copied)
+        ebm_columns.append(col_comps)
 plantilla_mp = next((c for c in (root_bin.GetClipList() or []) if c.GetName() == "BigDeal Subtitulos"), None)
 mp.SetCurrentFolder(tl_bin)
 copia = tl_orig.DuplicateTimeline(tl_orig.GetName() + "_AutoCaptions")
@@ -146,12 +148,28 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
 
     if tg_txt and ebm_columns:
         col = ebm_columns[tpl_idx % len(ebm_columns)]
-        for layer_pos, (v_trk, src_item) in enumerate(col):
-            mp_item = src_item.GetMediaPoolItem()
-            if mp_item:
-                ins = mp.AppendToTimeline([{"mediaPoolItem": mp_item, "startFrame": 0, "endFrame": fin - ini - 1, "mediaType": 1, "trackIndex": tg + layer_pos, "recordFrame": ini}])
+        for layer_pos, comp_data in enumerate(col):
+            if plantilla_mp:
+                ins = mp.AppendToTimeline([{"mediaPoolItem": plantilla_mp, "startFrame": 0, "endFrame": fin - ini - 1, "mediaType": 1, "trackIndex": tg + layer_pos, "recordFrame": ini}])
                 nuevo = ins[0] if ins else None
-                if nuevo and update_ebm_clip(nuevo, tg_txt, geom_g, layer_pos == 0):
+            else:
+                copia.SetCurrentTimecode(a_tc(ini))
+                nuevo = copia.InsertFusionTitleIntoTimeline("Text+")
+            if nuevo:
+                comp_dst = nuevo.GetFusionCompByIndex(1)
+                if comp_dst:
+                    try:
+                        for old_t in (comp_dst.GetToolList(False) or {}).values():
+                            if old_t.GetAttrs("TOOLS_RegID") not in ("MediaOut",):
+                                old_t.Delete()
+                        comp_dst.Paste(comp_data)
+                        mout = next((t for t in (comp_dst.GetToolList(False) or {}).values() if t.GetAttrs("TOOLS_RegID") == "MediaOut"), None)
+                        last_node = next((t for t in (comp_dst.GetToolList(False, "TextPlus") or {}).values()), None)
+                        if mout and last_node:
+                            mout.ConnectInput("Input", last_node)
+                    except Exception:
+                        pass
+                if update_ebm_clip(nuevo, tg_txt, geom_g, layer_pos == 0):
                     n += 1
 
     if tp_txt:
