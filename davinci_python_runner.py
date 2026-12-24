@@ -70,6 +70,26 @@ vals_base = {"Font": "Poppins", "Style": "Bold", "Red1": 1.0, "Green1": 1.0, "Bl
 mg = {"track": tg, "size": 0.22, "vals": dict(vals_base)}
 mpq = {"track": tp, "size": 0.09, "vals": dict(vals_base)}
 is_horiz = force_horiz or (not force_vert and int(copia.GetSetting("timelineResolutionWidth") or 1080) > int(copia.GetSetting("timelineResolutionHeight") or 1920))
+shared_root = mp.GetSharedRootFolder() if callable(getattr(mp, "GetSharedRootFolder", None)) else None
+tv_bin = next((f for f in (shared_root.GetSubFolderList() or []) if "Textos Virales" in f.GetName()), shared_root) if shared_root else None
+shared_clips = (tv_bin.GetClipList() or []) if tv_bin else []
+
+TPL_TO_CLIP = {
+    "template_01": "Pop - Basic", "template_02": "Pop - Styled",
+    "template_03": "Counter - Basic", "template_04": "Counter - Styled",
+    "template_05": "Blur In - Basic", "template_06": "Blur In - Styled",
+    "template_07": "Flicker - Basic", "template_08": "Flicker - Styled",
+    "template_09": "Slide - Basic", "template_10": "Slide - Styled",
+    "template_11": "Words Bounce", "template_12": "Word by Word",
+    "template_13": "Typewriter", "template_14": "Trendy Title",
+}
+
+def find_shared_preset(tpl_key):
+    if not shared_clips: return None
+    target = TPL_TO_CLIP.get(tpl_key, "").lower()
+    exact = next((c for c in shared_clips if target and target in c.GetName().lower()), None)
+    return exact or random.choice(shared_clips)
+
 def extract_kw_vals(tpl_key):
     tpl = presets_db.get("templates", {}).get(tpl_key, {})
     specs = [t for l in tpl.get("layers", []) for t in l.get("tools", []) if t.get("reg") == "TextPlus"]
@@ -95,14 +115,16 @@ def aplicar_caja_ac(item, estilo, txt, geom):
     is_script = any(k in font_name.lower() for k in ("script", "snell", "brush", "cursive", "hand", "sign", "callig", "edward", "vibes", "pacifico", "lobster", "italic", "savoye", "zapfino"))
     clean_txt = txt.capitalize() if is_script else txt
     sz = round(geom["size"] * (0.84 if is_script else 1.0), 4)
-    for k, v in estilo["vals"].items():
-        try: tool.SetInput(k, v)
-        except Exception: pass
+    if not estilo.get("keep_native_anim"):
+        for k, v in estilo["vals"].items():
+            try: tool.SetInput(k, v)
+            except Exception: pass
     try: tool.StyledText = clean_txt
     except Exception: pass
     tool.SetInput("StyledText", clean_txt)
-    tool.SetInput("Font", font_name)
-    tool.SetInput("Style", estilo["vals"].get("Style", "Bold"))
+    if not estilo.get("keep_native_anim"):
+        tool.SetInput("Font", font_name)
+        tool.SetInput("Style", estilo["vals"].get("Style", "Bold"))
     tool.SetInput("Size", sz)
     tool.SetInput("Center", {1: geom["x"], 2: geom["y"], 3: 0.0})
     try:
@@ -160,12 +182,14 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
         tpl_cycle = pool_tpls[:]
         random.shuffle(tpl_cycle)
     tpl_key = tpl_cycle.pop()
-    mg_kw = {"track": tg, "size": mg["size"], "vals": extract_kw_vals(tpl_key)}
+    mg_kw = {"track": tg, "size": mg["size"], "vals": extract_kw_vals(tpl_key), "keep_native_anim": bool(shared_clips)}
 
     for m, txt, td, geom in ((mg_kw, tg_txt, tg, geom_g), (mpq, tp_txt, tp, geom_p)):
         if not txt: continue
-        if plantilla_mp:
-            ins = mp.AppendToTimeline([{"mediaPoolItem": plantilla_mp, "startFrame": 0, "endFrame": fin - ini - 1, "mediaType": 1, "trackIndex": td, "recordFrame": ini}])
+        src_clip = find_shared_preset(tpl_key) if (m is mg_kw) else plantilla_mp
+        if not src_clip: src_clip = plantilla_mp
+        if src_clip:
+            ins = mp.AppendToTimeline([{"mediaPoolItem": src_clip, "startFrame": 0, "endFrame": fin - ini - 1, "mediaType": 1, "trackIndex": td, "recordFrame": ini}])
             nuevo = ins[0] if ins else None
         else:
             copia.SetCurrentTimecode(a_tc(ini))
