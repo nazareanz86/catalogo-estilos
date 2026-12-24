@@ -7685,7 +7685,7 @@ window.sendCatalogAction = async function(mode, btn) {
   const orig = btn ? btn.innerHTML : '';
   if (btn) btn.innerHTML = '⏳ Enviando...';
   try {
-    const r = await fetch('http://127.0.0' + mode, {
+    const r = await fetch('http://127.0.0.1:' + '8770/' + mode, {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({ page: window.location.pathname, mode: mode, prompt: promptTxt })

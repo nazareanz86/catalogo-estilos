@@ -10,6 +10,7 @@ open(LOG, "w", encoding="utf-8").write("=== RUNNER AUTOCAPTIONS DESDE EBM_CAPTIO
 job = json.load(open("/tmp/catalogo_python_job.json", encoding="utf-8")) if os.path.exists("/tmp/catalogo_python_job.json") else {}
 page_l = (job.get("page") or "").lower()
 prompt_l = (job.get("prompt") or "").lower()
+pct_base = job.get("pct_base", 80)  # Default 80% base phrases, 20% keywords
 if "autocaptions" not in page_l and "autocaptions" not in prompt_l:
     # Ruta 1: Clonadora de estilos (index.html)
     if "clon" in prompt_l or "index" in page_l:
@@ -37,7 +38,7 @@ force_vert = ("9:16" in prompt_txt)
 force_horiz = ("16:9" in prompt_txt)
 only_kw_mode = ("solo palabras clave" in prompt_txt.lower())
 m_dens = re.search(r"Densidad Palabras Clave:\s*(\d+)%", prompt_txt, re.I)
-kw_density = max(15, min(100, int(m_dens.group(1)))) if m_dens else 50
+kw_density = max(15, min(100, int(m_dens.group(1)))) if m_dens else pct_base
 
 sys.path.insert(0, os.path.expanduser("~/.claude/skills/subtitulos-bigdeal-estate-davinci/scripts"))
 from motor_bigdeal import *
@@ -229,6 +230,25 @@ if only_kw_mode and scored_blocks:
     top_b = sorted(valid_scored, key=lambda x: (-x[0], x[1]))[:keep_n]
     allowed_idxs = {x[1] for x in top_b}
 
+# Determinar qué bloques serán "palabras clave" vs "base" según pct_base
+# pct_base = % de bloques que recibirán tratamiento base (80% por defecto)
+# El resto recibirán highlighting de palabras clave con template
+n_total = len(bloques)
+n_base = max(1, round(n_total * (pct_base / 100.0)))
+n_kw = n_total - n_base
+
+# Clasificar bloques por su score semántico
+if scored_blocks:
+    sorted_by_score = sorted(scored_blocks, key=lambda x: (-x[0], x[1]))
+    # Los de mayor score → palabras clave, los de menor → base
+    kw_block_indices = set(x[1] for x in sorted_by_score[:n_kw])
+    base_block_indices = set(x[1] for x in sorted_by_score[n_kw:])
+else:
+    # Si no hay scores, repartir aleatoriamente
+    all_indices = set(range(n_total))
+    kw_block_indices = set(random.sample(all_indices, n_kw))
+    base_block_indices = all_indices - kw_block_indices
+
 n, sfx_added, last_kw_end = 0, 0, -9999
 for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
     next_ini = bloques[idx_b + 1][0] if idx_b + 1 < len(bloques) else (fin + int(fps * 0.9))
@@ -255,7 +275,10 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
             continue
         fin = min(fin, ini + int(fps * 1.8))
         last_kw_end = fin
-    is_real_kw = bool(kw_smart) and (kw_score >= 2)
+        is_base_block = False  # En modo solo palabras clave, todos son keywords
+    else:
+        is_base_block = idx_b in base_block_indices
+    is_real_kw = bool(kw_smart) and (kw_score >= 2) and not is_base_block
     if tg_txt and not is_real_kw:
         if plantilla_mp:
             ins = mp.AppendToTimeline([{"mediaPoolItem": plantilla_mp, "startFrame": 0, "endFrame": fin - ini - 1, "mediaType": 1, "trackIndex": tg, "recordFrame": ini}])
