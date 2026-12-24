@@ -8005,7 +8005,7 @@ window.sendScannerUnified = async function(btn) {
     });
 
     const modal = getVisibleModal();
-    const ta = modal ? Array.from(modal.querySelectorAll('textarea')).find(el => el.offsetParent !== null) : null;
+    const ta = modal ? (document.activeElement && document.activeElement.tagName === 'TEXTAREA' ? document.activeElement : Array.from(modal.querySelectorAll('textarea')).find(el => el.getBoundingClientRect().height > 0)) : null;
     if (ta && !document.getElementById('opt-sub-media-wrap')) {
       const wrap = document.createElement('div');
       wrap.id = 'opt-sub-media-wrap';
@@ -8034,7 +8034,7 @@ window.sendScannerUnified = async function(btn) {
     if (!modal) return;
     const allPrevs = Array.from(modal.querySelectorAll('#prompt-preview, pre, code, [class*="prompt"]'));
     const prev = allPrevs.find(el => el.offsetParent !== null && (el.textContent || '').trim().length > 20) || modal.querySelector('#prompt-preview');
-    const ta = Array.from(modal.querySelectorAll('textarea')).find(el => el.offsetParent !== null);
+    const ta = (document.activeElement && document.activeElement.tagName === 'TEXTAREA' ? document.activeElement : Array.from(modal.querySelectorAll('textarea')).find(el => el.getBoundingClientRect().height > 0));
     const btn = modal.querySelector('.font-combo-toggle-btn');
     if (!prev) return;
 
