@@ -2402,6 +2402,12 @@ document.getElementById("m-text")?.addEventListener("input", (e) => {
     const box = pm.querySelector(".modal-box");
     if (box) { box.style.maxHeight = "90vh"; box.style.overflowY = "auto"; }
   }
+  ["kelsie-anim-wrap", "kelsie-color-wrap", "kelsie-font-wrap"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = "flex";
+  });
+  const fc = document.getElementById("kelsie-font-cards");
+  if (fc) fc.style.display = "grid";
   if (typeof updatePrompt === "function") updatePrompt();
 };
 
