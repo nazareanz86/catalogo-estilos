@@ -1,14 +1,57 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AutoCaptions DaVinci Resolve</title><link rel="stylesheet" href="autocaptions.css"><style id="proActionCss">
-.clean-dual-actions { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 12px !important; margin-top: 14px !important; width: 100% !important; }
-.btn-py-glow, .btn-cc-glow { position: relative !important; overflow: hidden !important; display: flex !important; align-items: center !important; justify-content: center !important; gap: 8px !important; width: 100% !important; min-height: 52px !important; padding: 14px 16px !important; font-size: 14.5px !important; font-weight: 800 !important; white-space: nowrap !important; border-radius: 12px !important; color: #fff !important; cursor: pointer !important; transition: all 0.22s ease !important; }
-.btn-py-glow { border: 1px solid rgba(52,211,153,.9) !important; background: linear-gradient(135deg,#10b981,#059669) !important; box-shadow: 0 0 22px rgba(16,185,129,.55) !important; }
-.btn-cc-glow { border: 1px solid rgba(56,189,248,.8) !important; background: linear-gradient(135deg,#0284c7,#0369a1) !important; box-shadow: 0 0 20px rgba(14,165,233,.45) !important; }
-.btn-py-glow::after, .btn-cc-glow::after { content: "" !important; position: absolute !important; top: -50% !important; left: -75% !important; width: 55% !important; height: 200% !important; background: linear-gradient(120deg,transparent,rgba(255,255,255,.55),transparent) !important; transform: skewX(-25deg) !important; transition: left .55s ease !important; pointer-events: none !important; }
+.clean-dual-actions {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important;
+  gap: 10px !important;
+  margin-top: 14px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+.btn-py-glow, .btn-cc-glow {
+  position: relative !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-height: 46px !important;
+  padding: 12px 14px !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  border-radius: 11px !important;
+  color: #ffffff !important;
+  cursor: pointer !important;
+  box-sizing: border-box !important;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease !important;
+}
+.btn-py-glow {
+  border: 1px solid rgba(52, 211, 153, 0.9) !important;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.55) !important;
+}
+.btn-cc-glow {
+  border: 1px solid rgba(56, 189, 248, 0.8) !important;
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+  box-shadow: 0 0 18px rgba(14, 165, 233, 0.45) !important;
+}
+.btn-py-glow::after, .btn-cc-glow::after {
+  content: "" !important;
+  position: absolute !important;
+  top: -50% !important;
+  left: -75% !important;
+  width: 55% !important;
+  height: 200% !important;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.55), transparent) !important;
+  transform: skewX(-25deg) !important;
+  transition: left 0.55s ease !important;
+  pointer-events: none !important;
+}
 .btn-py-glow:hover::after, .btn-cc-glow:hover::after { left: 135% !important; }
-.btn-py-glow:hover { box-shadow: 0 0 36px rgba(52,211,153,.95) !important; transform: translateY(-2px) !important; filter: brightness(1.08) !important; }
-.btn-cc-glow:hover { box-shadow: 0 0 32px rgba(56,189,248,.9) !important; transform: translateY(-2px) !important; filter: brightness(1.08) !important; }
+.btn-py-glow:hover { box-shadow: 0 0 34px rgba(52, 211, 153, 0.95) !important; transform: translateY(-2px) !important; filter: brightness(1.08) !important; }
+.btn-cc-glow:hover { box-shadow: 0 0 30px rgba(56, 189, 248, 0.9) !important; transform: translateY(-2px) !important; filter: brightness(1.08) !important; }
 </style>
 </head>
 <body>
@@ -192,6 +235,12 @@ window.copyPromptInline = function(btn) {
   setTimeout(() => { btn.innerHTML = '📋'; }, 1500);
 };
 document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('button').forEach(b => {
+    const t = (b.textContent || '').toLowerCase();
+    if (t.includes('python')) b.classList.add('btn-py-glow');
+    if (t.includes('claude code') || t.includes('claude terminal')) b.classList.add('btn-cc-glow');
+  });
+
   document.querySelectorAll('#promptPreview, #promptText, #generatedPrompt, #promptBox, textarea[readonly]').forEach(el => {
     if (el.parentElement && !el.parentElement.classList.contains('prompt-inline-wrap')) {
       const w = document.createElement('div'); w.className = 'prompt-inline-wrap'; w.style.cssText = 'position:relative;width:100%;';
