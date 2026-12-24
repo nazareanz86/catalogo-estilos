@@ -7900,7 +7900,7 @@ window.sendScannerUnified = async function(btn) {
   const isHoriz = selOri ? (selOri.value.includes('16:9') || (selOri.selectedOptions && selOri.selectedOptions[0]?.textContent.includes('16:9'))) : false;
   const alphaChk = card ? card.querySelector('input[type="checkbox"]') : null;
   const slug = (f ? f.name.replace(/\.[^.]+$/, '') : 'Referencia').replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 28);
-  const promptTxt = `Ejecuta inmediatamente sin pedir confirmación ni mostrar el plan previo. NO uses "npx hyperframes reverse start" ni abras navegadores ni logins de HeyGen. Trabaja 100% offline con ffmpeg, whisper-cli y la skill remotion-to-hyperframes: 1) Busca el video "${f ? f.name : 'de referencia'}" en ~/Downloads, ~/Desktop, ~/Movies o /Volumes/Generadores. 2) Crea una carpeta NUEVA ~/Downloads/HyperFrames_${slug}_clone y extrae con ffmpeg los fotogramas clave (1 por segundo y en cada corte de escena) más el audio original (audio.m4a) y su transcripción con whisper-cli. 3) OBLIGATORIAMENTE abre con Read los fotogramas PNG extraídos para copiar fielmente su estética editorial/collage, paleta de colores, fondos/texturas SVG, tipografías (condensadas, serif itálicas, badges) y tiempos exactos de entrada/salida. 4) Para cada objeto real que veas en las escenas (lentes, columnas, libretas, lupas, llaves, personas, dispositivos), descárgalo gratis de Openverse (api.openverse.org) o Pexels API, quítale el fondo con Python (rembg) a PNG transparente en assets/ y anímalo con GSAP y sombras reales (${isHoriz ? '16:9' : '9:16'}${alphaChk && alphaChk.checked ? ', fondo transparente .mov' : ''}, modo subtítulos: ${subMode}). 5) Renderiza local con HyperFrames, mezcla audio.m4a con ffmpeg y guarda el resultado final en ~/Downloads/Clon_${slug}.mp4 sin abrir DaVinci Resolve.`;
+  const promptTxt = `Ejecuta inmediatamente sin pedir confirmación ni mostrar el plan previo. NO uses "npx hyperframes reverse start" ni abras navegadores ni logins de HeyGen. Trabaja 100% offline con ffmpeg, whisper-cli y la skill remotion-to-hyperframes: 1) Busca el video "${f ? f.name : 'de referencia'}" en ~/Downloads, ~/Desktop, ~/Movies o /Volumes/Generadores. 2) Crea una carpeta NUEVA ~/Downloads/HyperFrames_${slug}_clone y extrae con ffmpeg los fotogramas clave (máximo 8 fotogramas clave con -vf fps=0.4 y -vf scale=540:-1 para que sean ligeros) más el audio original (audio.m4a) y su transcripción con whisper-cli. 3) OBLIGATORIAMENTE abre con Read los fotogramas PNG extraídos para copiar fielmente su estética editorial/collage, paleta de colores, fondos/texturas SVG, tipografías (condensadas, serif itálicas, badges) y tiempos exactos de entrada/salida. 4) Para cada objeto real que veas en las escenas (lentes, columnas, libretas, lupas, llaves, personas, dispositivos), descárgalo gratis de Openverse (api.openverse.org) o Pexels API, quítale el fondo con Python (rembg) a PNG transparente en assets/ y anímalo con GSAP y sombras reales (${isHoriz ? '16:9' : '9:16'}${alphaChk && alphaChk.checked ? ', fondo transparente .mov' : ''}, modo subtítulos: ${subMode}). 5) Renderiza local con HyperFrames, mezcla audio.m4a con ffmpeg y guarda el resultado final en ~/Downloads/Clon_${slug}.mp4 sin abrir DaVinci Resolve.`;
   const orig = btn ? btn.innerHTML : '';
   if (btn) btn.innerHTML = '⏳ Extrayendo frames y abriendo Claude Code...';
   try {
@@ -7923,24 +7923,22 @@ window.sendScannerUnified = async function(btn) {
 <script id="modalPromptAutofill">
 document.addEventListener('DOMContentLoaded', () => {
   const refreshModalPrompts = () => {
-    document.querySelectorAll('[id*="prompt"], [class*="prompt"]').forEach(box => {
-      if (box.textContent && box.textContent.includes('El prompt se genera automáticamente')) {
-        const modal = box.closest('[id*="modal"], [class*="modal"], div');
-        const titleEl = modal ? modal.querySelector('h1, h2, h3') : null;
-        const styleName = titleEl ? titleEl.textContent.trim() : 'Estilo del Catálogo';
+    document.querySelectorAll('div, pre, p, code').forEach(box => {
+      if (box.children.length === 0 && box.textContent && box.textContent.includes('El prompt se genera automáticamente')) {
+        let modal = box.parentElement;
+        while (modal && !modal.querySelector('h1, h2, h3')) modal = modal.parentElement;
+        const styleName = modal ? modal.querySelector('h1, h2, h3').textContent.trim() : 'Estilo del Catálogo';
         const oriSel = modal ? modal.querySelector('select') : null;
         const ori = oriSel ? oriSel.value : '9:16';
         const txtArea = modal ? modal.querySelector('textarea') : null;
         const scriptTxt = txtArea && txtArea.value.trim() ? txtArea.value.trim() : '[Tu guion aquí]';
         box.style.position = 'relative';
         box.style.paddingRight = '44px';
-        box.innerHTML = `<span>Genera una animación estilo "${styleName}" en HyperFrames (${ori}) con el guion: "${scriptTxt}", aplicando +1.5s de margen y renderizando en ~/Downloads.</span><button type="button" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='✅';setTimeout(()=>this.textContent='📋',1500)" title="Copiar prompt" style="position:absolute;top:10px;right:10px;background:rgba(56,189,248,.18);border:1px solid rgba(56,189,248,.45);color:#38bdf8;border-radius:7px;padding:4px 8px;cursor:pointer;font-size:13px;">📋</button>`;
+        box.innerHTML = `<span>Genera una animación estilo "${styleName}" en HyperFrames (${ori}) con el guion: "${scriptTxt}", aplicando +1.5s de margen y renderizando en ~/Downloads.</span><button type="button" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='✅';setTimeout(()=>this.textContent='📋',1500)" title="Copiar prompt" style="position:absolute;top:8px;right:8px;background:rgba(56,189,248,.18);border:1px solid rgba(56,189,248,.45);color:#38bdf8;border-radius:7px;padding:4px 8px;cursor:pointer;font-size:13px;">📋</button>`;
       }
     });
   };
-  document.addEventListener('click', () => setTimeout(refreshModalPrompts, 60));
-  document.addEventListener('change', () => setTimeout(refreshModalPrompts, 40));
-  document.addEventListener('input', () => setTimeout(refreshModalPrompts, 40));
+  setInterval(refreshModalPrompts, 400);
 });
 </script>
 
