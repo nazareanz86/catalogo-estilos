@@ -727,9 +727,8 @@ body {
     <option value="dinamicos">#01 Virales Dinámicos</option>
   </select>
 </div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;margin-top:16px;">
-  <button type="button" class="btn-py-glow" onclick="sendScannerAction('python', this)" style="width:100%;min-height:60px;font-size:15.5px;">🐍 Python</button>
-  <button type="button" class="btn-cc-glow" onclick="sendScannerAction('terminal', this)" style="width:100%;min-height:60px;font-size:15.5px;">⚡ Claude Code</button>
+<div style="display:grid;grid-template-columns:1fr;width:100%;margin-top:16px;">
+  <button type="button" class="btn-cc-glow" onclick="sendScannerUnified(this)" style="width:100%;min-height:60px;font-size:15.5px;">⚡ Escanear y Clonar con Claude Code</button>
 </div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
       
@@ -7887,6 +7886,42 @@ window.sendScannerAction = async function(mode, btn) {
     if (btn) btn.innerHTML = '⚠️ Error puente';
   }
   setTimeout(() => { if (btn) btn.innerHTML = orig; }, 2500);
+};
+</script>
+
+
+<script id="scannerUnifiedJs">
+window.sendScannerUnified = async function(btn) {
+  const fileIn = document.querySelector('input[type="file"]');
+  const f = fileIn && fileIn.files && fileIn.files[0];
+  const subMode = document.getElementById('scanner-sub-style')?.value || 'replicar';
+  const card = btn ? btn.closest('div, section, aside') : document;
+  const selOri = card ? Array.from(card.querySelectorAll('select')).find(s => s.id !== 'scanner-sub-style') : null;
+  const isHoriz = selOri ? selOri.value.includes('16:9') || selOri.textContent.includes('16:9') : true;
+  const alphaChk = card ? card.querySelector('input[type="checkbox"]') : null;
+  const slug = (f ? f.name.replace(/\.[^.]+$/, '') : 'Referencia').replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 28);
+  const promptTxt = `Usa la skill remotion-to-hyperframes y style-sampling: analiza los pantallazos extraídos del video "${f ? f.name : 'referencia'}" en ~/Downloads/HyperFrames_${slug}/pantallazos/ (extráelos con ffmpeg si falta alguno), replica cuadro a cuadro su diseño, tarjetas, movimiento y animaciones en HyperFrames (${isHoriz ? '16:9' : '9:16'}${alphaChk && alphaChk.checked ? ', fondo transparente .mov' : ''}), modo subtítulos: ${subMode}, e impórtalo a DaVinci Resolve.`;
+  const orig = btn ? btn.innerHTML : '';
+  if (btn) btn.innerHTML = '⏳ Extrayendo frames y abriendo Claude Code...';
+  try {
+    // 1. Extraer pantallazos con Python en segundo plano
+    await fetch('http://127.0.0.1:' + '8770/python', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ page: 'scanner', video_name: f ? f.name : '', sub_mode: subMode, orientation: isHoriz ? '16:9' : '9:16', alpha: alphaChk ? alphaChk.checked : false })
+    });
+    // 2. Enviar prompt completo a Claude Code
+    const r = await fetch('http://127.0.0.1:' + '8770/terminal', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ page: 'scanner', mode: 'terminal', prompt: promptTxt })
+    });
+    const d = await r.json();
+    if (btn) btn.innerHTML = d.ok ? '✅ Enviado a Claude Code' : '⚠️ Error';
+  } catch (e) {
+    if (btn) btn.innerHTML = '⚠️ Error puente';
+  }
+  setTimeout(() => { if (btn) btn.innerHTML = orig; }, 2600);
 };
 </script>
 

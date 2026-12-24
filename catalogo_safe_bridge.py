@@ -62,6 +62,6 @@ class BridgeHandler(http.server.SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-socketserver.ThreadingTCPServer.allow_reuse_address = True
-with socketserver.ThreadingTCPServer(("127.0.0.1", PORT), BridgeHandler) as httpd:
+http.server.ThreadingHTTPServer.allow_reuse_address = True
+with http.server.ThreadingHTTPServer(("127.0.0.1", PORT), BridgeHandler) as httpd:
     httpd.serve_forever()
