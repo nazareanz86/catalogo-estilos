@@ -34,9 +34,13 @@ class BridgeHandler(http.server.SimpleHTTPRequestHandler):
             subprocess.Popen([
                 "osascript",
                 "-e", 'tell application "Terminal" to activate',
-                "-e", "delay 0.5",
+                "-e", "delay 0.4",
+                "-e", 'tell application "System Events" to tell process "Terminal" to keystroke "claude"',
+                "-e", "delay 0.15",
+                "-e", 'tell application "System Events" to tell process "Terminal" to key code 36',
+                "-e", "delay 2.8",
                 "-e", 'tell application "System Events" to tell process "Terminal" to keystroke "v" using {command down}',
-                "-e", "delay 0.2",
+                "-e", "delay 0.25",
                 "-e", 'tell application "System Events" to tell process "Terminal" to key code 36',
             ])
             self._json({"ok": True})
