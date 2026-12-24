@@ -99,6 +99,42 @@ def extract_kw_vals(tk):
     out.update(chosen.get("inputs", {}))
     return out
 
+STOPWORDS_ES = {
+    "y", "e", "o", "u", "de", "del", "la", "el", "los", "las", "un", "una", "unos", "unas",
+    "que", "qué", "como", "cómo", "porque", "por", "para", "con", "sin", "sobre", "entre",
+    "pero", "sino", "aunque", "mientras", "cuando", "cuándo", "donde", "dónde", "quien",
+    "este", "esta", "estos", "estas", "ese", "esa", "esos", "esas", "aquel", "aquella",
+    "algo", "alguien", "alguno", "alguna", "algunos", "algunas", "todo", "toda", "todos", "todas",
+    "mucho", "mucha", "muchos", "muchas", "poco", "poca", "pocos", "pocas", "muy", "más", "menos",
+    "tan", "tanto", "tanta", "tantos", "tantas", "así", "aquí", "ahí", "allí", "ahora", "antes",
+    "después", "luego", "entonces", "además", "también", "tampoco", "solo", "sólo", "solamente",
+    "simplemente", "realmente", "básicamente", "literalmente", "exactamente", "obviamente",
+    "hacer", "hace", "hacen", "hizo", "tener", "tiene", "tienen", "tuvo", "poder", "puede", "pueden",
+    "estar", "está", "están", "estaba", "ser", "es", "son", "era", "eran", "fue", "fueron",
+    "hay", "había", "ver", "ves", "dar", "dale", "dando", "ir", "va", "van", "vamos", "mira",
+    "yo", "tú", "vos", "él", "ella", "nosotros", "ustedes", "ellos", "ellas", "me", "te", "se", "nos", "le", "les", "lo"
+}
+
+def analizar_bloque_clave(tg_txt, tp_txt):
+    full_phrase = " ".join(f"{tg_txt or ''} {tp_txt or ''}".split()).strip()
+    words = [w.strip(".,;:¡!¿?()\"'") for w in full_phrase.split()]
+    valid_kws = [w for w in words if len(w) >= 4 and w.lower() not in STOPWORDS_ES]
+    has_num = any(any(ch.isdigit() for ch in w) for w in words)
+    if not valid_kws and not has_num:
+        return "", full_phrase, 0
+    # Si hay 2 palabras clave seguidas o cercanas con significado, formar micro-frase clave (2 palabras)
+    best_kw = max(valid_kws, key=lambda w: (any(ch.isdigit() for ch in w), len(w))) if valid_kws else ""
+    idx_best = next((i for i, w in enumerate(words) if w.lower() == best_kw.lower()), -1)
+    if idx_best != -1 and idx_best + 1 < len(words):
+        nxt = words[idx_best + 1]
+        if len(nxt) >= 4 and nxt.lower() not in STOPWORDS_ES:
+            best_kw = f"{words[idx_best]} {nxt}"
+    # Resto de la oración queda como contexto limpio BigDeal (80% blanco)
+    ctx_words = [w for w in words if w.lower() not in [k.lower() for k in best_kw.split()]]
+    ctx_clean = " ".join(ctx_words).strip()
+    score = len(valid_kws) * 2 + (3 if has_num else 0) + (2 if " " in best_kw else 0)
+    return best_kw, ctx_clean, score
+
 TPL_COLORS = {
     "template_01": ((1.00, 1.00, 1.00), False),  # Blanco limpio Pop
     "template_02": ((1.00, 0.35, 0.25), True),   # Coral/Naranja neon ("viral")
@@ -183,15 +219,15 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
         random.shuffle(idx_cycle)
     tpl_idx = idx_cycle.pop()
 
-    clean_len = len(re.sub(r"[^a-zA-ZáéíóúÁÉÍÓÚñÑ0-9]", "", tg_txt or ""))
-    has_digit = any(ch.isdigit() for ch in (tg_txt or ""))
+    kw_smart, ctx_smart, kw_score = analizar_bloque_clave(tg_txt, tp_txt)
+    if kw_smart:
+        tg_txt, tp_txt = kw_smart, ctx_smart
     if only_kw_mode:
-        if (clean_len < 6 and not has_digit) or (ini - last_kw_end < int(fps * 2.5)):
+        if kw_score < 3 or (ini - last_kw_end < int(fps * 2.0)):
             continue
-        fin = min(fin, ini + int(fps * 1.4))
-        tp_txt = ""
+        fin = min(fin, ini + int(fps * 1.8))
         last_kw_end = fin
-    is_real_kw = bool(tg_txt) and (clean_len >= 5 or has_digit)
+    is_real_kw = bool(kw_smart) and (kw_score >= 2)
     if tg_txt and not is_real_kw:
         if plantilla_mp:
             ins = mp.AppendToTimeline([{"mediaPoolItem": plantilla_mp, "startFrame": 0, "endFrame": fin - ini - 1, "mediaType": 1, "trackIndex": tg, "recordFrame": ini}])
