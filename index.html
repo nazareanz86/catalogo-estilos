@@ -7927,7 +7927,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (box.children.length === 0 && box.textContent && box.textContent.includes('El prompt se genera automáticamente')) {
         let modal = box.parentElement;
         while (modal && !modal.querySelector('h1, h2, h3')) modal = modal.parentElement;
-        const styleName = modal ? modal.querySelector('h1, h2, h3').textContent.trim() : 'Estilo del Catálogo';
+        const hs = modal ? modal.querySelectorAll('h1, h2, h3') : []; const styleName = hs.length ? hs[hs.length - 1].textContent.trim() : 'Estilo del Catálogo';
         const oriSel = modal ? modal.querySelector('select') : null;
         const ori = oriSel ? oriSel.value : '9:16';
         const txtArea = modal ? modal.querySelector('textarea') : null;
