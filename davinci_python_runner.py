@@ -182,7 +182,16 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
         random.shuffle(idx_cycle)
     tpl_idx = idx_cycle.pop()
 
-    if tg_txt:
+    is_real_kw = bool(tg_txt) and (len(re.sub(r"[^a-zA-ZáéíóúÁÉÍÓÚñÑ0-9]", "", tg_txt)) >= 5)
+    if tg_txt and not is_real_kw:
+        if plantilla_mp:
+            ins = mp.AppendToTimeline([{"mediaPoolItem": plantilla_mp, "startFrame": 0, "endFrame": fin - ini - 1, "mediaType": 1, "trackIndex": tg, "recordFrame": ini}])
+            nuevo = ins[0] if ins else None
+        else:
+            copia.SetCurrentTimecode(a_tc(ini))
+            nuevo = copia.InsertFusionTitleIntoTimeline("Text+")
+        if nuevo and aplicar_base_ctx(nuevo, tg_txt, geom_g): n += 1
+    if is_real_kw:
         tpl_k = f"template_{(tpl_idx % 14) + 1:02d}"
         if plantilla_mp:
             ins = mp.AppendToTimeline([{"mediaPoolItem": plantilla_mp, "startFrame": 0, "endFrame": fin - ini - 1, "mediaType": 1, "trackIndex": tg, "recordFrame": ini}])
@@ -251,7 +260,7 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
             nuevo = copia.InsertFusionTitleIntoTimeline("Text+")
         if nuevo and aplicar_base_ctx(nuevo, tp_txt, geom_p): n += 1
 
-    if sfx_enabled and sfx_files and tg_txt:
+    if sfx_enabled and sfx_files and is_real_kw:
         if not sfx_pool:
             sfx_pool = sfx_files[:]; random.shuffle(sfx_pool)
         mp.SetCurrentFolder(sfx_bin)
