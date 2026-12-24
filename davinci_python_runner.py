@@ -98,6 +98,23 @@ def extract_kw_vals(tk):
     out.update(chosen.get("inputs", {}))
     return out
 
+TPL_COLORS = {
+    "template_01": ((1.00, 1.00, 1.00), False),  # Blanco limpio Pop
+    "template_02": ((1.00, 0.35, 0.25), True),   # Coral/Naranja neon ("viral")
+    "template_03": ((0.22, 1.00, 0.45), True),   # Verde neon ("More Motion")
+    "template_04": ((1.00, 0.88, 0.05), True),   # Amarillo dorado brillante ("purpose.")
+    "template_05": ((0.95, 0.20, 0.35), True),   # Rojo carmesi ("MATTER.")
+    "template_06": ((0.20, 0.85, 1.00), True),   # Cian electrico ("Your Edits.")
+    "template_07": ((1.00, 0.65, 0.10), False),  # Ambar calido
+    "template_08": ((0.85, 0.35, 1.00), True),   # Purpura/Magenta glow
+    "template_09": ((0.25, 0.95, 0.80), False),  # Turquesa menta
+    "template_10": ((1.00, 0.85, 0.20), True),   # Oro calido glow
+    "template_11": ((0.40, 0.70, 1.00), False),  # Azul cielo
+    "template_12": ((1.00, 0.28, 0.65), True),   # Rosa intenso glow
+    "template_13": ((0.75, 1.00, 0.25), False),  # Lima fresco
+    "template_14": ((1.00, 0.50, 0.15), True),   # Naranja fuego glow
+}
+
 vals_base = {"Font": "Poppins", "Style": "Bold", "Red1": 1.0, "Green1": 1.0, "Blue1": 1.0, "Alpha1": 1.0}
 is_horiz = force_horiz or (not force_vert and int(copia.GetSetting("timelineResolutionWidth") or 1080) > int(copia.GetSetting("timelineResolutionHeight") or 1920))
 
@@ -192,6 +209,21 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
                 tool.SetInput("Style", kw_vals.get("Style", "Bold"))
                 tool.SetInput("Size", sz_kw)
                 tool.SetInput("Center", {1: geom_g["x"], 2: geom_g["y"], 3: 0.0})
+                rgb_col, has_glow = TPL_COLORS.get(tpl_k, ((1.0, 0.88, 0.05), True))
+                tool.SetInput("Red1", rgb_col[0])
+                tool.SetInput("Green1", rgb_col[1])
+                tool.SetInput("Blue1", rgb_col[2])
+                if has_glow:
+                    try:
+                        mout = next((t for t in (comp_dst.GetToolList(False) or {}).values() if t.GetAttrs("TOOLS_RegID") == "MediaOut"), None)
+                        if mout:
+                            sg = comp_dst.AddTool("SoftGlow")
+                            sg.SetInput("Gain", 0.45)
+                            sg.SetInput("XGlowSize", 14.0)
+                            sg.ConnectInput("Input", tool)
+                            mout.ConnectInput("Input", sg)
+                    except Exception:
+                        pass
                 if tpl_k == "template_04" or (len(pool_idxs) > 1 and idx_b % 4 == 0):
                     try:
                         comp_dst.CurrentTime = 0
