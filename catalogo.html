@@ -7967,9 +7967,39 @@ window.sendScannerUnified = async function(btn) {
 
 
 
+
 <script id="cleanModalZeroLoop">
 (function(){
-  const getVisibleModal = () => document.querySelector('#prompt-modal') || document.querySelector('.modal.open');
+  const getVisible = (selector) => {
+    const els = Array.from(document.querySelectorAll(selector));
+    return els.find(el => el.getBoundingClientRect().height > 0) || els[els.length - 1] || null;
+  };
+
+  const refreshPreview = () => {
+    if (typeof window.updatePrompt === 'function') window.updatePrompt();
+    const prev = getVisible('#prompt-preview');
+    const ta = (document.activeElement && document.activeElement.tagName === 'TEXTAREA')
+      ? document.activeElement
+      : getVisible('#prompt-modal textarea, textarea');
+    const btn = getVisible('.font-combo-toggle-btn');
+    if (!prev) return;
+
+    let t = (prev.textContent || '')
+      .replace(/\s*Tipografía:\s*Por defecto del estilo \(sin combinación de fuentes\)\./g, '')
+      .replace(/\s*Guion:\s*"[\s\S]*?"\./g, '')
+      .replace(/\s*Archivo base de audio\/video:[\s\S]*?archivo\)\./g, '')
+      .trim();
+
+    if (btn && btn.dataset.enabled !== '1') {
+      t = t.replace(/,\s*Fuentes:\s*[^.,]+/gi, '');
+      t += ' Tipografía: Por defecto del estilo (sin combinación de fuentes).';
+    }
+    const g = ta ? ta.value.trim() : '';
+    if (g) t += ` Guion: "${g}".`;
+    const mf = document.getElementById('opt-sub-media')?.files?.[0];
+    if (mf) t += ` Archivo base de audio/video: "${mf.name}" (transcribe con whisper-cli y monta los subtítulos sincronizados encima del archivo).`;
+    prev.textContent = t;
+  };
 
   const setup = () => {
     document.querySelectorAll('#opt-kelsie-fonts').forEach(sel => {
@@ -8004,16 +8034,16 @@ window.sendScannerUnified = async function(btn) {
       }
     });
 
-    const modal = getVisibleModal();
-    const ta = modal ? (document.activeElement && document.activeElement.tagName === 'TEXTAREA' ? document.activeElement : Array.from(modal.querySelectorAll('textarea')).find(el => el.getBoundingClientRect().height > 0)) : null;
-    if (ta && !document.getElementById('opt-sub-media-wrap')) {
+    const tas = Array.from(document.querySelectorAll('#prompt-modal textarea'));
+    const targetTa = tas[tas.length - 1];
+    if (targetTa && !document.getElementById('opt-sub-media-wrap')) {
       const wrap = document.createElement('div');
       wrap.id = 'opt-sub-media-wrap';
       wrap.style.cssText = 'margin:10px 0 12px 0;padding:10px 12px;border-radius:10px;background:rgba(15,23,42,.85);border:1px solid rgba(56,189,248,.35);display:flex;flex-wrap:wrap;align-items:center;gap:10px;';
       wrap.innerHTML = '<span style="font-size:12px;font-weight:700;color:#38bdf8;">🎵 AUDIO / VIDEO PARA MONTAR SUBTÍTULOS (Opcional):</span>' +
         '<input type="file" id="opt-sub-media" accept="audio/*,video/*" style="font-size:12px;color:#e2e8f0;max-width:260px;">' +
         '<button type="button" id="opt-sub-media-clear" style="display:none;background:rgba(239,68,68,.2);border:1px solid rgba(239,68,68,.5);color:#fca5a5;border-radius:6px;padding:3px 8px;font-size:11px;cursor:pointer;">✕ Quitar</button>';
-      ta.parentElement.insertBefore(wrap, ta);
+      targetTa.parentElement.insertBefore(wrap, targetTa);
 
       const fileInp = document.getElementById('opt-sub-media');
       const clearBtn = document.getElementById('opt-sub-media-clear');
@@ -8029,41 +8059,17 @@ window.sendScannerUnified = async function(btn) {
     }
   };
 
-  const refreshPreview = () => {
-    const modal = getVisibleModal();
-    if (!modal) return;
-    const allPrevs = Array.from(modal.querySelectorAll('#prompt-preview, pre, code, [class*="prompt"]'));
-    const prev = allPrevs.find(el => el.offsetParent !== null && (el.textContent || '').trim().length > 20) || modal.querySelector('#prompt-preview');
-    const ta = (document.activeElement && document.activeElement.tagName === 'TEXTAREA' ? document.activeElement : Array.from(modal.querySelectorAll('textarea')).find(el => el.getBoundingClientRect().height > 0));
-    const btn = modal.querySelector('.font-combo-toggle-btn');
-    if (!prev) return;
-
-    let t = (prev.textContent || '')
-      .replace(/\s*Tipografía:\s*Por defecto del estilo \(sin combinación de fuentes\)\./g, '')
-      .replace(/\s*Guion:\s*"[\s\S]*?"\./g, '')
-      .replace(/\s*Archivo base de audio\/video:[\s\S]*?archivo\)\./g, '')
-      .trim();
-
-    if (btn && btn.dataset.enabled !== '1') {
-      t = t.replace(/,\s*Fuentes:\s*[^.,]+/gi, '');
-      t += ' Tipografía: Por defecto del estilo (sin combinación de fuentes).';
-    }
-    const g = ta ? ta.value.trim() : '';
-    if (g) t += ` Guion: "${g}".`;
-    const mf = document.getElementById('opt-sub-media')?.files?.[0];
-    if (mf) t += ` Archivo base de audio/video: "${mf.name}" (transcribe con whisper-cli y monta los subtítulos sincronizados encima del archivo).`;
-    prev.textContent = t;
-  };
-
-  document.addEventListener('DOMContentLoaded', setup);
+  setup();
   document.addEventListener('input', (e) => {
-    if (e.target && e.target.tagName === 'TEXTAREA') setTimeout(refreshPreview, 15);
+    if (e.target && e.target.tagName === 'TEXTAREA') setTimeout(refreshPreview, 10);
   }, true);
   document.addEventListener('change', (e) => {
-    if (e.target && e.target.closest('#prompt-modal')) setTimeout(refreshPreview, 15);
+    if (e.target && e.target.closest('#prompt-modal')) setTimeout(refreshPreview, 10);
   }, true);
   document.addEventListener('click', (e) => {
-    if (e.target && e.target.closest('.style-card, [onclick*="abrirModal"]')) setTimeout(refreshPreview, 60);
+    if (e.target && e.target.closest('.style-card, [onclick*="abrirModal"]')) {
+      setTimeout(() => { setup(); refreshPreview(); }, 60);
+    }
   }, true);
 })();
 </script>
