@@ -77,7 +77,8 @@ def extract_kw_vals(tpl_key):
     inp = dict(chosen.get("inputs", {}))
     out = dict(vals_base)
     for k, v in inp.items():
-        if k in ("StyledText", "Size", "Center", "Alpha2", "ElementShape2"): continue
+        if k in ("StyledText", "Size", "Center", "Alpha2", "ElementShape2", "ElementShape3", "Offset2", "Offset3"): continue
+        if k in ("Enabled3", "Enabled4"): v = 0
         if k == "Enabled2" and float(inp.get("Alpha2", 1.0)) == 0.0: v = 0
         if k == "Alpha1": v = 1.0
         out[k] = v
