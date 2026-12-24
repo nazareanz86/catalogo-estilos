@@ -7968,6 +7968,7 @@ window.sendScannerUnified = async function(btn) {
 
 
 
+
 <script id="cleanModalZeroLoop">
 (function(){
   const getVisible = (selector) => {
@@ -7995,9 +7996,9 @@ window.sendScannerUnified = async function(btn) {
       t += ' Tipografía: Por defecto del estilo (sin combinación de fuentes).';
     }
     const g = ta ? ta.value.trim() : '';
-    if (g) t += ` Guion: "${g}".`;
+    if (g) t += ' Guion: "' + g + '".';
     const mf = document.getElementById('opt-sub-media')?.files?.[0];
-    if (mf) t += ` Archivo base de audio/video: "${mf.name}" (transcribe con whisper-cli y monta los subtítulos sincronizados encima del archivo).`;
+    if (mf) t += ' Archivo base de audio/video: "' + mf.name + '" (transcribe con whisper-cli y monta los subtítulos sincronizados encima del archivo).';
     prev.textContent = t;
   };
 
