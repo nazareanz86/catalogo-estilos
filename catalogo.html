@@ -7920,27 +7920,7 @@ window.sendScannerUnified = async function(btn) {
 </script>
 
 
-<script id="modalPromptAutofill">
-document.addEventListener('DOMContentLoaded', () => {
-  const refreshModalPrompts = () => {
-    document.querySelectorAll('div, pre, p, code').forEach(box => {
-      if (box.children.length === 0 && box.textContent && box.textContent.includes('El prompt se genera automáticamente')) {
-        let modal = box.parentElement;
-        while (modal && !modal.querySelector('h1, h2, h3')) modal = modal.parentElement;
-        const hs = modal ? modal.querySelectorAll('h1, h2, h3') : []; const styleName = hs.length ? hs[hs.length - 1].textContent.trim() : 'Estilo del Catálogo';
-        const oriSel = modal ? modal.querySelector('select') : null;
-        const ori = oriSel ? oriSel.value : '9:16';
-        const txtArea = modal ? modal.querySelector('textarea') : null;
-        const scriptTxt = txtArea && txtArea.value.trim() ? txtArea.value.trim() : '[Tu guion aquí]';
-        box.style.position = 'relative';
-        box.style.paddingRight = '44px';
-        box.innerHTML = `<span>Genera una animación estilo "${styleName}" en HyperFrames (${ori}) con el guion: "${scriptTxt}", aplicando +1.5s de margen y renderizando en ~/Downloads.</span><button type="button" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='✅';setTimeout(()=>this.textContent='📋',1500)" title="Copiar prompt" style="position:absolute;top:8px;right:8px;background:rgba(56,189,248,.18);border:1px solid rgba(56,189,248,.45);color:#38bdf8;border-radius:7px;padding:4px 8px;cursor:pointer;font-size:13px;">📋</button>`;
-      }
-    });
-  };
-  setInterval(refreshModalPrompts, 400);
-});
-</script>
+
 
 </body>
 </html>
