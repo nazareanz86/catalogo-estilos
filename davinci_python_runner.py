@@ -85,16 +85,19 @@ shared_clips = (tv_bin.GetClipList() or []) if tv_bin else []
 
 TPL_TO_CLIP = {
     "template_01": "Pop - Basic", "template_02": "Pop - Styled",
-    "template_03": "Counter - Basic", "template_04": "Counter - Styled",
+    "template_03": "Flicker - Basic", "template_04": "Flicker - Styled",
     "template_05": "Blur In - Basic", "template_06": "Blur In - Styled",
-    "template_07": "Flicker - Basic", "template_08": "Flicker - Styled",
-    "template_09": "Slide - Basic", "template_10": "Slide - Styled",
-    "template_11": "Words Bounce", "template_12": "Word by Word",
-    "template_13": "Typewriter", "template_14": "Trendy Title",
+    "template_07": "Slide - Basic", "template_08": "Slide - Styled",
+    "template_09": "Words Bounce", "template_10": "Word by Word",
+    "template_11": "Typewriter", "template_12": "Dynamic",
+    "template_13": "Fastest", "template_14": "Trendy",
 }
 
-def find_shared_preset(tpl_key):
+def find_shared_preset(tpl_key, word_txt=""):
     if not shared_clips: return None
+    if any(ch.isdigit() for ch in (word_txt or "")):
+        cnt = next((c for c in shared_clips if "counter - styled" in c.GetName().lower()), None)
+        if cnt: return cnt
     target = TPL_TO_CLIP.get(tpl_key, "").lower()
     exact = next((c for c in shared_clips if target and target in c.GetName().lower()), None)
     return exact or random.choice(shared_clips)
@@ -195,7 +198,7 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
 
     for m, txt, td, geom in ((mg_kw, tg_txt, tg, geom_g), (mpq, tp_txt, tp, geom_p)):
         if not txt: continue
-        src_clip = find_shared_preset(tpl_key) if (m is mg_kw) else plantilla_mp
+        src_clip = find_shared_preset(tpl_key, tg_txt) if (m is mg_kw) else plantilla_mp
         if not src_clip: src_clip = plantilla_mp
         if src_clip:
             ins = mp.AppendToTimeline([{"mediaPoolItem": src_clip, "startFrame": 0, "endFrame": fin - ini - 1, "mediaType": 1, "trackIndex": td, "recordFrame": ini}])
