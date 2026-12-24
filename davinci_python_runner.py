@@ -89,6 +89,15 @@ base_v = copia.GetTrackCount("video")
 while copia.GetTrackCount("video") < base_v + 2: copia.AddTrack("video")
 tg, tp = base_v + 1, base_v + 2
 
+presets_db = json.load(open(os.path.join(base_dir, "presets_fusion/presets_db.json"), encoding="utf-8")) if os.path.exists(os.path.join(base_dir, "presets_fusion/presets_db.json")) else {"templates": {}}
+def extract_kw_vals(tk):
+    tpl = presets_db.get("templates", {}).get(tk, {})
+    specs = [t for l in tpl.get("layers", []) for t in l.get("tools", []) if t.get("reg") == "TextPlus"]
+    chosen = next((s for s in specs if s.get("inputs", {}).get("Red1", 1.0) < 0.98), specs[0] if specs else {})
+    out = dict(vals_base)
+    out.update(chosen.get("inputs", {}))
+    return out
+
 vals_base = {"Font": "Poppins", "Style": "Bold", "Red1": 1.0, "Green1": 1.0, "Blue1": 1.0, "Alpha1": 1.0}
 is_horiz = force_horiz or (not force_vert and int(copia.GetSetting("timelineResolutionWidth") or 1080) > int(copia.GetSetting("timelineResolutionHeight") or 1920))
 
@@ -156,41 +165,49 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
         random.shuffle(idx_cycle)
     tpl_idx = idx_cycle.pop()
 
-    if tg_txt and ebm_live:
+    if tg_txt:
         tpl_k = f"template_{(tpl_idx % 14) + 1:02d}"
-        lua_clip = ebm_live.get(tpl_k) or next(iter(ebm_live.values()))
-        for layer_pos, comp_data in enumerate([lua_clip]):
-            if plantilla_mp:
-                ins = mp.AppendToTimeline([{"mediaPoolItem": plantilla_mp, "startFrame": 0, "endFrame": fin - ini - 1, "mediaType": 1, "trackIndex": tg + layer_pos, "recordFrame": ini}])
-                nuevo = ins[0] if ins else None
-            else:
-                copia.SetCurrentTimecode(a_tc(ini))
-                nuevo = copia.InsertFusionTitleIntoTimeline("Text+")
-            if nuevo:
-                comp_dst = nuevo.GetFusionCompByIndex(1)
-                if comp_dst:
+        if plantilla_mp:
+            ins = mp.AppendToTimeline([{"mediaPoolItem": plantilla_mp, "startFrame": 0, "endFrame": fin - ini - 1, "mediaType": 1, "trackIndex": tg, "recordFrame": ini}])
+            nuevo = ins[0] if ins else None
+        else:
+            copia.SetCurrentTimecode(a_tc(ini))
+            nuevo = copia.InsertFusionTitleIntoTimeline("Text+")
+        if nuevo:
+            comp_dst = nuevo.GetFusionCompByIndex(1)
+            tools_tp = list((comp_dst.GetToolList(False, "TextPlus") or {}).values()) if comp_dst else []
+            if tools_tp:
+                tool = tools_tp[0]
+                kw_vals = extract_kw_vals(tpl_k)
+                font_n = str(kw_vals.get("Font", "Poppins"))
+                is_scr = any(k in font_n.lower() for k in ("script", "snell", "brush", "cursive", "hand", "sign", "callig", "edward", "vibes", "pacifico", "lobster", "italic", "savoye", "zapfino"))
+                final_kw = tg_txt.capitalize() if is_scr else tg_txt
+                sz_kw = round(geom_g["size"] * (0.84 if is_scr else 1.0), 4)
+                for k, v in kw_vals.items():
+                    if k in ("StyledText", "Size", "Center", "Alpha2", "ElementShape2", "ElementShape3", "Offset2", "Offset3"): continue
+                    if k in ("Enabled3", "Enabled4"): v = 0
+                    try: tool.SetInput(k, v)
+                    except Exception: pass
+                tool.SetInput("Font", font_n)
+                tool.SetInput("Style", kw_vals.get("Style", "Bold"))
+                tool.SetInput("Size", sz_kw)
+                tool.SetInput("Center", {1: geom_g["x"], 2: geom_g["y"], 3: 0.0})
+                if tpl_k == "template_04" or (len(pool_idxs) > 1 and idx_b % 4 == 0):
                     try:
-                        mout_orig = next((t for t in (comp_dst.GetToolList(False) or {}).values() if t.GetAttrs("TOOLS_RegID") == "MediaOut"), None)
-                        for old_t in list((comp_dst.GetToolList(False) or {}).values()):
-                            if old_t != mout_orig:
-                                old_t.Delete()
-                        subprocess.run(["pbcopy"], input=comp_data, text=True); comp_dst.Paste()
-                        mouts = [t for t in (comp_dst.GetToolList(False) or {}).values() if t.GetAttrs("TOOLS_RegID") == "MediaOut"]
-                        pasted_mout = next((m for m in mouts if m != mout_orig), None)
-                        src_out = None
-                        if pasted_mout and pasted_mout.FindMainInput(1):
-                            conn = pasted_mout.FindMainInput(1).GetConnectedOutput()
-                            if conn: src_out = conn.GetTool()
-                        if not src_out:
-                            src_out = next((t for t in (comp_dst.GetToolList(False, "TextPlus") or {}).values()), None)
-                        if pasted_mout:
-                            pasted_mout.Delete()
-                        if mout_orig and src_out:
-                            mout_orig.ConnectInput("Input", src_out)
+                        comp_dst.CurrentTime = 0
+                        tool.AddModifier("StyledText", "TextScramble")
+                        scram = tool.StyledText.GetConnectedOutput().GetTool()
+                        scram.SetInput("InputText", final_kw)
+                        scram.AddModifier("Randomness", "BezierSpline")
+                        scram.Randomness[0] = 1.0
+                        scram.Randomness[10] = 0.0
                     except Exception:
-                        pass
-                if update_ebm_clip(nuevo, tg_txt, geom_g, layer_pos == 0):
-                    n += 1
+                        tool.SetInput("StyledText", final_kw)
+                else:
+                    try: tool.StyledText = final_kw
+                    except Exception: pass
+                    tool.SetInput("StyledText", final_kw)
+                n += 1
 
     if tp_txt:
         if plantilla_mp:
