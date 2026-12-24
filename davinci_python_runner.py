@@ -84,8 +84,8 @@ crudos = [(int(s.GetStart()), int(s.GetEnd()), s.GetName()) for s in subs if (s.
 bloques = [b for ini_s, fin_s, txt_s in crudos for b in repartir(ini_s, fin_s, agrupar(limpiar(txt_s)))]
 
 base_v = copia.GetTrackCount("video")
-while copia.GetTrackCount("video") < base_v + 4: copia.AddTrack("video")
-tg, tp = base_v + 1, base_v + 4
+while copia.GetTrackCount("video") < base_v + 2: copia.AddTrack("video")
+tg, tp = base_v + 1, base_v + 2
 
 vals_base = {"Font": "Poppins", "Style": "Bold", "Red1": 1.0, "Green1": 1.0, "Blue1": 1.0, "Alpha1": 1.0}
 is_horiz = force_horiz or (not force_vert and int(copia.GetSetting("timelineResolutionWidth") or 1080) > int(copia.GetSetting("timelineResolutionHeight") or 1920))
@@ -95,13 +95,21 @@ def update_ebm_clip(item, new_txt, geom, is_primary_layer):
     if not comp: return False
     tools = list((comp.GetToolList(False, "TextPlus") or {}).values())
     if not tools: return False
-    txt_val = new_txt if is_primary_layer else ""
     for t_i, tool in enumerate(tools):
-        val = txt_val if t_i == 0 else ""
+        val = new_txt if t_i == 0 else ""
         try: tool.StyledText = val
         except Exception: pass
         try: tool.SetInput("StyledText", val)
         except Exception: pass
+        if t_i == 0:
+            try:
+                cur_sz = float(tool.GetInput("Size") or 0.12)
+                if cur_sz > 0.14 or cur_sz < 0.04:
+                    tool.SetInput("Size", geom["size"])
+                tool.SetInput("Center", {1: geom["x"], 2: geom["y"], 3: 0.0})
+                tool.SetInput("Opacity1", 1.0)
+            except Exception:
+                pass
     return True
 
 def aplicar_base_ctx(item, txt, geom):
@@ -148,7 +156,8 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
 
     if tg_txt and ebm_columns:
         col = ebm_columns[tpl_idx % len(ebm_columns)]
-        for layer_pos, comp_data in enumerate(col):
+        chosen_layers = [col[1]] if len(col) > 1 else [col[0]]
+        for layer_pos, comp_data in enumerate(chosen_layers):
             if plantilla_mp:
                 ins = mp.AppendToTimeline([{"mediaPoolItem": plantilla_mp, "startFrame": 0, "endFrame": fin - ini - 1, "mediaType": 1, "trackIndex": tg + layer_pos, "recordFrame": ini}])
                 nuevo = ins[0] if ins else None
