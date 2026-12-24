@@ -9,7 +9,7 @@ open(LOG, "w", encoding="utf-8").write("=== RUNNER AUTOCAPTIONS DESDE EBM_CAPTIO
 
 job = json.load(open("/tmp/catalogo_python_job.json", encoding="utf-8")) if os.path.exists("/tmp/catalogo_python_job.json") else {}
 if (job.get("page") or "").lower() == "scanner":
-    subprocess.run(["python3", os.path.join(os.path.expanduser("~/Documents/catalogo-estilos"), "scanner_hyperframes.py")], check=False)
+    subprocess.run(["python3", os.path.expanduser("~/Documents/catalogo-estilos/scanner_hyperframes.py")], check=False)
     sys.exit(0)
 page_l = (job.get("page") or "").lower()
 prompt_l = (job.get("prompt") or "").lower()
