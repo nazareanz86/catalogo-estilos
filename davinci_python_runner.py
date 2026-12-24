@@ -50,6 +50,8 @@ if not tl_ebm and os.path.exists(drt_path):
     mp.SetCurrentFolder(tl_bin)
     tl_ebm = mp.ImportTimelineFromFile(drt_path)
 
+ebm_live_path = os.path.join(base_dir, "presets_fusion", "ebm_live_comps.json")
+ebm_live = json.load(open(ebm_live_path, encoding="utf-8")) if os.path.exists(ebm_live_path) else {}
 ebm_columns = []
 if tl_ebm:
     v1_list = sorted(tl_ebm.GetItemListInTrack("video", 1) or [], key=lambda x: x.GetStart())
@@ -154,10 +156,10 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
         random.shuffle(idx_cycle)
     tpl_idx = idx_cycle.pop()
 
-    if tg_txt and ebm_columns:
-        col = ebm_columns[tpl_idx % len(ebm_columns)]
-        chosen_layers = [col[1]] if len(col) > 1 else [col[0]]
-        for layer_pos, comp_data in enumerate(chosen_layers):
+    if tg_txt and ebm_live:
+        tpl_k = f"template_{(tpl_idx % 14) + 1:02d}"
+        lua_clip = ebm_live.get(tpl_k) or next(iter(ebm_live.values()))
+        for layer_pos, comp_data in enumerate([lua_clip]):
             if plantilla_mp:
                 ins = mp.AppendToTimeline([{"mediaPoolItem": plantilla_mp, "startFrame": 0, "endFrame": fin - ini - 1, "mediaType": 1, "trackIndex": tg + layer_pos, "recordFrame": ini}])
                 nuevo = ins[0] if ins else None
@@ -172,7 +174,7 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
                         for old_t in list((comp_dst.GetToolList(False) or {}).values()):
                             if old_t != mout_orig:
                                 old_t.Delete()
-                        comp_dst.Paste(comp_data)
+                        subprocess.run(["pbcopy"], input=comp_data, text=True); comp_dst.Paste()
                         mouts = [t for t in (comp_dst.GetToolList(False) or {}).values() if t.GetAttrs("TOOLS_RegID") == "MediaOut"]
                         pasted_mout = next((m for m in mouts if m != mout_orig), None)
                         src_out = None
