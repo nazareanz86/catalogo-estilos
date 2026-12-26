@@ -318,7 +318,7 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
             nuevo = copia.InsertFusionTitleIntoTimeline("Text+")
         if nuevo and aplicar_base_ctx(nuevo, tg_txt, geom_g): n += 1
     if is_real_kw and tpl_k == "template_01":
-        copia.SetCurrentTimecode(s_tc(ini))
+        copia.SetCurrentTimecode(f"{int(ini//3600):02d}:{int((ini%3600)//60):02d}:{int(ini%60):02d}:{int(round((ini%1)*fps)):02d}")
         nuevo_bf = copia.InsertFusionTitleIntoTimeline("Box Flash by thiseniola")
         if nuevo_bf:
             c_bf = nuevo_bf.GetFusionCompByIndex(1)
