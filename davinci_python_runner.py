@@ -171,7 +171,7 @@ def analizar_bloque_clave(tg_txt, tp_txt):
     return best_kw, ctx_clean, score
 
 TPL_COLORS = {
-    "template_01": ((1.00, 1.00, 1.00), False),  # Blanco limpio Pop
+    "template_01": ((1.0, 1.0, 1.0), False),  # Blanco limpio Pop
     "template_02": ((1.00, 0.35, 0.25), True),   # Coral/Naranja neon ("viral")
     "template_03": ((0.22, 1.00, 0.45), True),   # Verde neon ("More Motion")
     "template_04": ((1.00, 0.88, 0.05), True),   # Amarillo dorado brillante ("purpose.")
@@ -227,6 +227,8 @@ def aplicar_base_ctx(item, txt, geom):
     tool.SetInput("Green1", 1.0)
     tool.SetInput("Blue1", 1.0)
     tool.SetInput("Alpha1", 1.0)
+    try: tool.SetInput("Name1", "Text Fill")
+    except Exception: pass
     tool.SetInput("Red", 1.0)
     tool.SetInput("Green", 1.0)
     tool.SetInput("Blue", 1.0)
@@ -344,7 +346,11 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
                 sz_kw = round(geom_g["size"] * (0.84 if is_scr else 1.0), 4)
                 for k, v in kw_vals.items():
                     if k in ("StyledText", "Size", "Center", "Alpha2", "ElementShape2", "ElementShape3", "Offset2", "Offset3"): continue
-                    if k in ("Enabled3", "Enabled4"): v = 0
+                    if tpl_k != "template_04":
+                        if k in ("Enabled2", "Enabled3", "Enabled4", "Enabled5"): v = 0
+                        if k == "Name1" and "Solid" in str(v): v = "Text Fill"
+                    else:
+                        if k in ("Enabled3", "Enabled4"): v = 0
                     try: tool.SetInput(k, v)
                     except Exception: pass
                 tool.SetInput("Font", font_n)
