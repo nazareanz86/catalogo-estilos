@@ -247,7 +247,6 @@ def aplicar_base_ctx(item, txt, geom):
     comp = item.GetFusionCompByIndex(1)
     tool = get_real_textplus(comp)
     if not tool: return False
-    except Exception: pass
     tool.SetInput("Font", "Poppins")
     tool.SetInput("Style", "Bold")
     tool.SetInput("Red1", 1.0)
