@@ -429,25 +429,25 @@ for a2 in (copia.GetItemListInTrack("audio", 2) or []):
     try: a2.SetProperty("Volume", -12.0)
     except Exception: pass
 
-# LIMPIEZA FINAL GARANTIZADA DE WHITE SOLID FILL Y COLORES
+# LIMPIEZA FINAL GARANTIZADA DE WHITE SOLID FILL Y GLOW GIGANTE
 try:
     for _vtr in range(1, copia.GetTrackCount("video") + 1):
         for _it in (copia.GetItemListInTrack("video", _vtr) or []):
             _c = _it.GetFusionCompByIndex(1)
             if not _c: continue
-            for _t in list((_c.GetToolList(False, "TextPlus") or {}).values()):
-                _st = str(_t.GetInput("StyledText") or "").strip()
-                _n1 = str(_t.GetInput("Name1") or "")
-                if not _st or "Solid" in _n1:
-                    try:
-                        _t.StyledText = ""
-                        _t.SetInput("Opacity1", 0.0)
-                        _t.SetInput("Enabled1", 0)
-                    except Exception:
-                        pass
-            for _bg in list((_c.GetToolList(False, "Background") or {}).values()):
-                try: _bg.SetInput("TopLeftAlpha", 0.0)
-                except Exception: pass
+            _tps = list((_c.GetToolList(False, "TextPlus") or {}).values())
+            for _ex in _tps[1:]:
+                try:
+                    _ex.StyledText = ""
+                    _ex.SetInput("Enabled1", 0)
+                    _ex.SetInput("Opacity1", 0.0)
+                    _ex.Delete()
+                except Exception:
+                    pass
+            if tpl_k != "template_04":
+                for _gl in list((_c.GetToolList(False, "Glow") or {}).values()) + list((_c.GetToolList(False, "SoftGlow") or {}).values()):
+                    try: _gl.Delete()
+                    except Exception: pass
 except Exception:
     pass
 
