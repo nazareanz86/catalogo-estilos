@@ -227,6 +227,10 @@ def aplicar_base_ctx(item, txt, geom):
     tool.SetInput("StyledText", txt)
     tool.SetInput("Font", "Poppins")
     tool.SetInput("Style", "Bold")
+    tool.SetInput("Red", 1.0)
+    tool.SetInput("Green", 1.0)
+    tool.SetInput("Blue", 1.0)
+    tool.SetInput("Alpha", 1.0)
     tool.SetInput("Size", geom["size"])
     tool.SetInput("Center", {1: geom["x"], 2: geom["y"], 3: 0.0})
     return True
