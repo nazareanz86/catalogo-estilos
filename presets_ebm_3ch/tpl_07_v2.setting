@@ -1,0 +1,226 @@
+Composition {
+	CurrentTime = 0,
+	RenderRange = { 0, 76 },
+	GlobalRange = { 0, 76 },
+	CurrentID = 208,
+	HiQ = true,
+	PlaybackUpdateMode = 0,
+	StereoMode = false,
+	Version = "DaVinci Resolve Studio 21.2.2.0009",
+	SavedOutputs = 0,
+	HeldTools = 0,
+	DisabledTools = 0,
+	LockedTools = 0,
+	AudioOffset = 0,
+	Resumable = true,
+	OutputClips = {
+	},
+	CustomData = { TEMPLATE_ID = "Text+" },
+	Tools = {
+		Glow1 = Glow {
+			Inputs = {
+				Blend = Input { Value = 0.2, },
+				Filter = Input { Value = FuID { "Fast Gaussian" }, },
+				XGlowSize = Input { Value = 55.5, },
+				Glow = Input { Value = 0.386, },
+				Input = Input {
+					SourceOp = "Template",
+					Source = "Output",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 330, 49.5 } },
+		},
+		Template = TextPlus {
+			CtrlWZoom = false,
+			Inputs = {
+				Softness3 = Input {
+					Value = Number {
+						Value = 1
+					},
+				},
+				Level5 = Input {
+					Value = Number {
+						Value = 2
+					},
+				},
+				Round5 = Input {
+					Value = Number {
+						Value = 0.024
+					},
+				},
+				ElementShape5 = Input {
+					Value = Number {
+						Value = 2
+					},
+				},
+				ExtendVertical5 = Input {
+					Value = Number {
+						Value = 0.95
+					},
+				},
+				Softness5 = Input {
+					Value = Number {
+						Value = 1
+					},
+				},
+				ExtendHorizontal5 = Input {
+					Value = Number {
+						Value = -0.147
+					},
+				},
+				MotionBlur = Input { Value = 1, },
+				Quality = Input { Value = 3, },
+				GlobalOut = Input { Value = 76, },
+				Width = Input { Value = 1080, },
+				Height = Input { Value = 1920, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				LayoutRotation = Input { Value = 1, },
+				LineSpacing = Input { Value = 0.9, },
+				CharacterSpacing = Input { Value = 0.964, },
+				TransformRotation = Input { Value = 1, },
+				TransformPivot = Input { Value = 1, },
+				TransformShear = Input { Value = 1, },
+				Red1 = Input { Value = 0, },
+				Green1 = Input { Value = 0.976470588235294, },
+				Blue1 = Input { Value = 0, },
+				Softness1 = Input { Value = 1, },
+				Rotation1 = Input { Value = 1, },
+				PivotNest1 = Input { Value = 1, },
+				Shear1 = Input { Value = 1, },
+				Size1 = Input { Value = 1, },
+				StyledText = Input {
+					SourceOp = "Follower1",
+					Source = "StyledText",
+				},
+				Font = Input { Value = "Apple Garamond", },
+				Style = Input { Value = "Bold Italic", },
+				Size = Input { Value = 0.252, },
+				VerticalJustificationNew = Input { Value = 3, },
+				HorizontalJustificationNew = Input { Value = 3, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 220, 49.5 } },
+			Version = 1
+		},
+		MediaOut1 = MediaOut {
+			Inputs = {
+				Index = Input { Value = "0", },
+				Input = Input {
+					SourceOp = "Glow1",
+					Source = "Output",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 440, 49.5 } },
+		},
+		Follower1 = StyledTextFollower {
+			CtrlWZoom = false,
+			Inputs = {
+				Delay = Input { Value = 1.5, },
+				Text = Input {
+					Value = StyledText {
+						Value = "watching."
+					},
+				},
+				TransformRotation = Input { Value = 1, },
+				Opacity1 = Input {
+					SourceOp = "Follower1Opacidad1",
+					Source = "Value",
+				},
+				Softness1 = Input { Value = 1, },
+				Offset1 = Input {
+					SourceOp = "Path1",
+					Source = "Position",
+				},
+				Softness2 = Input { Value = 1, },
+				Softness3 = Input { Value = 1, },
+				Softness4 = Input { Value = 1, },
+				Softness5 = Input { Value = 1, },
+				Softness6 = Input { Value = 1, },
+				Softness7 = Input { Value = 1, },
+				Softness8 = Input { Value = 1, }
+			},
+		},
+		Path1Desplazamiento = BezierSpline {
+			SplineColor = { Red = 255, Green = 0, Blue = 255 },
+			CtrlWZoom = false,
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0, RH = { 3.999996, 1 }, Flags = { LockedY = true } },
+				[12] = { 1, LH = { 8.000004, 1 }, Flags = { LockedY = true } }
+			}
+		},
+		Path1 = PolyPath {
+			DrawMode = "InsertAndModify",
+			CtrlWZoom = false,
+			Inputs = {
+				Displacement = Input {
+					SourceOp = "Path1Desplazamiento",
+					Source = "Value",
+				},
+				PolyLine = Input {
+					Value = Polyline {
+						Points = {
+							{ Linear = true, LockY = true, X = -0.5, Y = -0.814, RX = 0, RY = 0.104666666666667 },
+							{ Linear = true, LockY = true, X = -0.5, Y = -0.5, LX = 0, LY = -0.104666666666667 }
+						}
+					},
+				}
+			},
+		},
+		Follower1Opacidad1 = BezierSpline {
+			SplineColor = { Red = 179, Green = 28, Blue = 244 },
+			CtrlWZoom = false,
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0, RH = { 3.999996, 1 }, Flags = { Linear = true } },
+				[12] = { 1, LH = { 8.000004, 1 } }
+			}
+		}
+	},
+	Frames = {
+	},
+	Prefs = {
+		Comp = {
+			Interactive = {
+				Proxy = {
+					Scale = 1,
+				},
+			},
+			Views = {
+				RightView = {
+					Viewer = {
+						ScaleMode = 0,
+						Layer = ":Default"
+					}
+				},
+				LeftView = {
+					Viewer = {
+						Layer = ":Default"
+					}
+				},
+				Defaults = {
+					Viewer = {
+						Layer = "",
+					},
+				},
+			},
+			Paths = {
+				Map = {
+					["ResolveCaches:"] = "/Users/nazmini/Movies/CacheClip/6ab2242d-62d6-43d6-85d1-55dfd669f61b/ee6186fe-69b2-481f-8420-ceeaa7ad8d28/d2a265ac-57cd-4515-87d1-3a8263376fcf/Fusion",
+				},
+			},
+			FrameFormat = {
+				Width = 1080,
+				Height = 1920,
+				GuideRatio = 1.77777777777778,
+				DepthFull = 3,
+				DepthPreview = 3,
+				DepthInteractive = 3,
+			},
+			LastFile = "/Users/muzammil/Downloads/pngegg.png",
+			Unsorted = {
+				GlobalEnd = 76
+			},
+		}
+	},
+}
+

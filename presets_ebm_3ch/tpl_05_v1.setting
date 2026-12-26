@@ -1,0 +1,138 @@
+Composition {
+	CurrentTime = 0,
+	RenderRange = { 0, 89 },
+	GlobalRange = { 0, 89 },
+	CurrentID = 47,
+	HiQ = true,
+	PlaybackUpdateMode = 0,
+	StereoMode = false,
+	Version = "DaVinci Resolve Studio 21.2.2.0009",
+	SavedOutputs = 0,
+	HeldTools = 0,
+	DisabledTools = 0,
+	LockedTools = 0,
+	AudioOffset = 0,
+	Resumable = true,
+	OutputClips = {
+	},
+	CustomData = { TEMPLATE_ID = "Text+" },
+	Tools = {
+		Glow1 = Glow {
+			CtrlWZoom = false,
+			Inputs = {
+				Blend = Input { Value = 0.2, },
+				Filter = Input { Value = FuID { "Fast Gaussian" }, },
+				XGlowSize = Input { Value = 55.1, },
+				Glow = Input { Value = 0.386, },
+				Input = Input {
+					SourceOp = "Template",
+					Source = "Output",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 330, 49.5 } },
+		},
+		Template = TextPlus {
+			CtrlWZoom = false,
+			Inputs = {
+				MotionBlur = Input { Value = 1, },
+				GlobalOut = Input { Value = 89, },
+				Width = Input { Value = 1080, },
+				Height = Input { Value = 1920, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				Center = Input { Value = { 0.5, 0.537 }, },
+				CharacterSpacing = Input { Value = 0.983, },
+				StyledText = Input {
+					SourceOp = "Follower1",
+					Source = "StyledText",
+				},
+				Font = Input { Value = "Rubik", },
+				Style = Input { Value = "Regular", },
+				Size = Input { Value = 0.09, },
+				VerticalJustificationNew = Input { Value = 3, },
+				HorizontalJustificationNew = Input { Value = 3, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 220, 49.5 } },
+			Version = 1
+		},
+		["Follower1ÁngulodepalabraX"] = BezierSpline {
+			SplineColor = { Red = 249, Green = 34, Blue = 71 },
+			CtrlWZoom = false,
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 92.8, RH = { 5, 86 } },
+				[20] = { 0, LH = { -1.1, 2 } }
+			}
+		},
+		Follower1 = StyledTextFollower {
+			CtrlWZoom = false,
+			Inputs = {
+				Order = Input { Value = 7, },
+				Delay = Input { Value = 1, },
+				Text = Input {
+					Value = StyledText {
+						Value = "Your captions"
+					},
+				},
+				SelectTransform = Input { Value = 1, },
+				TransformRotation = Input { Value = 1, },
+				WordAngleX = Input {
+					SourceOp = "Follower1ÁngulodepalabraX",
+					Source = "Value",
+				},
+				Softness1 = Input { Value = 1, },
+				Softness2 = Input { Value = 1, },
+				Softness3 = Input { Value = 1, },
+				Softness4 = Input { Value = 1, },
+				Softness5 = Input { Value = 1, },
+				Softness6 = Input { Value = 1, },
+				Softness7 = Input { Value = 1, },
+				Softness8 = Input { Value = 1, }
+			},
+		},
+		MediaOut1 = MediaOut {
+			Inputs = {
+				Index = Input { Value = "0", },
+				Input = Input {
+					SourceOp = "Glow1",
+					Source = "Output",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 440, 49.5 } },
+		}
+	},
+	Frames = {
+	},
+	Prefs = {
+		Comp = {
+			Interactive = {
+				Proxy = {
+					Scale = 1,
+				},
+			},
+			Views = {
+				RightView = {
+					Viewer = {
+						Layer = ":Default"
+					}
+				},
+			},
+			Paths = {
+				Map = {
+					["ResolveCaches:"] = "/Users/nazmini/Movies/CacheClip/6ab2242d-62d6-43d6-85d1-55dfd669f61b/ee6186fe-69b2-481f-8420-ceeaa7ad8d28/4564f921-adb5-41e8-b363-e5ba84d4632d/Fusion",
+				},
+			},
+			FrameFormat = {
+				Width = 1080,
+				Height = 1920,
+				GuideRatio = 1.77777777777778,
+				DepthFull = 3,
+				DepthPreview = 3,
+				DepthInteractive = 3,
+			},
+			Unsorted = {
+				GlobalEnd = 89
+			},
+		}
+	},
+}
+

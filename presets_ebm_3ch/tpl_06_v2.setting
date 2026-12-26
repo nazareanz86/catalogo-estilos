@@ -1,0 +1,176 @@
+Composition {
+	CurrentTime = 0,
+	RenderRange = { 0, 81 },
+	GlobalRange = { 0, 81 },
+	CurrentID = 119,
+	HiQ = true,
+	PlaybackUpdateMode = 0,
+	StereoMode = false,
+	Version = "DaVinci Resolve Studio 21.2.2.0009",
+	SavedOutputs = 0,
+	HeldTools = 0,
+	DisabledTools = 0,
+	LockedTools = 0,
+	AudioOffset = 0,
+	Resumable = true,
+	OutputClips = {
+	},
+	CustomData = { TEMPLATE_ID = "Text+" },
+	Tools = {
+		Glow1 = Glow {
+			CtrlWZoom = false,
+			Inputs = {
+				Blend = Input { Value = 0.2, },
+				Filter = Input { Value = FuID { "Fast Gaussian" }, },
+				XGlowSize = Input { Value = 55.1, },
+				Glow = Input { Value = 0.386, },
+				Input = Input {
+					SourceOp = "Template",
+					Source = "Output",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 330, 49.5 } },
+		},
+		Template = TextPlus {
+			CtrlWZoom = false,
+			Inputs = {
+				GlobalOut = Input { Value = 81, },
+				Width = Input { Value = 1080, },
+				Height = Input { Value = 1920, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				Center = Input { Value = { 0.5, 0.478 }, },
+				LineSpacing = Input { Value = 0.9, },
+				CharacterSpacing = Input { Value = 0.955, },
+				Red1 = Input { Value = 0.156862745098039, },
+				Green1 = Input { Value = 0.827450980392157, },
+				StyledText = Input {
+					SourceOp = "Follower1",
+					Source = "StyledText",
+				},
+				Font = Input { Value = "SF Pro Display", },
+				Style = Input { Value = "Bold", },
+				Size = Input { Value = 0.1969, },
+				VerticalJustificationNew = Input { Value = 3, },
+				HorizontalJustificationNew = Input { Value = 3, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 220, 49.5 } },
+			Version = 1
+		},
+		Shake1 = Shake {
+			Faster = true,
+			CtrlWZoom = false,
+			Inputs = {
+				RandomSeed = Input { Value = 27095, },
+				Smoothness = Input { Value = 0.2, },
+				XMinimum = Input {
+					SourceOp = "Shake1Mínimo",
+					Source = "Value",
+				},
+				XMaximum = Input {
+					SourceOp = "Shake1Máximo",
+					Source = "Value",
+				}
+			},
+		},
+		Follower1 = StyledTextFollower {
+			CtrlWZoom = false,
+			Inputs = {
+				Order = Input { Value = 5, },
+				Delay = Input { Value = 1.2, },
+				Text = Input {
+					Value = StyledText {
+						Value = "Your Edits."
+					},
+				},
+				TransformRotation = Input { Value = 1, },
+				Opacity1 = Input {
+					SourceOp = "Shake1",
+					Source = "X",
+				},
+				Softness1 = Input { Value = 1, },
+				Softness2 = Input { Value = 1, },
+				Softness3 = Input { Value = 1, },
+				Softness4 = Input { Value = 1, },
+				Softness5 = Input { Value = 1, },
+				Softness6 = Input { Value = 1, },
+				Softness7 = Input { Value = 1, },
+				Softness8 = Input { Value = 1, }
+			},
+		},
+		["Shake1Mínimo"] = BezierSpline {
+			SplineColor = { Red = 148, Green = 101, Blue = 245 },
+			CtrlWZoom = false,
+			NameSet = true,
+			KeyFrames = {
+				[17] = { 0, RH = { 18, 0.333333333333333 }, Flags = { Linear = true } },
+				[20] = { 1, LH = { 19, 0.666666666666667 }, Flags = { Linear = true } }
+			}
+		},
+		["Shake1Máximo"] = BezierSpline {
+			SplineColor = { Red = 145, Green = 101, Blue = 245 },
+			CtrlWZoom = false,
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0, RH = { 1, 0.333333333333333 }, Flags = { Linear = true } },
+				[3] = { 1, LH = { 2, 0.666666666666667 }, RH = { 8.66666666666667, 1 }, Flags = { Linear = true } },
+				[20] = { 1, LH = { 14.3333333333333, 1 }, Flags = { Linear = true } }
+			}
+		},
+		MediaOut1 = MediaOut {
+			Inputs = {
+				Index = Input { Value = "0", },
+				Input = Input {
+					SourceOp = "Glow1",
+					Source = "Output",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 440, 49.5 } },
+		}
+	},
+	Frames = {
+	},
+	Prefs = {
+		Comp = {
+			Interactive = {
+				Proxy = {
+					Scale = 1,
+				},
+			},
+			Views = {
+				RightView = {
+					Viewer = {
+						Layer = ":Default"
+					}
+				},
+				Defaults = {
+					Viewer = {
+						Layer = "",
+					},
+					Guides = {
+						SafeTitle = true,
+						SafeImage = true,
+						Center = true,
+					},
+				},
+			},
+			Paths = {
+				Map = {
+					["ResolveCaches:"] = "/Users/nazmini/Movies/CacheClip/6ab2242d-62d6-43d6-85d1-55dfd669f61b/ee6186fe-69b2-481f-8420-ceeaa7ad8d28/bb58839e-3979-4250-ba73-50242e516af0/Fusion",
+				},
+			},
+			FrameFormat = {
+				Width = 1080,
+				Height = 1920,
+				GuideRatio = 1.77777777777778,
+				DepthFull = 3,
+				DepthPreview = 3,
+				DepthInteractive = 3,
+			},
+			LastFile = "/Users/muzammil/Downloads/wrx4VysZ_400x400.jpg",
+			Unsorted = {
+				GlobalEnd = 81
+			},
+		}
+	},
+}
+

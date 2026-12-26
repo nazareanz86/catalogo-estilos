@@ -214,6 +214,37 @@ def update_ebm_clip(item, new_txt, geom, is_primary_layer):
                 pass
     return True
 
+
+# CARGADOR DIRECTO DE LOS 33 .SETTING REALES DE EBM_CAPTIONS_V2 (3 CANALES LIMPIOS)
+def aplicar_ebm_3ch_real(comp, tpl_num, ch_idx, palabra, geom):
+    if not comp:
+        return False
+    s_dir = os.path.expanduser("~/Documents/catalogo-estilos/presets_ebm_3ch")
+    s_fp = os.path.join(s_dir, f"tpl_{tpl_num:02d}_v{ch_idx}.setting")
+    if not os.path.exists(s_fp):
+        s_fp = os.path.join(s_dir, f"tpl_{tpl_num:02d}_v1.setting")
+    if os.path.exists(s_fp):
+        try:
+            comp.LoadSettings(s_fp)
+        except Exception:
+            pass
+    tps = list((comp.GetToolList(False, "TextPlus") or {}).values())
+    if not tps:
+        return False
+    tool = tps[0]
+    for extra in tps[1:]:
+        try:
+            extra.StyledText = ""
+            extra.SetInput("Alpha1", 0.0)
+            extra.SetInput("Enabled1", 0)
+        except Exception:
+            pass
+    try:
+        tool.StyledText = palabra
+    except Exception:
+        pass
+    return True
+
 def get_real_textplus(comp):
     tps = list((comp.GetToolList(False, "TextPlus") or {}).values()) if comp else []
     if not tps:
@@ -245,6 +276,8 @@ def get_real_textplus(comp):
 
 def aplicar_base_ctx(item, txt, geom):
     comp = item.GetFusionCompByIndex(1)
+    if aplicar_ebm_3ch_real(comp, 1, 1, txt, geom):
+        return True
     tool = get_real_textplus(comp)
     if not tool:
         return False

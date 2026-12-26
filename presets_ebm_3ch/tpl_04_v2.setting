@@ -1,0 +1,125 @@
+Composition {
+	CurrentTime = 0,
+	RenderRange = { 0, 77 },
+	GlobalRange = { 0, 77 },
+	CurrentID = 24,
+	HiQ = true,
+	PlaybackUpdateMode = 0,
+	StereoMode = false,
+	Version = "DaVinci Resolve Studio 21.2.2.0009",
+	SavedOutputs = 0,
+	HeldTools = 0,
+	DisabledTools = 0,
+	LockedTools = 0,
+	AudioOffset = 0,
+	Resumable = true,
+	OutputClips = {
+	},
+	CustomData = { TEMPLATE_ID = "Text+" },
+	Tools = {
+		TextScramble1Aleatoriedad = BezierSpline {
+			SplineColor = { Red = 239, Green = 49, Blue = 185 },
+			CtrlWZoom = false,
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.906, RH = { 3, 0.604 }, Flags = { Linear = true } },
+				[9] = { 0, LH = { 6, 0.302 }, Flags = { Linear = true } }
+			}
+		},
+		Template = TextPlus {
+			CtrlWZoom = false,
+			Inputs = {
+				MotionBlur = Input { Value = 1, },
+				Quality = Input { Value = 1, },
+				ShutterAngle = Input { Value = 2.6, },
+				GlobalOut = Input { Value = 77, },
+				Width = Input { Value = 1080, },
+				Height = Input { Value = 1920, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				Center = Input { Value = { 0.5, 0.475 }, },
+				CharacterSpacing = Input { Value = 0.972, },
+				Green1 = Input { Value = 0.984313725490196, },
+				Blue1 = Input { Value = 0, },
+				StyledText = Input {
+					SourceOp = "TextScramble1",
+					Source = "ScrambledText",
+				},
+				Font = Input { Value = "SF Pro Display", },
+				Style = Input { Value = "Bold", },
+				Size = Input { Value = 0.2559, },
+				VerticalJustificationNew = Input { Value = 3, },
+				HorizontalJustificationNew = Input { Value = 3, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 220, 49.5 } },
+			Version = 1
+		},
+		MediaOut1 = MediaOut {
+			Inputs = {
+				Index = Input { Value = "0", },
+				Input = Input {
+					SourceOp = "Glow1",
+					Source = "Output",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 440, 49.5 } },
+		},
+		TextScramble1 = TextScramble {
+			CtrlWZoom = false,
+			Inputs = {
+				InputText = Input { Value = "purpose.", },
+				Randomness = Input {
+					SourceOp = "TextScramble1Aleatoriedad",
+					Source = "Value",
+				}
+			},
+		},
+		Glow1 = Glow {
+			Inputs = {
+				Blend = Input { Value = 0.2, },
+				Filter = Input { Value = FuID { "Fast Gaussian" }, },
+				XGlowSize = Input { Value = 55.1, },
+				Glow = Input { Value = 0.386, },
+				Input = Input {
+					SourceOp = "Template",
+					Source = "Output",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 330, 49.5 } },
+		}
+	},
+	Frames = {
+	},
+	Prefs = {
+		Comp = {
+			Interactive = {
+				Proxy = {
+					Scale = 1,
+				},
+			},
+			Views = {
+				RightView = {
+					Viewer = {
+						Layer = ":Default"
+					}
+				},
+			},
+			Paths = {
+				Map = {
+					["ResolveCaches:"] = "/Users/nazmini/Movies/CacheClip/6ab2242d-62d6-43d6-85d1-55dfd669f61b/ee6186fe-69b2-481f-8420-ceeaa7ad8d28/fc9d349a-a222-4447-9ffa-076d649567c4/Fusion",
+				},
+			},
+			FrameFormat = {
+				Width = 1080,
+				Height = 1920,
+				GuideRatio = 1.77777777777778,
+				DepthFull = 3,
+				DepthPreview = 3,
+				DepthInteractive = 3,
+			},
+			Unsorted = {
+				GlobalEnd = 77
+			},
+		}
+	},
+}
+

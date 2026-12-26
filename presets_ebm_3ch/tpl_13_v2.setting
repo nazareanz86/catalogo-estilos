@@ -1,0 +1,130 @@
+Composition {
+	CurrentTime = 0,
+	RenderRange = { 0, 59 },
+	GlobalRange = { 0, 59 },
+	CurrentID = 43,
+	HiQ = true,
+	PlaybackUpdateMode = 0,
+	StereoMode = false,
+	Version = "DaVinci Resolve Studio 21.2.2.0009",
+	SavedOutputs = 0,
+	HeldTools = 0,
+	DisabledTools = 0,
+	LockedTools = 0,
+	AudioOffset = 0,
+	Resumable = true,
+	OutputClips = {
+	},
+	CustomData = { TEMPLATE_ID = "Text+" },
+	Tools = {
+		TemplateWriteOnEnd = BezierSpline {
+			SplineColor = { Red = 72, Green = 233, Blue = 54 },
+			CtrlWZoom = false,
+			KeyFrames = {
+				[0] = { 0, RH = { 10, 0.333333333333333 }, Flags = { Linear = true } },
+				[30] = { 1, LH = { 20, 0.666666666666667 }, Flags = { Linear = true } }
+			}
+		},
+		Template = TextPlus {
+			CtrlWZoom = false,
+			Inputs = {
+				GlobalOut = Input { Value = 59, },
+				Width = Input { Value = 1080, },
+				Height = Input { Value = 1920, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				Center = Input { Value = { 0.5, 0.481 }, },
+				CharacterSpacing = Input { Value = 0.961, },
+				StyledText = Input { Value = "ABOUT THIS.", },
+				Font = Input { Value = "Helvetica Neue", },
+				Style = Input { Value = "Bold", },
+				Size = Input {
+					SourceOp = "TemplateTamaño",
+					Source = "Value",
+				},
+				VerticalJustificationNew = Input { Value = 3, },
+				HorizontalJustificationNew = Input { Value = 3, },
+				Start = Input {
+					SourceOp = "TemplateWriteOnStart",
+					Source = "Value",
+				},
+				End = Input {
+					SourceOp = "TemplateWriteOnEnd",
+					Source = "Value",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 220, 49.5 } },
+			Version = 1
+		},
+		MediaOut1 = MediaOut {
+			Inputs = {
+				Index = Input { Value = "0", },
+				Input = Input {
+					SourceOp = "Template",
+					Source = "Output",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 440, 49.5 } },
+		},
+		["TemplateTamaño"] = BezierSpline {
+			SplineColor = { Red = 225, Green = 0, Blue = 157 },
+			CtrlWZoom = false,
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.104, RH = { 10, 0.1034 }, Flags = { Linear = true } },
+				[30] = { 0.1022, LH = { 20, 0.1028 }, Flags = { Linear = true } }
+			}
+		},
+		TemplateWriteOnStart = BezierSpline {
+			SplineColor = { Red = 232, Green = 6, Blue = 244 },
+			CtrlWZoom = false,
+			KeyFrames = {
+				[0] = { 0, RH = { 10, 0 }, Flags = { Linear = true } },
+				[30] = { 0, LH = { 20, 0 }, Flags = { Linear = true } }
+			}
+		}
+	},
+	Frames = {
+	},
+	Prefs = {
+		Comp = {
+			Interactive = {
+				Proxy = {
+					Scale = 1,
+				},
+			},
+			Views = {
+				Defaults = {
+					Viewer = {
+						Layer = "",
+					},
+					Guides = {
+						SafeTitle = true,
+						SafeImage = true,
+						Center = true,
+					},
+				},
+			},
+			Paths = {
+				Map = {
+					["ResolveCaches:"] = "/Users/nazmini/Movies/CacheClip/6ab2242d-62d6-43d6-85d1-55dfd669f61b/ee6186fe-69b2-481f-8420-ceeaa7ad8d28/da97b09c-52f1-47ec-87ca-e2cdcf7ae7e2/Fusion",
+				},
+			},
+			FrameFormat = {
+				Width = 1080,
+				Height = 1920,
+				GuideRatio = 1.77777777777778,
+				DepthFull = 3,
+				DepthPreview = 3,
+				DepthInteractive = 3,
+			},
+			LastFile = "/Users/muzammil/Library/Containers/com.blackmagic-design.DaVinciResolveLite/Data/Library/Application Support/Fusion/Fuses/",
+			Unsorted = {
+				GlobalEnd = 59
+			},
+			SpellCheck = {
+				Language = "auto"
+			},
+		}
+	},
+}
+
