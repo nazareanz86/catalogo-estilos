@@ -103,7 +103,7 @@ if tl_ebm:
                 copied = comp_src.Copy()
                 if copied: col_comps.append(copied)
         ebm_columns.append(col_comps)
-plantilla_mp = next((c for c in (root_bin.GetClipList() or []) if c.GetName() == "EBM_Clean_AutoCaptions"), None)
+plantilla_mp = next((c for c in (root_bin.GetClipList() or []) if c.GetName() == "BigDeal Subtitulos"), None)
 mp.SetCurrentFolder(tl_bin)
 copia = tl_orig.DuplicateTimeline(tl_orig.GetName() + "_AutoCaptions")
 proj.SetCurrentTimeline(copia)
@@ -332,7 +332,7 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
             nuevo = ins[0] if ins else None
         else:
             copia.SetCurrentTimecode(a_tc(ini))
-            nuevo = copia.InsertFusionTitleIntoTimeline("EBM_Clean_AutoCaptions") or copia.InsertFusionTitleIntoTimeline("Text+")
+            nuevo = copia.InsertFusionTitleIntoTimeline("BigDeal Subtitulos") or copia.InsertFusionTitleIntoTimeline("Text+")
         if nuevo and aplicar_base_ctx(nuevo, tg_txt, geom_g): n += 1
     if is_real_kw:
         tpl_k = f"template_{(tpl_idx % 14) + 1:02d}"
@@ -341,7 +341,7 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
             nuevo = ins[0] if ins else None
         else:
             copia.SetCurrentTimecode(a_tc(ini))
-            nuevo = copia.InsertFusionTitleIntoTimeline("EBM_Clean_AutoCaptions") or copia.InsertFusionTitleIntoTimeline("Text+")
+            nuevo = copia.InsertFusionTitleIntoTimeline("BigDeal Subtitulos") or copia.InsertFusionTitleIntoTimeline("Text+")
         if nuevo:
             comp_dst = nuevo.GetFusionCompByIndex(1)
             tools_tp = list((comp_dst.GetToolList(False, "TextPlus") or {}).values()) if comp_dst else []
@@ -410,7 +410,7 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
             nuevo = ins[0] if ins else None
         else:
             copia.SetCurrentTimecode(a_tc(ini))
-            nuevo = copia.InsertFusionTitleIntoTimeline("EBM_Clean_AutoCaptions") or copia.InsertFusionTitleIntoTimeline("Text+")
+            nuevo = copia.InsertFusionTitleIntoTimeline("BigDeal Subtitulos") or copia.InsertFusionTitleIntoTimeline("Text+")
         if nuevo and aplicar_base_ctx(nuevo, tp_txt, geom_p): n += 1
 
     if sfx_enabled and sfx_files and is_real_kw:
@@ -441,10 +441,11 @@ try:
             _tps = list((_c.GetToolList(False, "TextPlus") or {}).values())
             for _ex in _tps[1:]:
                 try:
-                    _ex.StyledText = ""
+                    _ex.StyledText = " "
+                    _ex.SetInput("Alpha1", 0.0)
+                    _ex.SetInput("Alpha2", 0.0)
+                    _ex.SetInput("Alpha3", 0.0)
                     _ex.SetInput("Enabled1", 0)
-                    _ex.SetInput("Opacity1", 0.0)
-                    _ex.Delete()
                 except Exception:
                     pass
             if tpl_k != "template_04":
