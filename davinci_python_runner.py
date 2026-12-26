@@ -246,20 +246,36 @@ def get_real_textplus(comp):
 def aplicar_base_ctx(item, txt, geom):
     comp = item.GetFusionCompByIndex(1)
     tool = get_real_textplus(comp)
-    if not tool: return False
+    if not tool:
+        return False
+    try:
+        tool.StyledText = txt
+    except Exception:
+        pass
     tool.SetInput("Font", "Poppins")
     tool.SetInput("Style", "Bold")
     tool.SetInput("Red1", 1.0)
     tool.SetInput("Green1", 1.0)
     tool.SetInput("Blue1", 1.0)
     tool.SetInput("Alpha1", 1.0)
-    try: tool.SetInput("Name1", "Text Fill")
+    try:
+        tool.SetInput("Name1", "Text Fill")
+    except Exception:
+        pass
+    for _sh in ("ElementShape1", "ElementShape2", "ElementShape3"):
+        try:
+            tool.SetInput(_sh, 0)
+        except Exception:
+            pass
     tool.SetInput("Red", 1.0)
     tool.SetInput("Green", 1.0)
     tool.SetInput("Blue", 1.0)
     tool.SetInput("Alpha", 1.0)
-    for _en in ("Enabled2", "Enabled3", "Enabled4", "Enabled5", "Enabled6", "Enabled7", "Enabled8"):
-        try: tool.SetInput(_en, 0)
+    for _en in ("Enabled2", "Enabled3", "Enabled4", "Enabled5"):
+        try:
+            tool.SetInput(_en, 0)
+        except Exception:
+            pass
     tool.SetInput("Size", geom["size"])
     tool.SetInput("Center", {1: geom["x"], 2: geom["y"], 3: 0.0})
     return True
