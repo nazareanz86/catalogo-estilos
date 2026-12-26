@@ -239,6 +239,22 @@ def aplicar_ebm_3ch_real(comp, tpl_num, ch_idx, palabra, geom):
         except Exception:
             pass
 
+    TPL_EBM_SPECS = {
+        "template_01": ("SF Pro Display", "Bold", (1.0, 1.0, 1.0), False),
+        "template_02": ("Helvetica Neue", "Bold", (1.0, 0.89, 0.10), False),
+        "template_03": ("Apple Garamond", "Bold", (0.16, 0.95, 0.10), False),
+        "template_04": ("SF Pro Display", "Bold", (1.0, 0.88, 0.05), True),
+        "template_05": ("Rubik", "Bold", (0.88, 0.09, 1.0), False),
+        "template_06": ("Inter", "Bold", (1.0, 0.59, 0.0), True),
+        "template_07": ("Apple Garamond", "Bold", (0.16, 0.95, 0.10), False),
+        "template_08": ("Impact", "Regular", (1.0, 0.25, 0.25), False),
+        "template_09": ("Helvetica Neue", "Bold", (0.16, 0.95, 0.10), False),
+        "template_10": ("Playfair Display", "Bold", (0.96, 0.98, 1.0), False),
+        "template_11": ("LEMON MILK", "Bold", (1.0, 0.75, 0.0), True),
+        "template_12": ("Inter", "Bold", (1.0, 0.59, 0.0), False),
+        "template_13": ("Helvetica Neue", "Bold", (0.96, 0.98, 1.0), False),
+        "template_14": ("Tempting", "Regular", (0.96, 0.98, 1.0), True),
+    }
     f_name, f_style, rgb, has_glow = TPL_EBM_SPECS.get(f"template_{tpl_num:02d}", ("SF Pro Display", "Bold", (1.0, 1.0, 1.0), False))
     if ch_idx == 1 and tpl_num != 1:
         rgb = (1.0, 1.0, 1.0)
