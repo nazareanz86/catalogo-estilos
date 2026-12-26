@@ -1,3 +1,15 @@
+import os as _os, json as _json, subprocess as _sp, sys as _sys
+try:
+    _j = _json.load(open("/tmp/catalogo_python_job.json", encoding="utf-8")) if _os.path.exists("/tmp/catalogo_python_job.json") else {}
+    _hay = (_j.get("estilo", "") + " " + _j.get("prompt", "") + " " + _j.get("text", "")).lower()
+    if any(k in _hay for k in ("palabra_por_palabra", "palabra por palabra", "#03")):
+        _sp.run(["python3", _os.path.expanduser("~/.claude/skills/subtitulos-palabra-por-palabra-davinci/scripts/subtitulos_palabra_por_palabra_davinci.py")], check=False)
+        _sys.exit(0)
+except SystemExit:
+    raise
+except Exception:
+    pass
+
 def _buscar_plantilla_recursivo(folder):
     for c in (folder.GetClipList() or []):
         nm = c.GetName().lower()
@@ -29,6 +41,11 @@ if "autocaptions" not in page_l and "autocaptions" not in prompt_l:
     if "clon" in prompt_l or "index" in page_l:
         clon_script = os.path.expanduser("~/.claude/skills/clonador-estilos-davinci/scripts/clonador_estilos.py")
         if not os.path.exists(clon_script):
+            if job.get("estilo") == "palabra_por_palabra" or any(k in (job.get("prompt", "") + str(job)).lower() for k in ("palabra por palabra", "rubik_palabra", "#03")):
+                pal_script = os.path.expanduser("~/.claude/skills/subtitulos-palabra-por-palabra-davinci/scripts/subtitulos_palabra_por_palabra_davinci.py")
+                log("RUTA #03 PALABRA POR PALABRA -> Ejecutando subtitulos_palabra_por_palabra_davinci.py")
+                subprocess.run(["python3", pal_script], check=False)
+                sys.exit(0)
             clon_script = os.path.expanduser("~/.claude/skills/mis-estilos/clonador_estilos.py")
         if os.path.exists(clon_script):
             log("RUTA CLONADORA -> Ejecutando clonador_estilos.py")

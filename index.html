@@ -859,6 +859,7 @@ body {
       </div>
       <div class="info"><h3>BigDeal Estate · Editorial Jerárquico</h3><p style="font-size:12px;color:#94a3b8;">Plantilla Text+ en DaVinci: texto grande + texto pequeño, Poppins Bold, zona segura Meta, castellano de España, 30fps MP4 H.264.</p><span style="display:inline-block;margin-top:8px;background:#22c55e;color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;">BASE EDITABLE DAVINCI</span></div>
     </div>
+<div class="card" onclick="abrirModalEstilo('#03 · Palabra por Palabra', '', true)" style="cursor:pointer;"><div class="preview" style="background:linear-gradient(135deg,#0f172a,#1e293b);display:flex;align-items:center;justify-content:center;min-height:140px;border-radius:12px;"><div style="font-family:'Rubik',sans-serif;font-weight:800;font-size:24px;color:#fff;text-align:center;padding:0 12px;">Palabra por Palabra</div></div><div class="info"><div class="title">#03 · Palabra por Palabra</div><div class="desc">Una palabra por corte (sin animaciones). Rubik Bold blanca, espaciado 0.955, zona segura Meta.</div><span class="badge" style="display:inline-block;margin-top:8px;background:#22c55e;color:#fff;font-size:11px;font-weight:800;padding:4px 12px;border-radius:999px;">BASE EDITABLE DAVINCI</span></div></div>
   </div>
 
 
@@ -3756,6 +3757,7 @@ document.addEventListener("click", function(e) {
     let sk = "• SKILL: Usa la skill correspondiente en ~/.claude/skills/ para \"" + title + "\".";
     if (/kelsie/i.test(title)) sk = "• SKILL: Usa ~/.claude/skills/subtitulos-virales-kelsie/SKILL.md (#0 Subtítulos Virales Kelsie: palabra por palabra a 60fps, paleta semántica, cajas multicolor).";
     else if (/bigdeal/i.test(title)) sk = "• SKILL: Usa ~/.claude/skills/subtitulos-bigdeal-estate-davinci/scripts/subtitulos_bigdeal_estate_davinci.py (#02 BigDeal Estate: Text+ directo en DaVinci Resolve Studio 21, blanco + amarillo/dorado, Poppins Bold).";
+      else if (/palabra por palabra|#03/i.test(title)) sk = "• SKILL: Usa ~/.claude/skills/subtitulos-palabra-por-palabra-davinci/scripts/subtitulos_palabra_por_palabra_davinci.py (#03 Palabra por Palabra: Text+ directo en DaVinci Resolve Studio 21, Rubik Bold, espaciado 0.955, 1 palabra por corte, sin animaciones).";
     else if (/01|din[aá]mic/i.test(title)) sk = "• SKILL: Usa la skill #01 Subtítulos Virales Dinámicos en ~/.claude/skills/ (tarjetas editoriales animadas, zona segura Meta 1080x1920).";
     const out = isA ? "• SALIDA Y AUDIO: Renderiza con fondo transparente (davinci-alpha / ProRes 4444 .mov) E INCLUYE SIEMPRE UNA COPIA DEL AUDIO ORIGINAL MEZCLADO (sin -shortest) listo para DaVinci Resolve Studio 21." : "• SALIDA Y AUDIO: Renderiza MP4 H.264 de alta calidad E INCLUYE SIEMPRE UNA COPIA DEL AUDIO ORIGINAL MEZCLADO (sin -shortest) listo para DaVinci Resolve Studio 21.";
     let srcTxt = "• TRANSCRIPCIÓN: Transcribe el clip activo en DaVinci Resolve Studio 21 con whisper-cli palabra por palabra y alinea cada texto al milisegundo.";
@@ -7989,6 +7991,17 @@ window.sendScannerUnified = async function(btn) {
       .replace(/\s*Archivo base de audio\/video:[\s\S]*?archivo\)\./g, '')
       .trim();
 
+    const _mt = (document.querySelector('#prompt-modal h2, #prompt-modal [id*="title"], #prompt-modal [id*="titulo"]')?.textContent || '');
+    if (!t && (/palabra por palabra|#03/i.test(_mt))) {
+      t = 'Usa /ponytail y /effort low [FreeLMAPI]. Genera "#03 · Palabra por Palabra" en DaVinci Resolve Studio 21.\n' +
+          '• SKILL: Usa ~/.claude/skills/subtitulos-palabra-por-palabra-davinci/scripts/subtitulos_palabra_por_palabra_davinci.py (#03 Palabra por Palabra: Text+ directo en DaVinci Resolve Studio 21, Rubik Bold, espaciado 0.955, 1 palabra por corte en 1 pista, sin animaciones).\n' +
+          '• REGLA DE ORO: Carpeta Subtitulos en Media Pool, timeline original intacta y ST1 apagado al finalizar.\n';
+    }
+    if (!t && (/kelsie|#0\b/i.test(_mt))) {
+      t = 'Usa /ponytail y /effort low [FreeLMAPI]. Genera "#0 · Subtítulos Virales Kelsie" en formato vertical 9:16.\n' +
+          '• SKILL: Usa ~/.claude/skills/subtitulos-virales-kelsie/SKILL.md (HyperFrames + whisper-cli + FFmpeg sin -shortest, 1–3 palabras centradas, display:none en inactivas, canal alfa ProRes 4444 si se solicita).\n' +
+          '• REGLA DE ORO: Al terminar, ejecuta open -R y open sobre el archivo generado para abrir la carpeta en Finder y el archivo.\n';
+    }
     if (btn && btn.dataset.enabled !== '1') {
       t = t.replace(/,\s*Fuentes:\s*[^.,]+/gi, '');
       t += ' Tipografía: Por defecto del estilo (sin combinación de fuentes).';
