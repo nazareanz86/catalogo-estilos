@@ -318,7 +318,8 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
             nuevo = copia.InsertFusionTitleIntoTimeline("Text+")
         if nuevo and aplicar_base_ctx(nuevo, tg_txt, geom_g): n += 1
     if is_real_kw:
-        _estilos_cfg = cfg.get("estilos") or cfg.get("destacados") or []
+        _cfg_j = json.load(open(os.path.expanduser("~/Documents/catalogo-estilos/davinci_captions_index.json"), encoding="utf-8")) if os.path.exists(os.path.expanduser("~/Documents/catalogo-estilos/davinci_captions_index.json")) else {}
+                    _estilos_cfg = _cfg_j.get("estilos") or _cfg_j.get("destacados") or []
         if isinstance(_estilos_cfg, list) and len(_estilos_cfg) == 1:
             _raw_id = str(_estilos_cfg[0].get("id") if isinstance(_estilos_cfg[0], dict) else _estilos_cfg[0])
             _num = "".join(c for c in _raw_id if c.isdigit())
