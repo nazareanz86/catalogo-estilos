@@ -192,52 +192,30 @@ tl_w = int(copia.GetSetting("timelineResolutionWidth") or 1080)
 tl_h = int(copia.GetSetting("timelineResolutionHeight") or 1920)
 is_horiz = (tl_w > tl_h)
 
-def update_ebm_clip(item, new_txt, geom, is_primary_layer):
-    comp = item.GetFusionCompByIndex(1)
-    if not comp: return False
-    tools = list((comp.GetToolList(False, "TextPlus") or {}).values())
-    if not tools: return False
-    for t_i, tool in enumerate(tools):
-        val = new_txt if t_i == 0 else ""
-        try: tool.StyledText = val
-        except Exception: pass
-        try: tool.SetInput("StyledText", val)
-        except Exception: pass
-        if t_i == 0:
-            try:
-                cur_sz = float(tool.GetInput("Size") or 0.12)
-                if cur_sz > 0.14 or cur_sz < 0.04:
-                    tool.SetInput("Size", geom["size"])
-                tool.SetInput("Center", {1: geom["x"], 2: geom["y"], 3: 0.0})
-                tool.SetInput("Opacity1", 1.0)
-            except Exception:
-                pass
-    return True
+def update_ebm_clip(item, txt, tpl_k, geom, ch_idx=1):
+    comp = item.GetFusionCompByIndex(1) if item else None
+    tnum = int(tpl_k.split("_")[1]) if "_" in str(tpl_k) else 1
+    return aplicar_ebm_3ch_real(comp, tnum, ch_idx, txt, geom)
 
-
-# CARGADOR DIRECTO DE LOS 33 .SETTING REALES DE EBM_CAPTIONS_V2 (3 CANALES LIMPIOS)
 def aplicar_ebm_3ch_real(comp, tpl_num, ch_idx, palabra, geom):
     if not comp:
         return False
     tps = list((comp.GetToolList(False, "TextPlus") or {}).values())
     if not tps:
         return False
-    # Elegir el TextPlus que realmente este conectado al MediaOut (o el primero con texto)
     mout = next((t for t in (comp.GetToolList(False) or {}).values() if t.GetAttrs("TOOLS_RegID") == "MediaOut"), None)
+    # Elegir el primer TextPlus como texto principal y apagar secundarios
     tool = tps[0]
-    for extra in tps:
-        if extra != tool:
-            try:
-                extra.StyledText = ""
-                extra.SetInput("Alpha1", 0.0)
-                extra.SetInput("Enabled1", 0)
-            except Exception:
-                pass
+    for extra in tps[1:]:
+        try:
+            extra.StyledText = ""
+            extra.SetInput("Alpha1", 0.0)
+            extra.SetInput("Enabled1", 0)
+        except Exception:
+            pass
     if mout:
         try:
             mout.Input = tool
-            tool.SetInput("Opacity1", 1.0)
-            tool.SetInput("Alpha", 1.0)
         except Exception:
             pass
 
@@ -261,13 +239,10 @@ def aplicar_ebm_3ch_real(comp, tpl_num, ch_idx, palabra, geom):
     if ch_idx == 1 and tpl_num != 1:
         rgb = (1.0, 1.0, 1.0)
     try:
-        try:
-            tool.StyledText = None
-        except Exception:
-            pass
-        tool.StyledText = str(palabra)
+        tool.StyledText = None
     except Exception:
         pass
+    tool.StyledText = str(palabra)
     try:
         tool.SetInput("Font", f_name)
         tool.SetInput("Style", f_style)
@@ -277,6 +252,8 @@ def aplicar_ebm_3ch_real(comp, tpl_num, ch_idx, palabra, geom):
     tool.SetInput("Green1", rgb[1])
     tool.SetInput("Blue1", rgb[2])
     tool.SetInput("Alpha1", 1.0)
+    tool.SetInput("Opacity1", 1.0)
+    tool.SetInput("Alpha", 1.0)
     tool.SetInput("Enabled1", 1)
     for _en in ("Enabled2", "Enabled3", "Enabled4", "Enabled5"):
         try:
