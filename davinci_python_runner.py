@@ -281,6 +281,16 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
         _sep = 0.042 if (idx_b % 3 == 1) else 0.052
         geom_g["y"], geom_p["y"] = (round(mid_y + _sep, 4), round(mid_y - _sep, 4)) if geom_g["y"] >= geom_p["y"] else (round(mid_y - _sep, 4), round(mid_y + _sep, 4))
 
+
+    import re as _re_tpl
+    _dest_raw = str(job.get("destacada", ""))
+    _m_num = _re_tpl.search(r"(\d{1,2})", _dest_raw)
+    if str(job.get("dest_mode", "single")) == "single" and _m_num:
+        _single_idx = max(0, min(13, int(_m_num.group(1)) - 1))
+        pool_idxs = [_single_idx]
+    elif not pool_idxs:
+        pool_idxs = list(range(14))
+    
     if not idx_cycle:
         idx_cycle = pool_idxs[:]
         random.shuffle(idx_cycle)
