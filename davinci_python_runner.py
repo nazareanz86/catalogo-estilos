@@ -219,30 +219,51 @@ def update_ebm_clip(item, new_txt, geom, is_primary_layer):
 def aplicar_ebm_3ch_real(comp, tpl_num, ch_idx, palabra, geom):
     if not comp:
         return False
-    s_dir = os.path.expanduser("~/Documents/catalogo-estilos/presets_ebm_3ch")
-    s_fp = os.path.join(s_dir, f"tpl_{tpl_num:02d}_v{ch_idx}.setting")
-    if not os.path.exists(s_fp):
-        s_fp = os.path.join(s_dir, f"tpl_{tpl_num:02d}_v1.setting")
-    if os.path.exists(s_fp):
-        try:
-            comp.LoadSettings(s_fp)
-        except Exception:
-            pass
     tps = list((comp.GetToolList(False, "TextPlus") or {}).values())
     if not tps:
         return False
+    # Elegir el TextPlus que realmente este conectado al MediaOut (o el primero con texto)
+    mout = next((t for t in (comp.GetToolList(False) or {}).values() if t.GetAttrs("TOOLS_RegID") == "MediaOut"), None)
     tool = tps[0]
-    for extra in tps[1:]:
+    for extra in tps:
+        if extra != tool:
+            try:
+                extra.StyledText = ""
+                extra.SetInput("Alpha1", 0.0)
+                extra.SetInput("Enabled1", 0)
+            except Exception:
+                pass
+    if mout:
         try:
-            extra.StyledText = ""
-            extra.SetInput("Alpha1", 0.0)
-            extra.SetInput("Enabled1", 0)
+            mout.ConnectInput("Input", tool)
         except Exception:
             pass
+
+    f_name, f_style, rgb, has_glow = TPL_EBM_SPECS.get(f"template_{tpl_num:02d}", ("SF Pro Display", "Bold", (1.0, 1.0, 1.0), False))
+    if ch_idx == 1 and tpl_num != 1:
+        rgb = (1.0, 1.0, 1.0)
     try:
-        tool.StyledText = palabra
+        tool.StyledText = str(palabra)
     except Exception:
         pass
+    try:
+        tool.SetInput("Font", f_name)
+        tool.SetInput("Style", f_style)
+    except Exception:
+        pass
+    tool.SetInput("Red1", rgb[0])
+    tool.SetInput("Green1", rgb[1])
+    tool.SetInput("Blue1", rgb[2])
+    tool.SetInput("Alpha1", 1.0)
+    tool.SetInput("Enabled1", 1)
+    for _en in ("Enabled2", "Enabled3", "Enabled4", "Enabled5"):
+        try:
+            tool.SetInput(_en, 0)
+        except Exception:
+            pass
+    scale_mult = 1.18 if ch_idx == 2 else 1.0
+    tool.SetInput("Size", geom["size"] * scale_mult)
+    tool.SetInput("Center", {1: geom["x"], 2: geom["y"], 3: 0.0})
     return True
 
 def get_real_textplus(comp):
