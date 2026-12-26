@@ -127,16 +127,23 @@ window.runCmd = function(mode) {
 };
 </script>
 
+
 <script id="enfasisMinSliderScript">
 (function(){
   const mount = () => {
-    const selModo = document.getElementById("sel-modo");
-    if (!selModo || document.getElementById("enfasis-slider-box")) return;
+    if (document.getElementById("enfasis-slider-box")) return;
+    const h = Array.from(document.querySelectorAll("*")).find(el =>
+      el.children.length === 0 && (el.textContent || "").includes("3. MODO DE APLICACIÓN")
+    );
+    const card = h ? h.parentElement : null;
+    const selModo = card ? card.querySelector("select") : document.getElementById("sel-modo");
+    if (!selModo) return;
+
     const box = document.createElement("div");
     box.id = "enfasis-slider-box";
-    box.style.cssText = "margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(15,23,42,.65);border:1px solid rgba(56,189,248,.3);";
+    box.style.cssText = "margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(15,23,42,.75);border:1px solid rgba(56,189,248,.35);";
     box.innerHTML = '<div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#cbd5e1;margin-bottom:4px;">' +
-      '<span>⚡ Palabras Destacadas (mín. 10%)</span><span id="enfasis-pct-label" style="color:#38bdf8;">20%</span></div>' +
+      '<span>⚡ Cantidad de Énfasis (mín. 10%)</span><span id="enfasis-pct-label" style="color:#38bdf8;">20%</span></div>' +
       '<input type="range" id="rng-enfasis-dest" min="10" max="60" step="5" value="20" style="width:100%;accent-color:#38bdf8;cursor:pointer;">';
     selModo.parentElement.appendChild(box);
 
@@ -155,16 +162,16 @@ window.runCmd = function(mode) {
     };
 
     const toggleVisibility = () => {
-      const isEnfasis = (selModo.value || "").toLowerCase().includes("enfasis");
-      box.style.display = isEnfasis ? "block" : "none";
+      const norm = (selModo.value || selModo.options[selModo.selectedIndex]?.text || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      box.style.display = norm.includes("enfasis") ? "block" : "none";
     };
 
     rngDest.addEventListener("input", syncFromEnfasis);
     selModo.addEventListener("change", toggleVisibility);
     toggleVisibility();
   };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
-  else mount();
+  mount();
+  setTimeout(mount, 250);
 })();
 </script>
 
