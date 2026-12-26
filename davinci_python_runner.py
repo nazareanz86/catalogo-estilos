@@ -209,8 +209,8 @@ def aplicar_ebm_3ch_real(comp, tpl_num, ch_idx, palabra, geom):
     for extra in tps[:-1]:
         try:
             extra.StyledText = ""
-            extra.SetInput("Alpha1", 0.0)
             extra.SetInput("Enabled1", 0)
+            extra.Delete()
         except Exception:
             pass
     if mout:
