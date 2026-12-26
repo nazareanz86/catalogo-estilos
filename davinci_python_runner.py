@@ -208,8 +208,7 @@ def update_ebm_clip(item, new_txt, geom, is_primary_layer):
                 cur_sz = float(tool.GetInput("Size") or 0.12)
                 if cur_sz > 0.14 or cur_sz < 0.04:
                     tool.SetInput("Size", geom["size"])
-                _kw_y = 0.54 if ctx_clean else 0.50
-                tool.SetInput("Center", {1: geom["x"], 2: _kw_y, 3: 0.0})
+                tool.SetInput("Center", {1: geom["x"], 2: geom["y"], 3: 0.0})
                 tool.SetInput("Opacity1", 1.0)
             except Exception:
                 pass
@@ -229,7 +228,7 @@ def aplicar_base_ctx(item, txt, geom):
     tool.SetInput("Font", "Poppins")
     tool.SetInput("Style", "Bold")
     tool.SetInput("Size", geom["size"])
-    tool.SetInput("Center", {1: geom["x"], 2: 0.36, 3: 0.0})
+    tool.SetInput("Center", {1: geom["x"], 2: geom["y"], 3: 0.0})
     return True
 
 sfx_dir = "/Volumes/Generadores/Generadores/Sonidos/SFX/Sonidos para textos/"
@@ -317,32 +316,8 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
             copia.SetCurrentTimecode(a_tc(ini))
             nuevo = copia.InsertFusionTitleIntoTimeline("Text+")
         if nuevo and aplicar_base_ctx(nuevo, tg_txt, geom_g): n += 1
-    _est_chk = (json.load(open(os.path.expanduser("~/Documents/catalogo-estilos/davinci_captions_index.json"), encoding="utf-8")) if os.path.exists(os.path.expanduser("~/Documents/catalogo-estilos/davinci_captions_index.json")) else {}).get("estilos") or []
-    _is_t01 = bool(_est_chk) and "01" in str(_est_chk[0].get("id") if isinstance(_est_chk[0], dict) else _est_chk[0])
-    if is_real_kw and _is_t01:
-        copia.SetCurrentTimecode(f"{int(ini//3600):02d}:{int((ini%3600)//60):02d}:{int(ini%60):02d}:{int(round((ini%1)*fps)):02d}")
-        nuevo_bf = copia.InsertFusionTitleIntoTimeline("Box Flash by thiseniola")
-        if nuevo_bf:
-            c_bf = nuevo_bf.GetFusionCompByIndex(1)
-            if c_bf:
-                for _t in (c_bf.GetToolList(False) or {}).values():
-                    if _t.GetAttrs("TOOLS_RegID") == "GroupOperator" or "BoxFlash" in _t.Name:
-                        try:
-                            _t.SetInput("Subtitle", str(sub_txt))
-                            _t.SetInput("Center", {1: 0.5, 2: (0.54 if ctx_clean else 0.50), 3: 0.0})
-                            _t.SetInput("Size", 0.11)
-                        except Exception:
-                            pass
-            continue
     if is_real_kw:
-        _cfg_j = json.load(open(os.path.expanduser("~/Documents/catalogo-estilos/davinci_captions_index.json"), encoding="utf-8")) if os.path.exists(os.path.expanduser("~/Documents/catalogo-estilos/davinci_captions_index.json")) else {}
-        _estilos_cfg = _cfg_j.get("estilos") or _cfg_j.get("destacados") or []
-        if isinstance(_estilos_cfg, list) and len(_estilos_cfg) == 1:
-            _raw_id = str(_estilos_cfg[0].get("id") if isinstance(_estilos_cfg[0], dict) else _estilos_cfg[0])
-            _num = "".join(c for c in _raw_id if c.isdigit())
-            tpl_k = f"template_{int(_num):02d}" if _num else "template_01"
-        else:
-            tpl_k = f"template_{(tpl_idx % 14) + 1:02d}"
+        tpl_k = f"template_{(tpl_idx % 14) + 1:02d}"
         if plantilla_mp:
             ins = mp.AppendToTimeline([{"mediaPoolItem": plantilla_mp, "startFrame": 0, "endFrame": fin - ini - 1, "mediaType": 1, "trackIndex": tg, "recordFrame": ini}])
             nuevo = ins[0] if ins else None
