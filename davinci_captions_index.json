@@ -1,58 +1,166 @@
 {
-  "template_01": {
-    "preview_url": "https://github.io/template_01.mp4",
-    "preview_local": "/previews_captions/template_01.mp4"
+  "version": "2.0-online-14",
+  "total_templates": 14,
+  "sfx_count": 54,
+  "sfx_manifest_url": "https://githubusercontent.com/sfx_captions/manifest.json",
+  "templates_davinci": {
+    "Kelsie_Bloque_Editorial.setting": "https://githubusercontent.com/templates_davinci/Kelsie_Bloque_Editorial.setting",
+    "rystal TypeFlow Lite.setting": "https://githubusercontent.com/templates_davinci/rystal%20TypeFlow%20Lite.setting"
   },
-  "template_02": {
-    "preview_url": "https://github.io/template_02.mp4",
-    "preview_local": "/previews_captions/template_02.mp4"
-  },
-  "template_03": {
-    "preview_url": "https://github.io/template_03.mp4",
-    "preview_local": "/previews_captions/template_03.mp4"
-  },
-  "template_04": {
-    "preview_url": "https://github.io/template_04.mp4",
-    "preview_local": "/previews_captions/template_04.mp4"
-  },
-  "template_05": {
-    "preview_url": "https://github.io/template_05.mp4",
-    "preview_local": "/previews_captions/template_05.mp4"
-  },
-  "template_06": {
-    "preview_url": "https://github.io/template_06.mp4",
-    "preview_local": "/previews_captions/template_06.mp4"
-  },
-  "template_07": {
-    "preview_url": "https://github.io/template_07.mp4",
-    "preview_local": "/previews_captions/template_07.mp4"
-  },
-  "template_08": {
-    "preview_url": "https://github.io/template_08.mp4",
-    "preview_local": "/previews_captions/template_08.mp4"
-  },
-  "template_09": {
-    "preview_url": "https://github.io/template_09.mp4",
-    "preview_local": "/previews_captions/template_09.mp4"
-  },
-  "template_10": {
-    "preview_url": "https://github.io/template_10.mp4",
-    "preview_local": "/previews_captions/template_10.mp4"
-  },
-  "template_11": {
-    "preview_url": "https://github.io/template_11.mp4",
-    "preview_local": "/previews_captions/template_11.mp4"
-  },
-  "template_12": {
-    "preview_url": "https://github.io/template_12.mp4",
-    "preview_local": "/previews_captions/template_12.mp4"
-  },
-  "template_13": {
-    "preview_url": "https://github.io/template_13.mp4",
-    "preview_local": "/previews_captions/template_13.mp4"
-  },
-  "template_14": {
-    "preview_url": "https://github.io/template_14.mp4",
-    "preview_local": "/previews_captions/template_14.mp4"
-  }
+  "templates": [
+    {
+      "num": "01",
+      "title": "Template 01",
+      "desc": "Pop Elástico Clean · Rebote suave + sombra editorial",
+      "anim": "pop_elastic",
+      "font": "Poppins",
+      "style": "Bold",
+      "file": "template_01.mp4",
+      "preview_url": "https://githubusercontent.com/previews_captions/template_01.mp4",
+      "preview_local": "previews_captions/template_01.mp4"
+    },
+    {
+      "num": "02",
+      "title": "Template 02",
+      "desc": "Punch Zoom Viral · Golpe rápido + escala dinámica",
+      "anim": "zoom_punch",
+      "font": "Montserrat",
+      "style": "ExtraBold",
+      "file": "template_02.mp4",
+      "preview_url": "https://githubusercontent.com/previews_captions/template_02.mp4",
+      "preview_local": "previews_captions/template_02.mp4"
+    },
+    {
+      "num": "03",
+      "title": "Template 03",
+      "desc": "Blur Cinemático Pro · Desenfoque progresivo + deslizamiento",
+      "anim": "blur_cinematic",
+      "font": "Poppins",
+      "style": "SemiBold",
+      "file": "template_03.mp4",
+      "preview_url": "https://githubusercontent.com/previews_captions/template_03.mp4",
+      "preview_local": "previews_captions/template_03.mp4"
+    },
+    {
+      "num": "04",
+      "title": "Template 04",
+      "desc": "Preset multicapa Text+ editable en DaVinci Resolve.",
+      "anim": "preset_04_original",
+      "font": "Poppins",
+      "style": "Bold",
+      "file": "template_04.mp4",
+      "preview_url": "https://githubusercontent.com/previews_captions/template_04.mp4",
+      "preview_local": "previews_captions/template_04.mp4"
+    },
+    {
+      "num": "05",
+      "title": "Template 05",
+      "desc": "Slide Diagonal Dinámico · Desplazamiento cruzado fluido",
+      "anim": "slide_diagonal",
+      "font": "Rubik",
+      "style": "Bold",
+      "file": "template_05.mp4",
+      "preview_url": "https://githubusercontent.com/previews_captions/template_05.mp4",
+      "preview_local": "previews_captions/template_05.mp4"
+    },
+    {
+      "num": "06",
+      "title": "Template 06",
+      "desc": "Glow Editorial Luxury · Resplandor cálido + alto contraste",
+      "anim": "glow_editorial",
+      "font": "Playfair Display",
+      "style": "Bold Italic",
+      "file": "template_06.mp4",
+      "preview_url": "https://githubusercontent.com/previews_captions/template_06.mp4",
+      "preview_local": "previews_captions/template_06.mp4"
+    },
+    {
+      "num": "07",
+      "title": "Template 07",
+      "desc": "Wipe Limpio Barrido · Barrido lateral documental moderno",
+      "anim": "wipe_clean",
+      "font": "Inter",
+      "style": "Bold",
+      "file": "template_07.mp4",
+      "preview_url": "https://githubusercontent.com/previews_captions/template_07.mp4",
+      "preview_local": "previews_captions/template_07.mp4"
+    },
+    {
+      "num": "08",
+      "title": "Template 08",
+      "desc": "Snap Typewriter Rápido · Aparición rítmica de teclado",
+      "anim": "type_snap",
+      "font": "JetBrains Mono",
+      "style": "Bold",
+      "file": "template_08.mp4",
+      "preview_url": "https://githubusercontent.com/previews_captions/template_08.mp4",
+      "preview_local": "previews_captions/template_08.mp4"
+    },
+    {
+      "num": "09",
+      "title": "Template 09",
+      "desc": "Bounce Viral Doble Capa · Rebote vertical con acento",
+      "anim": "bounce_viral",
+      "font": "Poppins",
+      "style": "Black",
+      "file": "template_09.mp4",
+      "preview_url": "https://githubusercontent.com/previews_captions/template_09.mp4",
+      "preview_local": "previews_captions/template_09.mp4"
+    },
+    {
+      "num": "10",
+      "title": "Template 10",
+      "desc": "Tilt Dinámico 3D · Inclinación sutil amortiguada",
+      "anim": "tilt_dynamic",
+      "font": "Montserrat",
+      "style": "Bold",
+      "file": "template_10.mp4",
+      "preview_url": "https://githubusercontent.com/previews_captions/template_10.mp4",
+      "preview_local": "previews_captions/template_10.mp4"
+    },
+    {
+      "num": "11",
+      "title": "Template 11",
+      "desc": "Flash Impacto Alto · Destello breve + anclaje firme",
+      "anim": "flash_impact",
+      "font": "Poppins",
+      "style": "ExtraBold",
+      "file": "template_11.mp4",
+      "preview_url": "https://githubusercontent.com/previews_captions/template_11.mp4",
+      "preview_local": "previews_captions/template_11.mp4"
+    },
+    {
+      "num": "12",
+      "title": "Template 12",
+      "desc": "Kinetic Drop Gravedad · Caída física con rebote corto",
+      "anim": "kinetic_drop",
+      "font": "Rubik",
+      "style": "Bold",
+      "file": "template_12.mp4",
+      "preview_url": "https://githubusercontent.com/previews_captions/template_12.mp4",
+      "preview_local": "previews_captions/template_12.mp4"
+    },
+    {
+      "num": "13",
+      "title": "Template 13",
+      "desc": "Minimalist Fade Studio · Fundido limpio estilo Keynote",
+      "anim": "minimal_fade",
+      "font": "Inter",
+      "style": "SemiBold",
+      "file": "template_13.mp4",
+      "preview_url": "https://githubusercontent.com/previews_captions/template_13.mp4",
+      "preview_local": "previews_captions/template_13.mp4"
+    },
+    {
+      "num": "14",
+      "title": "Template 14",
+      "desc": "Neon Pulse Urbano · Pulso luminoso de alta energía",
+      "anim": "neon_pulse",
+      "font": "Montserrat",
+      "style": "Black",
+      "file": "template_14.mp4",
+      "preview_url": "https://githubusercontent.com/previews_captions/template_14.mp4",
+      "preview_local": "previews_captions/template_14.mp4"
+    }
+  ]
 }

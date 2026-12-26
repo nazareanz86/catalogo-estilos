@@ -1,0 +1,329 @@
+{
+  "count": 54,
+  "items": [
+    {
+      "id": 1,
+      "file": "sfx_01_alarma.mp3",
+      "category": "alarma",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_01_alarma.mp3"
+    },
+    {
+      "id": 2,
+      "file": "sfx_02_alarma.mp3",
+      "category": "alarma",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_02_alarma.mp3"
+    },
+    {
+      "id": 3,
+      "file": "sfx_03_forest.mp3",
+      "category": "forest",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_03_forest.mp3"
+    },
+    {
+      "id": 4,
+      "file": "sfx_04_avion.mp3",
+      "category": "avion",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_04_avion.mp3"
+    },
+    {
+      "id": 5,
+      "file": "sfx_05_campanita.mp3",
+      "category": "campanita",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_05_campanita.mp3"
+    },
+    {
+      "id": 6,
+      "file": "sfx_06_campanita.mp3",
+      "category": "campanita",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_06_campanita.mp3"
+    },
+    {
+      "id": 7,
+      "file": "sfx_07_soundjay_bell_main-01.mp3",
+      "category": "soundjay_bell_main-01",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_07_soundjay_bell_main-01.mp3"
+    },
+    {
+      "id": 8,
+      "file": "sfx_08_soundjay_bell_main-01.mp3",
+      "category": "soundjay_bell_main-01",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_08_soundjay_bell_main-01.mp3"
+    },
+    {
+      "id": 9,
+      "file": "sfx_09_star.mp3",
+      "category": "star",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_09_star.mp3"
+    },
+    {
+      "id": 10,
+      "file": "sfx_10_star.mp3",
+      "category": "star",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_10_star.mp3"
+    },
+    {
+      "id": 11,
+      "file": "sfx_11_cartoon.mp3",
+      "category": "cartoon",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_11_cartoon.mp3"
+    },
+    {
+      "id": 12,
+      "file": "sfx_12_welder.mp3",
+      "category": "welder",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_12_welder.mp3"
+    },
+    {
+      "id": 13,
+      "file": "sfx_13_welder.mp3",
+      "category": "welder",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_13_welder.mp3"
+    },
+    {
+      "id": 14,
+      "file": "sfx_14_error_o_mal.mp3",
+      "category": "error_o_mal",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_14_error_o_mal.mp3"
+    },
+    {
+      "id": 15,
+      "file": "sfx_15_error_o_mal.mp3",
+      "category": "error_o_mal",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_15_error_o_mal.mp3"
+    },
+    {
+      "id": 16,
+      "file": "sfx_16_flash.mp3",
+      "category": "flash",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_16_flash.mp3"
+    },
+    {
+      "id": 17,
+      "file": "sfx_17_flash.mp3",
+      "category": "flash",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_17_flash.mp3"
+    },
+    {
+      "id": 18,
+      "file": "sfx_18_golpear_pantalla_tv.mp3",
+      "category": "golpear_pantalla_tv",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_18_golpear_pantalla_tv.mp3"
+    },
+    {
+      "id": 19,
+      "file": "sfx_19_golpear_pantalla_tv.mp3",
+      "category": "golpear_pantalla_tv",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_19_golpear_pantalla_tv.mp3"
+    },
+    {
+      "id": 20,
+      "file": "sfx_20_impresion.mp3",
+      "category": "impresion",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_20_impresion.mp3"
+    },
+    {
+      "id": 21,
+      "file": "sfx_21_misterio.mp3",
+      "category": "misterio",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_21_misterio.mp3"
+    },
+    {
+      "id": 22,
+      "file": "sfx_22_money.mp3",
+      "category": "money",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_22_money.mp3"
+    },
+    {
+      "id": 23,
+      "file": "sfx_23_money,_cash.mp3",
+      "category": "money,_cash",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_23_money,_cash.mp3"
+    },
+    {
+      "id": 24,
+      "file": "sfx_24_caja_registradora.mp3",
+      "category": "caja_registradora",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_24_caja_registradora.mp3"
+    },
+    {
+      "id": 25,
+      "file": "sfx_25_caja_registradora.mp3",
+      "category": "caja_registradora",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_25_caja_registradora.mp3"
+    },
+    {
+      "id": 26,
+      "file": "sfx_26_paper.mp3",
+      "category": "paper",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_26_paper.mp3"
+    },
+    {
+      "id": 27,
+      "file": "sfx_27_abrir_regalo.mp3",
+      "category": "abrir_regalo",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_27_abrir_regalo.mp3"
+    },
+    {
+      "id": 28,
+      "file": "sfx_28_phone.mp3",
+      "category": "phone",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_28_phone.mp3"
+    },
+    {
+      "id": 29,
+      "file": "sfx_29_poing.mp3",
+      "category": "poing",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_29_poing.mp3"
+    },
+    {
+      "id": 30,
+      "file": "sfx_30_recuerdos.mp3",
+      "category": "recuerdos",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_30_recuerdos.mp3"
+    },
+    {
+      "id": 31,
+      "file": "sfx_31_clock-ticking-2026-05-18-23-46-28-utc.mp3",
+      "category": "clock-ticking-2026-05-18-23-46-28-utc",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_31_clock-ticking-2026-05-18-23-46-28-utc.mp3"
+    },
+    {
+      "id": 32,
+      "file": "sfx_32_sci-fi.mp3",
+      "category": "sci-fi",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_32_sci-fi.mp3"
+    },
+    {
+      "id": 33,
+      "file": "sfx_33_sci-fi.mp3",
+      "category": "sci-fi",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_33_sci-fi.mp3"
+    },
+    {
+      "id": 34,
+      "file": "sfx_34_alarm.mp3",
+      "category": "alarm",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_34_alarm.mp3"
+    },
+    {
+      "id": 35,
+      "file": "sfx_35_alarm.mp3",
+      "category": "alarm",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_35_alarm.mp3"
+    },
+    {
+      "id": 36,
+      "file": "sfx_36_rise.mp3",
+      "category": "rise",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_36_rise.mp3"
+    },
+    {
+      "id": 37,
+      "file": "sfx_37_rise.mp3",
+      "category": "rise",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_37_rise.mp3"
+    },
+    {
+      "id": 38,
+      "file": "sfx_38_science.mp3",
+      "category": "science",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_38_science.mp3"
+    },
+    {
+      "id": 39,
+      "file": "sfx_39_sports.mp3",
+      "category": "sports",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_39_sports.mp3"
+    },
+    {
+      "id": 40,
+      "file": "sfx_40_sports.mp3",
+      "category": "sports",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_40_sports.mp3"
+    },
+    {
+      "id": 41,
+      "file": "sfx_41_sports.mp3",
+      "category": "sports",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_41_sports.mp3"
+    },
+    {
+      "id": 42,
+      "file": "sfx_42_sports.mp3",
+      "category": "sports",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_42_sports.mp3"
+    },
+    {
+      "id": 43,
+      "file": "sfx_43_click.mp3",
+      "category": "click",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_43_click.mp3"
+    },
+    {
+      "id": 44,
+      "file": "sfx_44_click.mp3",
+      "category": "click",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_44_click.mp3"
+    },
+    {
+      "id": 45,
+      "file": "sfx_45_codigo_de_barras.mp3",
+      "category": "codigo_de_barras",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_45_codigo_de_barras.mp3"
+    },
+    {
+      "id": 46,
+      "file": "sfx_46_codigo_de_barras.mp3",
+      "category": "codigo_de_barras",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_46_codigo_de_barras.mp3"
+    },
+    {
+      "id": 47,
+      "file": "sfx_47_tv.mp3",
+      "category": "tv",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_47_tv.mp3"
+    },
+    {
+      "id": 48,
+      "file": "sfx_48_tension.mp3",
+      "category": "tension",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_48_tension.mp3"
+    },
+    {
+      "id": 49,
+      "file": "sfx_49_time.mp3",
+      "category": "time",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_49_time.mp3"
+    },
+    {
+      "id": 50,
+      "file": "sfx_50_time.mp3",
+      "category": "time",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_50_time.mp3"
+    },
+    {
+      "id": 51,
+      "file": "sfx_51_win.mp3",
+      "category": "win",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_51_win.mp3"
+    },
+    {
+      "id": 52,
+      "file": "sfx_52_win.mp3",
+      "category": "win",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_52_win.mp3"
+    },
+    {
+      "id": 53,
+      "file": "sfx_53_apretar.mp3",
+      "category": "apretar",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_53_apretar.mp3"
+    },
+    {
+      "id": 54,
+      "file": "sfx_54_apretar.mp3",
+      "category": "apretar",
+      "url": "https://githubusercontent.com/sfx_captions/sfx_54_apretar.mp3"
+    }
+  ]
+}
