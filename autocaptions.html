@@ -60,32 +60,7 @@
 
 </script>
 <script>
-window.runDirectPython = function(btn) {
-  const orig = btn ? btn.innerHTML : "";
-  if (btn) btn.innerHTML = "⏳ Procesando en DaVinci...";
-  const g = id => document.getElementById(id);
-  const selected = [...document.querySelectorAll(".tpl-card.selected, .tpl-card.active, [data-tpl].selected, [data-tpl].active")]
-    .map(el => el.dataset.tpl || el.dataset.id || el.id).filter(Boolean);
-  const payload = {
-    page: location.pathname,
-    guion: (g("inp-guion")||{}).value || "",
-    audio_file: (g("inp-audio-file")||{}).value || "",
-    pct_base: Number((g("rng-pct-base")||{}).value || 60),
-    base_style: (g("sel-base-style")||{}).value || "bigdeal",
-    dest_mode: (g("sel-dest-mode")||{}).value || "single",
-    destacada: (g("sel-destacada")||{}).value || "template_01",
-    selected_templates: selected,
-    modo: (g("sel-modo")||{}).value || "enfasis",
-    orient: (g("sel-orient")||{}).value || "9:16",
-    sfx: g("chk-sfx") ? g("chk-sfx").checked : true,
-    prompt: (g("prompt-out")||g("prompt-preview")||{}).innerText || "",
-    ts: Date.now()
-  };
-  fetch("/run-python", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload) })
-    .then(() => { if (btn) btn.innerHTML = "✅ Enviado a DaVinci"; })
-    .catch(() => { if (btn) btn.innerHTML = "❌ Error puente"; })
-    .finally(() => { if (btn) setTimeout(() => { btn.innerHTML = orig; }, 2200); });
-};
+
 window.runCmd = function(mode) {
   const box = document.getElementById("prompt-out") || document.getElementById("prompt-preview");
   const prompt = box ? (box.value || box.innerText || "").trim() : "";
@@ -95,4 +70,46 @@ window.runCmd = function(mode) {
   });
 };
 </script>
+
+<script id="enfasisMinSliderScript">
+(function(){
+  const mount = () => {
+    const selModo = document.getElementById("sel-modo");
+    if (!selModo || document.getElementById("enfasis-slider-box")) return;
+    const box = document.createElement("div");
+    box.id = "enfasis-slider-box";
+    box.style.cssText = "margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(15,23,42,.65);border:1px solid rgba(56,189,248,.3);";
+    box.innerHTML = '<div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#cbd5e1;margin-bottom:4px;">' +
+      '<span>⚡ Palabras Destacadas (mín. 10%)</span><span id="enfasis-pct-label" style="color:#38bdf8;">20%</span></div>' +
+      '<input type="range" id="rng-enfasis-dest" min="10" max="60" step="5" value="20" style="width:100%;accent-color:#38bdf8;cursor:pointer;">';
+    selModo.parentElement.appendChild(box);
+
+    const rngDest = document.getElementById("rng-enfasis-dest");
+    const lblDest = document.getElementById("enfasis-pct-label");
+    const rngBase = document.getElementById("rng-pct-base");
+
+    const syncFromEnfasis = () => {
+      const destVal = Math.max(10, Number(rngDest.value || 20));
+      lblDest.textContent = destVal + "%";
+      if (rngBase) {
+        rngBase.value = String(100 - destVal);
+        rngBase.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      if (typeof updatePrompt === "function") updatePrompt();
+    };
+
+    const toggleVisibility = () => {
+      const isEnfasis = (selModo.value || "").toLowerCase().includes("enfasis");
+      box.style.display = isEnfasis ? "block" : "none";
+    };
+
+    rngDest.addEventListener("input", syncFromEnfasis);
+    selModo.addEventListener("change", toggleVisibility);
+    toggleVisibility();
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
+  else mount();
+})();
+</script>
+
 </body></html>
