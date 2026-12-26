@@ -231,6 +231,9 @@ def aplicar_base_ctx(item, txt, geom):
     tool.SetInput("Green", 1.0)
     tool.SetInput("Blue", 1.0)
     tool.SetInput("Alpha", 1.0)
+    for _en in ("Enabled2", "Enabled3", "Enabled4", "Enabled5"):
+        try: tool.SetInput(_en, 0)
+        except Exception: pass
     tool.SetInput("Size", geom["size"])
     tool.SetInput("Center", {1: geom["x"], 2: geom["y"], 3: 0.0})
     return True
