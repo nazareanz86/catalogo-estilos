@@ -208,7 +208,8 @@ def update_ebm_clip(item, new_txt, geom, is_primary_layer):
                 cur_sz = float(tool.GetInput("Size") or 0.12)
                 if cur_sz > 0.14 or cur_sz < 0.04:
                     tool.SetInput("Size", geom["size"])
-                tool.SetInput("Center", {1: geom["x"], 2: geom["y"], 3: 0.0})
+                _kw_y = 0.56 if ctx_clean else geom["y"]
+                tool.SetInput("Center", {1: geom["x"], 2: _kw_y, 3: 0.0})
                 tool.SetInput("Opacity1", 1.0)
             except Exception:
                 pass
@@ -228,7 +229,7 @@ def aplicar_base_ctx(item, txt, geom):
     tool.SetInput("Font", "Poppins")
     tool.SetInput("Style", "Bold")
     tool.SetInput("Size", geom["size"])
-    tool.SetInput("Center", {1: geom["x"], 2: geom["y"], 3: 0.0})
+    tool.SetInput("Center", {1: geom["x"], 2: 0.42, 3: 0.0})
     return True
 
 sfx_dir = "/Volumes/Generadores/Generadores/Sonidos/SFX/Sonidos para textos/"
@@ -317,7 +318,13 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
             nuevo = copia.InsertFusionTitleIntoTimeline("Text+")
         if nuevo and aplicar_base_ctx(nuevo, tg_txt, geom_g): n += 1
     if is_real_kw:
-        tpl_k = f"template_{(tpl_idx % 14) + 1:02d}"
+        _estilos_cfg = cfg.get("estilos") or cfg.get("destacados") or []
+        if isinstance(_estilos_cfg, list) and len(_estilos_cfg) == 1:
+            _raw_id = str(_estilos_cfg[0].get("id") if isinstance(_estilos_cfg[0], dict) else _estilos_cfg[0])
+            _num = "".join(c for c in _raw_id if c.isdigit())
+            tpl_k = f"template_{int(_num):02d}" if _num else "template_01"
+        else:
+            tpl_k = f"template_{(tpl_idx % 14) + 1:02d}"
         if plantilla_mp:
             ins = mp.AppendToTimeline([{"mediaPoolItem": plantilla_mp, "startFrame": 0, "endFrame": fin - ini - 1, "mediaType": 1, "trackIndex": tg, "recordFrame": ini}])
             nuevo = ins[0] if ins else None
