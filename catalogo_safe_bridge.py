@@ -19,6 +19,19 @@ class BridgeHandler(http.server.SimpleHTTPRequestHandler):
         self.end_headers()
 
     def do_POST(self):
+        if self.path == "/run-direct-python":
+            length = int(self.headers.get("Content-Length", 0))
+            payload = json.loads(self.rfile.read(length).decode("utf-8") or "{}")
+            tpl = str(payload.get("template", "01"))
+            sfx = str(payload.get("sfx", "1"))
+            cmd = ["python3", "/Users/nazmini/.claude/skills/subtitulos-bigdeal-estate-davinci/scripts/subtitulos_bigdeal_estate_davinci.py", "--template", tpl, "--sfx", sfx]
+            res = subprocess.run(cmd, capture_output=True, text=True)
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.end_headers()
+            self.wfile.write(json.dumps({"ok": res.returncode == 0, "out": res.stdout[-300:], "error": res.stderr[-300:]}).encode("utf-8"))
+            return
         length = int(self.headers.get("Content-Length", 0))
         raw = self.rfile.read(length).decode("utf-8", errors="ignore")
         data = json.loads(raw) if raw else {}

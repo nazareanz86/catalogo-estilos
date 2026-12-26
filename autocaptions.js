@@ -166,7 +166,7 @@ function updatePrompt() {
   const fInput = document.getElementById('inp-audio-file');
   const audioName = (fInput && fInput.files && fInput.files[0]) ? fInput.files[0].name : '';
   document.getElementById('prompt-out').textContent = `Aplica AutoCaptions nativos en mi timeline activo de DaVinci Resolve (~/Documents/catalogo-estilos/davinci_captions_index.json):\n- Base Editable: #02 BigDeal Estate (Text+ nativo)\n- Palabra Normal / Base (${pctBase}% de las frases): ${n}\n- Palabra Destacada (${pctDest}% palabras clave · +15% escala · 3 capas): ${d}\n- Modo: ${m}\n- Orientación: ${o}\n- Fuente de Audio: ${audioName ? 'Archivo adjunto (' + audioName + ') -> transcribir con whisper-cli' : 'Extraer y transcribir automáticamente pista A1 del timeline activo de DaVinci Resolve con whisper-cli'}
-- Guion exacto: ${g || 'Generar automáticamente desde la transcripción de whisper-cli'}\n- Audio SFX: ${s ? 'Activado (banco online GitHub (54 SFX en https://githubusercontent.com/sfx_captions/manifest.json con caché local automática) en A2/A3 a -12 dB sin tocar A1)' : 'Desactivado'}`;
+- Guion exacto: ${g || 'Generar automáticamente desde la transcripción de whisper-cli'}\n- Audio SFX: ${s ? 'Activado (Banco Online GitHub: 54 SFX en https://githubusercontent.com/sfx_captions/manifest.json en A2/A3 a -12 dB sin tocar A1)' : 'Desactivado'}`;
 }
 
 function runCmd(md) {

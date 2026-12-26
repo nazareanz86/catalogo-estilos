@@ -26,8 +26,8 @@
     <div class="exec-grid">
       <button type="button" onclick="runDirectPython(this)" style="grid-column:1/-1;width:100%;margin-bottom:6px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:8px;padding:12px 14px;font-weight:800;font-size:13px;cursor:pointer;">🐍 1. Ejecutar en Python (Directo)</button><button type="button" class="btn-exec btn-code" onclick="runCmd('code')">⚡ 2. Claude Terminal</button>
       <button type="button" class="btn-exec btn-chat" onclick="runCmd('chat')">🟠 3. Claude Chat</button>
-      <button type="button" class="btn-exec btn-copy" onclick="runCmd('copy')">📋 📋 Copiar Prompt (Code)</button>
-      <button type="button" class="btn-exec btn-copy" onclick="runCmd('copy')">📋 📋 Copiar Prompt (Chat)</button>
+      <button type="button" class="btn-exec btn-copy" onclick="runCmd('copy')">📋 Copiar Prompt (Code)</button>
+      <button type="button" class="btn-exec btn-copy" onclick="runCmd('copy')">📋 Copiar Prompt (Chat)</button>
     </div>
   </div>
   <div class="panel-box">
@@ -58,30 +58,27 @@
 <script src="autocaptions.js"></script>
 <script>
 function runDirectPython(btn) {
-  const orig = btn.innerHTML;
-  btn.innerHTML = "⏳ Procesando en DaVinci...";
-  const g = id => document.getElementById(id);
-  const selected = [...document.querySelectorAll(".tpl-card.selected, .tpl-card.active, [data-tpl].selected, [data-tpl].active")]
-    .map(el => el.dataset.tpl || el.dataset.id || el.id).filter(Boolean);
-  const payload = {
-    page: location.pathname,
-    guion: (g("inp-guion")||{}).value || "",
-    audio_file: (g("inp-audio-file")||{}).value || "",
-    pct_base: Number((g("rng-pct-base")||{}).value || 60),
-    base_style: (g("sel-base-style")||{}).value || "bigdeal",
-    dest_mode: (g("sel-dest-mode")||{}).value || "single",
-    destacada: (g("sel-destacada")||{}).value || "template_01",
-    selected_templates: selected,
-    modo: (g("sel-modo")||{}).value || "enfasis",
-    orient: (g("sel-orient")||{}).value || "9:16",
-    sfx: g("chk-sfx") ? g("chk-sfx").checked : true,
-    prompt: (g("prompt-out")||{}).innerText || "",
-    ts: Date.now()
-  };
-  fetch("/run-python", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload) })
-    .then(() => { btn.innerHTML = "✅ Enviado a DaVinci"; })
-    .catch(() => { btn.innerHTML = "❌ Error puente"; })
-    .finally(() => { setTimeout(() => { btn.innerHTML = orig; }, 2200); });
+  const txt = document.getElementById('prompt-out').textContent;
+  const tplNum = document.getElementById('sel-destacada')?.value || '01';
+  const sfxOn = document.getElementById('chk-sfx')?.checked ? '1' : '0';
+  const orig = btn.textContent;
+  btn.textContent = '⏳ Ejecutando en DaVinci...';
+  btn.disabled = true;
+  fetch('http://127.0.0', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ script: 'subtitulos_bigdeal_estate_davinci.py', template: tplNum, sfx: sfxOn, prompt: txt })
+  })
+  .then(r => r.json())
+  .then(d => {
+    btn.textContent = d.ok ? '✅ Subtítulos creados en DaVinci' : '⚠️ ' + (d.error || 'Revisar DaVinci');
+    setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 3500);
+  })
+  .catch(() => {
+    navigator.clipboard.writeText(txt).catch(() => {});
+    btn.textContent = '📋 Copiado (abre puente 8770)';
+    setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 3000);
+  });
 }
 </script>
 <script>
