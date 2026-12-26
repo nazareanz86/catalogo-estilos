@@ -8,22 +8,6 @@
 .btn-code:hover::after { left: 140%; }
 </style>
 
-
-<style id="fix-big-white-btn">
-#btn-run-python, button[onclick*="runDirectPython"] {
-    width: 100% !important;
-    min-height: 68px !important;
-    padding: 18px 24px !important;
-    font-size: 18px !important;
-    font-weight: 800 !important;
-    color: #ffffff !important;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.45) !important;
-    letter-spacing: 0.3px !important;
-}
-#btn-run-python *, button[onclick*="runDirectPython"] * {
-    color: #ffffff !important;
-}
-</style>
 </head>
 <body>
 <div class="top-nav"><a href="catalogo.html" class="btn-volver">← Subtítulos HyperFrames</a><button type="button" class="btn-theme" id="btn-theme-ac">☀️ Cristal Claro</button></div>
@@ -48,7 +32,7 @@
     <label class="fld">👁️ VISTA PREVIA DEL PROMPT GENERADO</label>
     <pre class="prompt-box" id="prompt-out"></pre>
     <div class="exec-grid">
-      <button type="button" class="btn-code" onclick="runDirectPython(this)" style="grid-column:1/-1;width:100%;margin-bottom:8px;padding:18px 20px;font-size:15px;font-weight:800;letter-spacing:.3px;border-radius:12px;background:linear-gradient(135deg,#10b981,#059669);border:1px solid rgba(52,211,153,.65);box-shadow:0 4px 14px rgba(16,185,129,.25)">⚡ 1. Ejecutar en Python (Directo)</button><button type="button" class="btn-exec btn-code" onclick="runCmd('code')">⚡ 2. Claude Terminal</button>
+      <button type="button" class="btn-code" onclick="runDirectPython(this)" style="grid-column:1/-1;width:100%;min-height:68px;margin-bottom:10px;padding:24px 22px;font-size:18px;font-weight:800;color:#ffffff !important;letter-spacing:.35px;border-radius:14px;background:linear-gradient(135deg,#10b981,#059669);border:1px solid rgba(52,211,153,.75);box-shadow:0 6px 18px rgba(16,185,129,.32)">⚡ 1. Ejecutar en Python (Directo)</button><button type="button" class="btn-exec btn-code" onclick="runCmd('code')">⚡ 2. Claude Terminal</button>
       <button type="button" class="btn-exec btn-chat" onclick="runCmd('chat')">🟠 3. Claude Chat</button>
       <button type="button" class="btn-exec btn-copy" onclick="runCmd('copy')">📋 Copiar Prompt (Code)</button>
       <button type="button" class="btn-exec btn-copy" onclick="runCmd('copy')">📋 Copiar Prompt (Chat)</button>

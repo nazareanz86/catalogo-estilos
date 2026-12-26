@@ -171,7 +171,7 @@ def analizar_bloque_clave(tg_txt, tp_txt):
     return best_kw, ctx_clean, score
 
 TPL_COLORS = {
-    "template_01": ((1.00, 1.00, 1.00), False),  # Blanco limpio Pop
+    "template_01": ((1.0, 1.0, 1.0), False),  # Blanco limpio Pop
     "template_02": ((1.00, 0.35, 0.25), True),   # Coral/Naranja neon ("viral")
     "template_03": ((0.22, 1.00, 0.45), True),   # Verde neon ("More Motion")
     "template_04": ((1.00, 0.88, 0.05), True),   # Amarillo dorado brillante ("purpose.")
@@ -219,14 +219,29 @@ def aplicar_base_ctx(item, txt, geom):
     tools = list((comp.GetToolList(False, "TextPlus") or {}).values()) if comp else []
     if not tools: return False
     tool = tools[0]
-    for k, v in vals_base.items():
-        try: tool.SetInput(k, v)
+    for extra_tp in tools[1:]:
+        try:
+            extra_tp.StyledText = ""
+            extra_tp.SetInput("Opacity1", 0.0)
+            extra_tp.SetInput("Enabled1", 0)
         except Exception: pass
     try: tool.StyledText = txt
     except Exception: pass
-    tool.SetInput("StyledText", txt)
     tool.SetInput("Font", "Poppins")
     tool.SetInput("Style", "Bold")
+    tool.SetInput("Red1", 1.0)
+    tool.SetInput("Green1", 1.0)
+    tool.SetInput("Blue1", 1.0)
+    tool.SetInput("Alpha1", 1.0)
+    try: tool.SetInput("Name1", "Text Fill")
+    except Exception: pass
+    tool.SetInput("Red", 1.0)
+    tool.SetInput("Green", 1.0)
+    tool.SetInput("Blue", 1.0)
+    tool.SetInput("Alpha", 1.0)
+    for _en in ("Enabled2", "Enabled3", "Enabled4", "Enabled5", "Enabled6", "Enabled7", "Enabled8"):
+        try: tool.SetInput(_en, 0)
+        except Exception: pass
     tool.SetInput("Size", geom["size"])
     tool.SetInput("Center", {1: geom["x"], 2: geom["y"], 3: 0.0})
     return True
@@ -329,6 +344,12 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
             tools_tp = list((comp_dst.GetToolList(False, "TextPlus") or {}).values()) if comp_dst else []
             if tools_tp:
                 tool = tools_tp[0]
+                for extra_tp in tools_tp[1:]:
+                    try:
+                        extra_tp.StyledText = ""
+                        extra_tp.SetInput("Opacity1", 0.0)
+                        extra_tp.SetInput("Enabled1", 0)
+                    except Exception: pass
                 kw_vals = extract_kw_vals(tpl_k)
                 raw_font = str(kw_vals.get("Font", "Poppins"))
                 font_n = raw_font if any(k in raw_font.lower() for k in ("script", "snell", "brush", "cursive", "hand", "sign", "callig", "edward", "vibes", "pacifico", "lobster", "italic", "savoye", "zapfino", "rubik")) else "Poppins"
@@ -337,7 +358,11 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
                 sz_kw = round(geom_g["size"] * (0.84 if is_scr else 1.0), 4)
                 for k, v in kw_vals.items():
                     if k in ("StyledText", "Size", "Center", "Alpha2", "ElementShape2", "ElementShape3", "Offset2", "Offset3"): continue
-                    if k in ("Enabled3", "Enabled4"): v = 0
+                    if tpl_k != "template_04":
+                        if k in ("Enabled2", "Enabled3", "Enabled4", "Enabled5"): v = 0
+                        if k == "Name1" and "Solid" in str(v): v = "Text Fill"
+                    else:
+                        if k in ("Enabled3", "Enabled4"): v = 0
                     try: tool.SetInput(k, v)
                     except Exception: pass
                 tool.SetInput("Font", font_n)
@@ -403,6 +428,28 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
 for a2 in (copia.GetItemListInTrack("audio", 2) or []):
     try: a2.SetProperty("Volume", -12.0)
     except Exception: pass
+
+# LIMPIEZA FINAL GARANTIZADA DE WHITE SOLID FILL Y GLOW GIGANTE
+try:
+    for _vtr in range(1, copia.GetTrackCount("video") + 1):
+        for _it in (copia.GetItemListInTrack("video", _vtr) or []):
+            _c = _it.GetFusionCompByIndex(1)
+            if not _c: continue
+            _tps = list((_c.GetToolList(False, "TextPlus") or {}).values())
+            for _ex in _tps[1:]:
+                try:
+                    _ex.StyledText = ""
+                    _ex.SetInput("Enabled1", 0)
+                    _ex.SetInput("Opacity1", 0.0)
+                    _ex.Delete()
+                except Exception:
+                    pass
+            if tpl_k != "template_04":
+                for _gl in list((_c.GetToolList(False, "Glow") or {}).values()) + list((_c.GetToolList(False, "SoftGlow") or {}).values()):
+                    try: _gl.Delete()
+                    except Exception: pass
+except Exception:
+    pass
 
 if copia.GetTrackCount("subtitle") > 0: copia.SetTrackEnable("subtitle", 1, False)
 log(f"OK | {copia.GetName()} | EBM_Cols: {len(ebm_columns)} | Cajas: {n} | SFX: {sfx_added}")
