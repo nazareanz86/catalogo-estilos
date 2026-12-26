@@ -7649,7 +7649,7 @@ document.addEventListener('click', function(e) {
       fetch(isChat ? '/open-claude-chat' : '/run-claude-code', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt })
+        body: JSON.stringify({ estilo: (/palabra por palabra|#03/i.test((document.querySelector("#prompt-modal")?.textContent || "")) ? "palabra_por_palabra" : ""), prompt })
       }).catch(() => {});
     }
   }
