@@ -340,7 +340,7 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
         is_base_block = idx_b in base_block_indices
     is_real_kw = bool(kw_smart) and (kw_score >= 2) and not is_base_block
     if tg_txt and not is_real_kw:
-        if plantilla_mp:
+        if plantilla_mp and False:  # Usar Text+ nativo 100% transparente para BigDeal Estate Base Limpia
             ins = mp.AppendToTimeline([{"mediaPoolItem": plantilla_mp, "startFrame": 0, "endFrame": fin - ini - 1, "mediaType": 1, "trackIndex": tg, "recordFrame": ini}])
             nuevo = ins[0] if ins else None
         else:
@@ -356,7 +356,7 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
             tpl_k = f"template_{int(_m_num.group(1)):02d}"
         else:
             tpl_k = f"template_{(tpl_idx % 14) + 1:02d}"
-        if plantilla_mp:
+        if plantilla_mp and False:  # Usar Text+ nativo 100% transparente para BigDeal Estate Base Limpia
             ins = mp.AppendToTimeline([{"mediaPoolItem": plantilla_mp, "startFrame": 0, "endFrame": fin - ini - 1, "mediaType": 1, "trackIndex": tg, "recordFrame": ini}])
             nuevo = ins[0] if ins else None
         else:
@@ -425,7 +425,7 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
                 n += 1
 
     if tp_txt:
-        if plantilla_mp:
+        if plantilla_mp and False:  # Usar Text+ nativo 100% transparente para BigDeal Estate Base Limpia
             ins = mp.AppendToTimeline([{"mediaPoolItem": plantilla_mp, "startFrame": 0, "endFrame": fin - ini - 1, "mediaType": 1, "trackIndex": tp, "recordFrame": ini}])
             nuevo = ins[0] if ins else None
         else:
