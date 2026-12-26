@@ -1,0 +1,381 @@
+Composition {
+	CurrentTime = 26,
+	RenderRange = { 0, 119 },
+	GlobalRange = { 0, 119 },
+	CurrentID = 4,
+	HiQ = true,
+	PlaybackUpdateMode = 0,
+	StereoMode = false,
+	Version = "DaVinci Resolve Studio 21.2.2.0009",
+	SavedOutputs = 0,
+	HeldTools = 0,
+	DisabledTools = 0,
+	LockedTools = 0,
+	AudioOffset = 0,
+	Resumable = true,
+	OutputClips = {
+	},
+	CustomData = {
+		TEMPLATE_ID = "Box Flash by thiseniola/Edit/Titles/Subtitles/Box Flash by thiseniola"
+	},
+	Tools = {
+		BoxFlash = GroupOperator {
+			CtrlWZoom = false,
+			CustomData = {
+				HighlightStyle = {
+					{
+						Element1 = { ElementColorR = 0.93, ElementColorG = 0.93, ElementColorB = 0.93 },
+						Element2 = { ElementScaleY = "BoxHeight", ElementEnabled = 1, ElementPriority = -5, ElementSoftnessY = 2, BorderLevel = 2, ElementOffsetX = 0, BorderExtendLeft = "BoxWidth", ElementScaleX = 1.12, ElementColorG = 1, ElementShape = 2, ElementColorR = 1, ElementSoftnessX = 2, ElementOpacity = "BoxOpacity", ElementColorA = 1, BorderExtendTop = -0.1, ElementOffsetY = "BoxUp", BorderRound = 0.08, ElementSoftnessBlend = 1, ElementSoftnessGlow = 0, ElementColorB = 1 },
+						Time = 0,
+						Element3 = { ElementScaleY = "BoxHeight", ElementEnabled = 1, ElementPriority = -6, ElementSoftnessY = "GlowSize", BorderLevel = 2, ElementOffsetX = 0, BorderExtendLeft = "BoxWidth", ElementScaleX = 1.3, ElementColorG = 1, ElementShape = 2, ElementColorR = 1, ElementSoftnessX = "GlowSize", ElementOpacity = "GlowStrength", ElementColorA = 1, BorderExtendTop = -0.1, ElementOffsetY = "BoxUp", BorderRound = 0.08, ElementSoftnessBlend = 1, ElementSoftnessGlow = 0.15, ElementColorB = 1 }
+					},
+					{
+						Element1 = { ElementColorR = 0.93, ElementColorG = 0.93, ElementColorB = 0.93 },
+						Element2 = { ElementScaleX = 1.08, ElementScaleY = "BoxHeight", ElementOpacity = "BoxOpacity" },
+						Time = 0.07,
+						Element3 = { ElementScaleX = 1.1, ElementScaleY = "BoxHeight", ElementOpacity = 0.35 }
+					},
+					{
+						Element1 = { ElementColorR = 0.93, ElementColorG = 0.93, ElementColorB = 0.93 },
+						Element2 = { ElementScaleX = 1.05, ElementScaleY = "BoxHeight", ElementOpacity = "BoxOpacity" },
+						Time = 0.14,
+						Element3 = { ElementScaleX = 1.05, ElementScaleY = "BoxHeight", ElementOpacity = 0.12 }
+					},
+					{
+						Element1 = { ElementColorR = 0.93, ElementColorG = 0.93, ElementColorB = 0.93 },
+						Element2 = { ElementScaleX = 1.04, ElementScaleY = "BoxHeight", ElementOpacity = "BoxOpacity" },
+						Time = 0.21,
+						Element3 = { ElementScaleX = 1.22, ElementScaleY = "BoxHeight", ElementOpacity = "GlowStrength" }
+					},
+					{
+						Element1 = { ElementColorR = 0.93, ElementColorG = 0.93, ElementColorB = 0.93 },
+						Element2 = { ElementScaleX = 1, ElementScaleY = "BoxHeight", ElementOpacity = "BoxOpacity" },
+						Time = 0.45,
+						Element3 = { ElementScaleX = 1, ElementScaleY = "BoxHeight", ElementOpacity = 0.25 }
+					},
+					{
+						Element1 = { ElementColorR = 0.93, ElementColorG = 0.93, ElementColorB = 0.93 },
+						Element2 = { ElementScaleX = 1, ElementScaleY = "BoxHeight", ElementOpacity = "BoxOpacity" },
+						Time = 0.69,
+						Element3 = { ElementScaleX = 1, ElementScaleY = "BoxHeight", ElementOpacity = 0.25 }
+					},
+					{
+						Element1 = { ElementColorR = 1, ElementColorG = 1, ElementColorB = 1 },
+						Element2 = { ElementScaleX = 1, ElementScaleY = "BoxHeight", ElementOpacity = 0 },
+						Time = 0.7,
+						Element3 = { ElementScaleX = 1, ElementScaleY = "BoxHeight", ElementOpacity = 0 }
+					},
+					{
+						Element1 = { ElementColorR = 1, ElementColorG = 1, ElementColorB = 1 },
+						Element2 = { ElementScaleX = 1, ElementScaleY = "BoxHeight", ElementOpacity = 0 },
+						Time = 1,
+						Element3 = { ElementScaleX = 1, ElementScaleY = "BoxHeight", ElementOpacity = 0 }
+					}
+				},
+				Path = {
+					Map = {
+						["Setting:"] = "Templates:/Box Flash by thiseniola.drfx/Edit/Titles/Subtitles/"
+					}
+				},
+			},
+			Inputs = ordered() {
+				StyledText = InstanceInput {
+					SourceOp = "Template",
+					Source = "StyledText",
+					Page = "Controls",
+				},
+				InputR = InstanceInput {
+					SourceOp = "Template",
+					Source = "Red1Clone",
+					Page = "Controls",
+					Name = "Text Color",
+					ControlGroup = 2,
+					Default = 1,
+				},
+				InputG = InstanceInput {
+					SourceOp = "Template",
+					Source = "Green1Clone",
+					Page = "Controls",
+					ControlGroup = 2,
+					Default = 1,
+				},
+				InputB = InstanceInput {
+					SourceOp = "Template",
+					Source = "Blue1Clone",
+					Page = "Controls",
+					ControlGroup = 2,
+					Default = 1,
+				},
+				InputA = InstanceInput {
+					SourceOp = "Template",
+					Source = "Alpha1Clone",
+					Page = "Controls",
+					ControlGroup = 2,
+					Default = 1,
+				},
+				MaxWords = InstanceInput {
+					SourceOp = "Template",
+					Source = "Words",
+					Page = "Controls",
+				},
+				WriteOn = InstanceInput {
+					SourceOp = "Template",
+					Source = "WriteOn",
+					Page = "Controls",
+					Default = 1,
+				},
+				Speaker = InstanceInput {
+					SourceOp = "Template",
+					Source = "Speaker",
+					Page = "Controls",
+				},
+				Speed = InstanceInput {
+					SourceOp = "Template",
+					Source = "Speed",
+					Page = "Controls",
+					Default = 10,
+				},
+				InputSep1 = InstanceInput {
+					SourceOp = "Template",
+					Source = "KerningSeparator",
+					Page = "Controls",
+				},
+				Center = InstanceInput {
+					SourceOp = "Template",
+					Source = "Center",
+					Page = "Controls",
+					Name = "Center",
+					DefaultX = 0,
+					DefaultY = 0,
+				},
+				Font = InstanceInput {
+					SourceOp = "Template",
+					Source = "Font",
+					Page = "Controls",
+					ControlGroup = 1,
+				},
+				Style = InstanceInput {
+					SourceOp = "Template",
+					Source = "Style",
+					Page = "Controls",
+					ControlGroup = 1,
+				},
+				Size = InstanceInput {
+					SourceOp = "Template",
+					Source = "Size",
+					Page = "Controls",
+					Default = 0.09,
+				},
+				TextAlign = InstanceInput {
+					SourceOp = "Template",
+					Source = "TextAlign",
+					Page = "Controls",
+					Default = 1,
+				},
+				Tracking = InstanceInput {
+					SourceOp = "Template",
+					Source = "CharacterSpacingClone",
+					Page = "Controls",
+					Name = "Tracking",
+					Default = 1,
+				},
+				WordSpacing = InstanceInput {
+					SourceOp = "Template",
+					Source = "WordSpacing",
+					Page = "Controls",
+					Default = 1,
+				},
+				LineSpacing = InstanceInput {
+					SourceOp = "Template",
+					Source = "LineSpacingClone",
+					Page = "Controls",
+					Default = 1,
+				},
+				InputSep2 = InstanceInput {
+					SourceOp = "Template",
+					Source = "KerningSeparator",
+					Page = "Controls",
+				},
+				BoxHeight = InstanceInput {
+					SourceOp = "Template",
+					Source = "BoxHeight",
+					Page = "Controls",
+					Default = 0.65,
+				},
+				BoxWidth = InstanceInput {
+					SourceOp = "Template",
+					Source = "BoxWidth",
+					Page = "Controls",
+					Default = -0.06,
+				},
+				BoxUp = InstanceInput {
+					SourceOp = "Template",
+					Source = "BoxUp",
+					Page = "Controls",
+					Default = 0,
+				},
+				BoxOpacity = InstanceInput {
+					SourceOp = "Template",
+					Source = "BoxOpacity",
+					Page = "Controls",
+					Default = 1,
+				},
+				GlowSize = InstanceInput {
+					SourceOp = "Template",
+					Source = "GlowSize",
+					Page = "Controls",
+					Default = 30,
+				},
+				GlowStrength = InstanceInput {
+					SourceOp = "Template",
+					Source = "GlowStrength",
+					Page = "Controls",
+					Default = 1,
+				}
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "Template",
+					Source = "Output",
+				}
+			},
+			ViewInfo = GroupInfo { Pos = { 220, 49.5 } },
+			Tools = ordered() {
+				Template = TextPlus {
+					CtrlWZoom = false,
+					CtrlWShown = false,
+					Inputs = {
+						Round2 = Input {
+							Value = Number {
+								Value = 0.05
+							},
+						},
+						SizeY2 = Input {
+							Value = Number {
+								Value = 0.55
+							},
+						},
+						Green2 = Input {
+							Value = Number {
+								Value = 1
+							},
+						},
+						ElementShape3 = Input {
+							Value = Number {
+								Value = 2
+							},
+						},
+						Level2 = Input {
+							Value = Number {
+								Value = 2
+							},
+						},
+						Blue2 = Input {
+							Value = Number {
+								Value = 1
+							},
+						},
+						Priority2 = Input {
+							Value = Number {
+								Value = -10
+							},
+						},
+						ElementShape2 = Input {
+							Value = Number {
+								Value = 2
+							},
+						},
+						Red2 = Input {
+							Value = Number {
+								Value = 1
+							},
+						},
+						Level3 = Input {
+							Value = Number {
+								Value = 2
+							},
+						},
+						GlobalOut = Input { Value = 119, },
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						Center = Input { Value = { 0.5, 0.78 }, },
+						SelectTransform = Input { Value = 1, },
+						SelectElement = Input { Value = 1, },
+						Select = Input { Value = 1, },
+						Font = Input { Value = "Helvetica Neue", },
+						Style = Input { Value = "Medium", },
+						Size = Input { Value = 0.09, },
+						VerticalJustificationNew = Input { Value = 3, },
+						HorizontalLeftCenterRight = Input { Expression = "iif(TextAlign==0,-1,iif(TextAlign==2,1,0))", },
+						HorizontalJustificationNew = Input { Value = 3, },
+						HorizontallyJustified = Input { Expression = "iif(TextAlign==3,1,0)", }
+					},
+					ViewInfo = OperatorInfo { Pos = { 0, 0 } },
+					UserControls = ordered() {
+						StyledText = { TEC_ReadOnly = true, ICS_ControlPage = "Controls", LINKID_DataType = "StyledText", TEC_Wrap = true, INPID_InputControl = "TextEditControl", TEC_Lines = 3, LINKS_Name = "Subtitle", },
+						Words = { INP_Integer = true, ICS_ControlPage = "Controls", INP_MaxScale = 10, INP_Default = 3, INP_MinScale = 1, INP_MinAllowed = 1, LINKID_DataType = "Number", INP_External = false, LINKS_Name = "Words per line", },
+						WriteOn = { ICS_ControlPage = "Controls", INP_Integer = true, INP_External = false, LINKID_DataType = "Number", INPS_ExecuteOnChange = "tool:UpdateWordAnimation()", INP_Default = 1, INPID_InputControl = "CheckboxControl", LINKS_Name = "Write On Words", },
+						Speaker = { INP_External = false, LINKID_DataType = "Number", INPS_ExecuteOnChange = "tool:UpdateWordAnimation()", ICS_ControlPage = "Controls", INPID_InputControl = "CheckboxControl", LINKS_Name = "Show Speaker", },
+						Speed = { INP_Default = 10, ICS_ControlPage = "Controls", INP_External = false, LINKID_DataType = "Number", INPS_ExecuteOnChange = "tool:UpdateWordAnimation()", INPID_InputControl = "SliderControl", INP_MaxScale = 20, LINKS_Name = "Flash Speed", },
+						BoxHeight = { INPID_InputControl = "SliderControl", INP_MaxScale = 1.2, INP_Default = 0.65, INP_MinScale = 0.2, INP_External = false, LINKID_DataType = "Number", INPS_ExecuteOnChange = "tool:UpdateWordAnimation()", ICS_ControlPage = "Controls", LINKS_Name = "Box Height", },
+						BoxWidth = { INPID_InputControl = "SliderControl", INP_MaxScale = 0.2, INP_Default = -0.06, INP_MinScale = -0.2, INP_External = false, LINKID_DataType = "Number", INPS_ExecuteOnChange = "tool:UpdateWordAnimation()", ICS_ControlPage = "Controls", LINKS_Name = "Box Width", },
+						BoxUp = { INPID_InputControl = "SliderControl", INP_MaxScale = 0.03, INP_Default = 0, INP_MinScale = -0.03, INP_External = false, LINKID_DataType = "Number", INPS_ExecuteOnChange = "tool:UpdateWordAnimation()", ICS_ControlPage = "Controls", LINKS_Name = "Box Up/Down", },
+						TextAlign = { { MBTNC_AddButton = "Left" }, { MBTNC_AddButton = "Center" }, { MBTNC_AddButton = "Right" }, { MBTNC_AddButton = "Justify" }, INP_Integer = true, INPID_InputControl = "MultiButtonControl", INP_Default = 1, ICS_ControlPage = "Controls", INP_External = false, LINKID_DataType = "Number", INPS_ExecuteOnChange = "tool:UpdateWordAnimation()", MBTNC_StretchToFit = true, MBTNC_ForceButtons = true, LINKS_Name = "Text Align", },
+						BoxOpacity = { INPID_InputControl = "SliderControl", INP_MaxScale = 1, INP_Default = 1, INP_MinScale = 0, INP_External = false, LINKID_DataType = "Number", INPS_ExecuteOnChange = "tool:UpdateWordAnimation()", ICS_ControlPage = "Controls", LINKS_Name = "Box Opacity", },
+						GlowSize = { INPID_InputControl = "SliderControl", INP_MaxScale = 100, INP_Default = 30, INP_MinScale = 0, INP_External = false, LINKID_DataType = "Number", INPS_ExecuteOnChange = "tool:UpdateWordAnimation()", ICS_ControlPage = "Controls", LINKS_Name = "Glow Size", },
+						GlowStrength = { INPID_InputControl = "SliderControl", INP_MaxScale = 1, INP_Default = 1, INP_MinScale = 0, INP_External = false, LINKID_DataType = "Number", INPS_ExecuteOnChange = "tool:UpdateWordAnimation()", ICS_ControlPage = "Controls", LINKS_Name = "Glow Strength", }
+					},
+					Version = 1
+				}
+			},
+		},
+		MediaOut1 = MediaOut {
+			Inputs = {
+				Index = Input { Value = "0", },
+				Input = Input {
+					SourceOp = "Template",
+					Source = "Output",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 440, 49.5 } },
+		}
+	},
+	Frames = {
+	},
+	Prefs = {
+		Comp = {
+			Interactive = {
+				Proxy = {
+					Scale = 1,
+				},
+			},
+			Views = {
+				View1 = {
+				},
+				FullScreen = {
+					PickW = 1,
+					PickH = 1
+				}
+			},
+			Paths = {
+				Map = {
+					["ResolveCaches:"] = "/Users/nazmini/Movies/CacheClip/6ab2242d-62d6-43d6-85d1-55dfd669f61b/d0fab15e-26f7-42e4-abb4-4916de6f3d81/70b7f772-47d8-43dc-b2bf-4c76891f09e5/Fusion",
+				},
+			},
+			FrameFormat = {
+				Rate = 24,
+				GuideRatio = 1.77777777777778,
+				DepthFull = 3,
+				DepthPreview = 3,
+				DepthInteractive = 3,
+			},
+			Unsorted = {
+				GlobalEnd = 119
+			},
+			SpellCheck = {
+			},
+		}
+	},
+}
+
