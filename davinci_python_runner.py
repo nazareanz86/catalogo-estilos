@@ -218,6 +218,13 @@ def aplicar_ebm_3ch_real(comp, tpl_num, ch_idx, palabra, geom):
             mout.Input = tool
         except Exception:
             pass
+    # Borrar cualquier Merge, Background o nodo extra que pinte fondo negro/blanco opaco
+    for _nd in list((comp.GetToolList(False) or {}).values()):
+        if _nd != tool and _nd != mout:
+            try:
+                _nd.Delete()
+            except Exception:
+                pass
 
     TPL_EBM_SPECS = {
         "template_01": ("SF Pro Display", "Bold", (1.0, 1.0, 1.0), False),
