@@ -205,8 +205,8 @@ def aplicar_ebm_3ch_real(comp, tpl_num, ch_idx, palabra, geom):
         return False
     mout = next((t for t in (comp.GetToolList(False) or {}).values() if t.GetAttrs("TOOLS_RegID") == "MediaOut"), None)
     # Elegir el primer TextPlus como texto principal y apagar secundarios
-    tool = tps[0]
-    for extra in tps[1:]:
+    tool = tps[-1]
+    for extra in tps[:-1]:
         try:
             extra.StyledText = ""
             extra.SetInput("Alpha1", 0.0)
