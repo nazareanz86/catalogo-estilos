@@ -255,7 +255,6 @@ def aplicar_base_ctx(item, txt, geom):
     tool.SetInput("Blue1", 1.0)
     tool.SetInput("Alpha1", 1.0)
     try: tool.SetInput("Name1", "Text Fill")
-    except Exception: pass
     tool.SetInput("Red", 1.0)
     tool.SetInput("Green", 1.0)
     tool.SetInput("Blue", 1.0)
