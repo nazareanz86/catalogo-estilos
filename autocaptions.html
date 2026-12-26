@@ -57,29 +57,7 @@
 <script>window.TPLS=[{"num": "01", "title": "Template 01", "desc": "Pop Elástico Clean · Rebote suave + sombra editorial", "file": "template_01.mp4"}, {"num": "02", "title": "Template 02", "desc": "Punch Zoom Viral · Golpe rápido + escala dinámica", "file": "template_02.mp4"}, {"num": "03", "title": "Template 03", "desc": "Blur Cinemático Pro · Desenfoque progresivo + deslizamiento", "file": "template_03.mp4"}, {"num": "04", "title": "Template 04", "desc": "Preset multicapa Text+ editable en DaVinci Resolve.", "file": "template_04.mp4"}, {"num": "05", "title": "Template 05", "desc": "Slide Diagonal Dinámico · Desplazamiento cruzado fluido", "file": "template_05.mp4"}, {"num": "06", "title": "Template 06", "desc": "Glow Editorial Luxury · Resplandor cálido + alto contraste", "file": "template_06.mp4"}, {"num": "07", "title": "Template 07", "desc": "Wipe Limpio Barrido · Barrido lateral documental moderno", "file": "template_07.mp4"}, {"num": "08", "title": "Template 08", "desc": "Snap Typewriter Rápido · Aparición rítmica de teclado", "file": "template_08.mp4"}, {"num": "09", "title": "Template 09", "desc": "Bounce Viral Doble Capa · Rebote vertical con acento", "file": "template_09.mp4"}, {"num": "10", "title": "Template 10", "desc": "Tilt Dinámico 3D · Inclinación sutil amortiguada", "file": "template_10.mp4"}, {"num": "11", "title": "Template 11", "desc": "Flash Impacto Alto · Destello breve + anclaje firme", "file": "template_11.mp4"}, {"num": "12", "title": "Template 12", "desc": "Kinetic Drop Gravedad · Caída física con rebote corto", "file": "template_12.mp4"}, {"num": "13", "title": "Template 13", "desc": "Minimalist Fade Studio · Fundido limpio estilo Keynote", "file": "template_13.mp4"}, {"num": "14", "title": "Template 14", "desc": "Neon Pulse Urbano · Pulso luminoso de alta energía", "file": "template_14.mp4"}];</script>
 <script src="autocaptions.js"></script>
 <script>
-function runDirectPython(btn) {
-  const txt = document.getElementById('prompt-out').textContent;
-  const tplNum = document.getElementById('sel-destacada')?.value || '01';
-  const sfxOn = document.getElementById('chk-sfx')?.checked ? '1' : '0';
-  const orig = btn.textContent;
-  btn.textContent = '⏳ Ejecutando en DaVinci...';
-  btn.disabled = true;
-  fetch('http://127.0.0', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ script: 'subtitulos_bigdeal_estate_davinci.py', template: tplNum, sfx: sfxOn, prompt: txt })
-  })
-  .then(r => r.json())
-  .then(d => {
-    btn.textContent = d.ok ? '✅ Subtítulos creados en DaVinci' : '⚠️ ' + (d.error || 'Revisar DaVinci');
-    setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 3500);
-  })
-  .catch(() => {
-    navigator.clipboard.writeText(txt).catch(() => {});
-    btn.textContent = '📋 Copiado (abre puente 8770)';
-    setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 3000);
-  });
-}
+
 </script>
 <script>
 window.runDirectPython = function(btn) {
