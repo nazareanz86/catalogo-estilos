@@ -220,7 +220,10 @@ def aplicar_base_ctx(item, txt, geom):
     if not tools: return False
     tool = tools[0]
     for extra_tp in tools[1:]:
-        try: extra_tp.Delete()
+        try:
+            extra_tp.StyledText = ""
+            extra_tp.SetInput("Opacity1", 0.0)
+            extra_tp.SetInput("Enabled1", 0)
         except Exception: pass
     try: tool.StyledText = txt
     except Exception: pass
@@ -342,7 +345,10 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
             if tools_tp:
                 tool = tools_tp[0]
                 for extra_tp in tools_tp[1:]:
-                    try: extra_tp.Delete()
+                    try:
+            extra_tp.StyledText = ""
+            extra_tp.SetInput("Opacity1", 0.0)
+            extra_tp.SetInput("Enabled1", 0)
                     except Exception: pass
                 kw_vals = extract_kw_vals(tpl_k)
                 raw_font = str(kw_vals.get("Font", "Poppins"))
