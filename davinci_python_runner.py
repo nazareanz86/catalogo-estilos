@@ -519,28 +519,5 @@ for a2 in (copia.GetItemListInTrack("audio", 2) or []):
     try: a2.SetProperty("Volume", -12.0)
     except Exception: pass
 
-# LIMPIEZA FINAL GARANTIZADA DE WHITE SOLID FILL Y GLOW GIGANTE
-try:
-    for _vtr in range(1, copia.GetTrackCount("video") + 1):
-        for _it in (copia.GetItemListInTrack("video", _vtr) or []):
-            _c = _it.GetFusionCompByIndex(1)
-            if not _c: continue
-            _tps = list((_c.GetToolList(False, "TextPlus") or {}).values())
-            for _ex in _tps[1:]:
-                try:
-                    _ex.StyledText = " "
-                    _ex.SetInput("Alpha1", 0.0)
-                    _ex.SetInput("Alpha2", 0.0)
-                    _ex.SetInput("Alpha3", 0.0)
-                    _ex.SetInput("Enabled1", 0)
-                except Exception:
-                    pass
-            if tpl_k != "template_04":
-                for _gl in list((_c.GetToolList(False, "Glow") or {}).values()) + list((_c.GetToolList(False, "SoftGlow") or {}).values()):
-                    try: _gl.Delete()
-                    except Exception: pass
-except Exception:
-    pass
-
 if copia.GetTrackCount("subtitle") > 0: copia.SetTrackEnable("subtitle", 1, False)
 log(f"OK | {copia.GetName()} | EBM_Cols: {len(ebm_columns)} | Cajas: {n} | SFX: {sfx_added}")
