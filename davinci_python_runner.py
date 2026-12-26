@@ -1,3 +1,4 @@
+import re
 import json, os, random, re, shutil, subprocess, sys, time
 
 LOG = "/tmp/catalogo_python_last.log"
@@ -52,6 +53,21 @@ import time
 resolve = dvr.scriptapp("Resolve")
 if not resolve:
     subprocess.Popen(["open", "-a", "DaVinci Resolve"])
+def s_tc(sec):
+    try:
+        _f = float(fps)
+    except Exception:
+        _f = 30.0
+    sec = max(0.0, float(sec))
+    h = int(sec // 3600)
+    m = int((sec % 3600) // 60)
+    s = int(sec % 60)
+    fr = int(round((sec % 1.0) * _f))
+    if fr >= int(round(_f)):
+        fr = 0
+        s += 1
+    return f"{h:02d}:{m:02d}:{s:02d}:{fr:02d}"
+
     for _ in range(45):
         time.sleep(1.5)
         resolve = dvr.scriptapp("Resolve")
@@ -332,7 +348,14 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
             nuevo = copia.InsertFusionTitleIntoTimeline("Text+")
         if nuevo and aplicar_base_ctx(nuevo, tg_txt, geom_g): n += 1
     if is_real_kw:
-        tpl_k = f"template_{(tpl_idx % 14) + 1:02d}"
+        _idx_p = os.path.expanduser("~/Documents/catalogo-estilos/davinci_captions_index.json")
+        _cfg_d = json.load(open(_idx_p, encoding="utf-8")) if os.path.exists(_idx_p) else {}
+        _dest_raw = str(_cfg_d.get("destacada") or "")
+        _m_num = re.search(r"(\d+)", _dest_raw)
+        if _m_num and str(_cfg_d.get("dest_mode", "single")) == "single":
+            tpl_k = f"template_{int(_m_num.group(1)):02d}"
+        else:
+            tpl_k = f"template_{(tpl_idx % 14) + 1:02d}"
         if plantilla_mp:
             ins = mp.AppendToTimeline([{"mediaPoolItem": plantilla_mp, "startFrame": 0, "endFrame": fin - ini - 1, "mediaType": 1, "trackIndex": tg, "recordFrame": ini}])
             nuevo = ins[0] if ins else None
