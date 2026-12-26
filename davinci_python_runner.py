@@ -219,6 +219,10 @@ def aplicar_base_ctx(item, txt, geom):
     tools = list((comp.GetToolList(False, "TextPlus") or {}).values()) if comp else []
     if not tools: return False
     tool = tools[0]
+    for extra_tp in tools[1:]:
+        for _en in ("Enabled1", "Enabled2", "Enabled3", "Enabled4"):
+            try: extra_tp.SetInput(_en, 0)
+            except Exception: pass
     try: tool.StyledText = txt
     except Exception: pass
     tool.SetInput("Font", "Poppins")
