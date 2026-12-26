@@ -1,3 +1,13 @@
+def _buscar_plantilla_recursivo(folder):
+    for c in (folder.GetClipList() or []):
+        nm = c.GetName().lower()
+        if "bigdeal" in nm or "subtitulo" in nm:
+            return c
+    for sf in (folder.GetSubFolderList() or []):
+        r = _buscar_plantilla_recursivo(sf)
+        if r: return r
+    return None
+
 import json, os, random, re, shutil, subprocess, sys, time
 
 LOG = "/tmp/catalogo_python_last.log"
@@ -103,7 +113,18 @@ if tl_ebm:
                 copied = comp_src.Copy()
                 if copied: col_comps.append(copied)
         ebm_columns.append(col_comps)
-plantilla_mp = next((c for c in (root_bin.GetClipList() or []) if c.GetName() == "BigDeal Subtitulos"), None)
+plantilla_mp = _buscar_plantilla_recursivo(root_bin)
+if not plantilla_mp:
+    _drb = next((p for p in [
+        os.path.expanduser("~/Documents/catalogo-estilos/presets_fusion/Textos_Virales.drb"),
+        os.path.expanduser("~/.claude/skills/mis-estilos/presets_fusion/Textos_Virales.drb"),
+        os.path.expanduser("~/Library/Application Support/Claude/skills/mis-estilos/presets_fusion/Textos_Virales.drb"),
+    ] if os.path.exists(p)), None)
+    if _drb:
+        mp.SetCurrentFolder(root_bin)
+        if hasattr(mp, "ImportFolderFromFile"): mp.ImportFolderFromFile(_drb)
+        else: mp.ImportMedia([_drb])
+        plantilla_mp = _buscar_plantilla_recursivo(root_bin)
 mp.SetCurrentFolder(tl_bin)
 copia = tl_orig.DuplicateTimeline(tl_orig.GetName() + "_AutoCaptions")
 proj.SetCurrentTimeline(copia)
@@ -269,6 +290,9 @@ else:
     base_block_indices = all_indices - kw_block_indices
 
 n, sfx_added, last_kw_end = 0, 0, -9999
+while copia.GetTrackCount("video") < 3:
+    copia.AddTrack("video")
+copia.SetTrackLock("audio", 1, True)
 for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
     next_ini = bloques[idx_b + 1][0] if idx_b + 1 < len(bloques) else (fin + int(fps * 0.9))
     fin = max(ini + 14, next_ini - 1)
@@ -394,5 +418,6 @@ for a2 in (copia.GetItemListInTrack("audio", 2) or []):
     try: a2.SetProperty("Volume", -12.0)
     except Exception: pass
 
+copia.SetTrackLock("audio", 1, False)
 if copia.GetTrackCount("subtitle") > 0: copia.SetTrackEnable("subtitle", 1, False)
 log(f"OK | {copia.GetName()} | EBM_Cols: {len(ebm_columns)} | Cajas: {n} | SFX: {sfx_added}")
