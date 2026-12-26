@@ -429,5 +429,27 @@ for a2 in (copia.GetItemListInTrack("audio", 2) or []):
     try: a2.SetProperty("Volume", -12.0)
     except Exception: pass
 
+# LIMPIEZA FINAL GARANTIZADA DE WHITE SOLID FILL Y COLORES
+try:
+    for _vtr in range(1, copia.GetTrackCount("video") + 1):
+        for _it in (copia.GetItemListInTrack("video", _vtr) or []):
+            _c = _it.GetFusionCompByIndex(1)
+            if not _c: continue
+            for _t in list((_c.GetToolList(False, "TextPlus") or {}).values()):
+                _st = str(_t.GetInput("StyledText") or "").strip()
+                _n1 = str(_t.GetInput("Name1") or "")
+                if not _st or "Solid" in _n1:
+                    try:
+                        _t.StyledText = ""
+                        _t.SetInput("Opacity1", 0.0)
+                        _t.SetInput("Enabled1", 0)
+                    except Exception:
+                        pass
+            for _bg in list((_c.GetToolList(False, "Background") or {}).values()):
+                try: _bg.SetInput("TopLeftAlpha", 0.0)
+                except Exception: pass
+except Exception:
+    pass
+
 if copia.GetTrackCount("subtitle") > 0: copia.SetTrackEnable("subtitle", 1, False)
 log(f"OK | {copia.GetName()} | EBM_Cols: {len(ebm_columns)} | Cajas: {n} | SFX: {sfx_added}")
