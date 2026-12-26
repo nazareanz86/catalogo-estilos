@@ -344,7 +344,7 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
             ins = mp.AppendToTimeline([{"mediaPoolItem": plantilla_mp, "startFrame": 0, "endFrame": fin - ini - 1, "mediaType": 1, "trackIndex": tg, "recordFrame": ini}])
             nuevo = ins[0] if ins else None
         else:
-            copia.SetCurrentTimecode(a_tc(ini))
+            copia.SetCurrentTimecode(s_tc(ini))
             nuevo = copia.InsertFusionTitleIntoTimeline("Text+")
         if nuevo and aplicar_base_ctx(nuevo, tg_txt, geom_g): n += 1
     if is_real_kw:
@@ -360,7 +360,7 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
             ins = mp.AppendToTimeline([{"mediaPoolItem": plantilla_mp, "startFrame": 0, "endFrame": fin - ini - 1, "mediaType": 1, "trackIndex": tg, "recordFrame": ini}])
             nuevo = ins[0] if ins else None
         else:
-            copia.SetCurrentTimecode(a_tc(ini))
+            copia.SetCurrentTimecode(s_tc(ini))
             nuevo = copia.InsertFusionTitleIntoTimeline("Text+")
         if nuevo:
             comp_dst = nuevo.GetFusionCompByIndex(1)
@@ -429,7 +429,7 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
             ins = mp.AppendToTimeline([{"mediaPoolItem": plantilla_mp, "startFrame": 0, "endFrame": fin - ini - 1, "mediaType": 1, "trackIndex": tp, "recordFrame": ini}])
             nuevo = ins[0] if ins else None
         else:
-            copia.SetCurrentTimecode(a_tc(ini))
+            copia.SetCurrentTimecode(s_tc(ini))
             nuevo = copia.InsertFusionTitleIntoTimeline("Text+")
         if nuevo and aplicar_base_ctx(nuevo, tp_txt, geom_p): n += 1
 
