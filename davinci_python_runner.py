@@ -235,7 +235,9 @@ def aplicar_ebm_3ch_real(comp, tpl_num, ch_idx, palabra, geom):
                 pass
     if mout:
         try:
-            mout.ConnectInput("Input", tool)
+            mout.Input = tool
+            tool.SetInput("Opacity1", 1.0)
+            tool.SetInput("Alpha", 1.0)
         except Exception:
             pass
 
