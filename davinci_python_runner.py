@@ -171,7 +171,7 @@ def analizar_bloque_clave(tg_txt, tp_txt):
     return best_kw, ctx_clean, score
 
 TPL_COLORS = {
-    "template_01": ((1.0, 1.0, 1.0), False),  # Blanco limpio Pop
+    "template_01": ((1.00, 1.00, 1.00), False),  # Blanco limpio Pop
     "template_02": ((1.00, 0.35, 0.25), True),   # Coral/Naranja neon ("viral")
     "template_03": ((0.22, 1.00, 0.45), True),   # Verde neon ("More Motion")
     "template_04": ((1.00, 0.88, 0.05), True),   # Amarillo dorado brillante ("purpose.")
@@ -192,150 +192,41 @@ tl_w = int(copia.GetSetting("timelineResolutionWidth") or 1080)
 tl_h = int(copia.GetSetting("timelineResolutionHeight") or 1920)
 is_horiz = (tl_w > tl_h)
 
-def update_ebm_clip(item, txt, tpl_k, geom, ch_idx=1):
-    comp = item.GetFusionCompByIndex(1) if item else None
-    tnum = int(tpl_k.split("_")[1]) if "_" in str(tpl_k) else 1
-    return aplicar_ebm_3ch_real(comp, tnum, ch_idx, txt, geom)
-
-def aplicar_ebm_3ch_real(comp, tpl_num, ch_idx, palabra, geom):
-    if not comp:
-        return False
-    tps = list((comp.GetToolList(False, "TextPlus") or {}).values())
-    if not tps:
-        return False
-    mout = next((t for t in (comp.GetToolList(False) or {}).values() if t.GetAttrs("TOOLS_RegID") == "MediaOut"), None)
-    # Elegir el primer TextPlus como texto principal y apagar secundarios
-    tool = tps[-1]
-    for extra in tps[:-1]:
-        try:
-            extra.StyledText = ""
-            extra.SetInput("Enabled1", 0)
-            extra.Delete()
-        except Exception:
-            pass
-    if mout:
-        try:
-            mout.Input = tool
-        except Exception:
-            pass
-    # Borrar cualquier Merge, Background o nodo extra que pinte fondo negro/blanco opaco
-    for _nd in list((comp.GetToolList(False) or {}).values()):
-        if _nd != tool and _nd != mout:
+def update_ebm_clip(item, new_txt, geom, is_primary_layer):
+    comp = item.GetFusionCompByIndex(1)
+    if not comp: return False
+    tools = list((comp.GetToolList(False, "TextPlus") or {}).values())
+    if not tools: return False
+    for t_i, tool in enumerate(tools):
+        val = new_txt if t_i == 0 else ""
+        try: tool.StyledText = val
+        except Exception: pass
+        try: tool.SetInput("StyledText", val)
+        except Exception: pass
+        if t_i == 0:
             try:
-                _nd.Delete()
+                cur_sz = float(tool.GetInput("Size") or 0.12)
+                if cur_sz > 0.14 or cur_sz < 0.04:
+                    tool.SetInput("Size", geom["size"])
+                tool.SetInput("Center", {1: geom["x"], 2: geom["y"], 3: 0.0})
+                tool.SetInput("Opacity1", 1.0)
             except Exception:
                 pass
-
-    TPL_EBM_SPECS = {
-        "template_01": ("SF Pro Display", "Bold", (1.0, 1.0, 1.0), False),
-        "template_02": ("Helvetica Neue", "Bold", (1.0, 0.89, 0.10), False),
-        "template_03": ("Apple Garamond", "Bold", (0.16, 0.95, 0.10), False),
-        "template_04": ("SF Pro Display", "Bold", (1.0, 0.88, 0.05), True),
-        "template_05": ("Rubik", "Bold", (0.88, 0.09, 1.0), False),
-        "template_06": ("Inter", "Bold", (1.0, 0.59, 0.0), True),
-        "template_07": ("Apple Garamond", "Bold", (0.16, 0.95, 0.10), False),
-        "template_08": ("Impact", "Regular", (1.0, 0.25, 0.25), False),
-        "template_09": ("Helvetica Neue", "Bold", (0.16, 0.95, 0.10), False),
-        "template_10": ("Playfair Display", "Bold", (0.96, 0.98, 1.0), False),
-        "template_11": ("LEMON MILK", "Bold", (1.0, 0.75, 0.0), True),
-        "template_12": ("Inter", "Bold", (1.0, 0.59, 0.0), False),
-        "template_13": ("Helvetica Neue", "Bold", (0.96, 0.98, 1.0), False),
-        "template_14": ("Tempting", "Regular", (0.96, 0.98, 1.0), True),
-    }
-    f_name, f_style, rgb, has_glow = TPL_EBM_SPECS.get(f"template_{tpl_num:02d}", ("SF Pro Display", "Bold", (1.0, 1.0, 1.0), False))
-    if ch_idx == 1 and tpl_num != 1:
-        rgb = (1.0, 1.0, 1.0)
-    try:
-        tool.StyledText = None
-    except Exception:
-        pass
-    tool.StyledText = str(palabra)
-    try:
-        tool.SetInput("Font", f_name)
-        tool.SetInput("Style", f_style)
-    except Exception:
-        pass
-    tool.SetInput("Red1", rgb[0])
-    tool.SetInput("Green1", rgb[1])
-    tool.SetInput("Blue1", rgb[2])
-    tool.SetInput("Alpha1", 1.0)
-    tool.SetInput("Opacity1", 1.0)
-    tool.SetInput("Alpha", 1.0)
-    tool.SetInput("Enabled1", 1)
-    for _en in ("Enabled2", "Enabled3", "Enabled4", "Enabled5"):
-        try:
-            tool.SetInput(_en, 0)
-        except Exception:
-            pass
-    scale_mult = 1.18 if ch_idx == 2 else 1.0
-    tool.SetInput("Size", geom["size"] * scale_mult)
-    tool.SetInput("Center", {1: geom["x"], 2: geom["y"], 3: 0.0})
     return True
-
-def get_real_textplus(comp):
-    tps = list((comp.GetToolList(False, "TextPlus") or {}).values()) if comp else []
-    if not tps:
-        return None
-    real = None
-    for t in tps:
-        n1 = str(t.GetInput("Name1") or "")
-        st = str(t.GetInput("StyledText") or "")
-        if "Solid" in n1 or t.Name == "WhiteSolidFill":
-            try:
-                t.StyledText = ""
-                t.SetInput("Alpha1", 0.0)
-                t.SetInput("Enabled1", 0)
-            except Exception:
-                pass
-        elif real is None:
-            real = t
-    if real is None:
-        real = tps[-1]
-    for t in tps:
-        if t != real:
-            try:
-                t.StyledText = ""
-                t.SetInput("Alpha1", 0.0)
-                t.SetInput("Enabled1", 0)
-            except Exception:
-                pass
-    return real
 
 def aplicar_base_ctx(item, txt, geom):
     comp = item.GetFusionCompByIndex(1)
-    if aplicar_ebm_3ch_real(comp, 1, 1, txt, geom):
-        return True
-    tool = get_real_textplus(comp)
-    if not tool:
-        return False
-    try:
-        tool.StyledText = txt
-    except Exception:
-        pass
+    tools = list((comp.GetToolList(False, "TextPlus") or {}).values()) if comp else []
+    if not tools: return False
+    tool = tools[0]
+    for k, v in vals_base.items():
+        try: tool.SetInput(k, v)
+        except Exception: pass
+    try: tool.StyledText = txt
+    except Exception: pass
+    tool.SetInput("StyledText", txt)
     tool.SetInput("Font", "Poppins")
     tool.SetInput("Style", "Bold")
-    tool.SetInput("Red1", 1.0)
-    tool.SetInput("Green1", 1.0)
-    tool.SetInput("Blue1", 1.0)
-    tool.SetInput("Alpha1", 1.0)
-    try:
-        tool.SetInput("Name1", "Text Fill")
-    except Exception:
-        pass
-    for _sh in ("ElementShape1", "ElementShape2", "ElementShape3"):
-        try:
-            tool.SetInput(_sh, 0)
-        except Exception:
-            pass
-    tool.SetInput("Red", 1.0)
-    tool.SetInput("Green", 1.0)
-    tool.SetInput("Blue", 1.0)
-    tool.SetInput("Alpha", 1.0)
-    for _en in ("Enabled2", "Enabled3", "Enabled4", "Enabled5"):
-        try:
-            tool.SetInput(_en, 0)
-        except Exception:
-            pass
     tool.SetInput("Size", geom["size"])
     tool.SetInput("Center", {1: geom["x"], 2: geom["y"], 3: 0.0})
     return True
@@ -418,15 +309,12 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
         is_base_block = idx_b in base_block_indices
     is_real_kw = bool(kw_smart) and (kw_score >= 2) and not is_base_block
     if tg_txt and not is_real_kw:
-        if not plantilla_mp and os.path.exists(os.path.expanduser("~/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Templates/Edit/Titles/EBM_Clean_AutoCaptions.setting")):
-            _imp = mp.ImportMedia([os.path.expanduser("~/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Templates/Edit/Titles/EBM_Clean_AutoCaptions.setting")]) or []
-            if _imp: plantilla_mp = _imp[0]
         if plantilla_mp:
             ins = mp.AppendToTimeline([{"mediaPoolItem": plantilla_mp, "startFrame": 0, "endFrame": fin - ini - 1, "mediaType": 1, "trackIndex": tg, "recordFrame": ini}])
             nuevo = ins[0] if ins else None
         else:
             copia.SetCurrentTimecode(a_tc(ini))
-            nuevo = copia.InsertFusionTitleIntoTimeline("BigDeal Subtitulos") or copia.InsertFusionTitleIntoTimeline("Text+")
+            nuevo = copia.InsertFusionTitleIntoTimeline("Text+")
         if nuevo and aplicar_base_ctx(nuevo, tg_txt, geom_g): n += 1
     if is_real_kw:
         tpl_k = f"template_{(tpl_idx % 14) + 1:02d}"
@@ -435,18 +323,12 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
             nuevo = ins[0] if ins else None
         else:
             copia.SetCurrentTimecode(a_tc(ini))
-            nuevo = copia.InsertFusionTitleIntoTimeline("BigDeal Subtitulos") or copia.InsertFusionTitleIntoTimeline("Text+")
+            nuevo = copia.InsertFusionTitleIntoTimeline("Text+")
         if nuevo:
             comp_dst = nuevo.GetFusionCompByIndex(1)
             tools_tp = list((comp_dst.GetToolList(False, "TextPlus") or {}).values()) if comp_dst else []
             if tools_tp:
                 tool = tools_tp[0]
-                for extra_tp in tools_tp[1:]:
-                    try:
-                        extra_tp.StyledText = ""
-                        extra_tp.SetInput("Opacity1", 0.0)
-                        extra_tp.SetInput("Enabled1", 0)
-                    except Exception: pass
                 kw_vals = extract_kw_vals(tpl_k)
                 raw_font = str(kw_vals.get("Font", "Poppins"))
                 font_n = raw_font if any(k in raw_font.lower() for k in ("script", "snell", "brush", "cursive", "hand", "sign", "callig", "edward", "vibes", "pacifico", "lobster", "italic", "savoye", "zapfino", "rubik")) else "Poppins"
@@ -455,11 +337,7 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
                 sz_kw = round(geom_g["size"] * (0.84 if is_scr else 1.0), 4)
                 for k, v in kw_vals.items():
                     if k in ("StyledText", "Size", "Center", "Alpha2", "ElementShape2", "ElementShape3", "Offset2", "Offset3"): continue
-                    if tpl_k != "template_04":
-                        if k in ("Enabled2", "Enabled3", "Enabled4", "Enabled5"): v = 0
-                        if k == "Name1" and "Solid" in str(v): v = "Text Fill"
-                    else:
-                        if k in ("Enabled3", "Enabled4"): v = 0
+                    if k in ("Enabled3", "Enabled4"): v = 0
                     try: tool.SetInput(k, v)
                     except Exception: pass
                 tool.SetInput("Font", font_n)
@@ -504,7 +382,7 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
             nuevo = ins[0] if ins else None
         else:
             copia.SetCurrentTimecode(a_tc(ini))
-            nuevo = copia.InsertFusionTitleIntoTimeline("BigDeal Subtitulos") or copia.InsertFusionTitleIntoTimeline("Text+")
+            nuevo = copia.InsertFusionTitleIntoTimeline("Text+")
         if nuevo and aplicar_base_ctx(nuevo, tp_txt, geom_p): n += 1
 
     if sfx_enabled and sfx_files and is_real_kw:
