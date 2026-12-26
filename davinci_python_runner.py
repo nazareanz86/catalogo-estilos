@@ -214,11 +214,39 @@ def update_ebm_clip(item, new_txt, geom, is_primary_layer):
                 pass
     return True
 
+def get_real_textplus(comp):
+    tps = list((comp.GetToolList(False, "TextPlus") or {}).values()) if comp else []
+    if not tps:
+        return None
+    real = None
+    for t in tps:
+        n1 = str(t.GetInput("Name1") or "")
+        st = str(t.GetInput("StyledText") or "")
+        if "Solid" in n1 or t.Name == "WhiteSolidFill":
+            try:
+                t.StyledText = ""
+                t.SetInput("Alpha1", 0.0)
+                t.SetInput("Enabled1", 0)
+            except Exception:
+                pass
+        elif real is None:
+            real = t
+    if real is None:
+        real = tps[-1]
+    for t in tps:
+        if t != real:
+            try:
+                t.StyledText = ""
+                t.SetInput("Alpha1", 0.0)
+                t.SetInput("Enabled1", 0)
+            except Exception:
+                pass
+    return real
+
 def aplicar_base_ctx(item, txt, geom):
     comp = item.GetFusionCompByIndex(1)
-    tools = list((comp.GetToolList(False, "TextPlus") or {}).values()) if comp else []
-    if not tools: return False
-    tool = tools[0]
+    tool = get_real_textplus(comp)
+    if not tool: return False
     for extra_tp in tools[1:]:
         try:
             extra_tp.StyledText = ""
