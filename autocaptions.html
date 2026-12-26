@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AutoCaptions DaVinci Resolve</title><link rel="stylesheet" href="autocaptions.css"></head>
+<title>AutoCaptions DaVinci Resolve</title><link rel="stylesheet" href="autocaptions.css">
+<style id="btnCodeShineFix">
+.btn-code { position: relative; overflow: hidden; transition: transform .18s ease, box-shadow .18s ease, filter .18s ease !important; }
+.btn-code::after { content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%; background: linear-gradient(120deg, transparent, rgba(255,255,255,.38), transparent); transition: left .45s ease; pointer-events: none; }
+.btn-code:hover { transform: translateY(-2px) !important; box-shadow: 0 8px 22px rgba(16,185,129,.45) !important; filter: brightness(1.08); }
+.btn-code:hover::after { left: 140%; }
+</style>
+
+</head>
 <body>
 <div class="top-nav"><a href="catalogo.html" class="btn-volver">← Subtítulos HyperFrames</a><button type="button" class="btn-theme" id="btn-theme-ac">☀️ Cristal Claro</button></div>
 <div class="studio-layout">
@@ -24,7 +32,7 @@
     <label class="fld">👁️ VISTA PREVIA DEL PROMPT GENERADO</label>
     <pre class="prompt-box" id="prompt-out"></pre>
     <div class="exec-grid">
-      <button type="button" onclick="runDirectPython(this)" style="grid-column:1/-1;width:100%;margin-bottom:6px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:8px;padding:12px 14px;font-weight:800;font-size:13px;cursor:pointer;">🐍 1. Ejecutar en Python (Directo)</button><button type="button" class="btn-exec btn-code" onclick="runCmd('code')">⚡ 2. Claude Terminal</button>
+      <button type="button" class="btn-code" onclick="runDirectPython(this)" style="grid-column:1/-1;width:100%;margin-bottom:8px;padding:18px 20px;font-size:15px;font-weight:800;letter-spacing:.3px;border-radius:12px;background:linear-gradient(135deg,#10b981,#059669);border:1px solid rgba(52,211,153,.65);box-shadow:0 4px 14px rgba(16,185,129,.25)">⚡ 1. Ejecutar en Python (Directo)</button><button type="button" class="btn-exec btn-code" onclick="runCmd('code')">⚡ 2. Claude Terminal</button>
       <button type="button" class="btn-exec btn-chat" onclick="runCmd('chat')">🟠 3. Claude Chat</button>
       <button type="button" class="btn-exec btn-copy" onclick="runCmd('copy')">📋 Copiar Prompt (Code)</button>
       <button type="button" class="btn-exec btn-copy" onclick="runCmd('copy')">📋 Copiar Prompt (Chat)</button>
