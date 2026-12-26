@@ -261,6 +261,10 @@ def aplicar_ebm_3ch_real(comp, tpl_num, ch_idx, palabra, geom):
     if ch_idx == 1 and tpl_num != 1:
         rgb = (1.0, 1.0, 1.0)
     try:
+        try:
+            tool.StyledText = None
+        except Exception:
+            pass
         tool.StyledText = str(palabra)
     except Exception:
         pass
