@@ -317,7 +317,9 @@ for idx_b, (ini, fin, tg_txt, tp_txt, pos_rel) in enumerate(bloques):
             copia.SetCurrentTimecode(a_tc(ini))
             nuevo = copia.InsertFusionTitleIntoTimeline("Text+")
         if nuevo and aplicar_base_ctx(nuevo, tg_txt, geom_g): n += 1
-    if is_real_kw and tpl_k == "template_01":
+    _est_chk = (json.load(open(os.path.expanduser("~/Documents/catalogo-estilos/davinci_captions_index.json"), encoding="utf-8")) if os.path.exists(os.path.expanduser("~/Documents/catalogo-estilos/davinci_captions_index.json")) else {}).get("estilos") or []
+                _is_t01 = bool(_est_chk) and "01" in str(_est_chk[0].get("id") if isinstance(_est_chk[0], dict) else _est_chk[0])
+                if is_real_kw and _is_t01:
         copia.SetCurrentTimecode(f"{int(ini//3600):02d}:{int((ini%3600)//60):02d}:{int(ini%60):02d}:{int(round((ini%1)*fps)):02d}")
         nuevo_bf = copia.InsertFusionTitleIntoTimeline("Box Flash by thiseniola")
         if nuevo_bf:
