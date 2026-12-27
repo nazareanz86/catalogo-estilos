@@ -1,7 +1,7 @@
 import os as _os, subprocess as _sp, sys as _sys
 try:
     _raw = open('/tmp/catalogo_python_job.json', encoding='utf-8').read() if _os.path.exists('/tmp/catalogo_python_job.json') else ''
-    if 'palabra' in _raw.lower() or '#03' in _raw.lower():
+    if ('palabra por palabra' in _raw.lower() or '#03' in _raw.lower()) and ('bigdeal' not in _raw.lower()):
         _sp.run(['python3', '/Users/nazmini/.claude/skills/subtitulos-palabra-por-palabra-davinci/scripts/subtitulos_palabra_por_palabra_davinci.py'], check=False)
         _sys.exit(0)
 except SystemExit:

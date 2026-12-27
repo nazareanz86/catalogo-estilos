@@ -8143,7 +8143,7 @@ window.sendScannerUnified = async function(btn) {
       if (String(url).includes('/python') && opts && opts.body) {
         const data = JSON.parse(opts.body);
         const pv = document.getElementById('prompt-preview')?.textContent || '';
-        const mt = document.querySelector('#prompt-modal')?.textContent || '';
+        const mt = document.querySelector('#prompt-modal h2, #prompt-modal h3, #modal-title')?.textContent || '';
         if (!data.prompt) data.prompt = pv;
         data.estilo = pv + ' ' + mt;
         opts.body = JSON.stringify(data);
