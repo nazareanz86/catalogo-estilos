@@ -1,9 +1,9 @@
 import os as _os, json as _json, subprocess as _sp, sys as _sys
 try:
-    _j = _json.load(open("/tmp/catalogo_python_job.json", encoding="utf-8")) if _os.path.exists("/tmp/catalogo_python_job.json") else {}
-    _hay = (_j.get("estilo", "") + " " + _j.get("prompt", "") + " " + _j.get("text", "")).lower()
-    if any(k in _hay for k in ("palabra_por_palabra", "palabra por palabra", "#03")):
-        _sp.run(["python3", _os.path.expanduser("~/.claude/skills/subtitulos-palabra-por-palabra-davinci/scripts/subtitulos_palabra_por_palabra_davinci.py")], check=False)
+    _raw = open('/tmp/catalogo_python_job.json', encoding='utf-8').read() if _os.path.exists('/tmp/catalogo_python_job.json') else ''
+    _low = (_raw + ' ' + ' '.join(_sys.argv)).lower()
+    if ('palabra' in _low) or ('#03' in _low):
+        _sp.run(['python3', '/Users/nazmini/.claude/skills/subtitulos-palabra-por-palabra-davinci/scripts/subtitulos_palabra_por_palabra_davinci.py'], check=False)
         _sys.exit(0)
 except SystemExit:
     raise
